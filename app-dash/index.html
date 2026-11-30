@@ -220,6 +220,23 @@
     .test-foot a, .test-foot button { color: var(--bone); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; background: none; font: inherit; font-size: 13px; cursor: pointer; }
     .test-foot a:hover, .test-foot button:hover { text-decoration: none; border-color: var(--bone-faint); }
 
+    /* staples: the features an iOS app is expected to have, lit when it has them */
+    .st { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+    .compact .staples { display: flex; align-items: center; gap: 14px; }
+    .compact .staples .grid { display: grid; grid-template-columns: repeat(10, 16px); gap: 7px 8px; }
+    .compact .staples .grid span { display: flex; }
+    .compact .staples .st { width: 16px; height: 16px; }
+    .compact .staples .st.off { color: var(--bone-faint); opacity: 0.3; }
+    .compact .staples .count { font-size: 12.5px; color: var(--bone-faint); font-variant-numeric: tabular-nums; line-height: 1.3; }
+    .compact .staples .count b { display: block; font-family: var(--serif); font-weight: 400; font-size: 19px; color: var(--bone); }
+    .staple-band { border-top: 1px solid var(--line-soft); padding: 18px 26px 20px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px 34px; }
+    .staple-band .label { display: block; margin-bottom: 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; }
+    .chips li { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; padding: 4px 11px 4px 8px; border-radius: 999px; }
+    .chips.has li { border: 1px solid var(--line); background: var(--ink-well); color: var(--bone); }
+    .chips.lacks li { border: 1px dashed var(--line); color: var(--bone-faint); }
+    .chips.lacks .st { opacity: 0.6; }
+
     /* my recommendation, across all apps */
     .reco { margin-top: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--ink-raised);
       display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
@@ -362,7 +379,8 @@
       .counts .means { display: none; }
       .cards, .cols, .lead, .reco { grid-template-columns: 1fr; }
       .lead > div + div, .reco > div + div { border-left: 0; border-top: 1px solid var(--line-soft); }
-      .lead > div, .full-head { padding-left: 20px; padding-right: 20px; }
+      .lead > div, .full-head, .staple-band { padding-left: 20px; padding-right: 20px; }
+      .staple-band { grid-template-columns: 1fr; }
       /* on a phone, what to test comes before the recommendation */
       .lead .lead-test { order: -1; border-top: 0 !important; }
       .lead:not(.single) > div:first-child { border-top: 1px solid var(--line-soft); }
@@ -400,6 +418,10 @@
       <span class="dim">orchestrator/dashboard.py</span>. It shows what it knew when it was
       last run, not the present. This page is public, so it carries no sales or download figures.
       <br><br>
+      Staples are the features an iOS app is expected to grow into. Each is found by looking for its
+      fingerprint in the code on the default branch, so one can be wrong, and work on a branch does
+      not count yet.
+      <br><br>
       House rules are the same for every app: how git is used, and what a version needs before it
       ships (a version number, release notes, test notes). They are checked on every refresh.
       <br><br>
@@ -429,6 +451,30 @@
     get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
     set(key, on) { try { on ? localStorage.setItem(key, "1") : localStorage.removeItem(key); } catch (e) { /* private mode */ } },
   };
+  // One small drawing per staple, on a 16 by 16 grid.
+  const STAPLE_ICONS = {
+    notifications: '<path d="M8 2.3a3.5 3.5 0 0 0-3.5 3.5c0 2.9-1.3 3.9-1.3 4.9h9.6c0-1-1.3-2-1.3-4.9A3.5 3.5 0 0 0 8 2.3z"/><path d="M6.7 12.9a1.4 1.4 0 0 0 2.6 0"/>',
+    widgets: '<rect x="2.5" y="2.5" width="4.6" height="4.6" rx="1.2"/><rect x="8.9" y="2.5" width="4.6" height="4.6" rx="1.2"/><rect x="2.5" y="8.9" width="4.6" height="4.6" rx="1.2"/><rect x="8.9" y="8.9" width="4.6" height="4.6" rx="1.2"/>',
+    liveActivities: '<rect x="2" y="5.3" width="12" height="5.4" rx="2.7"/><circle cx="11" cy="8" r="1" fill="currentColor" stroke="none"/>',
+    shortcuts: '<rect x="2.5" y="5.6" width="7.9" height="7.9" rx="2"/><path d="M5.8 5.4V4.5a2 2 0 0 1 2-2h3.7a2 2 0 0 1 2 2v3.7a2 2 0 0 1-2 2h-.9"/>',
+    spotlight: '<circle cx="7" cy="7" r="4.2"/><path d="M10.1 10.1l3.4 3.4"/>',
+    icloud: '<path d="M4.7 12.3a2.9 2.9 0 0 1-.5-5.76 3.9 3.9 0 0 1 7.5-.9 3.35 3.35 0 0 1-.4 6.66z"/>',
+    sharing: '<circle cx="6" cy="5.6" r="2.1"/><path d="M2.2 12.8c.3-2.2 1.8-3.5 3.8-3.5s3.5 1.3 3.8 3.5"/><circle cx="11.4" cy="6.1" r="1.6"/><path d="M11.4 9.4c1.5.1 2.4 1.2 2.6 2.9"/>',
+    familySharing: '<path d="M2.4 7.6L8 2.8l5.6 4.8"/><path d="M4 6.6v6.6h8V6.6"/><path d="M8 11.6c-1.2-.8-1.9-1.5-1.9-2.3a1 1 0 0 1 1.9-.5 1 1 0 0 1 1.9.5c0 .8-.7 1.5-1.9 2.3z"/>',
+    purchases: '<path d="M3.6 5.6h8.8l-.6 7.9H4.2z"/><path d="M5.9 5.6v-.9a2.1 2.1 0 0 1 4.2 0v.9"/>',
+    themes: '<circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor" stroke="none"/>',
+    icons: '<rect x="2.5" y="2.5" width="11" height="11" rx="3.2"/><circle cx="8" cy="8" r="2.2"/>',
+    darkMode: '<path d="M12.9 9.7A5.3 5.3 0 0 1 6.3 3.1a5.3 5.3 0 1 0 6.6 6.6z"/>',
+    ipad: '<rect x="3.2" y="2" width="9.6" height="12" rx="1.7"/><path d="M7 11.9h2"/>',
+    languages: '<circle cx="8" cy="8" r="5.5"/><ellipse cx="8" cy="8" rx="2.3" ry="5.5"/><path d="M2.5 8h11"/>',
+    onboarding: '<path d="M4 13.6V2.6"/><path d="M4 3.1h7.6L10 5.6l1.6 2.5H4"/>',
+    whatsNew: '<path d="M8 2.2l1.3 4.5 4.5 1.3-4.5 1.3L8 13.8 6.7 9.3 2.2 8l4.5-1.3z"/>',
+    review: '<path d="M8 2.5l1.7 3.5 3.8.5-2.8 2.7.7 3.8L8 11.2 4.6 13l.7-3.8L2.5 6.5l3.8-.5z"/>',
+    share: '<path d="M8 9.6V2.6"/><path d="M5.6 4.9L8 2.5l2.4 2.4"/><path d="M5 7.3H3.7v6.1h8.6V7.3H11"/>',
+    intelligence: '<path d="M6.5 3.5l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/><path d="M11.8 9.6l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5z"/>',
+  };
+  const stapleIcon = (key, cls = "") => `<svg class="st ${cls}" viewBox="0 0 16 16" aria-hidden="true">${STAPLE_ICONS[key] || '<circle cx="8" cy="8" r="3"/>'}</svg>`;
+
   const LEVELS = [
     ["blocked", "Blocked", "something is wrong"],
     ["move", "Your move", "test, submit or release"],
@@ -540,6 +586,7 @@
       <span class="line">${esc(app.status.step)}</span>
       ${test ? `<span class="line test">${ICONS.move}<span><b>${plural(test.items.length, "thing")} to test</b> in build ${esc(test.build)}</span></span>` : ""}
       ${ruleLine(app)}
+      ${stapleRow(app)}
       ${reco ? `<span class="line do"><span class="label">My recommendation</span>${esc(reco.title)}</span>` : ""}
     </button>`;
   }
@@ -550,6 +597,28 @@
     const passed = counted.filter((r) => r.state === "pass").length;
     const ok = passed === counted.length;
     return `<span class="line rules ${ok ? "ok" : "off"}">${ok ? ICONS.good : ICONS.warn}<span>${ok ? `All ${counted.length} house rules kept` : `${passed} of ${counted.length} house rules kept`}</span></span>`;
+  }
+
+  // Icons only on the small card: lit when the app has the feature.
+  function stapleRow(app) {
+    const list = app.staples || [];
+    if (!list.length) return "";
+    const has = list.filter((s) => s.has);
+    const label = `Staples: ${has.length} of ${list.length}. Has ${has.map((s) => s.label).join(", ") || "none"}.`;
+    return `<span class="staples" role="img" aria-label="${esc(label)}"><span class="grid">${list.map((s) =>
+      `<span title="${esc(s.label)}: ${s.has ? "yes" : "not yet"}">${stapleIcon(s.key, s.has ? "on" : "off")}</span>`).join("")}</span><span class="count"><b>${has.length}</b>of ${list.length} staples</span></span>`;
+  }
+
+  // On the open card the two groups are named, so nothing depends on brightness alone.
+  function stapleBand(app) {
+    const list = app.staples || [];
+    if (!list.length) return "";
+    const chips = (items) => items.map((s) => `<li>${stapleIcon(s.key)}${esc(s.label)}</li>`).join("");
+    const has = list.filter((s) => s.has), lacks = list.filter((s) => !s.has);
+    return `<div class="staple-band">
+      <div><span class="label">Staples it has · ${has.length} of ${list.length}</span><ul class="chips has">${chips(has)}</ul></div>
+      <div><span class="label">Not yet</span><ul class="chips lacks">${chips(lacks)}</ul></div>
+    </div>`;
   }
 
   function testBlock(app) {
@@ -586,6 +655,7 @@
         <button class="collapse" type="button" aria-controls="full-${esc(app.key)}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 8.8l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Collapse</span></button>
       </div>
       <div class="lead ${test ? "" : "single"}">${recoBlock(app)}${test}</div>
+      ${stapleBand(app)}
       <div class="cols">${onSale(app)}${nextRelease(app)}${repository(app)}</div>
     </div>`;
   }

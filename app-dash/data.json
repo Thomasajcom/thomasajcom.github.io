@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T09:23:26+00:00",
+ "generatedAt": "2026-11-30T09:30:15+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -153,6 +153,103 @@
     }
    ],
    "errors": [],
+   "staples": [
+    {
+     "key": "notifications",
+     "label": "Notifications",
+     "has": true
+    },
+    {
+     "key": "widgets",
+     "label": "Widgets",
+     "has": false
+    },
+    {
+     "key": "liveActivities",
+     "label": "Live Activities",
+     "has": false
+    },
+    {
+     "key": "shortcuts",
+     "label": "Siri and Shortcuts",
+     "has": false
+    },
+    {
+     "key": "spotlight",
+     "label": "Spotlight search",
+     "has": false
+    },
+    {
+     "key": "icloud",
+     "label": "iCloud sync",
+     "has": false
+    },
+    {
+     "key": "sharing",
+     "label": "Sharing with others",
+     "has": false
+    },
+    {
+     "key": "familySharing",
+     "label": "Family Sharing",
+     "has": true
+    },
+    {
+     "key": "purchases",
+     "label": "In-app purchases",
+     "has": true
+    },
+    {
+     "key": "themes",
+     "label": "Themes",
+     "has": false
+    },
+    {
+     "key": "icons",
+     "label": "App icons to choose",
+     "has": false
+    },
+    {
+     "key": "darkMode",
+     "label": "Dark mode",
+     "has": true
+    },
+    {
+     "key": "ipad",
+     "label": "iPad",
+     "has": true
+    },
+    {
+     "key": "languages",
+     "label": "More than one language",
+     "has": true
+    },
+    {
+     "key": "onboarding",
+     "label": "Onboarding",
+     "has": true
+    },
+    {
+     "key": "whatsNew",
+     "label": "What's New",
+     "has": true
+    },
+    {
+     "key": "review",
+     "label": "Asks for a rating",
+     "has": true
+    },
+    {
+     "key": "share",
+     "label": "Share sheet",
+     "has": false
+    },
+    {
+     "key": "intelligence",
+     "label": "Apple Intelligence",
+     "has": false
+    }
+   ],
    "rules": [
     {
      "key": "release-branch",
@@ -371,6 +468,103 @@
     }
    ],
    "errors": [],
+   "staples": [
+    {
+     "key": "notifications",
+     "label": "Notifications",
+     "has": false
+    },
+    {
+     "key": "widgets",
+     "label": "Widgets",
+     "has": false
+    },
+    {
+     "key": "liveActivities",
+     "label": "Live Activities",
+     "has": false
+    },
+    {
+     "key": "shortcuts",
+     "label": "Siri and Shortcuts",
+     "has": false
+    },
+    {
+     "key": "spotlight",
+     "label": "Spotlight search",
+     "has": false
+    },
+    {
+     "key": "icloud",
+     "label": "iCloud sync",
+     "has": false
+    },
+    {
+     "key": "sharing",
+     "label": "Sharing with others",
+     "has": false
+    },
+    {
+     "key": "familySharing",
+     "label": "Family Sharing",
+     "has": false
+    },
+    {
+     "key": "purchases",
+     "label": "In-app purchases",
+     "has": true
+    },
+    {
+     "key": "themes",
+     "label": "Themes",
+     "has": true
+    },
+    {
+     "key": "icons",
+     "label": "App icons to choose",
+     "has": false
+    },
+    {
+     "key": "darkMode",
+     "label": "Dark mode",
+     "has": true
+    },
+    {
+     "key": "ipad",
+     "label": "iPad",
+     "has": true
+    },
+    {
+     "key": "languages",
+     "label": "More than one language",
+     "has": true
+    },
+    {
+     "key": "onboarding",
+     "label": "Onboarding",
+     "has": false
+    },
+    {
+     "key": "whatsNew",
+     "label": "What's New",
+     "has": true
+    },
+    {
+     "key": "review",
+     "label": "Asks for a rating",
+     "has": false
+    },
+    {
+     "key": "share",
+     "label": "Share sheet",
+     "has": false
+    },
+    {
+     "key": "intelligence",
+     "label": "Apple Intelligence",
+     "has": true
+    }
+   ],
    "rules": [
     {
      "key": "release-branch",
@@ -648,6 +842,103 @@
     }
    ],
    "errors": [],
+   "staples": [
+    {
+     "key": "notifications",
+     "label": "Notifications",
+     "has": true
+    },
+    {
+     "key": "widgets",
+     "label": "Widgets",
+     "has": true
+    },
+    {
+     "key": "liveActivities",
+     "label": "Live Activities",
+     "has": false
+    },
+    {
+     "key": "shortcuts",
+     "label": "Siri and Shortcuts",
+     "has": false
+    },
+    {
+     "key": "spotlight",
+     "label": "Spotlight search",
+     "has": false
+    },
+    {
+     "key": "icloud",
+     "label": "iCloud sync",
+     "has": false
+    },
+    {
+     "key": "sharing",
+     "label": "Sharing with others",
+     "has": false
+    },
+    {
+     "key": "familySharing",
+     "label": "Family Sharing",
+     "has": false
+    },
+    {
+     "key": "purchases",
+     "label": "In-app purchases",
+     "has": true
+    },
+    {
+     "key": "themes",
+     "label": "Themes",
+     "has": true
+    },
+    {
+     "key": "icons",
+     "label": "App icons to choose",
+     "has": true
+    },
+    {
+     "key": "darkMode",
+     "label": "Dark mode",
+     "has": true
+    },
+    {
+     "key": "ipad",
+     "label": "iPad",
+     "has": false
+    },
+    {
+     "key": "languages",
+     "label": "More than one language",
+     "has": true
+    },
+    {
+     "key": "onboarding",
+     "label": "Onboarding",
+     "has": true
+    },
+    {
+     "key": "whatsNew",
+     "label": "What's New",
+     "has": true
+    },
+    {
+     "key": "review",
+     "label": "Asks for a rating",
+     "has": true
+    },
+    {
+     "key": "share",
+     "label": "Share sheet",
+     "has": true
+    },
+    {
+     "key": "intelligence",
+     "label": "Apple Intelligence",
+     "has": false
+    }
+   ],
    "rules": [
     {
      "key": "release-branch",
@@ -819,6 +1110,103 @@
     }
    ],
    "errors": [],
+   "staples": [
+    {
+     "key": "notifications",
+     "label": "Notifications",
+     "has": true
+    },
+    {
+     "key": "widgets",
+     "label": "Widgets",
+     "has": false
+    },
+    {
+     "key": "liveActivities",
+     "label": "Live Activities",
+     "has": false
+    },
+    {
+     "key": "shortcuts",
+     "label": "Siri and Shortcuts",
+     "has": false
+    },
+    {
+     "key": "spotlight",
+     "label": "Spotlight search",
+     "has": false
+    },
+    {
+     "key": "icloud",
+     "label": "iCloud sync",
+     "has": true
+    },
+    {
+     "key": "sharing",
+     "label": "Sharing with others",
+     "has": true
+    },
+    {
+     "key": "familySharing",
+     "label": "Family Sharing",
+     "has": false
+    },
+    {
+     "key": "purchases",
+     "label": "In-app purchases",
+     "has": false
+    },
+    {
+     "key": "themes",
+     "label": "Themes",
+     "has": true
+    },
+    {
+     "key": "icons",
+     "label": "App icons to choose",
+     "has": false
+    },
+    {
+     "key": "darkMode",
+     "label": "Dark mode",
+     "has": true
+    },
+    {
+     "key": "ipad",
+     "label": "iPad",
+     "has": true
+    },
+    {
+     "key": "languages",
+     "label": "More than one language",
+     "has": true
+    },
+    {
+     "key": "onboarding",
+     "label": "Onboarding",
+     "has": true
+    },
+    {
+     "key": "whatsNew",
+     "label": "What's New",
+     "has": false
+    },
+    {
+     "key": "review",
+     "label": "Asks for a rating",
+     "has": false
+    },
+    {
+     "key": "share",
+     "label": "Share sheet",
+     "has": false
+    },
+    {
+     "key": "intelligence",
+     "label": "Apple Intelligence",
+     "has": false
+    }
+   ],
    "rules": [
     {
      "key": "release-branch",
@@ -989,6 +1377,103 @@
     }
    ],
    "errors": [],
+   "staples": [
+    {
+     "key": "notifications",
+     "label": "Notifications",
+     "has": true
+    },
+    {
+     "key": "widgets",
+     "label": "Widgets",
+     "has": true
+    },
+    {
+     "key": "liveActivities",
+     "label": "Live Activities",
+     "has": false
+    },
+    {
+     "key": "shortcuts",
+     "label": "Siri and Shortcuts",
+     "has": false
+    },
+    {
+     "key": "spotlight",
+     "label": "Spotlight search",
+     "has": false
+    },
+    {
+     "key": "icloud",
+     "label": "iCloud sync",
+     "has": true
+    },
+    {
+     "key": "sharing",
+     "label": "Sharing with others",
+     "has": true
+    },
+    {
+     "key": "familySharing",
+     "label": "Family Sharing",
+     "has": true
+    },
+    {
+     "key": "purchases",
+     "label": "In-app purchases",
+     "has": true
+    },
+    {
+     "key": "themes",
+     "label": "Themes",
+     "has": true
+    },
+    {
+     "key": "icons",
+     "label": "App icons to choose",
+     "has": false
+    },
+    {
+     "key": "darkMode",
+     "label": "Dark mode",
+     "has": true
+    },
+    {
+     "key": "ipad",
+     "label": "iPad",
+     "has": false
+    },
+    {
+     "key": "languages",
+     "label": "More than one language",
+     "has": false
+    },
+    {
+     "key": "onboarding",
+     "label": "Onboarding",
+     "has": true
+    },
+    {
+     "key": "whatsNew",
+     "label": "What's New",
+     "has": false
+    },
+    {
+     "key": "review",
+     "label": "Asks for a rating",
+     "has": false
+    },
+    {
+     "key": "share",
+     "label": "Share sheet",
+     "has": true
+    },
+    {
+     "key": "intelligence",
+     "label": "Apple Intelligence",
+     "has": false
+    }
+   ],
    "rules": [
     {
      "key": "release-branch",
