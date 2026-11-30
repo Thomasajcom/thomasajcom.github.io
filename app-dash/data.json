@@ -1,5 +1,49 @@
 {
- "generatedAt": "2026-11-30T07:56:18+00:00",
+ "generatedAt": "2026-11-30T08:10:17+00:00",
+ "recommendations": [
+  {
+   "priority": 2,
+   "title": "Test build 9 of Flat Is Fine 1.1.0, then submit it for review",
+   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
+   "apps": [
+    "flatisfine"
+   ]
+  },
+  {
+   "priority": 3,
+   "apps": [
+    "presang",
+    "regrocer",
+    "knots"
+   ],
+   "title": "Back up the work that exists only on the Mac, in 3 apps",
+   "why": "Presang: 251 uncommitted files on store-shots/more-frames; Regrocer: 5 commits on fix/audit-data-loss; Little Knots: 3 commits and 14 uncommitted files on feature/fridge-door. Nothing backs it up until those branches are on GitHub."
+  },
+  {
+   "priority": 4,
+   "title": "Bring 100%'s master up to feat/3.1",
+   "why": "master is 23 commits behind, and releases should come from it. It is a plain fast-forward: nothing on it is missing from the release branch.",
+   "apps": [
+    "percent"
+   ]
+  },
+  {
+   "priority": 5,
+   "title": "Review “CI: lint, build and unit tests on pull requests (#154)” in Presang",
+   "why": "#160 has been open since 2026-11-25.",
+   "apps": [
+    "presang"
+   ]
+  },
+  {
+   "priority": 5,
+   "title": "Review “Fix the v3.1.0 audit findings (#41–#76)” in 100%",
+   "why": "#77 has been open since 2026-11-27.",
+   "apps": [
+    "percent"
+   ]
+  }
+ ],
  "apps": [
   {
    "key": "presang",
@@ -38,6 +82,7 @@
     "uploadedAt": "2026-11-05T08:32:07+00:00",
     "testflight": "IN_BETA_TESTING"
    },
+   "test": null,
    "ratings": {
     "average": 5.0,
     "count": 1,
@@ -103,7 +148,19 @@
      "text": "Branch store-shots/more-frames exists only on the Mac."
     }
    ],
-   "errors": []
+   "errors": [],
+   "recommendations": [
+    {
+     "priority": 3,
+     "title": "Commit and push store-shots/more-frames in Presang",
+     "why": "251 uncommitted files exist only on the Mac. Nothing backs them up until the branch is on GitHub."
+    },
+    {
+     "priority": 5,
+     "title": "Review “CI: lint, build and unit tests on pull requests (#154)” in Presang",
+     "why": "#160 has been open since 2026-11-25."
+    }
+   ]
   },
   {
    "key": "percent",
@@ -144,6 +201,7 @@
     "uploadedAt": "2026-08-08T22:28:40+00:00",
     "testflight": "EXPIRED"
    },
+   "test": null,
    "ratings": {
     "average": 4.59,
     "count": 17,
@@ -221,7 +279,8 @@
      "worktrees": 1
     },
     "releaseBranch": "feat/3.1",
-    "baseBehindRelease": 23
+    "baseBehindRelease": 23,
+    "baseAheadOfRelease": 0
    },
    "status": {
     "level": "progress",
@@ -241,7 +300,19 @@
      "text": "master is 23 commits behind feat/3.1; releases should come from master."
     }
    ],
-   "errors": []
+   "errors": [],
+   "recommendations": [
+    {
+     "priority": 4,
+     "title": "Bring 100%'s master up to feat/3.1",
+     "why": "master is 23 commits behind, and releases should come from it. It is a plain fast-forward: nothing on it is missing from the release branch."
+    },
+    {
+     "priority": 5,
+     "title": "Review “Fix the v3.1.0 audit findings (#41–#76)” in 100%",
+     "why": "#77 has been open since 2026-11-27."
+    }
+   ]
   },
   {
    "key": "flatisfine",
@@ -283,6 +354,7 @@
     ],
     "notesSource": "App Store Connect",
     "build": {
+     "id": "b9deb02b-b7d2-4c37-a16f-c5125713d2e7",
      "number": "9",
      "uploadedAt": "2026-11-30T07:36:36+00:00",
      "processing": "VALID",
@@ -297,6 +369,28 @@
     "number": "9",
     "uploadedAt": "2026-11-30T07:36:36+00:00",
     "testflight": "IN_BETA_TESTING"
+   },
+   "test": {
+    "version": "1.1.0",
+    "build": "9",
+    "uploadedAt": "2026-11-30T07:36:36+00:00",
+    "inTestFlight": true,
+    "link": "https://beta.itunes.apple.com/v1/app/6836066264",
+    "source": "the release notes",
+    "items": [
+     {
+      "title": "Eleven languages",
+      "detail": "Flat Is Fine now also comes in Norwegian, Swedish, Danish, Finnish, German, Dutch, French, Spanish, Italian, Portuguese and Polish. It follows your iPhone. The jokes were rewritten for each language, not translated. If one fell flat where you live, and not in the good way, say so: Settings, then Send feedback."
+     },
+     {
+      "title": "A shorter hello",
+      "detail": "The top of Today used to be a logo, the date and a greeting in very large letters. It took a quarter of the screen to say good morning. It is one line now, and everything under it has moved up. The greeting is still there. It has stopped shouting."
+     },
+     {
+      "title": "Your order",
+      "detail": "The cards on Today can go in whatever order you like. Put the thought first, the week last, the level where you will actually see it. Scroll to the bottom of Today, tap \"Change the order of this page\" and drag. News, like a page that just opened in the library, still turns up on top. It doesn't stay long."
+     }
+    ]
    },
    "ratings": {
     "average": 5.0,
@@ -381,7 +475,14 @@
      "text": "1.1.0 has build 9 uploaded but is not submitted for review."
     }
    ],
-   "errors": []
+   "errors": [],
+   "recommendations": [
+    {
+     "priority": 2,
+     "title": "Test build 9 of Flat Is Fine 1.1.0, then submit it for review",
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+    }
+   ]
   },
   {
    "key": "regrocer",
@@ -419,6 +520,7 @@
     "uploadedAt": "2026-03-28T19:42:39+00:00",
     "testflight": "EXPIRED"
    },
+   "test": null,
    "ratings": null,
    "reviews": null,
    "repo": {
@@ -466,7 +568,19 @@
      "text": "Branch fix/audit-data-loss exists only on the Mac."
     }
    ],
-   "errors": []
+   "errors": [],
+   "recommendations": [
+    {
+     "priority": 3,
+     "title": "Push fix/audit-data-loss in Regrocer",
+     "why": "5 commits exist only on the Mac. Nothing backs them up until the branch is on GitHub."
+    },
+    {
+     "priority": 6,
+     "title": "Get a build of Regrocer 1.0 onto TestFlight",
+     "why": "The version was created 9 months ago and has no build. The last build uploaded was 0.1 (18)."
+    }
+   ]
   },
   {
    "key": "knots",
@@ -500,6 +614,7 @@
     "uploadedAt": "2026-10-05T09:37:02+00:00",
     "testflight": "IN_BETA_TESTING"
    },
+   "test": null,
    "ratings": null,
    "reviews": null,
    "repo": {
@@ -550,7 +665,14 @@
      "text": "Branch feature/fridge-door exists only on the Mac."
     }
    ],
-   "errors": []
+   "errors": [],
+   "recommendations": [
+    {
+     "priority": 3,
+     "title": "Commit and push feature/fridge-door in Little Knots",
+     "why": "3 commits and 14 uncommitted files exist only on the Mac. Nothing backs them up until the branch is on GitHub."
+    }
+   ]
   }
  ]
 }

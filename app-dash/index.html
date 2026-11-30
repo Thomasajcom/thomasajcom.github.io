@@ -147,12 +147,91 @@
     .details-label { display: block; margin: 34px 0 14px; }
 
     /* ---- app card ---- */
+    /* Cards: small ones three to a row; a click opens one to full width. */
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; grid-auto-flow: row dense; align-items: stretch; }
     .app {
-      position: relative; display: grid;
-      grid-template-columns: minmax(230px, 0.8fr) minmax(0, 1.25fr) minmax(0, 1.1fr);
-      border: 1px solid var(--line); border-radius: 18px; background: var(--ink-raised);
-      margin-bottom: 18px; overflow: hidden;
+      position: relative; border: 1px solid var(--line); border-radius: 18px;
+      background: var(--ink-raised); overflow: hidden; min-width: 0;
     }
+    .app.open { grid-column: 1 / -1; }
+    .app.open .compact, .app:not(.open) .full { display: none; }
+    .cols { display: grid; grid-template-columns: minmax(200px, 0.7fr) minmax(0, 1.25fr) minmax(0, 1.1fr); border-top: 1px solid var(--line-soft); }
+
+    .compact {
+      display: flex; flex-direction: column; gap: 9px; width: 100%; height: 100%; text-align: left;
+      padding: 16px 18px 16px 20px; background: none; border: 0; color: inherit; font: inherit; cursor: pointer;
+    }
+    .compact:hover { background: var(--ink-well); }
+    .compact .top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .compact .top img, .compact .top .mini {
+      width: 30px; height: 30px; border-radius: 7px; flex: none; border: 1px solid var(--line);
+      background: var(--ink-well); display: grid; place-items: center; font-family: var(--serif); font-size: 16px;
+    }
+    .compact .names { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+    .compact .name { font-family: var(--serif); font-size: 20px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .compact .state { font-size: 12.5px; color: var(--bone-dim); }
+    .chev { width: 14px; height: 14px; flex: none; color: var(--bone-faint); }
+    .compact .vers { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 19px; font-variant-numeric: lining-nums; }
+    .compact .vers .arrow { color: var(--bone-faint); font-family: var(--sans); font-size: 14px; }
+    .compact .vers .none { font-family: var(--sans); font-size: 13.5px; color: var(--bone-faint); }
+    .compact .line { font-size: 13.5px; color: var(--bone-dim); line-height: 1.4; }
+    .compact .line b { font-weight: 500; color: var(--bone); }
+    .compact .line.do { color: var(--bone); border-top: 1px solid var(--line-soft); padding-top: 9px; margin-top: auto; }
+    .compact .line.do .label { display: block; margin-bottom: 3px; }
+    .compact .line.test { display: flex; align-items: center; gap: 7px; color: var(--bone); }
+    .compact .line.test svg { width: 12px; height: 12px; flex: none; color: var(--move); }
+
+    .full-head { display: flex; align-items: center; gap: 14px; padding: 20px 26px; }
+    .full-head .ident { margin-bottom: 0; flex: 1; min-width: 0; }
+    .collapse {
+      display: inline-flex; align-items: center; gap: 6px; background: none; border: 1px solid var(--line);
+      border-radius: 999px; padding: 5px 12px; color: var(--bone-dim); font: inherit; font-size: 13px; cursor: pointer;
+    }
+    .collapse:hover { color: var(--bone); border-color: var(--bone-faint); }
+    .collapse svg { width: 12px; height: 12px; }
+
+    .lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); border-top: 1px solid var(--line-soft); }
+    .lead.single { grid-template-columns: 1fr; }
+    .lead > div { padding: 18px 26px 20px; min-width: 0; }
+    .lead > div + div { border-left: 1px solid var(--line-soft); }
+    .lead > div > .label { display: block; margin-bottom: 8px; }
+    .do-title { font-family: var(--serif); font-size: 21px; line-height: 1.25; }
+    .do-why { font-size: 14px; color: var(--bone-dim); margin-top: 6px; }
+    .do-more { list-style: none; margin-top: 12px; }
+    .do-more li { font-size: 14px; padding: 7px 0; border-top: 1px solid var(--line-soft); }
+    .do-more li span { color: var(--bone-faint); }
+
+    /* what to test: a checklist that remembers its ticks on this device */
+    .tests { list-style: none; }
+    .tests li { border-top: 1px solid var(--line-soft); }
+    .tests li:first-child { border-top: 0; }
+    .tests label { display: flex; gap: 12px; padding: 10px 0; cursor: pointer; align-items: flex-start; }
+    .tests input { appearance: none; -webkit-appearance: none; flex: none; width: 22px; height: 22px; margin-top: 1px;
+      border: 1.5px solid var(--bone-faint); border-radius: 6px; background: var(--ink-well); cursor: pointer; display: grid; place-items: center; }
+    .tests input:checked { background: var(--settled); border-color: var(--settled); }
+    .tests input:checked::after { content: ""; width: 10px; height: 5px; border: solid var(--ink); border-width: 0 0 2px 2px; transform: rotate(-45deg) translateY(-1px); }
+    .tests .t { font-size: 15px; font-weight: 400; }
+    .tests .d { font-size: 13.5px; color: var(--bone-dim); margin-top: 2px; }
+    .tests input:checked + span .t { text-decoration: line-through; color: var(--bone-dim); }
+    .tests input:checked + span .d { display: none; }
+    .test-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13.5px; color: var(--bone-dim); margin-bottom: 6px; }
+    .test-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 10px; font-size: 13px; color: var(--bone-faint); }
+    .test-foot a, .test-foot button { color: var(--bone); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; background: none; font: inherit; font-size: 13px; cursor: pointer; }
+    .test-foot a:hover, .test-foot button:hover { text-decoration: none; border-color: var(--bone-faint); }
+
+    /* my recommendation, across all apps */
+    .reco { margin-top: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--ink-raised);
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+    .reco > div { padding: 16px 20px 18px; min-width: 0; }
+    .reco > div + div { border-left: 1px solid var(--line-soft); }
+    .reco .label { display: block; margin-bottom: 8px; }
+    .reco a:hover { text-decoration: none; }
+    .reco a:hover .do-title, .reco .then a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .reco .then { list-style: none; counter-reset: then 1; }
+    .reco .then li { counter-increment: then; display: grid; grid-template-columns: 18px 1fr; gap: 6px; font-size: 14px; padding: 6px 0; border-top: 1px solid var(--line-soft); }
+    .reco .then li:first-child { border-top: 0; padding-top: 0; }
+    .reco .then li::before { content: counter(then); color: var(--bone-faint); font-variant-numeric: tabular-nums; }
+
     .app::before {
       content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--accent);
     }
@@ -170,6 +249,8 @@
     .ident h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.1; }
     .ident .pill { margin-top: 7px; font-size: 12.5px; padding: 2px 9px 2px 7px; }
     .app { scroll-margin-top: 16px; }
+    .full-head .ident .pill { margin-top: 0; margin-left: 4px; }
+    .full-head .ident h2 { display: inline; margin-right: 8px; }
     .ident .meta { font-size: 13px; color: var(--bone-faint); margin-top: 3px; }
 
     .version {
@@ -253,7 +334,8 @@
       .counts .means { display: none; }
     }
     @media (max-width: 1020px) {
-      .app { grid-template-columns: 1fr 1fr; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cols { grid-template-columns: 1fr 1fr; }
       .col:first-child { grid-column: 1 / -1; border-bottom: 1px solid var(--line-soft); }
       .col:nth-child(2) { border-left: 0; }
       .board .row, .board .head {
@@ -268,7 +350,13 @@
       .updated .faint { display: none; }
       .counts { gap: 6px 14px; padding: 10px 0; }
       .counts .means { display: none; }
-      .app { grid-template-columns: 1fr; }
+      .cards, .cols, .lead, .reco { grid-template-columns: 1fr; }
+      .lead > div + div, .reco > div + div { border-left: 0; border-top: 1px solid var(--line-soft); }
+      .lead > div, .full-head { padding-left: 20px; padding-right: 20px; }
+      /* on a phone, what to test comes before the recommendation */
+      .lead .lead-test { order: -1; border-top: 0 !important; }
+      .lead:not(.single) > div:first-child { border-top: 1px solid var(--line-soft); }
+      .collapse span { display: none; }
       .col + .col { border-left: 0; border-top: 1px solid var(--line-soft); }
       .col { padding: 20px 20px 22px; }
       .board .head { display: none; }
@@ -322,6 +410,11 @@
     progress: '<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="2.2" cy="6" r="1.3" fill="currentColor"/><circle cx="6" cy="6" r="1.3" fill="currentColor"/><circle cx="9.8" cy="6" r="1.3" fill="currentColor"/></svg>',
     move: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 1.8L9.6 6 3.2 10.2z" fill="currentColor"/></svg>',
     blocked: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  };
+  const CHEV = '<svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const store = {
+    get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
+    set(key, on) { try { on ? localStorage.setItem(key, "1") : localStorage.removeItem(key); } catch (e) { /* private mode */ } },
   };
   const LEVELS = [
     ["blocked", "Blocked", "something is wrong"],
@@ -389,6 +482,12 @@
     return parts.length ? `<div class="when">${parts.join("<br>")}</div>` : "";
   }
 
+  function appIcon(app, cls) {
+    return app.icon
+      ? `<img class="${cls}" src="${safeUrl(app.icon)}" alt="" loading="lazy">`
+      : `<span class="${cls} mini" aria-hidden="true">${esc(app.name[0])}</span>`;
+  }
+
   function onSale(app) {
     const links = [
       app.links.appStore && `<a href="${safeUrl(app.links.appStore)}">App Store</a>`,
@@ -396,10 +495,6 @@
       `<a href="${safeUrl(app.links.github)}">GitHub</a>`,
       `<a href="${safeUrl(app.links.site)}">Site</a>`,
     ].filter(Boolean).join("");
-    const meta = [`iOS ${esc(app.minIOS)}+`, app.languages > 1 ? `${app.languages} languages` : "English only", app.price].filter(Boolean).join(" · ");
-    const icon = app.icon
-      ? `<img class="icon" src="${safeUrl(app.icon)}" alt="" loading="lazy">`
-      : `<div class="icon" aria-hidden="true">${esc(app.name[0])}</div>`;
     let live;
     if (app.live) {
       const r = app.ratings;
@@ -412,11 +507,78 @@
       live = `<div class="version none">Not released yet</div>`;
     }
     return `<div class="col">
-      <div class="ident">${icon}<div><h2>${esc(app.name)}</h2><div class="meta">${meta}</div>${pill(app.status.level, app.status.label)}</div></div>
       <span class="label">On sale</span>
       ${live}
       <div class="links">${links}</div>
     </div>`;
+  }
+
+  // The small card: status, versions, what happens next, and what I would do.
+  function compact(app) {
+    const next = app.pipeline || app.inDevelopment;
+    const at = app.pipeline ? app.pipeline.stage : app.inDevelopment ? 1 : 0;
+    const ticks = next ? `<span class="ticks">${STEPS.map((_, i) => `<i class="${i + 1 < at ? "done" : i + 1 === at ? "now" : ""}"></i>`).join("")}</span>` : "";
+    const reco = app.recommendations[0];
+    const test = app.test && app.test.items.length ? app.test : null;
+    return `<button class="compact" type="button" aria-expanded="false" aria-controls="full-${esc(app.key)}">
+      <span class="top"><span class="light ${app.status.level}">${ICONS[app.status.level]}</span>${appIcon(app, "")}
+        <span class="names"><span class="name">${esc(app.name)}</span><span class="state">${esc(app.status.label)}</span></span>${CHEV}</span>
+      <span class="vers">${app.live ? esc(app.live.version) : `<span class="none">Not on the store</span>`}${next ? `<span class="arrow">→</span>${esc(next.version)}${ticks}` : ""}</span>
+      <span class="line">${esc(app.status.step)}</span>
+      ${test ? `<span class="line test">${ICONS.move}<span><b>${plural(test.items.length, "thing")} to test</b> in build ${esc(test.build)}</span></span>` : ""}
+      ${reco ? `<span class="line do"><span class="label">My recommendation</span>${esc(reco.title)}</span>` : ""}
+    </button>`;
+  }
+
+  function testBlock(app) {
+    const test = app.test;
+    if (!test || !test.items.length) return "";
+    const items = test.items.map((item, index) => {
+      const key = `appdash:${app.key}:${test.version}:${test.build}:${index}`;
+      return `<li><label><input type="checkbox" data-key="${esc(key)}"${store.get(key) ? " checked" : ""}>
+        <span><div class="t">${esc(item.title)}</div>${item.detail ? `<div class="d">${esc(item.detail)}</div>` : ""}</span></label></li>`;
+    }).join("");
+    return `<div class="lead-test">
+      <span class="label">What to test · ${esc(test.version)} build ${esc(test.build)}</span>
+      <div class="test-meta"><span class="tally"></span><span>From ${esc(test.source)}${test.inTestFlight ? "" : " · not in TestFlight yet"}</span></div>
+      <ul class="tests">${items}</ul>
+      <div class="test-foot"><a href="${safeUrl(test.link)}">Open in TestFlight</a><button type="button" class="untick">Clear ticks</button><span>Ticks are kept on this device only.</span></div>
+    </div>`;
+  }
+
+  function recoBlock(app) {
+    const list = app.recommendations;
+    if (!list.length) return `<div><span class="label">My recommendation</span><div class="do-why">Nothing to do here right now.</div></div>`;
+    return `<div><span class="label">My recommendation</span>
+      <div class="do-title">${esc(list[0].title)}</div><div class="do-why">${esc(list[0].why)}</div>
+      ${list.length > 1 ? `<ul class="do-more">${list.slice(1).map((r) => `<li>${esc(r.title)} <span>· ${esc(r.why)}</span></li>`).join("")}</ul>` : ""}
+    </div>`;
+  }
+
+  function fullCard(app) {
+    const meta = [`iOS ${esc(app.minIOS)}+`, app.languages > 1 ? `${app.languages} languages` : "English only", app.price].filter(Boolean).join(" · ");
+    const test = testBlock(app);
+    return `<div class="full" id="full-${esc(app.key)}">
+      <div class="full-head">
+        <div class="ident">${appIcon(app, "icon")}<div><h2>${esc(app.name)}</h2>${pill(app.status.level, app.status.label)}<div class="meta">${meta}</div></div></div>
+        <button class="collapse" type="button" aria-controls="full-${esc(app.key)}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 8.8l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Collapse</span></button>
+      </div>
+      <div class="lead ${test ? "" : "single"}">${recoBlock(app)}${test}</div>
+      <div class="cols">${onSale(app)}${nextRelease(app)}${repository(app)}</div>
+    </div>`;
+  }
+
+  // The few things most worth doing next, across every app.
+  function recommendation(list, apps) {
+    if (!list || !list.length) return "";
+    const name = (key) => (apps.find((a) => a.key === key) || {}).name || key;
+    const target = (r) => `#app-${esc(r.apps[0])}`;
+    const [first, ...rest] = list;
+    return `<section class="reco" aria-label="My recommendation">
+      <div><span class="label">My recommendation · do this next</span>
+        <a href="${target(first)}"><div class="do-title">${esc(first.title)}</div></a><div class="do-why">${esc(first.why)}</div></div>
+      ${rest.length ? `<div><span class="label">Then</span><ol class="then">${rest.slice(0, 4).map((r) => `<li><a href="${target(r)}" title="${esc(r.why)}">${esc(r.title)}</a></li>`).join("")}</ol></div>` : ""}
+    </section>`;
   }
 
   function stepper(stage, kind) {
@@ -523,22 +685,69 @@
       </section>`;
   }
 
+  function setOpen(card, open) {
+    card.classList.toggle("open", open);
+    card.querySelector(".compact").setAttribute("aria-expanded", String(open));
+  }
+
+  function openFromHash(scroll) {
+    const card = location.hash.startsWith("#app-") && document.getElementById(location.hash.slice(1));
+    if (!card) return;
+    setOpen(card, true);
+    if (scroll) card.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function tally(card) {
+    const boxes = [...card.querySelectorAll(".tests input")];
+    const out = card.querySelector(".tally");
+    if (!out) return;
+    const done = boxes.filter((b) => b.checked).length;
+    out.innerHTML = done === boxes.length ? pill("settled", "All tested") : pill("move", `${done} of ${boxes.length} tested`);
+  }
+
   function render(data) {
     const stale = Date.now() - new Date(data.generatedAt) > 36 * 3600 * 1000;
     document.getElementById("updated").innerHTML =
       `${stale ? pill("warn", "This data is old") + "<br>" : ""}<span class="dim">Updated</span> <strong>${ago(data.generatedAt)}</strong><br><span class="faint">${dayTime.format(new Date(data.generatedAt))}</span>`;
-    const order = (a) => (a.pipeline ? 0 : a.inDevelopment ? 1 : 2);
-    const apps = [...data.apps].sort((a, b) => order(a) - order(b));
     const rank = { blocked: 0, move: 1, progress: 2, settled: 3 };
-    apps.sort((a, b) => rank[a.status.level] - rank[b.status.level]);
-    document.getElementById("main").innerHTML = board(data.apps) + `<span class="label details-label">Details</span>` +
-      apps.map((app) => `<article class="app" id="app-${esc(app.key)}" style="--accent:${/^#[0-9A-Fa-f]{6}$/.test(app.accent) ? app.accent : "#A19C92"}">${onSale(app)}${nextRelease(app)}${repository(app)}</article>`).join("");
-    document.querySelectorAll(".more").forEach((button) => button.addEventListener("click", () => {
+    const stage = (a) => (a.pipeline ? a.pipeline.stage : a.inDevelopment ? 1 : 0);
+    const apps = [...data.apps].sort((a, b) => rank[a.status.level] - rank[b.status.level] || stage(b) - stage(a));
+    const main = document.getElementById("main");
+    main.innerHTML = board(data.apps) + recommendation(data.recommendations, data.apps) +
+      `<span class="label details-label">Details · tap a card to open it</span><div class="cards">` +
+      apps.map((app) => `<article class="app" id="app-${esc(app.key)}" style="--accent:${/^#[0-9A-Fa-f]{6}$/.test(app.accent) ? app.accent : "#A19C92"}">${compact(app)}${fullCard(app)}</article>`).join("") + `</div>`;
+
+    main.querySelectorAll(".app").forEach((card) => {
+      card.querySelector(".compact").addEventListener("click", () => setOpen(card, true));
+      card.querySelector(".collapse").addEventListener("click", () => {
+        setOpen(card, false);
+        if (location.hash === "#" + card.id) history.replaceState(null, "", location.pathname);
+        card.querySelector(".compact").focus();
+      });
+      card.querySelectorAll(".tests input").forEach((box) => box.addEventListener("change", () => {
+        store.set(box.dataset.key, box.checked);
+        tally(card);
+      }));
+      const untick = card.querySelector(".untick");
+      if (untick) untick.addEventListener("click", () => {
+        card.querySelectorAll(".tests input").forEach((box) => { box.checked = false; store.set(box.dataset.key, false); });
+        tally(card);
+      });
+      tally(card);
+    });
+    main.querySelectorAll(".more").forEach((button) => button.addEventListener("click", () => {
       const box = button.closest(".notes");
       const open = box.classList.toggle("clamped") === false;
       button.setAttribute("aria-expanded", String(open));
       button.textContent = open ? "Show less" : "Show the full notes";
     }));
+    // A link to a card (from the board or the recommendation) opens it.
+    main.querySelectorAll('a[href^="#app-"]').forEach((link) => link.addEventListener("click", (event) => {
+      event.preventDefault();
+      history.replaceState(null, "", link.getAttribute("href"));
+      openFromHash(true);
+    }));
+    openFromHash(true);
   }
 
   fetch("data.json?" + Date.now(), { cache: "no-store" })
