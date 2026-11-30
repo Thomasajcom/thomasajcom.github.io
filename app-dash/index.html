@@ -144,6 +144,12 @@
     }
     .board .step .also svg { width: 10px; height: 10px; flex: none; color: var(--move); }
     .board .step .also span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .board-foot {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 4px 22px; padding: 9px 18px 10px;
+      border-top: 1px solid var(--line); font-size: 13px; color: var(--bone-faint); font-variant-numeric: tabular-nums;
+    }
+    .board-foot .st { width: 13px; height: 13px; margin-right: -12px; }
+    .board-foot b { font-weight: 400; color: var(--bone-dim); }
     .details-label { display: block; margin: 34px 0 14px; }
 
     /* ---- app card ---- */
@@ -440,6 +446,7 @@
       .col + .col { border-left: 0; border-top: 1px solid var(--line-soft); }
       .col { padding: 20px 20px 22px; }
       .board .head { display: none; }
+      .board-foot { padding: 9px 12px 10px; gap: 2px 14px; }
       /* two lines per app: who and versions, then what happens next */
       .board .row {
         grid-template-columns: 26px minmax(0, 1fr) auto auto; gap: 2px 10px; padding: 10px 12px; min-height: 0;
@@ -884,6 +891,20 @@
     </div>`;
   }
 
+  // Every app's numbers added up, as the board's last line.
+  function totals(apps) {
+    const withNumbers = apps.filter((a) => a.numbers);
+    if (!withNumbers.length) return "";
+    const currency = withNumbers[0].numbers.currency;
+    const sum = (period, field) => withNumbers.reduce((total, a) => total + (a.numbers[period][field] || 0), 0);
+    const part = (period) => `<b>${count.format(sum(period, "downloads"))}</b> downloads · <b>${money(sum(period, "proceeds"), currency)}</b>`;
+    const purchases = sum("allTime", "purchases");
+    return `<div class="board-foot">${DOWN}<span class="label">All apps</span>
+      <span>${part("month")} <span class="when">in 30 days</span></span>
+      <span>${part("allTime")}${purchases ? ` · ${plural(purchases, "purchase")}` : ""} <span class="when">since ${withNumbers[0].numbers.since}</span></span>
+    </div>`;
+  }
+
   function board(apps) {
     const rank = Object.fromEntries(LEVELS.map(([level], index) => [level, index]));
     const stage = (a) => (a.pipeline ? a.pipeline.stage : a.inDevelopment ? 1 : 0);
@@ -912,6 +933,7 @@
       <section class="board" aria-label="Every app at a glance">
         <div class="head"><span></span><span class="label">App</span><span class="label">On sale</span><span class="label">Next</span><span class="label">What happens next</span></div>
         ${rows}
+        ${totals(apps)}
       </section>`;
   }
 
