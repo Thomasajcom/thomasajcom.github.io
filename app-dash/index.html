@@ -237,6 +237,38 @@
     .chips.lacks li { border: 1px dashed var(--line); color: var(--bone-faint); }
     .chips.lacks .st { opacity: 0.6; }
 
+    /* What's New: the App Store text of the version on sale and of the next one */
+    .app { display: flex; flex-direction: column; }
+    .compact { flex: 1; height: auto; }
+    .card-foot { border-top: 1px solid var(--line-soft); padding: 9px 18px 11px 20px; }
+    .app.open .card-foot { display: none; }
+    .wn-open {
+      display: inline-flex; align-items: center; gap: 7px; background: none; border: 1px solid var(--line);
+      border-radius: 999px; padding: 5px 12px 5px 9px; color: var(--bone-dim); font: inherit; font-size: 13px; cursor: pointer;
+    }
+    .wn-open:hover { color: var(--bone); border-color: var(--bone-faint); }
+    dialog.wn {
+      margin: auto; width: min(920px, calc(100vw - 28px)); max-height: min(86vh, 900px); padding: 0;
+      border: 1px solid var(--line); border-radius: 18px; background: var(--ink-raised); color: var(--bone);
+      overflow: hidden;
+    }
+    dialog.wn[open] { display: flex; flex-direction: column; }
+    dialog.wn::backdrop { background: rgba(4, 4, 8, 0.72); backdrop-filter: blur(3px); }
+    .wn-head { display: flex; align-items: center; gap: 14px; padding: 18px 22px; border-bottom: 1px solid var(--line-soft); }
+    .wn-head .icon { width: 40px; height: 40px; border-radius: 10px; font-size: 20px; }
+    .wn-head h2 { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.15; flex: 1; min-width: 0; }
+    .wn-close { background: none; border: 1px solid var(--line); border-radius: 999px; width: 34px; height: 34px; color: var(--bone-dim); cursor: pointer; display: grid; place-items: center; }
+    .wn-close:hover { color: var(--bone); border-color: var(--bone-faint); }
+    .wn-close svg { width: 12px; height: 12px; }
+    .wn-body { display: grid; grid-template-columns: 1fr 1fr; overflow-y: auto; }
+    .wn-body section { padding: 20px 24px 24px; min-width: 0; }
+    .wn-body section + section { border-left: 1px solid var(--line-soft); }
+    .wn-body .label { display: block; margin-bottom: 6px; }
+    .wn-ver { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 4px; }
+    .wn-ver .version { font-size: 30px; }
+    .wn-when { font-size: 13.5px; color: var(--bone-dim); margin-bottom: 16px; }
+    .wn-foot { padding: 12px 24px 14px; border-top: 1px solid var(--line-soft); font-size: 12.5px; color: var(--bone-faint); }
+
     /* my recommendation, across all apps */
     .reco { margin-top: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--ink-raised);
       display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
@@ -305,6 +337,8 @@
     .block { margin-top: 20px; }
     .block > .label { display: block; margin-bottom: 8px; }
     .notes p { font-size: 15px; margin-bottom: 8px; }
+    .notes .notes-head { margin: 16px 0 4px; }
+    .notes .notes-head:first-child { margin-top: 0; }
     .notes ul, .list { list-style: none; }
     .notes li, .list li {
       font-size: 14.5px; padding: 7px 0 7px 16px; position: relative;
@@ -380,6 +414,11 @@
       .cards, .cols, .lead, .reco { grid-template-columns: 1fr; }
       .lead > div + div, .reco > div + div { border-left: 0; border-top: 1px solid var(--line-soft); }
       .lead > div, .full-head, .staple-band { padding-left: 20px; padding-right: 20px; }
+      .wn-body { grid-template-columns: 1fr; }
+      .wn-body section + section { border-left: 0; border-top: 1px solid var(--line-soft); }
+      .wn-body section { padding: 18px 18px 20px; }
+      .full-head .wn-open span { display: none; }
+      .full-head .wn-open { padding: 8px; }
       .staple-band { grid-template-columns: 1fr; }
       /* on a phone, what to test comes before the recommendation */
       .lead .lead-test { order: -1; border-top: 0 !important; }
@@ -413,6 +452,7 @@
       <div class="updated" id="updated" aria-live="polite"></div>
     </header>
     <main id="main"><p class="error">Loading…</p></main>
+    <dialog class="wn" id="whatsnew" aria-labelledby="wn-title"></dialog>
     <footer>
       Built from App Store Connect, GitHub and the checkouts on the Mac by
       <span class="dim">orchestrator/dashboard.py</span>. It shows what it knew when it was
@@ -507,25 +547,32 @@
   const pill = (kind, text) => `<span class="pill ${kind}">${ICONS[kind]}${esc(text)}</span>`;
 
   // Release notes: a headline, then bullets that open with a short title.
-  function notes(lines, id) {
+  // Release notes: paragraphs, section headings in capitals, and bullets that
+  // may open with a short title in capitals.
+  function notes(lines, id, whole) {
     if (!lines || !lines.length) return "";
-    const intro = [], bullets = [];
+    let html = "", open = false, long = false;
+    const close = () => { if (open) { html += "</ul>"; open = false; } };
     for (const line of lines) {
       const bullet = line.match(/^[•\-–*]\s*(.+)$/);
-      if (bullet) bullets.push(bullet[1]);
-      else if (!bullets.length) intro.push(line);
-      else bullets.push(line);
+      if (bullet) {
+        const text = bullet[1];
+        const lead = text.match(/^([A-ZÆØÅ0-9][A-ZÆØÅ0-9 ,'’&.\-]{2,}?)[.:]\s+(.*)$/);
+        if (!open) { html += "<ul>"; open = true; }
+        html += lead
+          ? `<li><strong>${esc(lead[1])}</strong><span class="body">${esc(lead[2])}</span></li>`
+          : `<li><span class="body">${esc(text)}</span></li>`;
+        long = long || text.length > 150;
+      } else {
+        close();
+        html += line.length <= 40 && line === line.toUpperCase() && /[A-ZÆØÅ]/.test(line)
+          ? `<div class="label notes-head">${esc(line)}</div>`
+          : `<p>${esc(line)}</p>`;
+      }
     }
-    const items = bullets.map((text) => {
-      const lead = text.match(/^([A-ZÆØÅ0-9][A-ZÆØÅ0-9 ,'’&.\-]{2,}?)[.:]\s+(.*)$/);
-      return lead
-        ? `<li><strong>${esc(lead[1])}</strong><span class="body">${esc(lead[2])}</span></li>`
-        : `<li><span class="body">${esc(text)}</span></li>`;
-    }).join("");
-    const long = bullets.some((b) => b.length > 150);
-    return `<div class="notes ${long ? "clamped" : ""}" id="${id}">
-      ${intro.map((p) => `<p>${esc(p)}</p>`).join("")}
-      ${items ? `<ul>${items}</ul>` : ""}
+    close();
+    long = long && !whole;
+    return `<div class="notes ${long ? "clamped" : ""}" id="${id}">${html}
       ${long ? `<button class="more" type="button" aria-expanded="false" aria-controls="${id}">Show the full notes</button>` : ""}
     </div>`;
   }
@@ -646,12 +693,49 @@
     </div>`;
   }
 
+  const SPARK = `<svg class="st" viewBox="0 0 16 16" aria-hidden="true">${STAPLE_ICONS.whatsNew}</svg>`;
+  const whatsNewButton = (app) => `<button class="wn-open" type="button" data-app="${esc(app.key)}" aria-haspopup="dialog">${SPARK}<span>What's New</span></button>`;
+
+  // The dialog: what the App Store says about the version on sale, and about the next one.
+  function whatsNew(app) {
+    const next = app.pipeline || app.inDevelopment;
+    let released;
+    if (!app.live) {
+      released = `<div class="wn-ver"><span class="version none">Not released yet</span></div>`;
+    } else {
+      released = `<div class="wn-ver"><span class="version num">${esc(app.live.version)}</span>${pill("settled", "On sale")}</div>
+        <div class="wn-when">${app.live.releasedAt ? `Released ${date(app.live.releasedAt)} · ${ago(app.live.releasedAt)}` : "On the App Store"}</div>
+        ${app.live.notes.length ? notes(app.live.notes, "wn-live", true)
+          : `<p class="empty">No What's New text. A first release has none on the App Store.</p>`}`;
+    }
+    let upcoming;
+    if (!next) {
+      upcoming = `<div class="wn-ver"><span class="version none">No next version started</span></div>
+        <p class="empty">${app.repo.merged.length ? `${plural(app.repo.merged.length, "pull request")} merged since the release, with nothing written about them yet.` : "Nothing has merged since the release."}</p>`;
+    } else {
+      const state = app.pipeline ? app.status.level === "move" ? app.status.label : app.pipeline.stateLabel : "In development";
+      const source = app.pipeline ? app.pipeline.notesSource : "the repository";
+      upcoming = `<div class="wn-ver"><span class="version num">${esc(next.version)}</span>${pill(app.status.level === "move" ? "move" : "work", state)}</div>
+        <div class="wn-when">${next.notes && next.notes.length ? `As written in ${esc(source)}` : "Not released"}</div>
+        ${next.notes && next.notes.length ? notes(next.notes, "wn-next", true)
+          : `<p class="empty">No release notes written for ${esc(next.version)} yet.</p>`}`;
+    }
+    return `<div class="wn-head">${appIcon(app, "icon")}<h2 id="wn-title">What's New in ${esc(app.name)}</h2>
+        <button class="wn-close" type="button" aria-label="Close">${ICONS.bad}</button></div>
+      <div class="wn-body">
+        <section><span class="label">Last release</span>${released}</section>
+        <section><span class="label">Coming next</span>${upcoming}</section>
+      </div>
+      <div class="wn-foot">This is the App Store text. The What's New screen inside the app is written separately and is not shown here.</div>`;
+  }
+
   function fullCard(app) {
     const meta = [`iOS ${esc(app.minIOS)}+`, app.languages > 1 ? `${app.languages} languages` : "English only", app.price].filter(Boolean).join(" · ");
     const test = testBlock(app);
     return `<div class="full" id="full-${esc(app.key)}">
       <div class="full-head">
         <div class="ident">${appIcon(app, "icon")}<div><h2>${esc(app.name)}</h2>${pill(app.status.level, app.status.label)}<div class="meta">${meta}</div></div></div>
+        ${whatsNewButton(app)}
         <button class="collapse" type="button" aria-controls="full-${esc(app.key)}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 8.8l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Collapse</span></button>
       </div>
       <div class="lead ${test ? "" : "single"}">${recoBlock(app)}${test}</div>
@@ -813,7 +897,18 @@
     const main = document.getElementById("main");
     main.innerHTML = board(data.apps) + recommendation(data.recommendations, data.apps) +
       `<span class="label details-label">Details · tap a card to open it</span><div class="cards">` +
-      apps.map((app) => `<article class="app" id="app-${esc(app.key)}" style="--accent:${/^#[0-9A-Fa-f]{6}$/.test(app.accent) ? app.accent : "#A19C92"}">${compact(app)}${fullCard(app)}</article>`).join("") + `</div>`;
+      apps.map((app) => `<article class="app" id="app-${esc(app.key)}" style="--accent:${/^#[0-9A-Fa-f]{6}$/.test(app.accent) ? app.accent : "#A19C92"}">${compact(app)}<div class="card-foot">${whatsNewButton(app)}</div>${fullCard(app)}</article>`).join("") + `</div>`;
+
+    const dialog = document.getElementById("whatsnew");
+    main.querySelectorAll(".wn-open").forEach((button) => button.addEventListener("click", () => {
+      const app = data.apps.find((a) => a.key === button.dataset.app);
+      if (!app) return;
+      dialog.innerHTML = whatsNew(app);
+      dialog.querySelector(".wn-close").addEventListener("click", () => dialog.close());
+      dialog.showModal();
+      dialog.querySelector(".wn-body").scrollTop = 0;
+    }));
+    dialog.onclick = (event) => { if (event.target === dialog) dialog.close(); };   // a click on the backdrop
 
     main.querySelectorAll(".app").forEach((card) => {
       card.querySelector(".compact").addEventListener("click", () => setOpen(card, true));
