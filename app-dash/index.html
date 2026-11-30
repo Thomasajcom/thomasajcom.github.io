@@ -270,9 +270,10 @@
     .wn-foot { padding: 12px 24px 14px; border-top: 1px solid var(--line-soft); font-size: 12.5px; color: var(--bone-faint); }
 
     /* numbers from Apple's sales reports: downloads and proceeds */
-    .compact .line.nums { display: flex; align-items: center; gap: 7px; color: var(--bone); }
-    .compact .line.nums .st { color: var(--bone-dim); }
-    .compact .line.nums .dim { color: var(--bone-dim); }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; }
+    .foot-nums { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--bone-faint); font-variant-numeric: tabular-nums; }
+    .foot-nums b { font-weight: 400; color: var(--bone-dim); }
+    .foot-nums .st { width: 13px; height: 13px; }
     .nums-list .nrow { padding: 7px 0; border-top: 1px solid var(--line-soft); }
     .nums-list .nrow:first-child { border-top: 0; padding-top: 0; }
     .nums-list dt { font-size: 12.5px; color: var(--bone-faint); }
@@ -601,11 +602,11 @@
     } catch (e) { return `${currency} ${Math.round(amount)}`; }
   }
 
-  // One line on the small card: the last thirty days.
+  // Purely informational, so it sits in the small card's footer beside What's New.
   function numbersLine(app) {
     const n = app.numbers;
     if (!n) return "";
-    return `<span class="line nums">${DOWN}<span><b>${count.format(n.month.downloads)}</b> ${n.month.downloads === 1 ? "download" : "downloads"} <span class="dim">and</span> <b>${money(n.month.proceeds, n.currency)}</b> <span class="dim">in 30 days</span></span></span>`;
+    return `<span class="foot-nums" title="First-time downloads and proceeds, last 30 days">${DOWN}<span><b>${count.format(n.month.downloads)}</b> ${n.month.downloads === 1 ? "download" : "downloads"} · <b>${money(n.month.proceeds, n.currency)}</b> · 30 days</span></span>`;
   }
 
   // The table on the open card.
@@ -678,7 +679,6 @@
         <span class="names"><span class="name">${esc(app.name)}</span><span class="state">${esc(app.status.label)}</span></span>${CHEV}</span>
       <span class="vers">${app.live ? esc(app.live.version) : `<span class="none">Not on the store</span>`}${next ? `<span class="arrow">→</span>${esc(next.version)}${ticks}` : ""}</span>
       <span class="line">${esc(app.status.step)}</span>
-      ${numbersLine(app)}
       ${test ? `<span class="line test">${ICONS.move}<span><b>${plural(test.items.length, "thing")} to test</b> in build ${esc(test.build)}</span></span>` : ""}
       ${ruleLine(app)}
       ${stapleRow(app)}
@@ -945,7 +945,7 @@
     const main = document.getElementById("main");
     main.innerHTML = board(data.apps) + recommendation(data.recommendations, data.apps) +
       `<span class="label details-label">Details · tap a card to open it</span><div class="cards">` +
-      apps.map((app) => `<article class="app" id="app-${esc(app.key)}" style="--accent:${/^#[0-9A-Fa-f]{6}$/.test(app.accent) ? app.accent : "#A19C92"}">${compact(app)}<div class="card-foot">${whatsNewButton(app)}</div>${fullCard(app)}</article>`).join("") + `</div>`;
+      apps.map((app) => `<article class="app" id="app-${esc(app.key)}" style="--accent:${/^#[0-9A-Fa-f]{6}$/.test(app.accent) ? app.accent : "#A19C92"}">${compact(app)}<div class="card-foot">${whatsNewButton(app)}${numbersLine(app)}</div>${fullCard(app)}</article>`).join("") + `</div>`;
 
     const dialog = document.getElementById("whatsnew");
     main.querySelectorAll(".wn-open").forEach((button) => button.addEventListener("click", () => {
