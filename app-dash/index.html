@@ -269,6 +269,18 @@
     .wn-when { font-size: 13.5px; color: var(--bone-dim); margin-bottom: 16px; }
     .wn-foot { padding: 12px 24px 14px; border-top: 1px solid var(--line-soft); font-size: 12.5px; color: var(--bone-faint); }
 
+    /* numbers from Apple's sales reports: downloads and proceeds */
+    .compact .line.nums { display: flex; align-items: center; gap: 7px; color: var(--bone); }
+    .compact .line.nums .st { color: var(--bone-dim); }
+    .compact .line.nums .dim { color: var(--bone-dim); }
+    .nums-list .nrow { padding: 7px 0; border-top: 1px solid var(--line-soft); }
+    .nums-list .nrow:first-child { border-top: 0; padding-top: 0; }
+    .nums-list dt { font-size: 12.5px; color: var(--bone-faint); }
+    .nums-list dd { font-size: 14.5px; font-variant-numeric: tabular-nums; }
+    .nums-list dd b { font-weight: 500; }
+    .nums-list dd .sep { color: var(--bone-faint); }
+    .nums-note { font-size: 12.5px; color: var(--bone-faint); margin-top: 8px; }
+
     /* my recommendation, across all apps */
     .reco { margin-top: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--ink-raised);
       display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
@@ -456,7 +468,11 @@
     <footer>
       Built from App Store Connect, GitHub and the checkouts on the Mac by
       <span class="dim">orchestrator/dashboard.py</span>. It shows what it knew when it was
-      last run, not the present. This page is public, so it carries no sales or download figures.
+      last run, not the present.
+      <br><br>
+      Downloads and proceeds come from Apple's Sales and Trends reports, which run about a day behind.
+      Proceeds are what Apple pays out after its cut, converted to one currency at the day's rates, so
+      they are an estimate and not the bank statement.
       <br><br>
       Staples are the features an iOS app is expected to grow into. Each is found by looking for its
       fingerprint in the code on the default branch, so one can be wrong, and work on a branch does
@@ -577,6 +593,36 @@
     </div>`;
   }
 
+  const DOWN = '<svg class="st" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8.2"/><path d="M4.6 7.6L8 11l3.4-3.4"/><path d="M3 13.5h10"/></svg>';
+  const count = new Intl.NumberFormat("en-GB");
+  function money(amount, currency) {
+    try {
+      return new Intl.NumberFormat("en-GB", { style: "currency", currency, currencyDisplay: "code", maximumFractionDigits: 0 }).format(amount);
+    } catch (e) { return `${currency} ${Math.round(amount)}`; }
+  }
+
+  // One line on the small card: the last thirty days.
+  function numbersLine(app) {
+    const n = app.numbers;
+    if (!n) return "";
+    return `<span class="line nums">${DOWN}<span><b>${count.format(n.month.downloads)}</b> ${n.month.downloads === 1 ? "download" : "downloads"} <span class="dim">and</span> <b>${money(n.month.proceeds, n.currency)}</b> <span class="dim">in 30 days</span></span></span>`;
+  }
+
+  // The table on the open card.
+  function numbersBlock(app) {
+    const n = app.numbers;
+    if (!n) return "";
+    const row = (label, b) => `<div class="nrow"><dt>${label}</dt><dd><b>${count.format(b.downloads)}</b> ${b.downloads === 1 ? "download" : "downloads"}<span class="sep"> · </span><b>${money(b.proceeds, n.currency)}</b>${b.purchases ? `<span class="sep"> · </span>${plural(b.purchases, "purchase")}` : ""}</dd></div>`;
+    const subs = n.subscribers
+      ? `<div class="nums-note" style="color:var(--bone)">${plural(n.subscribers.paid, "paying subscriber")}${n.subscribers.trial ? `, ${n.subscribers.trial} on a free trial` : ""}</div>`
+      : "";
+    return `<div class="block"><span class="label">Numbers</span>
+      <dl class="nums-list">${row("Last 7 days", n.week)}${row("Last 30 days", n.month)}${row(`Since ${n.since}`, n.allTime)}</dl>
+      ${subs}
+      <div class="nums-note">${n.asOf ? `Up to ${date(n.asOf)}. ` : ""}Downloads are first-time only (${count.format(n.allTime.redownloads)} redownloads and ${count.format(n.allTime.updates)} updates besides). Proceeds are after Apple's cut, in ${esc(n.currency)} at today's rates${n.unconverted && n.unconverted.length ? `, leaving out ${esc(n.unconverted.join(", "))}` : ""}.</div>
+    </div>`;
+  }
+
   function reviewLine(app) {
     const reviews = app.reviews;
     if (!reviews) return "";
@@ -616,6 +662,7 @@
       <span class="label">On sale</span>
       ${live}
       <div class="links">${links}</div>
+      ${numbersBlock(app)}
     </div>`;
   }
 
@@ -631,6 +678,7 @@
         <span class="names"><span class="name">${esc(app.name)}</span><span class="state">${esc(app.status.label)}</span></span>${CHEV}</span>
       <span class="vers">${app.live ? esc(app.live.version) : `<span class="none">Not on the store</span>`}${next ? `<span class="arrow">→</span>${esc(next.version)}${ticks}` : ""}</span>
       <span class="line">${esc(app.status.step)}</span>
+      ${numbersLine(app)}
       ${test ? `<span class="line test">${ICONS.move}<span><b>${plural(test.items.length, "thing")} to test</b> in build ${esc(test.build)}</span></span>` : ""}
       ${ruleLine(app)}
       ${stapleRow(app)}
