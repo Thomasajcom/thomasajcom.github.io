@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T08:10:17+00:00",
+ "generatedAt": "2026-11-30T08:20:23+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -28,19 +28,19 @@
    ]
   },
   {
+   "priority": 4,
+   "title": "Point 100%'s open pull requests at master",
+   "why": "#77 goes to feat/3.1.",
+   "apps": [
+    "percent"
+   ]
+  },
+  {
    "priority": 5,
    "title": "Review “CI: lint, build and unit tests on pull requests (#154)” in Presang",
    "why": "#160 has been open since 2026-11-25.",
    "apps": [
     "presang"
-   ]
-  },
-  {
-   "priority": 5,
-   "title": "Review “Fix the v3.1.0 audit findings (#41–#76)” in 100%",
-   "why": "#77 has been open since 2026-11-27.",
-   "apps": [
-    "percent"
    ]
   }
  ],
@@ -90,6 +90,8 @@
    },
    "reviews": null,
    "repo": {
+    "folder": "Giftory",
+    "workRef": "origin/master",
     "url": "https://github.com/Thomasajcom/Giftory",
     "base": "master",
     "version": "1.1",
@@ -108,12 +110,14 @@
       "title": "CI: lint, build and unit tests on pull requests (#154)",
       "draft": false,
       "createdAt": "2026-11-25T13:20:31+00:00",
-      "branch": "ci/github-actions"
+      "branch": "ci/github-actions",
+      "base": "master"
      }
     ],
     "local": {
      "branch": "store-shots/more-frames",
      "uncommitted": 251,
+     "uncommittedHours": 399,
      "behind": 0,
      "ahead": 0,
      "unpushed": null,
@@ -149,6 +153,71 @@
     }
    ],
    "errors": [],
+   "rules": [
+    {
+     "key": "release-branch",
+     "group": "Git",
+     "title": "Releases come from master",
+     "state": "pass",
+     "detail": ""
+    },
+    {
+     "key": "local-current",
+     "group": "Git",
+     "title": "The Mac's master matches GitHub",
+     "state": "pass",
+     "detail": ""
+    },
+    {
+     "key": "pushed",
+     "group": "Git",
+     "title": "The branch being worked on is on GitHub",
+     "state": "fail",
+     "detail": "store-shots/more-frames is not on GitHub."
+    },
+    {
+     "key": "committed",
+     "group": "Git",
+     "title": "Nothing sits uncommitted for more than a day",
+     "state": "fail",
+     "detail": "251 files uncommitted on store-shots/more-frames, the oldest for 16 days."
+    },
+    {
+     "key": "pr-base",
+     "group": "Git",
+     "title": "Pull requests go to master",
+     "state": "pass",
+     "detail": ""
+    },
+    {
+     "key": "version-set",
+     "group": "Release",
+     "title": "The next version number is set once work has merged",
+     "state": "fail",
+     "detail": "1 pull request merged since 1.1, and the version is still 1.1."
+    },
+    {
+     "key": "release-notes",
+     "group": "Release",
+     "title": "The next version has release notes in the repo",
+     "state": "na",
+     "detail": ""
+    },
+    {
+     "key": "test-notes",
+     "group": "Release",
+     "title": "The next version has test notes in the repo",
+     "state": "na",
+     "detail": ""
+    },
+    {
+     "key": "testflight-notes",
+     "group": "Release",
+     "title": "The build on TestFlight says what to test",
+     "state": "na",
+     "detail": ""
+    }
+   ],
    "recommendations": [
     {
      "priority": 3,
@@ -159,6 +228,11 @@
      "priority": 5,
      "title": "Review “CI: lint, build and unit tests on pull requests (#154)” in Presang",
      "why": "#160 has been open since 2026-11-25."
+    },
+    {
+     "priority": 6,
+     "title": "Set the next version number in Presang",
+     "why": "1 pull request merged since 1.1, and the version is still 1.1."
     }
    ]
   },
@@ -235,6 +309,8 @@
     "days": 90
    },
    "repo": {
+    "folder": "100PercentCalculator",
+    "workRef": "origin/feat/3.1",
     "url": "https://github.com/Thomasajcom/100PercentCalculator",
     "base": "master",
     "version": "3.1.0",
@@ -253,12 +329,14 @@
       "title": "Fix the v3.1.0 audit findings (#41–#76)",
       "draft": false,
       "createdAt": "2026-11-27T19:34:55+00:00",
-      "branch": "fix/audit-high-priority"
+      "branch": "fix/audit-high-priority",
+      "base": "feat/3.1"
      }
     ],
     "local": {
      "branch": "fix/audit-high-priority",
      "uncommitted": 0,
+     "uncommittedHours": null,
      "behind": 0,
      "ahead": 0,
      "unpushed": 0,
@@ -301,6 +379,71 @@
     }
    ],
    "errors": [],
+   "rules": [
+    {
+     "key": "release-branch",
+     "group": "Git",
+     "title": "Releases come from master",
+     "state": "fail",
+     "detail": "master is 23 commits behind feat/3.1."
+    },
+    {
+     "key": "local-current",
+     "group": "Git",
+     "title": "The Mac's master matches GitHub",
+     "state": "pass",
+     "detail": ""
+    },
+    {
+     "key": "pushed",
+     "group": "Git",
+     "title": "The branch being worked on is on GitHub",
+     "state": "pass",
+     "detail": ""
+    },
+    {
+     "key": "committed",
+     "group": "Git",
+     "title": "Nothing sits uncommitted for more than a day",
+     "state": "pass",
+     "detail": ""
+    },
+    {
+     "key": "pr-base",
+     "group": "Git",
+     "title": "Pull requests go to master",
+     "state": "fail",
+     "detail": "#77 goes to feat/3.1."
+    },
+    {
+     "key": "version-set",
+     "group": "Release",
+     "title": "The next version number is set once work has merged",
+     "state": "fail",
+     "detail": "1 pull request merged since 3.1.0, and the version is still 3.1.0."
+    },
+    {
+     "key": "release-notes",
+     "group": "Release",
+     "title": "The next version has release notes in the repo",
+     "state": "na",
+     "detail": ""
+    },
+    {
+     "key": "test-notes",
+     "group": "Release",
+     "title": "The next version has test notes in the repo",
+     "state": "na",
+     "detail": ""
+    },
+    {
+     "key": "testflight-notes",
+     "group": "Release",
+     "title": "The build on TestFlight says what to test",
+     "state": "na",
+     "detail": ""
+    }
+   ],
    "recommendations": [
     {
      "priority": 4,
@@ -308,9 +451,19 @@
      "why": "master is 23 commits behind, and releases should come from it. It is a plain fast-forward: nothing on it is missing from the release branch."
     },
     {
+     "priority": 4,
+     "title": "Point 100%'s open pull requests at master",
+     "why": "#77 goes to feat/3.1."
+    },
+    {
      "priority": 5,
      "title": "Review “Fix the v3.1.0 audit findings (#41–#76)” in 100%",
      "why": "#77 has been open since 2026-11-27."
+    },
+    {
+     "priority": 6,
+     "title": "Set the next version number in 100%",
+     "why": "1 pull request merged since 3.1.0, and the version is still 3.1.0."
     }
    ]
   },
@@ -376,19 +529,44 @@
     "uploadedAt": "2026-11-30T07:36:36+00:00",
     "inTestFlight": true,
     "link": "https://beta.itunes.apple.com/v1/app/6836066264",
-    "source": "the release notes",
+    "source": "the TestFlight notes",
+    "onTestFlight": true,
     "items": [
      {
-      "title": "Eleven languages",
-      "detail": "Flat Is Fine now also comes in Norwegian, Swedish, Danish, Finnish, German, Dutch, French, Spanish, Italian, Portuguese and Polish. It follows your iPhone. The jokes were rewritten for each language, not translated. If one fell flat where you live, and not in the good way, say so: Settings, then Send feedback."
+      "title": "UPDATE OVER 1.0.3",
+      "detail": "Install this over the App Store version, not on a clean phone. Your mountains, the ledger, the plain and your theme should all still be there, and Today should show the What's New card once."
      },
      {
-      "title": "A shorter hello",
-      "detail": "The top of Today used to be a logo, the date and a greeting in very large letters. It took a quarter of the screen to say good morning. It is one line now, and everything under it has moved up. The greeting is still there. It has stopped shouting."
+      "title": "ENGLISH IS UNCHANGED",
+      "detail": "With the phone in English, walk the four tabs, each tool and Settings. Nothing should read differently from 1.0.3, and nothing should show a placeholder like %@ or a key instead of a sentence."
      },
      {
-      "title": "Your order",
-      "detail": "The cards on Today can go in whatever order you like. Put the thought first, the week last, the level where you will actually see it. Scroll to the bottom of Today, tap \"Change the order of this page\" and drag. News, like a page that just opened in the library, still turns up on top. It doesn't stay long."
+      "title": "SWITCH LANGUAGE",
+      "detail": "Settings has a Language card. It should name the language the app is in and open the app's page in the iPhone's Settings. Choose Norwegian there and come back: the whole app should now be in Norwegian."
+     },
+     {
+      "title": "NOTHING LEFT IN ENGLISH",
+      "detail": "In Norwegian, open every tool, the Library, the tour, the plans and Settings. Note any word still in English, and any sentence that reads as translated instead of written."
+     },
+     {
+      "title": "LONG WORDS FIT",
+      "detail": "Switch to German or Finnish. Look for text that is cut off or squeezed on buttons, the tab bar, the level slopes and the plans."
+     },
+     {
+      "title": "COUNTS, DATES AND PRICES",
+      "detail": "With one mountain and then with two, the counts should read right in the language. Dates, heights and prices should follow the phone's region, not English."
+     },
+     {
+      "title": "THE SHORTER HEADER",
+      "detail": "The top of Today is one row: the date, the greeting, Settings. The greeting stays on one line at the normal text size, and wraps to two at the largest sizes without running into anything."
+     },
+     {
+      "title": "YOUR ORDER",
+      "detail": "At the bottom of Today, tap \"Change the order of this page\" and drag the thought to the top. Today should follow at once and keep the order after the app is closed and opened again. Dragging everything back gives the original order."
+     },
+     {
+      "title": "WIDGETS",
+      "detail": "Add the thought widget and the plain widget. Both should be in the app's language, and a tap should open the page or the plain."
      }
     ]
    },
@@ -399,6 +577,8 @@
    },
    "reviews": null,
    "repo": {
+    "folder": "the-descartian-way",
+    "workRef": "origin/main",
     "url": "https://github.com/Thomasajcom/the-descartian-way",
     "base": "main",
     "version": "1.1.0",
@@ -447,10 +627,20 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 77,
+      "title": "1.1.0: what to test, as a file beside the release notes",
+      "draft": false,
+      "createdAt": "2026-11-30T08:18:25+00:00",
+      "branch": "orchestrator/test-notes",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
+     "uncommittedHours": null,
      "behind": 0,
      "ahead": 0,
      "unpushed": 0,
@@ -459,7 +649,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 5
+     "worktrees": 6
     }
    },
    "status": {
@@ -476,11 +666,86 @@
     }
    ],
    "errors": [],
+   "rules": [
+    {
+     "key": "release-branch",
+     "group": "Git",
+     "title": "Releases come from main",
+     "state": "pass",
+     "detail": ""
+    },
+    {
+     "key": "local-current",
+     "group": "Git",
+     "title": "The Mac's main matches GitHub",
+     "state": "pass",
+     "detail": ""
+    },
+    {
+     "key": "pushed",
+     "group": "Git",
+     "title": "The branch being worked on is on GitHub",
+     "state": "pass",
+     "detail": ""
+    },
+    {
+     "key": "committed",
+     "group": "Git",
+     "title": "Nothing sits uncommitted for more than a day",
+     "state": "pass",
+     "detail": ""
+    },
+    {
+     "key": "pr-base",
+     "group": "Git",
+     "title": "Pull requests go to main",
+     "state": "pass",
+     "detail": ""
+    },
+    {
+     "key": "version-set",
+     "group": "Release",
+     "title": "The next version number is set once work has merged",
+     "state": "pass",
+     "detail": ""
+    },
+    {
+     "key": "release-notes",
+     "group": "Release",
+     "title": "The next version has release notes in the repo",
+     "state": "pass",
+     "detail": ""
+    },
+    {
+     "key": "test-notes",
+     "group": "Release",
+     "title": "The next version has test notes in the repo",
+     "state": "fail",
+     "detail": "No metadata/version/1.1.0/test-notes.txt on main."
+    },
+    {
+     "key": "testflight-notes",
+     "group": "Release",
+     "title": "The build on TestFlight says what to test",
+     "state": "pass",
+     "detail": ""
+    }
+   ],
    "recommendations": [
     {
      "priority": 2,
      "title": "Test build 9 of Flat Is Fine 1.1.0, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+    },
+    {
+     "priority": 5,
+     "title": "Review “1.1.0: what to test, as a file beside the release notes” in Flat Is Fine",
+     "why": "#77 has been open since 2026-11-30."
+    },
+    {
+     "priority": 5,
+     "title": "Write the test notes for Flat Is Fine 1.1.0",
+     "why": "No metadata/version/1.1.0/test-notes.txt on main."
     }
    ]
   },
@@ -524,6 +789,8 @@
    "ratings": null,
    "reviews": null,
    "repo": {
+    "folder": "Regrocer",
+    "workRef": "origin/main",
     "url": "https://github.com/Thomasajcom/Regrocer",
     "base": "main",
     "version": "1.0",
@@ -533,6 +800,7 @@
     "local": {
      "branch": "fix/audit-data-loss",
      "uncommitted": 0,
+     "uncommittedHours": null,
      "behind": 0,
      "ahead": 0,
      "unpushed": null,
@@ -569,11 +837,81 @@
     }
    ],
    "errors": [],
+   "rules": [
+    {
+     "key": "release-branch",
+     "group": "Git",
+     "title": "Releases come from main",
+     "state": "pass",
+     "detail": ""
+    },
+    {
+     "key": "local-current",
+     "group": "Git",
+     "title": "The Mac's main matches GitHub",
+     "state": "pass",
+     "detail": ""
+    },
+    {
+     "key": "pushed",
+     "group": "Git",
+     "title": "The branch being worked on is on GitHub",
+     "state": "fail",
+     "detail": "fix/audit-data-loss is not on GitHub."
+    },
+    {
+     "key": "committed",
+     "group": "Git",
+     "title": "Nothing sits uncommitted for more than a day",
+     "state": "pass",
+     "detail": ""
+    },
+    {
+     "key": "pr-base",
+     "group": "Git",
+     "title": "Pull requests go to main",
+     "state": "pass",
+     "detail": ""
+    },
+    {
+     "key": "version-set",
+     "group": "Release",
+     "title": "The next version number is set once work has merged",
+     "state": "na",
+     "detail": ""
+    },
+    {
+     "key": "release-notes",
+     "group": "Release",
+     "title": "The next version has release notes in the repo",
+     "state": "na",
+     "detail": ""
+    },
+    {
+     "key": "test-notes",
+     "group": "Release",
+     "title": "The next version has test notes in the repo",
+     "state": "fail",
+     "detail": "No metadata/version/1.0/test-notes.txt on main."
+    },
+    {
+     "key": "testflight-notes",
+     "group": "Release",
+     "title": "The build on TestFlight says what to test",
+     "state": "na",
+     "detail": ""
+    }
+   ],
    "recommendations": [
     {
      "priority": 3,
      "title": "Push fix/audit-data-loss in Regrocer",
      "why": "5 commits exist only on the Mac. Nothing backs them up until the branch is on GitHub."
+    },
+    {
+     "priority": 5,
+     "title": "Write the test notes for Regrocer 1.0",
+     "why": "No metadata/version/1.0/test-notes.txt on main."
     },
     {
      "priority": 6,
@@ -618,6 +956,8 @@
    "ratings": null,
    "reviews": null,
    "repo": {
+    "folder": "milestones-app",
+    "workRef": "origin/main",
     "url": "https://github.com/Thomasajcom/milestones-app",
     "base": "main",
     "version": "1.0.0",
@@ -627,6 +967,7 @@
     "local": {
      "branch": "feature/fridge-door",
      "uncommitted": 14,
+     "uncommittedHours": 407,
      "behind": 0,
      "ahead": 0,
      "unpushed": null,
@@ -666,11 +1007,86 @@
     }
    ],
    "errors": [],
+   "rules": [
+    {
+     "key": "release-branch",
+     "group": "Git",
+     "title": "Releases come from main",
+     "state": "pass",
+     "detail": ""
+    },
+    {
+     "key": "local-current",
+     "group": "Git",
+     "title": "The Mac's main matches GitHub",
+     "state": "pass",
+     "detail": ""
+    },
+    {
+     "key": "pushed",
+     "group": "Git",
+     "title": "The branch being worked on is on GitHub",
+     "state": "fail",
+     "detail": "feature/fridge-door is not on GitHub."
+    },
+    {
+     "key": "committed",
+     "group": "Git",
+     "title": "Nothing sits uncommitted for more than a day",
+     "state": "fail",
+     "detail": "14 files uncommitted on feature/fridge-door, the oldest for 16 days."
+    },
+    {
+     "key": "pr-base",
+     "group": "Git",
+     "title": "Pull requests go to main",
+     "state": "pass",
+     "detail": ""
+    },
+    {
+     "key": "version-set",
+     "group": "Release",
+     "title": "The next version number is set once work has merged",
+     "state": "na",
+     "detail": ""
+    },
+    {
+     "key": "release-notes",
+     "group": "Release",
+     "title": "The next version has release notes in the repo",
+     "state": "fail",
+     "detail": "No release notes for 1.1.0 in metadata/version/1.1.0/ on main."
+    },
+    {
+     "key": "test-notes",
+     "group": "Release",
+     "title": "The next version has test notes in the repo",
+     "state": "fail",
+     "detail": "No metadata/version/1.1.0/test-notes.txt on main."
+    },
+    {
+     "key": "testflight-notes",
+     "group": "Release",
+     "title": "The build on TestFlight says what to test",
+     "state": "na",
+     "detail": ""
+    }
+   ],
    "recommendations": [
     {
      "priority": 3,
      "title": "Commit and push feature/fridge-door in Little Knots",
      "why": "3 commits and 14 uncommitted files exist only on the Mac. Nothing backs them up until the branch is on GitHub."
+    },
+    {
+     "priority": 5,
+     "title": "Write the release notes for Little Knots 1.1.0",
+     "why": "No release notes for 1.1.0 in metadata/version/1.1.0/ on main."
+    },
+    {
+     "priority": 5,
+     "title": "Write the test notes for Little Knots 1.1.0",
+     "why": "No metadata/version/1.1.0/test-notes.txt on main."
     }
    ]
   }
