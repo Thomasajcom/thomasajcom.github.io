@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T20:33:42+00:00",
+ "generatedAt": "2026-11-30T21:16:56+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -331,7 +331,35 @@
      "title": "Set the next version number in Presang",
      "why": "1 pull request merged since 1.1, and the version is still 1.1."
     }
-   ]
+   ],
+   "numbers": {
+    "currency": "NOK",
+    "asOf": "2026-11-29",
+    "week": {
+     "downloads": 5,
+     "redownloads": 3,
+     "updates": 8,
+     "purchases": 0,
+     "proceeds": 0.0
+    },
+    "month": {
+     "downloads": 28,
+     "redownloads": 9,
+     "updates": 59,
+     "purchases": 0,
+     "proceeds": 0.0
+    },
+    "allTime": {
+     "downloads": 495,
+     "redownloads": 109,
+     "updates": 113,
+     "purchases": 1,
+     "proceeds": 0.0
+    },
+    "since": 2016,
+    "subscribers": null,
+    "unconverted": []
+   }
   },
   {
    "key": "percent",
@@ -727,7 +755,35 @@
      "title": "Test build 5 of 100% 3.1.1, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     }
-   ]
+   ],
+   "numbers": {
+    "currency": "NOK",
+    "asOf": "2026-11-29",
+    "week": {
+     "downloads": 11,
+     "redownloads": 29,
+     "updates": 5,
+     "purchases": 0,
+     "proceeds": 0.0
+    },
+    "month": {
+     "downloads": 37,
+     "redownloads": 116,
+     "updates": 37,
+     "purchases": 0,
+     "proceeds": 0.0
+    },
+    "allTime": {
+     "downloads": 11566,
+     "redownloads": 12053,
+     "updates": 11557,
+     "purchases": 75,
+     "proceeds": 2446.22
+    },
+    "since": 2016,
+    "subscribers": null,
+    "unconverted": []
+   }
   },
   {
    "key": "flatisfine",
@@ -1106,7 +1162,35 @@
      "title": "Write the test notes for Flat Is Fine 1.1.0",
      "why": "No metadata/version/1.1.0/test-notes.txt on main."
     }
-   ]
+   ],
+   "numbers": {
+    "currency": "NOK",
+    "asOf": "2026-11-29",
+    "week": {
+     "downloads": 2,
+     "redownloads": 1,
+     "updates": 3,
+     "purchases": 0,
+     "proceeds": 0.0
+    },
+    "month": {
+     "downloads": 3,
+     "redownloads": 1,
+     "updates": 3,
+     "purchases": 0,
+     "proceeds": 0.0
+    },
+    "allTime": {
+     "downloads": 3,
+     "redownloads": 1,
+     "updates": 3,
+     "purchases": 0,
+     "proceeds": 0.0
+    },
+    "since": 2016,
+    "subscribers": null,
+    "unconverted": []
+   }
   },
   {
    "key": "regrocer",
@@ -1374,7 +1458,8 @@
      "title": "Get a build of Regrocer 1.0 onto TestFlight",
      "why": "The version was created 9 months ago and has no build. The last build uploaded was 0.1 (18)."
     }
-   ]
+   ],
+   "numbers": null
   },
   {
    "key": "knots",
@@ -1641,7 +1726,35 @@
      "title": "Write the test notes for Little Knots 1.1.0",
      "why": "No metadata/version/1.1.0/test-notes.txt on main."
     }
-   ]
+   ],
+   "numbers": {
+    "currency": "NOK",
+    "asOf": "2026-11-29",
+    "week": {
+     "downloads": 0,
+     "redownloads": 0,
+     "updates": 0,
+     "purchases": 0,
+     "proceeds": 0.0
+    },
+    "month": {
+     "downloads": 4,
+     "redownloads": 0,
+     "updates": 0,
+     "purchases": 0,
+     "proceeds": 0.0
+    },
+    "allTime": {
+     "downloads": 7,
+     "redownloads": 2,
+     "updates": 0,
+     "purchases": 0,
+     "proceeds": 0.0
+    },
+    "since": 2016,
+    "subscribers": null,
+    "unconverted": []
+   }
   }
  ]
 }
