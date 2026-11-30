@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T09:16:11+00:00",
+ "generatedAt": "2026-11-30T09:23:26+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -342,17 +342,17 @@
      "unpushed": 0,
      "onGitHub": true,
      "version": "3.1.0",
-     "aheadOfBase": 83,
+     "aheadOfBase": 84,
      "comparedTo": "master",
      "commits": [
+      "docs(claude): master is the release branch",
       "fix(assistant): keep a scrolled result card inside its area",
       "chore(lint): add a SwiftLint config and make the tree lint clean",
       "test: keep the Assistant transcript out of the app's real Documents under XCTest",
       "Revert \"fix(calc): accept hardware-keyboard input on the custom-numpad screens\"",
       "test(iap): record why the purchase tests stay skipped",
       "test: stop unit tests writing fixtures into the app's real Documents folder",
-      "test: run CalculatorTests and ScreenshotTests fixtures on the main actor",
-      "fix(data): keep an undecodable user data file instead of silently replacing it"
+      "test: run CalculatorTests and ScreenshotTests fixtures on the main actor"
      ],
      "worktrees": 1
     }
