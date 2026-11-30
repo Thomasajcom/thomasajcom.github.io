@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T07:50:00+00:00",
+ "generatedAt": "2026-11-30T07:56:07+00:00",
  "apps": [
   {
    "key": "presang",
@@ -79,6 +79,12 @@
      "commits": [],
      "worktrees": 0
     }
+   },
+   "status": {
+    "level": "progress",
+    "label": "Unreleased changes",
+    "step": "Since 1.1: 1 pull request merged, 1 open. No new version started.",
+    "onStore": true
    },
    "attention": [
     {
@@ -216,6 +222,12 @@
     },
     "releaseBranch": "feat/3.1",
     "baseBehindRelease": 23
+   },
+   "status": {
+    "level": "progress",
+    "label": "Unreleased changes",
+    "step": "Since 3.1.0: 1 pull request merged, 1 open. No new version started.",
+    "onStore": true
    },
    "attention": [
     {
@@ -356,6 +368,12 @@
      "worktrees": 5
     }
    },
+   "status": {
+    "level": "move",
+    "label": "Ready to test",
+    "step": "Test build 9 in TestFlight, then submit 1.1.0 for review.",
+    "onStore": true
+   },
    "attention": [
     {
      "level": "warn",
@@ -430,6 +448,12 @@
      "worktrees": 0
     }
    },
+   "status": {
+    "level": "progress",
+    "label": "Version created",
+    "step": "1.0 is on App Store Connect and needs a build.",
+    "onStore": false
+   },
    "attention": [
     {
      "level": "info",
@@ -502,6 +526,12 @@
      ],
      "worktrees": 0
     }
+   },
+   "status": {
+    "level": "progress",
+    "label": "In development",
+    "step": "1.1.0 is being built on feature/fridge-door, on the Mac only.",
+    "onStore": true
    },
    "attention": [
     {
