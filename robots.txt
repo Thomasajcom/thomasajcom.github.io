@@ -1,3 +1,4 @@
 # thomasaj.com — everything is crawlable except internal tooling
 User-agent: *
 Disallow: /vikingvoyage/
+Disallow: /app-dash/

@@ -1,0 +1,526 @@
+{
+ "generatedAt": "2026-11-30T07:50:00+00:00",
+ "apps": [
+  {
+   "key": "presang",
+   "name": "Presang",
+   "accent": "#C9A07A",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6a/f7/5c/6af75c68-d6ed-2895-eb21-bc9599df6c8f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+   "price": "Free",
+   "firstReleasedAt": "2020-09-08T07:00:00+00:00",
+   "languages": 18,
+   "minIOS": "26.0",
+   "links": {
+    "appStore": "https://apps.apple.com/app/id1524157033",
+    "connect": "https://appstoreconnect.apple.com/apps/1524157033",
+    "github": "https://github.com/Thomasajcom/Giftory",
+    "site": "/presang/"
+   },
+   "live": {
+    "version": "1.1",
+    "notes": [
+     "Giftory is now called Presang. Same app, same gifts, new name.",
+     "Presang now reminds you before each occasion.",
+     "— Reminders: a week before an occasion and again the day before, at 9 in the morning. Change both, or turn them off, in Settings.",
+     "— Notes on a person: sizes, favorites, and things they already have, kept on their page.",
+     "— What a day cost: the occasion sheet adds up what was given, what was received, and what others gave each other. Only gifts with a price count.",
+     "— Gifts between others: keep a gift between two other people too, like your daughter's to Grandma. It shows on both their lists.",
+     "— What's new: a short sheet after each update, and at the top of Settings any time.",
+     "Every gift you've logged since 2020 comes along, untouched. Everything new is in all 17 of Presang's languages."
+    ],
+    "releasedAt": "2026-11-11T19:24:28+00:00"
+   },
+   "pipeline": null,
+   "inDevelopment": null,
+   "latestBuild": {
+    "version": "1.1",
+    "number": "5301",
+    "uploadedAt": "2026-11-05T08:32:07+00:00",
+    "testflight": "IN_BETA_TESTING"
+   },
+   "ratings": {
+    "average": 5.0,
+    "count": 1,
+    "countries": 1
+   },
+   "reviews": null,
+   "repo": {
+    "url": "https://github.com/Thomasajcom/Giftory",
+    "base": "master",
+    "version": "1.1",
+    "lastCommitAt": "2026-11-13T10:13:44+00:00",
+    "merged": [
+     {
+      "number": 40,
+      "title": "Records: the Plus product names on App Store Connect, and the script that set them",
+      "mergedAt": "2026-11-13T10:13:44+00:00",
+      "base": "master"
+     }
+    ],
+    "open": [
+     {
+      "number": 160,
+      "title": "CI: lint, build and unit tests on pull requests (#154)",
+      "draft": false,
+      "createdAt": "2026-11-25T13:20:31+00:00",
+      "branch": "ci/github-actions"
+     }
+    ],
+    "local": {
+     "branch": "store-shots/more-frames",
+     "uncommitted": 251,
+     "behind": 0,
+     "ahead": 0,
+     "unpushed": null,
+     "onGitHub": false,
+     "version": "1.1",
+     "aheadOfBase": 0,
+     "comparedTo": "master",
+     "commits": [],
+     "worktrees": 0
+    }
+   },
+   "attention": [
+    {
+     "level": "info",
+     "kind": "release",
+     "text": "1 pull request merged since 1.1, with no new version started."
+    },
+    {
+     "level": "info",
+     "kind": "repo",
+     "text": "251 uncommitted files on store-shots/more-frames."
+    },
+    {
+     "level": "info",
+     "kind": "repo",
+     "text": "Branch store-shots/more-frames exists only on the Mac."
+    }
+   ],
+   "errors": []
+  },
+  {
+   "key": "percent",
+   "name": "100%",
+   "accent": "#7361FF",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7d/5b/8f/7d5b8fc9-6de1-0a24-eba3-ec66fefd9755/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+   "price": "Free",
+   "firstReleasedAt": "2016-02-03T22:37:21+00:00",
+   "languages": 18,
+   "minIOS": "18.0",
+   "links": {
+    "appStore": "https://apps.apple.com/app/id1080209973",
+    "connect": "https://appstoreconnect.apple.com/apps/1080209973",
+    "github": "https://github.com/Thomasajcom/100PercentCalculator",
+    "site": "/100percent/"
+   },
+   "live": {
+    "version": "3.1.0",
+    "notes": [
+     "Changing currencies is finally simple! Separate rows for what you're converting from and what you're converting to, so either one takes a single tap.",
+     "NEW",
+     "• Seven more currencies: Czech koruna, Hungarian forint, Icelandic króna, Israeli shekel, Malaysian ringgit, Philippine peso and Romanian leu.",
+     "• After each update, a short summary of what changed opens automatically. Read it again any time from Settings, or switch it off there.",
+     "IMPROVED",
+     "• The currency converter has its own From and To rows, so changing either side is one tap.",
+     "• Tap any currency code to search the full list by name or code.",
+     "• Travel Mode is down to the essentials: pick your two currencies and turn it on.",
+     "FIXED",
+     "• The Russian ruble and the Taiwan dollar have been removed. The daily exchange rates never covered them, so choosing either produced no result."
+    ],
+    "releasedAt": "2026-08-09T20:31:21+00:00"
+   },
+   "pipeline": null,
+   "inDevelopment": null,
+   "latestBuild": {
+    "version": "3.1.0",
+    "number": "4",
+    "uploadedAt": "2026-08-08T22:28:40+00:00",
+    "testflight": "EXPIRED"
+   },
+   "ratings": {
+    "average": 4.59,
+    "count": 17,
+    "countries": 7
+   },
+   "reviews": {
+    "latest": [
+     {
+      "rating": 5,
+      "title": "Jon",
+      "territory": "NOR",
+      "date": "2024-09-24T21:30:42+00:00",
+      "answered": false
+     },
+     {
+      "rating": 5,
+      "title": "Lett og bruke!",
+      "territory": "NOR",
+      "date": "2024-01-12T13:16:18+00:00",
+      "answered": false
+     },
+     {
+      "rating": 5,
+      "title": "Easy n effective",
+      "territory": "NOR",
+      "date": "2023-03-08T20:27:21+00:00",
+      "answered": false
+     }
+    ],
+    "unanswered": 0,
+    "days": 90
+   },
+   "repo": {
+    "url": "https://github.com/Thomasajcom/100PercentCalculator",
+    "base": "master",
+    "version": "3.1.0",
+    "lastCommitAt": "2026-11-27T21:28:53+00:00",
+    "merged": [
+     {
+      "number": 78,
+      "title": "Add a \"My other apps\" card to Settings",
+      "mergedAt": "2026-11-27T21:28:53+00:00",
+      "base": "feat/3.1"
+     }
+    ],
+    "open": [
+     {
+      "number": 77,
+      "title": "Fix the v3.1.0 audit findings (#41–#76)",
+      "draft": false,
+      "createdAt": "2026-11-27T19:34:55+00:00",
+      "branch": "fix/audit-high-priority"
+     }
+    ],
+    "local": {
+     "branch": "fix/audit-high-priority",
+     "uncommitted": 0,
+     "behind": 0,
+     "ahead": 0,
+     "unpushed": 0,
+     "onGitHub": true,
+     "version": "3.1.0",
+     "aheadOfBase": 83,
+     "comparedTo": "feat/3.1",
+     "commits": [
+      "fix(assistant): keep a scrolled result card inside its area",
+      "chore(lint): add a SwiftLint config and make the tree lint clean",
+      "test: keep the Assistant transcript out of the app's real Documents under XCTest",
+      "Revert \"fix(calc): accept hardware-keyboard input on the custom-numpad screens\"",
+      "test(iap): record why the purchase tests stay skipped",
+      "test: stop unit tests writing fixtures into the app's real Documents folder",
+      "test: run CalculatorTests and ScreenshotTests fixtures on the main actor",
+      "fix(data): keep an undecodable user data file instead of silently replacing it"
+     ],
+     "worktrees": 1
+    },
+    "releaseBranch": "feat/3.1",
+    "baseBehindRelease": 23
+   },
+   "attention": [
+    {
+     "level": "info",
+     "kind": "release",
+     "text": "1 pull request merged since 3.1.0, with no new version started."
+    },
+    {
+     "level": "warn",
+     "kind": "repo",
+     "text": "master is 23 commits behind feat/3.1; releases should come from master."
+    }
+   ],
+   "errors": []
+  },
+  {
+   "key": "flatisfine",
+   "name": "Flat Is Fine",
+   "accent": "#F26B4E",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/aa/9b/9b/aa9b9b07-a02a-fa70-8cfb-32ff0e6fc8c3/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg",
+   "price": "Free",
+   "firstReleasedAt": "2026-11-19T08:00:00+00:00",
+   "languages": 12,
+   "minIOS": "26.0",
+   "links": {
+    "appStore": "https://apps.apple.com/app/id6836066264",
+    "connect": "https://appstoreconnect.apple.com/apps/6836066264",
+    "github": "https://github.com/Thomasajcom/the-descartian-way",
+    "site": "/flatisfine/"
+   },
+   "live": {
+    "version": "1.0.3",
+    "notes": [
+     "A bench, and an owl.",
+     "• THE BENCH. There is a bench on the plain now. Sit on it and it shows you one sentence an earlier you left there, then takes one from you in return. No list, no streak, no reading back. Find it at the back of the plain (bottom of Tools), or tap \"Take a breather on the bench first\" when Today asks how your day is going.",
+     "• THE OWL. Between one and five in the morning the app is shut. Open it then and there is an owl, a lantern and one question: what is it? Hand over the thing keeping you up. It comes back in daylight, and you say whether it was nothing or a mountain.",
+     "To be candid: the owl takes over the whole app at night, on purpose, and it will not fix your sleep. It is somewhere to put one thought down. If you are only up late, shoo it. If you never want to meet it, set both hours the same in Settings. You find it by being awake when you shouldn't be."
+    ],
+    "releasedAt": "2026-11-25T22:15:39+00:00"
+   },
+   "pipeline": {
+    "version": "1.1.0",
+    "state": "PREPARE_FOR_SUBMISSION",
+    "stateLabel": "Preparing for submission",
+    "stage": 3,
+    "rejected": false,
+    "createdAt": "2026-11-29T18:43:37+00:00",
+    "notes": [
+     "Eleven more languages, and Today got out of the way.",
+     "• ELEVEN LANGUAGES. Flat Is Fine now also comes in Norwegian, Swedish, Danish, Finnish, German, Dutch, French, Spanish, Italian, Portuguese and Polish. It follows your iPhone. The jokes were rewritten for each language, not translated. If one fell flat where you live, and not in the good way, say so: Settings, then Send feedback.",
+     "• A SHORTER HELLO. The top of Today used to be a logo, the date and a greeting in very large letters. It took a quarter of the screen to say good morning. It is one line now, and everything under it has moved up. The greeting is still there. It has stopped shouting.",
+     "• YOUR ORDER. The cards on Today can go in whatever order you like. Put the thought first, the week last, the level where you will actually see it. Scroll to the bottom of Today, tap \"Change the order of this page\" and drag. News, like a page that just opened in the library, still turns up on top. It doesn't stay long."
+    ],
+    "notesSource": "App Store Connect",
+    "build": {
+     "number": "9",
+     "uploadedAt": "2026-11-30T07:36:36+00:00",
+     "processing": "VALID",
+     "testflight": "IN_BETA_TESTING"
+    },
+    "nextAction": "Prepare metadata and submit for review.",
+    "blockers": []
+   },
+   "inDevelopment": null,
+   "latestBuild": {
+    "version": "1.1.0",
+    "number": "9",
+    "uploadedAt": "2026-11-30T07:36:36+00:00",
+    "testflight": "IN_BETA_TESTING"
+   },
+   "ratings": {
+    "average": 5.0,
+    "count": 1,
+    "countries": 1
+   },
+   "reviews": null,
+   "repo": {
+    "url": "https://github.com/Thomasajcom/the-descartian-way",
+    "base": "main",
+    "version": "1.1.0",
+    "lastCommitAt": "2026-11-30T07:49:06+00:00",
+    "merged": [
+     {
+      "number": 76,
+      "title": "Listing: 1.1.0 is on App Store Connect in twelve locales, not submitted",
+      "mergedAt": "2026-11-30T07:49:07+00:00",
+      "base": "main"
+     },
+     {
+      "number": 72,
+      "title": "1.1.0: Flat Is Fine in eleven more languages",
+      "mergedAt": "2026-11-30T07:26:52+00:00",
+      "base": "main"
+     },
+     {
+      "number": 75,
+      "title": "Listing: 1.0.4 is set up on App Store Connect, not yet submitted",
+      "mergedAt": "2026-11-29T23:17:53+00:00",
+      "base": "main"
+     },
+     {
+      "number": 74,
+      "title": "1.0.4: What's New for Today's shorter header and the cards' order",
+      "mergedAt": "2026-11-29T18:40:44+00:00",
+      "base": "main"
+     },
+     {
+      "number": 73,
+      "title": "Listing: 1.0.3 is on the App Store",
+      "mergedAt": "2026-11-29T18:10:51+00:00",
+      "base": "main"
+     },
+     {
+      "number": 68,
+      "title": "Today: a one-row header, and the cards in your own order",
+      "mergedAt": "2026-11-27T21:32:25+00:00",
+      "base": "main"
+     },
+     {
+      "number": 67,
+      "title": "Listing: 1.0.3 withdrawn for the owl's colour, resubmitted with build 7",
+      "mergedAt": "2026-11-27T07:52:11+00:00",
+      "base": "main"
+     }
+    ],
+    "open": [],
+    "local": {
+     "branch": "main",
+     "uncommitted": 0,
+     "behind": 0,
+     "ahead": 0,
+     "unpushed": 0,
+     "onGitHub": true,
+     "version": "1.1.0",
+     "aheadOfBase": 0,
+     "comparedTo": "main",
+     "commits": [],
+     "worktrees": 5
+    }
+   },
+   "attention": [
+    {
+     "level": "warn",
+     "kind": "release",
+     "text": "1.1.0 has build 9 uploaded but is not submitted for review."
+    }
+   ],
+   "errors": []
+  },
+  {
+   "key": "regrocer",
+   "name": "Regrocer",
+   "accent": "#7BC466",
+   "icon": null,
+   "price": null,
+   "firstReleasedAt": null,
+   "languages": 16,
+   "minIOS": "26.1",
+   "links": {
+    "appStore": null,
+    "connect": "https://appstoreconnect.apple.com/apps/6759963638",
+    "github": "https://github.com/Thomasajcom/Regrocer",
+    "site": "/Regrocer/"
+   },
+   "live": null,
+   "pipeline": {
+    "version": "1.0",
+    "state": "PREPARE_FOR_SUBMISSION",
+    "stateLabel": "Preparing for submission",
+    "stage": 2,
+    "rejected": false,
+    "createdAt": "2026-03-03T11:41:51+00:00",
+    "notes": [],
+    "notesSource": "App Store Connect",
+    "build": null,
+    "nextAction": "Prepare metadata and submit for review.",
+    "blockers": []
+   },
+   "inDevelopment": null,
+   "latestBuild": {
+    "version": "0.1",
+    "number": "18",
+    "uploadedAt": "2026-03-28T19:42:39+00:00",
+    "testflight": "EXPIRED"
+   },
+   "ratings": null,
+   "reviews": null,
+   "repo": {
+    "url": "https://github.com/Thomasajcom/Regrocer",
+    "base": "main",
+    "version": "1.0",
+    "lastCommitAt": "2026-11-02T09:17:15+00:00",
+    "merged": [],
+    "open": [],
+    "local": {
+     "branch": "fix/audit-data-loss",
+     "uncommitted": 0,
+     "behind": 0,
+     "ahead": 0,
+     "unpushed": null,
+     "onGitHub": false,
+     "version": "1.0",
+     "aheadOfBase": 5,
+     "comparedTo": "main",
+     "commits": [
+      "feat: What's New screen in Settings",
+      "fix: audit — remaining broken behaviour in lists, Pantry, sharing, settings",
+      "feat: expiry notifications for the Pantry",
+      "refactor: split preset deduplication to satisfy SwiftLint",
+      "fix: audit — data-loss paths in sharing, dedup, list delete, and reset"
+     ],
+     "worktrees": 0
+    }
+   },
+   "attention": [
+    {
+     "level": "info",
+     "kind": "release",
+     "text": "1.0 exists on App Store Connect with no build yet."
+    },
+    {
+     "level": "info",
+     "kind": "repo",
+     "text": "Branch fix/audit-data-loss exists only on the Mac."
+    }
+   ],
+   "errors": []
+  },
+  {
+   "key": "knots",
+   "name": "Little Knots",
+   "accent": "#E96B9F",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/18/2b/13/182b13a7-e554-8387-2f92-e96b0183f3c6/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg",
+   "price": "Free",
+   "firstReleasedAt": "2026-10-14T07:00:00+00:00",
+   "languages": 1,
+   "minIOS": "26.0",
+   "links": {
+    "appStore": "https://apps.apple.com/app/id6779225089",
+    "connect": "https://appstoreconnect.apple.com/apps/6779225089",
+    "github": "https://github.com/Thomasajcom/milestones-app",
+    "site": "/tinyknots/"
+   },
+   "live": {
+    "version": "1.0.0",
+    "notes": [],
+    "releasedAt": "2026-10-14T17:59:19+00:00"
+   },
+   "pipeline": null,
+   "inDevelopment": {
+    "version": "1.1.0",
+    "where": "feature/fridge-door, on the Mac only",
+    "notes": []
+   },
+   "latestBuild": {
+    "version": "1.0.0",
+    "number": "25",
+    "uploadedAt": "2026-10-05T09:37:02+00:00",
+    "testflight": "IN_BETA_TESTING"
+   },
+   "ratings": null,
+   "reviews": null,
+   "repo": {
+    "url": "https://github.com/Thomasajcom/milestones-app",
+    "base": "main",
+    "version": "1.0.0",
+    "lastCommitAt": "2026-11-12T11:25:09+00:00",
+    "merged": [],
+    "open": [],
+    "local": {
+     "branch": "feature/fridge-door",
+     "uncommitted": 14,
+     "behind": 0,
+     "ahead": 0,
+     "unpushed": null,
+     "onGitHub": false,
+     "version": "1.1.0",
+     "aheadOfBase": 3,
+     "comparedTo": "main",
+     "commits": [
+      "Scrapbook: the same dividers on the quote wall and the fridge door",
+      "Scrapbook: switch pages with tags on a thread",
+      "The fridge door: a gallery for the kids' artwork"
+     ],
+     "worktrees": 0
+    }
+   },
+   "attention": [
+    {
+     "level": "info",
+     "kind": "release",
+     "text": "1.1.0 is in progress on feature/fridge-door, on the Mac only, not yet on App Store Connect."
+    },
+    {
+     "level": "info",
+     "kind": "repo",
+     "text": "14 uncommitted files on feature/fridge-door."
+    },
+    {
+     "level": "info",
+     "kind": "repo",
+     "text": "Branch feature/fridge-door exists only on the Mac."
+    }
+   ],
+   "errors": []
+  }
+ ]
+}

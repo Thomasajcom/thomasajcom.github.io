@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App dashboard — Thomas AJ</title>
+  <!-- Internal tooling: reachable, but not for search engines. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B0B10">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* The hub's palette (see /style.css): ink, bone, and one accent per app.
+       Accents only mark identity (the rule down a card's edge). State is
+       carried by the status colours below, always with an icon and a label. */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --ink: #0B0B10;
+      --ink-raised: #101017;
+      --ink-well: #15151D;
+      --bone: #F2EDE3;
+      --bone-dim: #A19C92;
+      --bone-faint: #85817A;
+      --line: rgba(242, 237, 227, 0.11);
+      --line-soft: rgba(242, 237, 227, 0.055);
+      --good: #6FCF97;
+      --warn: #E8B44C;
+      --bad: #F2705F;
+      --max: 1240px;
+      --serif: "Newsreader", Georgia, serif;
+      --sans: "Outfit", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    }
+    html { color-scheme: dark; }
+    body {
+      font-family: var(--sans);
+      font-weight: 300;
+      background: var(--ink);
+      color: var(--bone);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding: 0 28px 80px;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; border-radius: 4px; }
+    .wrap { max-width: var(--max); margin: 0 auto; }
+
+    .label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--bone-faint);
+    }
+    .dim { color: var(--bone-dim); }
+    .faint { color: var(--bone-faint); }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* ---- masthead ---- */
+    .masthead {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap;
+      padding: 56px 0 28px; border-bottom: 1px solid var(--line);
+    }
+    .masthead h1 {
+      font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 5vw, 52px);
+      line-height: 1.05; letter-spacing: -0.01em; margin-top: 10px;
+    }
+    .updated { text-align: right; font-size: 14px; }
+    .updated strong { font-weight: 400; }
+
+    /* ---- status pill: icon + label, never colour alone ---- */
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 3px 10px 3px 8px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--ink-well);
+      font-size: 13px; font-weight: 400; color: var(--bone); white-space: nowrap;
+    }
+    .pill svg { width: 12px; height: 12px; flex: none; }
+    .pill.good svg { color: var(--good); }
+    .pill.warn svg { color: var(--warn); }
+    .pill.bad svg { color: var(--bad); }
+    .pill.idle svg, .pill.work svg { color: var(--bone-dim); }
+    .pill.warn { border-color: rgba(232, 180, 76, 0.45); }
+    .pill.bad { border-color: rgba(242, 112, 95, 0.5); }
+
+    /* ---- summary tiles ---- */
+    .tiles {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+      background: var(--line); border: 1px solid var(--line); border-radius: 16px;
+      overflow: hidden; margin: 28px 0;
+    }
+    .tile { background: var(--ink-raised); padding: 20px 22px 22px; min-width: 0; }
+    .tile .value {
+      font-family: var(--serif); font-weight: 300; font-size: 40px; line-height: 1.1;
+      margin: 8px 0 4px; letter-spacing: -0.01em;
+    }
+    .tile .value small { font-size: 20px; color: var(--bone-dim); }
+    .tile .sub { font-size: 14px; color: var(--bone-dim); }
+
+    /* ---- needs you ---- */
+    .needs { margin: 0 0 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--ink-raised); }
+    .needs h2 { padding: 16px 22px 0; }
+    .needs ul { list-style: none; padding: 8px 22px 14px; }
+    .needs li {
+      display: grid; grid-template-columns: 16px 130px 1fr; gap: 12px; align-items: baseline;
+      padding: 9px 0; border-top: 1px solid var(--line-soft); font-size: 15px;
+    }
+    .needs li:first-child { border-top: 0; }
+    .needs li svg { width: 13px; height: 13px; align-self: center; }
+    .needs li.warn svg { color: var(--warn); }
+    .needs li.bad svg { color: var(--bad); }
+    .needs .who { font-weight: 400; }
+
+    /* ---- app card ---- */
+    .app {
+      position: relative; display: grid;
+      grid-template-columns: minmax(230px, 0.8fr) minmax(0, 1.25fr) minmax(0, 1.1fr);
+      border: 1px solid var(--line); border-radius: 18px; background: var(--ink-raised);
+      margin-bottom: 18px; overflow: hidden;
+    }
+    .app::before {
+      content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--accent);
+    }
+    .col { padding: 24px 26px 26px; min-width: 0; }
+    .col + .col { border-left: 1px solid var(--line-soft); }
+    .col > .label { display: block; margin-bottom: 10px; }
+
+    .ident { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+    .icon {
+      width: 54px; height: 54px; border-radius: 13px; flex: none; object-fit: cover;
+      border: 1px solid var(--line); background: var(--ink-well);
+      display: grid; place-items: center;
+      font-family: var(--serif); font-size: 26px; color: var(--bone);
+    }
+    .ident h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.1; }
+    .ident .meta { font-size: 13px; color: var(--bone-faint); margin-top: 3px; }
+
+    .version {
+      font-family: var(--serif); font-weight: 300; font-size: 38px; line-height: 1;
+      letter-spacing: -0.01em; font-variant-numeric: lining-nums;
+    }
+    .version.none { font-size: 22px; color: var(--bone-dim); line-height: 1.3; }
+    .when { font-size: 14px; color: var(--bone-dim); margin-top: 8px; }
+    .rating { font-size: 14px; margin-top: 16px; }
+    .rating .star { color: var(--bone); }
+    .links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 18px; font-size: 13px; color: var(--bone-dim); }
+    .links a { border-bottom: 1px solid var(--line); }
+    .links a:hover { text-decoration: none; color: var(--bone); border-color: var(--bone-dim); }
+
+    .next-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; }
+    .next-head .version { font-size: 30px; }
+
+    /* stepper: where the next version is on its way to the store */
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 18px 0 6px; list-style: none; }
+    .steps li { font-size: 11.5px; color: var(--bone-faint); line-height: 1.25; padding-top: 9px; position: relative; }
+    .steps li::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 2px;
+      background: var(--line);
+    }
+    .steps li.done::before { background: var(--bone-dim); }
+    .steps li.now::before { background: var(--bone); }
+    .steps li.now { color: var(--bone); font-weight: 400; }
+    .steps li.now.warn::before { background: var(--warn); }
+    .steps li.now.bad::before { background: var(--bad); }
+
+    .facts { font-size: 14px; color: var(--bone-dim); margin-top: 12px; }
+    .facts div + div { margin-top: 2px; }
+
+    .block { margin-top: 20px; }
+    .block > .label { display: block; margin-bottom: 8px; }
+    .notes p { font-size: 15px; margin-bottom: 8px; }
+    .notes ul, .list { list-style: none; }
+    .notes li, .list li {
+      font-size: 14.5px; padding: 7px 0 7px 16px; position: relative;
+      border-top: 1px solid var(--line-soft); overflow-wrap: anywhere;
+    }
+    .notes li:first-child, .list li:first-child { border-top: 0; }
+    .notes li::before, .list li::before {
+      content: ""; position: absolute; left: 0; top: 15px; width: 5px; height: 5px;
+      border-radius: 50%; background: var(--bone-faint);
+    }
+    .notes li strong { font-weight: 500; font-size: 12px; letter-spacing: 0.08em; margin-right: 4px; }
+    .notes li .body { color: var(--bone-dim); }
+    .notes.clamped li .body {
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .more {
+      margin-top: 8px; background: none; border: 0; color: var(--bone-dim); font: inherit;
+      font-size: 13px; cursor: pointer; border-bottom: 1px solid var(--line); padding: 0;
+    }
+    .more:hover { color: var(--bone); }
+    .list li .aside { color: var(--bone-faint); font-size: 12.5px; white-space: nowrap; margin-left: 6px; }
+    .list li .tag {
+      font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--bone-faint);
+      border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-left: 6px;
+    }
+    .empty { font-size: 14.5px; color: var(--bone-faint); }
+
+    .mac { font-size: 14px; color: var(--bone-dim); }
+    .mac code {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px; color: var(--bone);
+      background: var(--ink-well); border: 1px solid var(--line-soft); border-radius: 5px; padding: 1px 6px;
+      overflow-wrap: anywhere;
+    }
+    .mac ul { list-style: none; margin-top: 8px; }
+    .mac li { display: flex; gap: 8px; align-items: baseline; padding: 3px 0; }
+    .mac li svg { width: 11px; height: 11px; flex: none; position: relative; top: 1px; color: var(--bone-faint); }
+    .mac li.warn svg { color: var(--warn); }
+    .mac li.bad svg { color: var(--bad); }
+    .mac li.warn, .mac li.bad { color: var(--bone); }
+
+    footer { margin-top: 36px; font-size: 13px; color: var(--bone-faint); max-width: 70ch; }
+    .error { margin: 48px 0; font-size: 16px; color: var(--bone-dim); }
+
+    @media (max-width: 1020px) {
+      .app { grid-template-columns: 1fr 1fr; }
+      .col:first-child { grid-column: 1 / -1; border-bottom: 1px solid var(--line-soft); }
+      .col:nth-child(2) { border-left: 0; }
+      .tiles { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      body { padding: 0 16px 60px; }
+      .masthead { padding-top: 36px; }
+      .updated { text-align: left; }
+      .app { grid-template-columns: 1fr; }
+      .col + .col { border-left: 0; border-top: 1px solid var(--line-soft); }
+      .col { padding: 20px 20px 22px; }
+      .needs li { grid-template-columns: 16px 1fr; }
+      .needs li .what { grid-column: 2; }
+      .tile .value { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <div>
+        <a class="label" href="/">thomasaj.com · internal</a>
+        <h1>App dashboard</h1>
+      </div>
+      <div class="updated" id="updated" aria-live="polite"></div>
+    </header>
+    <main id="main"><p class="error">Loading…</p></main>
+    <footer>
+      Built from App Store Connect, GitHub and the checkouts on the Mac by
+      <span class="dim">orchestrator/dashboard.py</span>. It shows what it knew when it was
+      last run, not the present. This page is public, so it carries no sales or download figures.
+    </footer>
+  </div>
+
+<script>
+(() => {
+  const ICONS = {
+    good: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.4l2.6 2.6L10 3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    warn: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.2L11.2 10.6H0.8z" fill="currentColor"/><path d="M6 4.6v3" stroke="#0B0B10" stroke-width="1.3" stroke-linecap="round"/><circle cx="6" cy="9" r="0.7" fill="#0B0B10"/></svg>',
+    bad: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    work: '<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 3.6V6l1.7 1.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
+    idle: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    info: '<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2.4" fill="currentColor"/></svg>',
+  };
+  const STEPS = ["In development", "Version created", "Build uploaded", "In review", "Approved"];
+
+  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = (url) => (/^(https:\/\/|\/)/.test(url || "") ? esc(url) : "#");
+  const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const dayTime = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const date = (iso) => (iso ? day.format(new Date(iso)) : "");
+  const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+  function ago(iso) {
+    if (!iso) return "";
+    const minutes = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
+    if (minutes < 2) return "just now";
+    if (minutes < 90) return `${minutes} minutes ago`;
+    const hours = Math.round(minutes / 60);
+    if (hours < 36) return `${hours} hours ago`;
+    const days = Math.round(hours / 24);
+    if (days < 60) return `${days} days ago`;
+    const months = Math.round(days / 30.4);
+    if (months < 24) return `${months} months ago`;
+    return `${Math.round(days / 365)} years ago`;
+  }
+
+  const pill = (kind, text) => `<span class="pill ${kind}">${ICONS[kind]}${esc(text)}</span>`;
+
+  // Release notes: a headline, then bullets that open with a short title.
+  function notes(lines, id) {
+    if (!lines || !lines.length) return "";
+    const intro = [], bullets = [];
+    for (const line of lines) {
+      const bullet = line.match(/^[•\-–*]\s*(.+)$/);
+      if (bullet) bullets.push(bullet[1]);
+      else if (!bullets.length) intro.push(line);
+      else bullets.push(line);
+    }
+    const items = bullets.map((text) => {
+      const lead = text.match(/^([A-ZÆØÅ0-9][A-ZÆØÅ0-9 ,'’&\-]{2,})[.:]\s+(.*)$/);
+      return lead
+        ? `<li><strong>${esc(lead[1])}</strong><span class="body">${esc(lead[2])}</span></li>`
+        : `<li><span class="body">${esc(text)}</span></li>`;
+    }).join("");
+    const long = bullets.some((b) => b.length > 150);
+    return `<div class="notes ${long ? "clamped" : ""}" id="${id}">
+      ${intro.map((p) => `<p>${esc(p)}</p>`).join("")}
+      ${items ? `<ul>${items}</ul>` : ""}
+      ${long ? `<button class="more" type="button" aria-expanded="false" aria-controls="${id}">Show the full notes</button>` : ""}
+    </div>`;
+  }
+
+  function reviewLine(app) {
+    const reviews = app.reviews;
+    if (!reviews) return "";
+    const cutoff = Date.now() - reviews.days * 86400000;
+    const latest = reviews.latest.find((r) => r.date && new Date(r.date) > cutoff);
+    const parts = [];
+    if (latest) parts.push(`Latest review: ${"★".repeat(latest.rating || 0)} “${esc(latest.title)}” · ${ago(latest.date)}`);
+    if (reviews.unanswered) parts.push(`${plural(reviews.unanswered, "recent review")} without a reply`);
+    return parts.length ? `<div class="when">${parts.join("<br>")}</div>` : "";
+  }
+
+  function onSale(app) {
+    const links = [
+      app.links.appStore && `<a href="${safeUrl(app.links.appStore)}">App Store</a>`,
+      `<a href="${safeUrl(app.links.connect)}">App Store Connect</a>`,
+      `<a href="${safeUrl(app.links.github)}">GitHub</a>`,
+      `<a href="${safeUrl(app.links.site)}">Site</a>`,
+    ].filter(Boolean).join("");
+    const meta = [`iOS ${esc(app.minIOS)}+`, app.languages > 1 ? `${app.languages} languages` : "English only", app.price].filter(Boolean).join(" · ");
+    const icon = app.icon
+      ? `<img class="icon" src="${safeUrl(app.icon)}" alt="" loading="lazy">`
+      : `<div class="icon" aria-hidden="true">${esc(app.name[0])}</div>`;
+    let live;
+    if (app.live) {
+      const r = app.ratings;
+      live = `<div class="version num">${esc(app.live.version)}</div>
+        <div class="when">${app.live.releasedAt ? `Released ${date(app.live.releasedAt)} · ${ago(app.live.releasedAt)}` : "On the App Store"}</div>
+        <div class="rating">${r
+          ? `<span class="star">★</span> <span class="num">${r.average.toFixed(1)}</span> <span class="dim">from ${plural(r.count, "rating")}${r.countries > 1 ? ` in ${r.countries} countries` : ""}</span>`
+          : `<span class="faint">No ratings yet</span>`}</div>${reviewLine(app)}`;
+    } else {
+      live = `<div class="version none">Not released yet</div>`;
+    }
+    return `<div class="col">
+      <div class="ident">${icon}<div><h2>${esc(app.name)}</h2><div class="meta">${meta}</div></div></div>
+      <span class="label">On sale</span>
+      ${live}
+      <div class="links">${links}</div>
+    </div>`;
+  }
+
+  function stepper(stage, kind) {
+    return `<ol class="steps" aria-label="Progress towards the App Store">${STEPS.map((name, index) => {
+      const n = index + 1;
+      const cls = n < stage ? "done" : n === stage ? `now ${kind}` : "";
+      return `<li class="${cls}"${n === stage ? ' aria-current="step"' : ""}>${name}</li>`;
+    }).join("")}</ol>`;
+  }
+
+  function nextRelease(app) {
+    const p = app.pipeline, d = app.inDevelopment, repo = app.repo;
+    let body;
+    if (p) {
+      const waitingOnYou = ["PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "PENDING_DEVELOPER_RELEASE"].includes(p.state) && (p.build || p.state === "PENDING_DEVELOPER_RELEASE");
+      const kind = p.rejected ? "bad" : waitingOnYou ? "warn" : "work";
+      const label = p.state === "PREPARE_FOR_SUBMISSION" && p.build ? "Ready to submit" : p.stateLabel;
+      const facts = [
+        p.build
+          ? `Build ${esc(p.build.number)} uploaded ${date(p.build.uploadedAt)}${p.build.testflight === "IN_BETA_TESTING" ? " · in TestFlight" : ""}`
+          : "No build uploaded for this version",
+        p.createdAt && `Version created ${date(p.createdAt)} · ${ago(p.createdAt)}`,
+      ].filter(Boolean).map((f) => `<div>${f}</div>`).join("");
+      const what = p.notes.length
+        ? `<div class="block"><span class="label">What is in it · from ${esc(p.notesSource)}</span>${notes(p.notes, `notes-${app.key}`)}</div>`
+        : `<div class="block"><span class="label">What is in it</span><p class="empty">No release notes written yet.</p></div>`;
+      body = `<div class="next-head"><span class="version num">${esc(p.version)}</span>${pill(kind, label)}</div>
+        ${stepper(p.stage, kind === "work" ? "" : kind)}
+        <div class="facts">${facts}</div>${what}`;
+    } else if (d) {
+      const commits = repo.local.commits || [];
+      const what = d.notes && d.notes.length
+        ? notes(d.notes, `notes-${app.key}`)
+        : commits.length
+          ? `<ul class="list">${commits.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>`
+          : `<p class="empty">Nothing written down yet.</p>`;
+      body = `<div class="next-head"><span class="version num">${esc(d.version)}</span>${pill("work", "In development")}</div>
+        ${stepper(1, "")}
+        <div class="facts"><div>On ${esc(d.where)}</div><div>Not on App Store Connect yet</div></div>
+        <div class="block"><span class="label">What is in it · latest commits</span>${what}</div>`;
+    } else {
+      body = `<div class="next-head"><span class="version none">Nothing in the pipeline</span></div>
+        <div class="facts"><div>${repo.merged.length || repo.open.length
+          ? "Work has landed or is open since the last release, but no new version has been started."
+          : "No new version started, and nothing merged since the last release."}</div></div>
+        ${app.live && app.live.notes.length ? `<div class="block"><span class="label">What ${esc(app.live.version)} shipped</span>${notes(app.live.notes, `notes-${app.key}`)}</div>` : ""}`;
+    }
+    return `<div class="col"><span class="label">Next release</span>${body}</div>`;
+  }
+
+  function repository(app) {
+    const repo = app.repo, local = repo.local;
+    const merged = repo.merged.length
+      ? `<ul class="list">${repo.merged.slice(0, 6).map((pr) => `<li>${esc(pr.title)}<span class="aside">#${pr.number} · ${date(pr.mergedAt).replace(/ \d{4}$/, "")}</span></li>`).join("")}</ul>
+         ${repo.merged.length > 6 ? `<p class="empty">and ${repo.merged.length - 6} more</p>` : ""}`
+      : `<p class="empty">${app.live ? "Nothing merged since the release." : "No pull requests yet."}</p>`;
+    const open = repo.open.length
+      ? `<ul class="list">${repo.open.map((pr) => `<li>${esc(pr.title)}${pr.draft ? '<span class="tag">Draft</span>' : ""}<span class="aside">#${pr.number} · opened ${ago(pr.createdAt)}</span></li>`).join("")}</ul>`
+      : `<p class="empty">None open.</p>`;
+    const state = [];
+    if (local.branch !== repo.base && local.aheadOfBase) state.push(`${plural(local.aheadOfBase, "commit")} ahead of ${esc(local.comparedTo)}`);
+    const flags = app.attention.filter((a) => a.kind === "repo");
+    const flagList = flags.length
+      ? `<ul>${flags.map((a) => `<li class="${a.level}">${ICONS[a.level === "info" ? "info" : a.level]}<span>${esc(a.text)}</span></li>`).join("")}</ul>`
+      : `<ul><li>${ICONS.good}<span>Up to date with GitHub, nothing uncommitted.</span></li></ul>`;
+    return `<div class="col">
+      <span class="label">Merged since ${app.live ? esc(app.live.version) : "the start"}</span>${merged}
+      <div class="block"><span class="label">Open pull requests</span>${open}</div>
+      <div class="block mac"><span class="label">Checkout on the Mac</span>
+        <div>On <code>${esc(local.branch)}</code>${state.length ? ` · ${state.join(" · ")}` : ""}${local.worktrees ? ` · ${plural(local.worktrees, "worktree")}` : ""}</div>
+        ${flagList}
+      </div>
+    </div>`;
+  }
+
+  function tiles(apps) {
+    const live = apps.filter((a) => a.live);
+    const moving = apps.filter((a) => a.pipeline || a.inDevelopment);
+    const needs = apps.flatMap((a) => a.attention.filter((n) => n.level !== "info"));
+    const newest = live.filter((a) => a.live.releasedAt).sort((a, b) => b.live.releasedAt.localeCompare(a.live.releasedAt))[0];
+    return `<section class="tiles" aria-label="Summary">
+      <div class="tile"><span class="label">On sale</span><div class="value num">${live.length}<small> of ${apps.length}</small></div><div class="sub">${live.length === apps.length ? "Every app is on the App Store" : `Not yet: ${apps.filter((a) => !a.live).map((a) => esc(a.name)).join(", ")}`}</div></div>
+      <div class="tile"><span class="label">Next release under way</span><div class="value num">${moving.length}</div><div class="sub">${moving.map((a) => `${esc(a.name)} ${esc((a.pipeline || a.inDevelopment).version)}`).join(" · ") || "Nothing in the pipeline"}</div></div>
+      <div class="tile"><span class="label">Waiting on you</span><div class="value num">${needs.length}</div><div class="sub">${needs.length ? "Listed below" : "Nothing is blocked on you"}</div></div>
+      <div class="tile"><span class="label">Latest release</span><div class="value">${newest ? esc(newest.name) : "—"}</div><div class="sub">${newest ? `${esc(newest.live.version)} · ${ago(newest.live.releasedAt)}` : ""}</div></div>
+    </section>`;
+  }
+
+  function needsYou(apps) {
+    const rows = apps.flatMap((a) => a.attention.filter((n) => n.level !== "info").map((n) => ({ app: a, ...n })));
+    rows.sort((a, b) => (a.level === b.level ? 0 : a.level === "bad" ? -1 : 1));
+    if (!rows.length) return "";
+    return `<section class="needs"><h2 class="label">Waiting on you</h2><ul>${rows.map((r) =>
+      `<li class="${r.level}">${ICONS[r.level]}<span class="who">${esc(r.app.name)}</span><span class="what dim">${esc(r.text)}</span></li>`).join("")}</ul></section>`;
+  }
+
+  function render(data) {
+    const stale = Date.now() - new Date(data.generatedAt) > 36 * 3600 * 1000;
+    document.getElementById("updated").innerHTML =
+      `${stale ? pill("warn", "This data is old") + "<br>" : ""}<span class="dim">Updated</span> <strong>${ago(data.generatedAt)}</strong><br><span class="faint">${dayTime.format(new Date(data.generatedAt))}</span>`;
+    const order = (a) => (a.pipeline ? 0 : a.inDevelopment ? 1 : 2);
+    const apps = [...data.apps].sort((a, b) => order(a) - order(b));
+    document.getElementById("main").innerHTML = tiles(data.apps) + needsYou(data.apps) +
+      apps.map((app) => `<article class="app" style="--accent:${/^#[0-9A-Fa-f]{6}$/.test(app.accent) ? app.accent : "#A19C92"}">${onSale(app)}${nextRelease(app)}${repository(app)}</article>`).join("");
+    document.querySelectorAll(".more").forEach((button) => button.addEventListener("click", () => {
+      const box = button.closest(".notes");
+      const open = box.classList.toggle("clamped") === false;
+      button.setAttribute("aria-expanded", String(open));
+      button.textContent = open ? "Show less" : "Show the full notes";
+    }));
+  }
+
+  fetch("data.json?" + Date.now(), { cache: "no-store" })
+    .then((response) => { if (!response.ok) throw new Error(response.status); return response.json(); })
+    .then(render)
+    .catch(() => { document.getElementById("main").innerHTML = '<p class="error">The dashboard data could not be loaded.</p>'; });
+})();
+</script>
+</body>
+</html>
