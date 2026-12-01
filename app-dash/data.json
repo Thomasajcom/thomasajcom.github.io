@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T21:16:56+00:00",
+ "generatedAt": "2026-12-01T09:52:16+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -336,7 +336,7 @@
     "currency": "NOK",
     "asOf": "2026-11-29",
     "week": {
-     "downloads": 5,
+     "downloads": 4,
      "redownloads": 3,
      "updates": 8,
      "purchases": 0,
@@ -760,16 +760,16 @@
     "currency": "NOK",
     "asOf": "2026-11-29",
     "week": {
-     "downloads": 11,
-     "redownloads": 29,
+     "downloads": 9,
+     "redownloads": 25,
      "updates": 5,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 37,
-     "redownloads": 116,
-     "updates": 37,
+     "downloads": 36,
+     "redownloads": 108,
+     "updates": 34,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -1508,7 +1508,7 @@
     "local": {
      "branch": "feature/fridge-door",
      "uncommitted": 14,
-     "uncommittedHours": 408,
+     "uncommittedHours": 432,
      "behind": 0,
      "ahead": 0,
      "unpushed": null,
@@ -1672,7 +1672,7 @@
      "group": "Git",
      "title": "Nothing sits uncommitted for more than a day",
      "state": "fail",
-     "detail": "14 files uncommitted on feature/fridge-door, the oldest for 17 days."
+     "detail": "14 files uncommitted on feature/fridge-door, the oldest for 18 days."
     },
     {
      "key": "pr-base",
