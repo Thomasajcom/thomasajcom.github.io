@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T09:52:16+00:00",
+ "generatedAt": "2026-12-02T06:36:40+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -117,7 +117,7 @@
     "local": {
      "branch": "store-shots/more-frames",
      "uncommitted": 251,
-     "uncommittedHours": 408,
+     "uncommittedHours": 432,
      "behind": 0,
      "ahead": 0,
      "unpushed": null,
@@ -277,7 +277,7 @@
      "group": "Git",
      "title": "Nothing sits uncommitted for more than a day",
      "state": "fail",
-     "detail": "251 files uncommitted on store-shots/more-frames, the oldest for 17 days."
+     "detail": "251 files uncommitted on store-shots/more-frames, the oldest for 18 days."
     },
     {
      "key": "pr-base",
@@ -334,25 +334,25 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-11-29",
+    "asOf": "2026-11-30",
     "week": {
-     "downloads": 4,
+     "downloads": 3,
      "redownloads": 3,
-     "updates": 8,
+     "updates": 6,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 28,
-     "redownloads": 9,
-     "updates": 59,
+     "downloads": 27,
+     "redownloads": 8,
+     "updates": 60,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
      "downloads": 495,
      "redownloads": 109,
-     "updates": 113,
+     "updates": 114,
      "purchases": 1,
      "proceeds": 0.0
     },
@@ -758,27 +758,27 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-11-29",
+    "asOf": "2026-11-30",
     "week": {
-     "downloads": 9,
-     "redownloads": 25,
+     "downloads": 7,
+     "redownloads": 29,
      "updates": 5,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 36,
-     "redownloads": 108,
+     "downloads": 37,
+     "redownloads": 113,
      "updates": 34,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
-     "downloads": 11566,
-     "redownloads": 12053,
+     "downloads": 11568,
+     "redownloads": 12060,
      "updates": 11557,
      "purchases": 75,
-     "proceeds": 2446.22
+     "proceeds": 2442.87
     },
     "since": 2016,
     "subscribers": null,
@@ -1165,7 +1165,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-11-29",
+    "asOf": "2026-11-30",
     "week": {
      "downloads": 2,
      "redownloads": 1,
@@ -1729,7 +1729,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-11-29",
+    "asOf": "2026-11-30",
     "week": {
      "downloads": 0,
      "redownloads": 0,
