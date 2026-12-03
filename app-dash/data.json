@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T06:39:04+00:00",
+ "generatedAt": "2026-12-03T20:59:36+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -25,7 +25,7 @@
     "knots"
    ],
    "title": "Back up the work that exists only on the Mac, in 3 apps",
-   "why": "Presang: 251 uncommitted files on store-shots/more-frames; Regrocer: 5 commits on fix/audit-data-loss; Little Knots: 3 commits and 14 uncommitted files on feature/fridge-door. Nothing backs it up until those branches are on GitHub."
+   "why": "Presang: 251 uncommitted files on store-shots/more-frames; Regrocer: 5 commits on fix/audit-data-loss; Little Knots: 3 commits and 15 uncommitted files on feature/fridge-door. Nothing backs it up until those branches are on GitHub."
   },
   {
    "priority": 5,
@@ -117,7 +117,7 @@
     "local": {
      "branch": "store-shots/more-frames",
      "uncommitted": 251,
-     "uncommittedHours": 456,
+     "uncommittedHours": 480,
      "behind": 0,
      "ahead": 0,
      "unpushed": null,
@@ -277,7 +277,7 @@
      "group": "Git",
      "title": "Nothing sits uncommitted for more than a day",
      "state": "fail",
-     "detail": "251 files uncommitted on store-shots/more-frames, the oldest for 19 days."
+     "detail": "251 files uncommitted on store-shots/more-frames, the oldest for 20 days."
     },
     {
      "key": "pr-base",
@@ -334,7 +334,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-01",
+    "asOf": "2026-12-02",
     "week": {
      "downloads": 2,
      "redownloads": 2,
@@ -758,25 +758,25 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-01",
+    "asOf": "2026-12-02",
     "week": {
-     "downloads": 7,
-     "redownloads": 31,
-     "updates": 6,
+     "downloads": 8,
+     "redownloads": 33,
+     "updates": 7,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 36,
-     "redownloads": 116,
-     "updates": 32,
+     "downloads": 37,
+     "redownloads": 118,
+     "updates": 33,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
-     "downloads": 11568,
-     "redownloads": 12065,
-     "updates": 11558,
+     "downloads": 11569,
+     "redownloads": 12067,
+     "updates": 11559,
      "purchases": 75,
      "proceeds": 2444.33
     },
@@ -1165,7 +1165,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-01",
+    "asOf": "2026-12-02",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -1507,8 +1507,8 @@
     "open": [],
     "local": {
      "branch": "feature/fridge-door",
-     "uncommitted": 14,
-     "uncommittedHours": 456,
+     "uncommitted": 15,
+     "uncommittedHours": 480,
      "behind": 0,
      "ahead": 0,
      "unpushed": null,
@@ -1539,7 +1539,7 @@
     {
      "level": "info",
      "kind": "repo",
-     "text": "14 uncommitted files on feature/fridge-door."
+     "text": "15 uncommitted files on feature/fridge-door."
     },
     {
      "level": "info",
@@ -1672,7 +1672,7 @@
      "group": "Git",
      "title": "Nothing sits uncommitted for more than a day",
      "state": "fail",
-     "detail": "14 files uncommitted on feature/fridge-door, the oldest for 19 days."
+     "detail": "15 files uncommitted on feature/fridge-door, the oldest for 20 days."
     },
     {
      "key": "pr-base",
@@ -1714,7 +1714,7 @@
     {
      "priority": 3,
      "title": "Commit and push feature/fridge-door in Little Knots",
-     "why": "3 commits and 14 uncommitted files exist only on the Mac. Nothing backs them up until the branch is on GitHub."
+     "why": "3 commits and 15 uncommitted files exist only on the Mac. Nothing backs them up until the branch is on GitHub."
     },
     {
      "priority": 5,
@@ -1729,23 +1729,23 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-01",
+    "asOf": "2026-12-02",
     "week": {
-     "downloads": 0,
+     "downloads": 1,
      "redownloads": 0,
      "updates": 0,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 4,
+     "downloads": 5,
      "redownloads": 0,
      "updates": 0,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
-     "downloads": 7,
+     "downloads": 8,
      "redownloads": 2,
      "updates": 0,
      "purchases": 0,
