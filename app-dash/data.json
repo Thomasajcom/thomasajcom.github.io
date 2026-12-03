@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T22:22:32+00:00",
+ "generatedAt": "2026-12-03T22:50:47+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1256,7 +1256,7 @@
       "refactor: split preset deduplication to satisfy SwiftLint",
       "fix: audit — data-loss paths in sharing, dedup, list delete, and reset"
      ],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "status": {
