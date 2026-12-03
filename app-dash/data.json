@@ -1,6 +1,14 @@
 {
- "generatedAt": "2026-12-03T20:59:36+00:00",
+ "generatedAt": "2026-12-03T21:12:10+00:00",
  "recommendations": [
+  {
+   "priority": 0,
+   "title": "Check why App Store Connect could not be read for Flat Is Fine",
+   "why": "Its status here is unknown until it can be: status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`).",
+   "apps": [
+    "flatisfine"
+   ]
+  },
   {
    "priority": 2,
    "title": "Test build 5 of 100% 3.1.1, then submit it for review",
@@ -10,22 +18,13 @@
    ]
   },
   {
-   "priority": 2,
-   "title": "Test build 9 of Flat Is Fine 1.1.0, then submit it for review",
-   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
-   "apps": [
-    "flatisfine"
-   ]
-  },
-  {
    "priority": 3,
    "apps": [
     "presang",
-    "regrocer",
-    "knots"
+    "regrocer"
    ],
-   "title": "Back up the work that exists only on the Mac, in 3 apps",
-   "why": "Presang: 251 uncommitted files on store-shots/more-frames; Regrocer: 5 commits on fix/audit-data-loss; Little Knots: 3 commits and 15 uncommitted files on feature/fridge-door. Nothing backs it up until those branches are on GitHub."
+   "title": "Back up the work that exists only on the Mac, in 2 apps",
+   "why": "Presang: 251 uncommitted files on store-shots/more-frames; Regrocer: 5 commits on fix/audit-data-loss. Nothing backs it up until those branches are on GitHub."
   },
   {
    "priority": 5,
@@ -814,7 +813,7 @@
     "version": "1.1.0",
     "state": "PREPARE_FOR_SUBMISSION",
     "stateLabel": "Preparing for submission",
-    "stage": 3,
+    "stage": 2,
     "rejected": false,
     "createdAt": "2026-11-29T18:43:37+00:00",
     "notes": [
@@ -824,70 +823,13 @@
      "• YOUR ORDER. The cards on Today can go in whatever order you like. Put the thought first, the week last, the level where you will actually see it. Scroll to the bottom of Today, tap \"Change the order of this page\" and drag. News, like a page that just opened in the library, still turns up on top. It doesn't stay long."
     ],
     "notesSource": "App Store Connect",
-    "build": {
-     "id": "b9deb02b-b7d2-4c37-a16f-c5125713d2e7",
-     "number": "9",
-     "uploadedAt": "2026-11-30T07:36:36+00:00",
-     "processing": "VALID",
-     "testflight": "IN_BETA_TESTING"
-    },
-    "nextAction": "Prepare metadata and submit for review.",
+    "build": null,
+    "nextAction": null,
     "blockers": []
    },
    "inDevelopment": null,
-   "latestBuild": {
-    "version": "1.1.0",
-    "number": "9",
-    "uploadedAt": "2026-11-30T07:36:36+00:00",
-    "testflight": "IN_BETA_TESTING"
-   },
-   "test": {
-    "version": "1.1.0",
-    "build": "9",
-    "uploadedAt": "2026-11-30T07:36:36+00:00",
-    "inTestFlight": true,
-    "link": "https://beta.itunes.apple.com/v1/app/6836066264",
-    "source": "the TestFlight notes",
-    "onTestFlight": true,
-    "items": [
-     {
-      "title": "UPDATE OVER 1.0.3",
-      "detail": "Install this over the App Store version, not on a clean phone. Your mountains, the ledger, the plain and your theme should all still be there, and Today should show the What's New card once."
-     },
-     {
-      "title": "ENGLISH IS UNCHANGED",
-      "detail": "With the phone in English, walk the four tabs, each tool and Settings. Nothing should read differently from 1.0.3, and nothing should show a placeholder like %@ or a key instead of a sentence."
-     },
-     {
-      "title": "SWITCH LANGUAGE",
-      "detail": "Settings has a Language card. It should name the language the app is in and open the app's page in the iPhone's Settings. Choose Norwegian there and come back: the whole app should now be in Norwegian."
-     },
-     {
-      "title": "NOTHING LEFT IN ENGLISH",
-      "detail": "In Norwegian, open every tool, the Library, the tour, the plans and Settings. Note any word still in English, and any sentence that reads as translated instead of written."
-     },
-     {
-      "title": "LONG WORDS FIT",
-      "detail": "Switch to German or Finnish. Look for text that is cut off or squeezed on buttons, the tab bar, the level slopes and the plans."
-     },
-     {
-      "title": "COUNTS, DATES AND PRICES",
-      "detail": "With one mountain and then with two, the counts should read right in the language. Dates, heights and prices should follow the phone's region, not English."
-     },
-     {
-      "title": "THE SHORTER HEADER",
-      "detail": "The top of Today is one row: the date, the greeting, Settings. The greeting stays on one line at the normal text size, and wraps to two at the largest sizes without running into anything."
-     },
-     {
-      "title": "YOUR ORDER",
-      "detail": "At the bottom of Today, tap \"Change the order of this page\" and drag the thought to the top. Today should follow at once and keep the order after the app is closed and opened again. Dragging everything back gives the original order."
-     },
-     {
-      "title": "WIDGETS",
-      "detail": "Add the thought widget and the plain widget. Both should be in the app's language, and a tap should open the page or the plain."
-     }
-    ]
-   },
+   "latestBuild": null,
+   "test": null,
    "ratings": {
     "average": 5.0,
     "count": 1,
@@ -971,19 +913,21 @@
     }
    },
    "status": {
-    "level": "move",
-    "label": "Ready to test",
-    "step": "Test build 9 in TestFlight, then submit 1.1.0 for review.",
+    "level": "blocked",
+    "label": "No data",
+    "step": "App Store Connect could not be read: status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`).",
     "onStore": true
    },
    "attention": [
     {
-     "level": "warn",
+     "level": "info",
      "kind": "release",
-     "text": "1.1.0 has build 9 uploaded but is not submitted for review."
+     "text": "1.1.0 exists on App Store Connect with no build yet."
     }
    ],
-   "errors": [],
+   "errors": [
+    "status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`)."
+   ],
    "staples": [
     {
      "key": "notifications",
@@ -1142,15 +1086,15 @@
      "key": "testflight-notes",
      "group": "Release",
      "title": "The build on TestFlight says what to test",
-     "state": "pass",
+     "state": "na",
      "detail": ""
     }
    ],
    "recommendations": [
     {
-     "priority": 2,
-     "title": "Test build 9 of Flat Is Fine 1.1.0, then submit it for review",
-     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+     "priority": 0,
+     "title": "Check why App Store Connect could not be read for Flat Is Fine",
+     "why": "Its status here is unknown until it can be: status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`)."
     },
     {
      "priority": 5,
@@ -1484,7 +1428,7 @@
    "pipeline": null,
    "inDevelopment": {
     "version": "1.1.0",
-    "where": "feature/fridge-door, on the Mac only",
+    "where": "feature/fridge-door",
     "notes": []
    },
    "latestBuild": {
@@ -1504,19 +1448,31 @@
     "version": "1.0.0",
     "lastCommitAt": "2026-11-12T11:25:09+00:00",
     "merged": [],
-    "open": [],
+    "open": [
+     {
+      "number": 24,
+      "title": "The fridge door for the kids' artwork, a Scrapbook tab, and What's new in Settings",
+      "draft": false,
+      "createdAt": "2026-12-03T21:11:19+00:00",
+      "branch": "feature/fridge-door",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "feature/fridge-door",
-     "uncommitted": 15,
-     "uncommittedHours": 480,
+     "uncommitted": 0,
+     "uncommittedHours": null,
      "behind": 0,
      "ahead": 0,
-     "unpushed": null,
-     "onGitHub": false,
+     "unpushed": 0,
+     "onGitHub": true,
      "version": "1.1.0",
-     "aheadOfBase": 3,
+     "aheadOfBase": 6,
      "comparedTo": "main",
      "commits": [
+      "ASO run report: keyword research across 11 storefronts, 2026-11-12",
+      "Release notes and test notes for 1.1.0",
+      "What's new: each update's notes in Settings, a badge on the gear until they're read",
       "Scrapbook: the same dividers on the quote wall and the fridge door",
       "Scrapbook: switch pages with tags on a thread",
       "The fridge door: a gallery for the kids' artwork"
@@ -1527,24 +1483,14 @@
    "status": {
     "level": "progress",
     "label": "In development",
-    "step": "1.1.0 is being built on feature/fridge-door, on the Mac only.",
+    "step": "1.1.0 is being built on feature/fridge-door.",
     "onStore": true
    },
    "attention": [
     {
      "level": "info",
      "kind": "release",
-     "text": "1.1.0 is in progress on feature/fridge-door, on the Mac only, not yet on App Store Connect."
-    },
-    {
-     "level": "info",
-     "kind": "repo",
-     "text": "15 uncommitted files on feature/fridge-door."
-    },
-    {
-     "level": "info",
-     "kind": "repo",
-     "text": "Branch feature/fridge-door exists only on the Mac."
+     "text": "1.1.0 is in progress on feature/fridge-door, not yet on App Store Connect."
     }
    ],
    "errors": [],
@@ -1664,15 +1610,15 @@
      "key": "pushed",
      "group": "Git",
      "title": "The branch being worked on is on GitHub",
-     "state": "fail",
-     "detail": "feature/fridge-door is not on GitHub."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "committed",
      "group": "Git",
      "title": "Nothing sits uncommitted for more than a day",
-     "state": "fail",
-     "detail": "15 files uncommitted on feature/fridge-door, the oldest for 20 days."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "pr-base",
@@ -1712,9 +1658,9 @@
    ],
    "recommendations": [
     {
-     "priority": 3,
-     "title": "Commit and push feature/fridge-door in Little Knots",
-     "why": "3 commits and 15 uncommitted files exist only on the Mac. Nothing backs them up until the branch is on GitHub."
+     "priority": 5,
+     "title": "Review “The fridge door for the kids' artwork, a Scrapbook tab, and What's new in Settings” in Little Knots",
+     "why": "#24 has been open since 2026-12-03."
     },
     {
      "priority": 5,
