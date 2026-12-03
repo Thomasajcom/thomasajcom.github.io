@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T22:50:47+00:00",
+ "generatedAt": "2026-12-03T23:38:46+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -334,16 +334,16 @@
     "currency": "NOK",
     "asOf": "2026-12-02",
     "week": {
-     "downloads": 2,
+     "downloads": 1,
      "redownloads": 2,
      "updates": 6,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 24,
+     "downloads": 22,
      "redownloads": 8,
-     "updates": 60,
+     "updates": 59,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -758,16 +758,16 @@
     "currency": "NOK",
     "asOf": "2026-12-02",
     "week": {
-     "downloads": 8,
-     "redownloads": 33,
-     "updates": 7,
+     "downloads": 5,
+     "redownloads": 30,
+     "updates": 6,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 37,
-     "redownloads": 118,
-     "updates": 33,
+     "downloads": 36,
+     "redownloads": 116,
+     "updates": 32,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -776,7 +776,7 @@
      "redownloads": 12067,
      "updates": 11559,
      "purchases": 75,
-     "proceeds": 2444.33
+     "proceeds": 2444.82
     },
     "since": 2016,
     "subscribers": null,
@@ -1167,7 +1167,7 @@
     "week": {
      "downloads": 0,
      "redownloads": 0,
-     "updates": 2,
+     "updates": 0,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -1237,9 +1237,18 @@
     "version": "1.0",
     "lastCommitAt": "2026-11-02T09:17:15+00:00",
     "merged": [],
-    "open": [],
+    "open": [
+     {
+      "number": 112,
+      "title": "Settings: a What's New page with each version's highlights",
+      "draft": false,
+      "createdAt": "2026-12-03T23:04:01+00:00",
+      "branch": "feat/whats-new",
+      "base": "main"
+     }
+    ],
     "local": {
-     "branch": "fix/audit-data-loss",
+     "branch": "main",
      "uncommitted": 0,
      "uncommittedHours": null,
      "behind": 0,
@@ -1247,16 +1256,10 @@
      "unpushed": 0,
      "onGitHub": true,
      "version": "1.0",
-     "aheadOfBase": 5,
+     "aheadOfBase": 0,
      "comparedTo": "main",
-     "commits": [
-      "feat: What's New screen in Settings",
-      "fix: audit — remaining broken behaviour in lists, Pantry, sharing, settings",
-      "feat: expiry notifications for the Pantry",
-      "refactor: split preset deduplication to satisfy SwiftLint",
-      "fix: audit — data-loss paths in sharing, dedup, list delete, and reset"
-     ],
-     "worktrees": 0
+     "commits": [],
+     "worktrees": 2
     }
    },
    "status": {
@@ -1436,6 +1439,11 @@
     }
    ],
    "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “Settings: a What's New page with each version's highlights” in Regrocer",
+     "why": "#112 has been open since 2026-12-03."
+    },
     {
      "priority": 5,
      "title": "Write the test notes for Regrocer 1.0",
@@ -1718,7 +1726,7 @@
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 5,
+     "downloads": 4,
      "redownloads": 0,
      "updates": 0,
      "purchases": 0,
