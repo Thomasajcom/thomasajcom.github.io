@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T23:38:46+00:00",
+ "generatedAt": "2026-12-03T23:40:50+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1239,6 +1239,14 @@
     "merged": [],
     "open": [
      {
+      "number": 113,
+      "title": "Past items come back as they were, restocks keep batches apart, reminders fire once, and 26 more fixes",
+      "draft": false,
+      "createdAt": "2026-12-03T23:40:30+00:00",
+      "branch": "fix/december-audit",
+      "base": "main"
+     },
+     {
       "number": 112,
       "title": "Settings: a What's New page with each version's highlights",
       "draft": false,
@@ -1441,7 +1449,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Review “Settings: a What's New page with each version's highlights” in Regrocer",
+     "title": "Go through the 2 open pull requests in Regrocer",
      "why": "#112 has been open since 2026-12-03."
     },
     {
