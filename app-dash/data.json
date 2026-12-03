@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T21:22:52+00:00",
+ "generatedAt": "2026-12-03T22:22:32+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -19,12 +19,11 @@
   },
   {
    "priority": 3,
+   "title": "Commit and push store-shots/more-frames in Presang",
+   "why": "251 uncommitted files exist only on the Mac. Nothing backs them up until the branch is on GitHub.",
    "apps": [
-    "presang",
-    "regrocer"
-   ],
-   "title": "Back up the work that exists only on the Mac, in 2 apps",
-   "why": "Presang: 251 uncommitted files on store-shots/more-frames; Regrocer: 5 commits on fix/audit-data-loss. Nothing backs it up until those branches are on GitHub."
+    "presang"
+   ]
   },
   {
    "priority": 5,
@@ -1245,8 +1244,8 @@
      "uncommittedHours": null,
      "behind": 0,
      "ahead": 0,
-     "unpushed": null,
-     "onGitHub": false,
+     "unpushed": 0,
+     "onGitHub": true,
      "version": "1.0",
      "aheadOfBase": 5,
      "comparedTo": "main",
@@ -1257,7 +1256,7 @@
       "refactor: split preset deduplication to satisfy SwiftLint",
       "fix: audit — data-loss paths in sharing, dedup, list delete, and reset"
      ],
-     "worktrees": 0
+     "worktrees": 1
     }
    },
    "status": {
@@ -1271,11 +1270,6 @@
      "level": "info",
      "kind": "release",
      "text": "1.0 exists on App Store Connect with no build yet."
-    },
-    {
-     "level": "info",
-     "kind": "repo",
-     "text": "Branch fix/audit-data-loss exists only on the Mac."
     }
    ],
    "errors": [],
@@ -1395,8 +1389,8 @@
      "key": "pushed",
      "group": "Git",
      "title": "The branch being worked on is on GitHub",
-     "state": "fail",
-     "detail": "fix/audit-data-loss is not on GitHub."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "committed",
@@ -1443,11 +1437,6 @@
    ],
    "recommendations": [
     {
-     "priority": 3,
-     "title": "Push fix/audit-data-loss in Regrocer",
-     "why": "5 commits exist only on the Mac. Nothing backs them up until the branch is on GitHub."
-    },
-    {
      "priority": 5,
      "title": "Write the test notes for Regrocer 1.0",
      "why": "No metadata/version/1.0/test-notes.txt on main."
@@ -1480,10 +1469,13 @@
     "notes": [],
     "releasedAt": "2026-10-14T17:59:19+00:00"
    },
-   "pipeline": null,
-   "inDevelopment": {
+   "pipeline": {
     "version": "1.1.0",
-    "where": "main",
+    "state": "PREPARE_FOR_SUBMISSION",
+    "stateLabel": "Preparing for submission",
+    "stage": 2,
+    "rejected": false,
+    "createdAt": "2026-12-03T21:26:01+00:00",
     "notes": [
      "The fridge door is here, and quotes can have grown-ups in them.",
      "• THE FRIDGE DOOR. A gallery for their drawings and paintings. Scan one or pick photos, and it hangs under a magnet in their color.",
@@ -1491,8 +1483,13 @@
      "• QUOTES WITH GROWN-UPS IN THEM. Add the question that made the answer funny. Any line of a quote can be spoken by someone who isn't one of the kids.",
      "• PHOTOS, FULL SCREEN. Tap a photo on any keepsake to see it large. Pinch to zoom, double-tap to zoom in.",
      "• LOOSE ENDS TIED. Editing a memory no longer shifts an approximate date, and screens catch up straight after a save."
-    ]
+    ],
+    "notesSource": "the repository",
+    "build": null,
+    "nextAction": "Prepare metadata and submit for review.",
+    "blockers": []
    },
+   "inDevelopment": null,
    "latestBuild": {
     "version": "1.0.0",
     "number": "25",
@@ -1535,15 +1532,15 @@
    },
    "status": {
     "level": "progress",
-    "label": "In development",
-    "step": "1.1.0 is being built on main.",
+    "label": "Version created",
+    "step": "1.1.0 is on App Store Connect and needs a build.",
     "onStore": true
    },
    "attention": [
     {
      "level": "info",
      "kind": "release",
-     "text": "1.1.0 is in progress on main, not yet on App Store Connect."
+     "text": "1.1.0 exists on App Store Connect with no build yet."
     }
    ],
    "errors": [],
