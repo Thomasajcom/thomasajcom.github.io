@@ -1,20 +1,20 @@
 {
- "generatedAt": "2026-12-03T21:12:10+00:00",
+ "generatedAt": "2026-12-03T21:22:52+00:00",
  "recommendations": [
-  {
-   "priority": 0,
-   "title": "Check why App Store Connect could not be read for Flat Is Fine",
-   "why": "Its status here is unknown until it can be: status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`).",
-   "apps": [
-    "flatisfine"
-   ]
-  },
   {
    "priority": 2,
    "title": "Test build 5 of 100% 3.1.1, then submit it for review",
    "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
    "apps": [
     "percent"
+   ]
+  },
+  {
+   "priority": 2,
+   "title": "Test build 9 of Flat Is Fine 1.1.0, then submit it for review",
+   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
+   "apps": [
+    "flatisfine"
    ]
   },
   {
@@ -813,7 +813,7 @@
     "version": "1.1.0",
     "state": "PREPARE_FOR_SUBMISSION",
     "stateLabel": "Preparing for submission",
-    "stage": 2,
+    "stage": 3,
     "rejected": false,
     "createdAt": "2026-11-29T18:43:37+00:00",
     "notes": [
@@ -823,13 +823,70 @@
      "• YOUR ORDER. The cards on Today can go in whatever order you like. Put the thought first, the week last, the level where you will actually see it. Scroll to the bottom of Today, tap \"Change the order of this page\" and drag. News, like a page that just opened in the library, still turns up on top. It doesn't stay long."
     ],
     "notesSource": "App Store Connect",
-    "build": null,
-    "nextAction": null,
+    "build": {
+     "id": "b9deb02b-b7d2-4c37-a16f-c5125713d2e7",
+     "number": "9",
+     "uploadedAt": "2026-11-30T07:36:36+00:00",
+     "processing": "VALID",
+     "testflight": "IN_BETA_TESTING"
+    },
+    "nextAction": "Prepare metadata and submit for review.",
     "blockers": []
    },
    "inDevelopment": null,
-   "latestBuild": null,
-   "test": null,
+   "latestBuild": {
+    "version": "1.1.0",
+    "number": "9",
+    "uploadedAt": "2026-11-30T07:36:36+00:00",
+    "testflight": "IN_BETA_TESTING"
+   },
+   "test": {
+    "version": "1.1.0",
+    "build": "9",
+    "uploadedAt": "2026-11-30T07:36:36+00:00",
+    "inTestFlight": true,
+    "link": "https://beta.itunes.apple.com/v1/app/6836066264",
+    "source": "the TestFlight notes",
+    "onTestFlight": true,
+    "items": [
+     {
+      "title": "UPDATE OVER 1.0.3",
+      "detail": "Install this over the App Store version, not on a clean phone. Your mountains, the ledger, the plain and your theme should all still be there, and Today should show the What's New card once."
+     },
+     {
+      "title": "ENGLISH IS UNCHANGED",
+      "detail": "With the phone in English, walk the four tabs, each tool and Settings. Nothing should read differently from 1.0.3, and nothing should show a placeholder like %@ or a key instead of a sentence."
+     },
+     {
+      "title": "SWITCH LANGUAGE",
+      "detail": "Settings has a Language card. It should name the language the app is in and open the app's page in the iPhone's Settings. Choose Norwegian there and come back: the whole app should now be in Norwegian."
+     },
+     {
+      "title": "NOTHING LEFT IN ENGLISH",
+      "detail": "In Norwegian, open every tool, the Library, the tour, the plans and Settings. Note any word still in English, and any sentence that reads as translated instead of written."
+     },
+     {
+      "title": "LONG WORDS FIT",
+      "detail": "Switch to German or Finnish. Look for text that is cut off or squeezed on buttons, the tab bar, the level slopes and the plans."
+     },
+     {
+      "title": "COUNTS, DATES AND PRICES",
+      "detail": "With one mountain and then with two, the counts should read right in the language. Dates, heights and prices should follow the phone's region, not English."
+     },
+     {
+      "title": "THE SHORTER HEADER",
+      "detail": "The top of Today is one row: the date, the greeting, Settings. The greeting stays on one line at the normal text size, and wraps to two at the largest sizes without running into anything."
+     },
+     {
+      "title": "YOUR ORDER",
+      "detail": "At the bottom of Today, tap \"Change the order of this page\" and drag the thought to the top. Today should follow at once and keep the order after the app is closed and opened again. Dragging everything back gives the original order."
+     },
+     {
+      "title": "WIDGETS",
+      "detail": "Add the thought widget and the plain widget. Both should be in the app's language, and a tap should open the page or the plain."
+     }
+    ]
+   },
    "ratings": {
     "average": 5.0,
     "count": 1,
@@ -913,21 +970,19 @@
     }
    },
    "status": {
-    "level": "blocked",
-    "label": "No data",
-    "step": "App Store Connect could not be read: status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`).",
+    "level": "move",
+    "label": "Ready to test",
+    "step": "Test build 9 in TestFlight, then submit 1.1.0 for review.",
     "onStore": true
    },
    "attention": [
     {
-     "level": "info",
+     "level": "warn",
      "kind": "release",
-     "text": "1.1.0 exists on App Store Connect with no build yet."
+     "text": "1.1.0 has build 9 uploaded but is not submitted for review."
     }
    ],
-   "errors": [
-    "status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`)."
-   ],
+   "errors": [],
    "staples": [
     {
      "key": "notifications",
@@ -1086,15 +1141,15 @@
      "key": "testflight-notes",
      "group": "Release",
      "title": "The build on TestFlight says what to test",
-     "state": "na",
+     "state": "pass",
      "detail": ""
     }
    ],
    "recommendations": [
     {
-     "priority": 0,
-     "title": "Check why App Store Connect could not be read for Flat Is Fine",
-     "why": "Its status here is unknown until it can be: status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`)."
+     "priority": 2,
+     "title": "Test build 9 of Flat Is Fine 1.1.0, then submit it for review",
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     },
     {
      "priority": 5,
@@ -1428,8 +1483,15 @@
    "pipeline": null,
    "inDevelopment": {
     "version": "1.1.0",
-    "where": "feature/fridge-door",
-    "notes": []
+    "where": "main",
+    "notes": [
+     "The fridge door is here, and quotes can have grown-ups in them.",
+     "• THE FRIDGE DOOR. A gallery for their drawings and paintings. Scan one or pick photos, and it hangs under a magnet in their color.",
+     "• THE SCRAPBOOK. Quotes and the fridge door share the third tab now. Tap a tag on the thread, or pull it down, to switch.",
+     "• QUOTES WITH GROWN-UPS IN THEM. Add the question that made the answer funny. Any line of a quote can be spoken by someone who isn't one of the kids.",
+     "• PHOTOS, FULL SCREEN. Tap a photo on any keepsake to see it large. Pinch to zoom, double-tap to zoom in.",
+     "• LOOSE ENDS TIED. Editing a memory no longer shifts an approximate date, and screens catch up straight after a save."
+    ]
    },
    "latestBuild": {
     "version": "1.0.0",
@@ -1445,21 +1507,19 @@
     "workRef": "origin/main",
     "url": "https://github.com/Thomasajcom/milestones-app",
     "base": "main",
-    "version": "1.0.0",
-    "lastCommitAt": "2026-11-12T11:25:09+00:00",
-    "merged": [],
-    "open": [
+    "version": "1.1.0",
+    "lastCommitAt": "2026-12-03T21:22:11+00:00",
+    "merged": [
      {
       "number": 24,
       "title": "The fridge door for the kids' artwork, a Scrapbook tab, and What's new in Settings",
-      "draft": false,
-      "createdAt": "2026-12-03T21:11:19+00:00",
-      "branch": "feature/fridge-door",
+      "mergedAt": "2026-12-03T21:22:11+00:00",
       "base": "main"
      }
     ],
+    "open": [],
     "local": {
-     "branch": "feature/fridge-door",
+     "branch": "main",
      "uncommitted": 0,
      "uncommittedHours": null,
      "behind": 0,
@@ -1467,30 +1527,23 @@
      "unpushed": 0,
      "onGitHub": true,
      "version": "1.1.0",
-     "aheadOfBase": 6,
+     "aheadOfBase": 0,
      "comparedTo": "main",
-     "commits": [
-      "ASO run report: keyword research across 11 storefronts, 2026-11-12",
-      "Release notes and test notes for 1.1.0",
-      "What's new: each update's notes in Settings, a badge on the gear until they're read",
-      "Scrapbook: the same dividers on the quote wall and the fridge door",
-      "Scrapbook: switch pages with tags on a thread",
-      "The fridge door: a gallery for the kids' artwork"
-     ],
+     "commits": [],
      "worktrees": 0
     }
    },
    "status": {
     "level": "progress",
     "label": "In development",
-    "step": "1.1.0 is being built on feature/fridge-door.",
+    "step": "1.1.0 is being built on main.",
     "onStore": true
    },
    "attention": [
     {
      "level": "info",
      "kind": "release",
-     "text": "1.1.0 is in progress on feature/fridge-door, not yet on App Store Connect."
+     "text": "1.1.0 is in progress on main, not yet on App Store Connect."
     }
    ],
    "errors": [],
@@ -1573,7 +1626,7 @@
     {
      "key": "whatsNew",
      "label": "What's New",
-     "has": false
+     "has": true
     },
     {
      "key": "review",
@@ -1631,22 +1684,22 @@
      "key": "version-set",
      "group": "Release",
      "title": "The next version number is set once work has merged",
-     "state": "na",
+     "state": "pass",
      "detail": ""
     },
     {
      "key": "release-notes",
      "group": "Release",
      "title": "The next version has release notes in the repo",
-     "state": "fail",
-     "detail": "No release notes for 1.1.0 in metadata/version/1.1.0/ on main."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "test-notes",
      "group": "Release",
      "title": "The next version has test notes in the repo",
-     "state": "fail",
-     "detail": "No metadata/version/1.1.0/test-notes.txt on main."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "testflight-notes",
@@ -1656,23 +1709,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “The fridge door for the kids' artwork, a Scrapbook tab, and What's new in Settings” in Little Knots",
-     "why": "#24 has been open since 2026-12-03."
-    },
-    {
-     "priority": 5,
-     "title": "Write the release notes for Little Knots 1.1.0",
-     "why": "No release notes for 1.1.0 in metadata/version/1.1.0/ on main."
-    },
-    {
-     "priority": 5,
-     "title": "Write the test notes for Little Knots 1.1.0",
-     "why": "No metadata/version/1.1.0/test-notes.txt on main."
-    }
-   ],
+   "recommendations": [],
    "numbers": {
     "currency": "NOK",
     "asOf": "2026-12-02",
