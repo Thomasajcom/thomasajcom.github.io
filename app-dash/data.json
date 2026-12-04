@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T13:29:59+00:00",
+ "generatedAt": "2026-12-04T13:36:06+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -26,19 +26,19 @@
    ]
   },
   {
+   "priority": 4,
+   "title": "Sync Little Knots's local main",
+   "why": "It is 2 commits behind GitHub.",
+   "apps": [
+    "knots"
+   ]
+  },
+  {
    "priority": 5,
    "title": "Review “CI: lint, build and unit tests on pull requests (#154)” in Presang",
    "why": "#160 has been open since 2026-11-25.",
    "apps": [
     "presang"
-   ]
-  },
-  {
-   "priority": 5,
-   "title": "Go through the 3 open pull requests in Regrocer",
-   "why": "#112 has been open since 2026-12-03.",
-   "apps": [
-    "regrocer"
    ]
   }
  ],
@@ -1967,8 +1967,14 @@
     "url": "https://github.com/Thomasajcom/milestones-app",
     "base": "main",
     "version": "1.1.0",
-    "lastCommitAt": "2026-12-04T13:00:40+00:00",
+    "lastCommitAt": "2026-12-04T13:34:18+00:00",
     "merged": [
+     {
+      "number": 27,
+      "title": "App Store listing: first-times and baby-diary search words instead of pregnancy ones in six languages",
+      "mergedAt": "2026-12-04T13:34:19+00:00",
+      "base": "main"
+     },
      {
       "number": 26,
       "title": "App Store listing: baby-album search words instead of pregnancy and photo ones in five languages",
@@ -1988,21 +1994,12 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 27,
-      "title": "App Store listing: first-times and baby-diary search words instead of pregnancy ones in six languages",
-      "draft": false,
-      "createdAt": "2026-12-04T13:08:47+00:00",
-      "branch": "orchestrator/keyword-fixes",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
      "uncommittedHours": null,
-     "behind": 0,
+     "behind": 2,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -2024,6 +2021,11 @@
      "level": "info",
      "kind": "release",
      "text": "1.1.0 exists on App Store Connect with no build yet."
+    },
+    {
+     "level": "warn",
+     "kind": "repo",
+     "text": "Local main is 2 commits behind GitHub."
     }
    ],
    "errors": [],
@@ -2136,8 +2138,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's main matches GitHub",
-     "state": "pass",
-     "detail": ""
+     "state": "fail",
+     "detail": "2 behind, 0 ahead."
     },
     {
      "key": "pushed",
@@ -2191,9 +2193,9 @@
    ],
    "recommendations": [
     {
-     "priority": 5,
-     "title": "Review “App Store listing: first-times and baby-diary search words instead of pregnancy ones in six languages” in Little Knots",
-     "why": "#27 has been open since 2026-12-04."
+     "priority": 4,
+     "title": "Sync Little Knots's local main",
+     "why": "It is 2 commits behind GitHub."
     }
    ],
    "numbers": {
