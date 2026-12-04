@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T10:10:31+00:00",
+ "generatedAt": "2026-12-04T10:13:26+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1664,6 +1664,14 @@
     "merged": [],
     "open": [
      {
+      "number": 114,
+      "title": "App Store listing: subtitle, keywords and description in 16 languages",
+      "draft": false,
+      "createdAt": "2026-12-04T10:13:05+00:00",
+      "branch": "orchestrator/search-keywords",
+      "base": "main"
+     },
+     {
       "number": 113,
       "title": "Past items come back as they were, restocks keep batches apart, reminders fire once, and 26 more fixes",
       "draft": false,
@@ -1874,7 +1882,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Go through the 2 open pull requests in Regrocer",
+     "title": "Go through the 3 open pull requests in Regrocer",
      "why": "#112 has been open since 2026-12-03."
     },
     {
