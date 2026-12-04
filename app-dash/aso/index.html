@@ -68,7 +68,6 @@
     .tile .label { display: block; margin-bottom: 6px; }
     .tile .value { font-size: 30px; font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; }
     .tile .sub { font-size: 13px; color: var(--bone-dim); margin-top: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .tile .spark { margin-top: 8px; display: block; width: 100%; height: 30px; }
 
     /* deltas: an arrow and a word carry direction; colour only repeats it */
     .delta { display: inline-flex; align-items: center; gap: 3px; font-size: 12.5px; font-weight: 400; white-space: nowrap; color: var(--bone-dim); }
@@ -82,7 +81,7 @@
     .overview { border: 1px solid var(--line); border-radius: 16px; background: var(--ink-raised); overflow: hidden; }
     .overview .row, .overview .head {
       display: grid; align-items: center; gap: 0 16px; padding: 0 18px;
-      grid-template-columns: minmax(170px, 1.3fr) 82px 70px minmax(96px, 0.7fr) 64px minmax(170px, 1.15fr) minmax(0, 1.9fr);
+      grid-template-columns: minmax(170px, 1.3fr) 82px 70px minmax(96px, 0.7fr) 74px minmax(170px, 1.15fr) minmax(0, 1.9fr);
     }
     .overview .head { min-height: 34px; padding-top: 8px; padding-bottom: 7px; align-items: end; border-bottom: 1px solid var(--line); }
     .overview .head .r, .overview .row .r { text-align: right; }
@@ -96,7 +95,7 @@
     .who .name { font-family: var(--serif); font-size: 19px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .who .sub { font-size: 12.5px; color: var(--bone-faint); white-space: nowrap; }
     .cell-num { font-size: 15px; font-variant-numeric: tabular-nums; }
-    .cell-num small { display: block; font-size: 12px; color: var(--bone-faint); }
+    .cell-num small { display: block; font-size: 12px; color: var(--bone-faint); white-space: nowrap; }
     .vis { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .vis svg { flex: none; }
     .vis .v { font-size: 15px; font-variant-numeric: tabular-nums; }
@@ -234,7 +233,7 @@
 
     @media (max-width: 1080px) {
       .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .overview .row, .overview .head { grid-template-columns: minmax(150px, 1.2fr) 76px 64px minmax(90px, 0.7fr) 56px minmax(150px, 1fr); }
+      .overview .row, .overview .head { grid-template-columns: minmax(150px, 1.2fr) 76px 64px minmax(90px, 0.7fr) 70px minmax(150px, 1fr); }
       .overview .next, .overview .head .h-next { display: none; }
       .body { grid-template-columns: 1fr; }
       .body > div + div { border-left: 0; border-top: 1px solid var(--line-soft); }
@@ -285,7 +284,8 @@
         in the search results, checked on iPhone; “out” means it is not in them.</p>
       <p><b>Visibility</b> adds up every tracked keyword's popularity, weighted by rank: the first place counts in full,
         the tenth place a tenth, nothing past the hundredth. It grows when the app climbs, and also when keywords are
-        added, so read it per app and over time rather than between apps.</p>
+        added, so read it per app and over time rather than between apps. The changes beside it compare the same
+        keywords at both ends: adding keywords never shows as a rise.</p>
       <p><b>In the listing</b> says where a keyword's words are in the title, subtitle or keyword field of that store's
         listing (“spread” means every word is there, across the fields), or which words are missing. A keyword whose words
         are not in the listing is very hard to rank for. Words that are already in the title or subtitle are wasted in the
@@ -493,25 +493,24 @@
     const tracking = apps.filter((a) => a.summary.keywords).length;
     const stores = new Set(apps.flatMap((a) => a.stores.map((s) => s.store))).size;
     const top10 = apps.reduce((t, a) => t + a.summary.top10, 0);
-    const top10Week = apps.reduce((t, a) => t + (a.trend.top10.length > 7 && a.trend.top10[a.trend.top10.length - 8] != null ? a.trend.top10[a.trend.top10.length - 8] : 0), 0);
     const ranked = apps.reduce((t, a) => t + a.summary.ranked, 0);
-    const length = Math.max(...apps.map((a) => a.trend.visibility.length));
-    const total = Array.from({ length }, (_, i) => {
-      const parts = apps.map((a) => a.trend.visibility[i]).filter((v) => v != null);
-      return parts.length ? parts.reduce((t, v) => t + v, 0) : null;
-    });
-    const now = total[length - 1] || 0, week = total[length - 8];
-    const change = week ? Math.round(((now - week) / week) * 100) : null;
+    const now = apps.reduce((t, a) => t + a.summary.visibility, 0);
+    // Changes compare the same keywords at both ends, so adding keywords never reads as a rise.
+    const compared = apps.flatMap((a) => a.keywords.filter((k) => k.rank7 != null));
+    const inTop10 = (rank) => rank > 0 && rank <= 10;
+    const top10Change = compared.length ? compared.filter((k) => inTop10(k.rank)).length - compared.filter((k) => inTop10(k.rank7)).length : null;
+    const was = apps.reduce((t, a) => t + ((a.summary.week && a.summary.week.was) || 0), 0);
+    const same = apps.reduce((t, a) => t + ((a.summary.week && a.summary.week.now) || 0), 0);
+    const change = was ? Math.round(((same - was) / was) * 100) : null;
     return `<section class="tiles" aria-label="All apps">
       <div class="tile"><span class="label">Downloads · 30 days</span><div class="value">${count.format(downloads)}</div>
         <div class="sub">${count.format(downloads7)} in the last 7 days</div></div>
       <div class="tile"><span class="label">Keywords tracked</span><div class="value">${count.format(keywords)}</div>
         <div class="sub">${tracking ? `for ${tracking} of ${live.length} apps on the store, in ${plural(stores, "store")}` : "for no app yet"}</div></div>
       <div class="tile"><span class="label">In the top 10</span><div class="value">${count.format(top10)}</div>
-        <div class="sub">${delta(top10 - top10Week, "", "in 7 days")} <span>${count.format(ranked)} ranked at all</span></div></div>
+        <div class="sub">${delta(top10Change, "", "in 7 days")} <span>${count.format(ranked)} ranked at all</span></div></div>
       <div class="tile"><span class="label">Visibility</span><div class="value">${vis(now)}</div>
-        <div class="sub">${delta(change, "%", "in 7 days")}</div>
-        <span class="spark">${visSpark(total, 260, 30, `All apps' visibility over ${length} days`).replace("<svg ", '<svg style="width:100%" preserveAspectRatio="none" ')}</span></div>
+        <div class="sub">${change != null ? `${delta(change, "%", "in 7 days")} <span>for the same keywords</span>` : "Nothing to compare with yet"}</div></div>
     </section>`;
   }
 
@@ -532,7 +531,7 @@
         <span class="cell-num r">${rating}</span>
         <span class="cell-num r">${keywords}</span>
         <span class="cell-num r">${s.keywords ? `${count.format(s.top10)}<small>${count.format(s.ranked)} ranked</small>` : `<span class="none">—</span>`}</span>
-        <span class="vis">${s.keywords ? `${visSpark(app.trend.visibility, 96, 30, `Visibility over ${app.trend.visibility.length} days`)}<span class="v">${vis(s.visibility)}<small>${delta(s.change7, "%", "7 days")}</small></span>` : `<span class="none">No rankings</span>`}</span>
+        <span class="vis">${s.keywords ? `${trendSpark(app)}<span class="v">${vis(s.visibility)}<small>${s.change7 != null ? delta(s.change7, "%", "7 days") : app.chart ? `<span class="faint">since ${esc(dayFmt.format(new Date(app.chart.days[0])))}</span>` : ""}</small></span>` : `<span class="none">No rankings</span>`}</span>
         <span class="next">${next ? `${esc(next.title)}<small>${esc(next.why)}</small>` : `<span class="none">Nothing to do</span>`}</span>
       </a>`;
     }).join("");
@@ -541,6 +540,10 @@
       ${rows}</section>`;
   }
   const dl = (d) => (d && d.numbers ? d.numbers.month.downloads : -1);
+  // A line needs two days; until then the row says since when instead.
+  const trendSpark = (app) => (app.chart && app.chart.values.length >= 2
+    ? visSpark(app.trend.visibility, 96, 30, `Visibility over ${app.trend.visibility.length} days`)
+    : `<svg width="96" height="30" aria-hidden="true"></svg>`);
 
   function recommendation(list, apps) {
     if (!list || !list.length) return "";
@@ -707,7 +710,9 @@
         <div><span class="label">Top 10</span><div class="n">${count.format(s.top10)}</div></div>
         <div><span class="label">Top 3</span><div class="n">${count.format(s.top3)}</div></div>
         <div><span class="label">Visibility</span><div class="n">${vis(s.visibility)}${delta(s.change7, "%", "in 7 days")}</div></div>
-        <div><span class="label">This week</span><div class="n" style="font-size:15px;padding-top:5px">${count.format(s.improved7)} rose · ${count.format(s.declined7)} fell</div></div>
+        <div><span class="label">This week</span><div class="n" style="font-size:15px;padding-top:5px">${s.change7 != null
+          ? `${count.format(s.improved7)} rose · ${count.format(s.declined7)} fell`
+          : app.chart ? `Tracked since ${esc(dayFmt.format(new Date(app.chart.days[0])))}` : "Nothing to compare yet"}</div></div>
       </div>` : "";
     return `<article class="app" id="aso-${esc(app.key)}" style="--accent:${accent}" data-app="${esc(app.key)}">
       <div class="app-head">${d && d.icon ? `<img class="icon" src="${safeUrl(d.icon)}" alt="" loading="lazy">` : `<span class="icon" aria-hidden="true">${esc(app.name[0])}</span>`}
