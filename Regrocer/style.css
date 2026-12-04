@@ -9,6 +9,7 @@
 :root {
   --green: #66A953;
   --green-dark: #4e8a3e;
+  --green-deep: #3d6e30;
   --cream: #F8F5F0;
   --cream-dark: #EDE8E0;
   --text: #2C2C2C;
@@ -299,8 +300,9 @@ footer {
 
 footer .footer-links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 24px;
+  gap: 0 24px;
   list-style: none;
   margin-bottom: 16px;
 }
@@ -317,7 +319,7 @@ footer .copyright {
   font-size: 0.8125rem;
 }
 
-/* Privacy page */
+/* Support, privacy and terms pages */
 
 .page-header {
   padding: 48px 0 32px;
@@ -353,7 +355,8 @@ footer .copyright {
   font-size: 0.9375rem;
 }
 
-.prose ul {
+.prose ul,
+.prose ol {
   margin-bottom: 16px;
   padding-left: 24px;
 }
@@ -362,6 +365,81 @@ footer .copyright {
   color: var(--text);
   font-size: 0.9375rem;
   margin-bottom: 6px;
+}
+
+.prose a {
+  color: var(--green-deep);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.contact-card {
+  background: var(--white);
+  border-left: 3px solid var(--green);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 8px 0 24px;
+}
+
+.contact-card p {
+  margin: 4px 0;
+}
+
+/* Support FAQ */
+
+.prose details {
+  border-bottom: 1px solid var(--cream-dark);
+  padding: 16px 0;
+}
+
+.prose h2 + details {
+  border-top: 1px solid var(--cream-dark);
+}
+
+.prose summary {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  list-style: none;
+  padding: 8px 28px 8px 0;
+  margin: -8px 0;
+  position: relative;
+  color: var(--text);
+}
+
+.prose summary:hover {
+  color: var(--green-deep);
+}
+
+.prose summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose summary::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--green);
+  border-bottom: 2px solid var(--green);
+  transform: translateY(-75%) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.prose details[open] summary::after {
+  transform: translateY(-25%) rotate(-135deg);
+}
+
+.prose details > p,
+.prose details > ul,
+.prose details > ol {
+  margin-top: 10px;
+}
+
+.prose details > :last-child {
+  margin-bottom: 0;
 }
 
 /* Responsive */
