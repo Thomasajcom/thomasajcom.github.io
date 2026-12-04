@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T13:09:10+00:00",
+ "generatedAt": "2026-12-04T13:29:37+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -26,19 +26,19 @@
    ]
   },
   {
-   "priority": 4,
-   "title": "Sync Flat Is Fine's local main",
-   "why": "It is 2 commits behind GitHub.",
+   "priority": 5,
+   "title": "Review “CI: lint, build and unit tests on pull requests (#154)” in Presang",
+   "why": "#160 has been open since 2026-11-25.",
    "apps": [
-    "flatisfine"
+    "presang"
    ]
   },
   {
-   "priority": 4,
-   "title": "Sync Little Knots's local main",
-   "why": "It is 2 commits behind GitHub.",
+   "priority": 5,
+   "title": "Go through the 3 open pull requests in Regrocer",
+   "why": "#112 has been open since 2026-12-03.",
    "apps": [
-    "knots"
+    "regrocer"
    ]
   }
  ],
@@ -1319,7 +1319,7 @@
      "branch": "main",
      "uncommitted": 0,
      "uncommittedHours": null,
-     "behind": 2,
+     "behind": 0,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -1341,11 +1341,6 @@
      "level": "warn",
      "kind": "release",
      "text": "1.1.0 has build 9 uploaded but is not submitted for review."
-    },
-    {
-     "level": "warn",
-     "kind": "repo",
-     "text": "Local main is 2 commits behind GitHub."
     }
    ],
    "errors": [],
@@ -1458,8 +1453,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's main matches GitHub",
-     "state": "fail",
-     "detail": "2 behind, 0 ahead."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "pushed",
@@ -1516,11 +1511,6 @@
      "priority": 2,
      "title": "Test build 9 of Flat Is Fine 1.1.0, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
-    },
-    {
-     "priority": 4,
-     "title": "Sync Flat Is Fine's local main",
-     "why": "It is 2 commits behind GitHub."
     }
    ],
    "numbers": {
@@ -2012,7 +2002,7 @@
      "branch": "main",
      "uncommitted": 0,
      "uncommittedHours": null,
-     "behind": 2,
+     "behind": 0,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -2034,11 +2024,6 @@
      "level": "info",
      "kind": "release",
      "text": "1.1.0 exists on App Store Connect with no build yet."
-    },
-    {
-     "level": "warn",
-     "kind": "repo",
-     "text": "Local main is 2 commits behind GitHub."
     }
    ],
    "errors": [],
@@ -2151,8 +2136,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's main matches GitHub",
-     "state": "fail",
-     "detail": "2 behind, 0 ahead."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "pushed",
@@ -2205,11 +2190,6 @@
     }
    ],
    "recommendations": [
-    {
-     "priority": 4,
-     "title": "Sync Little Knots's local main",
-     "why": "It is 2 commits behind GitHub."
-    },
     {
      "priority": 5,
      "title": "Review “App Store listing: first-times and baby-diary search words instead of pregnancy ones in six languages” in Little Knots",
