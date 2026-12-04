@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T11:50:05+00:00",
+ "generatedAt": "2026-12-04T11:51:07+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1912,16 +1912,11 @@
     "up": [],
     "down": [],
     "top10List": [],
-    "listingLanguages": 1,
+    "listingLanguages": 16,
     "comingLanguages": 0,
     "nextVersion": "1.0",
     "appLanguages": 16,
-    "next": {
-     "priority": 2,
-     "title": "Write Regrocer's subtitle and keyword field before it launches",
-     "why": "The listing for 1.0 has no subtitle and keyword field yet: those are the words search knows the app by.",
-     "store": null
-    }
+    "next": null
    }
   },
   {
@@ -2325,9 +2320,9 @@
     "appLanguages": 1,
     "next": {
      "priority": 3,
-     "title": "Put “baby” in Little Knots' Danish listing",
-     "why": "“baby” has popularity 54 in Denmark and “baby” is nowhere in the title, subtitle or keywords there, so the app cannot rank well for it.",
-     "store": "dk"
+     "title": "Put “photo” in Little Knots' English (US) listing",
+     "why": "“photo book” has popularity 47 in the UK and “photo” is nowhere in the title, subtitle or keywords there, so the app cannot rank well for it.",
+     "store": "gb"
     }
    }
   }
