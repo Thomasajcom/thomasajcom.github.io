@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T12:45:20+00:00",
+ "generatedAt": "2026-12-04T12:50:34+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1992,7 +1992,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 26,
+      "title": "App Store listing: baby-album search words instead of pregnancy and photo ones in five languages",
+      "draft": false,
+      "createdAt": "2026-12-04T12:50:11+00:00",
+      "branch": "orchestrator/keyword-fixes",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2184,7 +2193,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “App Store listing: baby-album search words instead of pregnancy and photo ones in five languages” in Little Knots",
+     "why": "#26 has been open since 2026-12-04."
+    }
+   ],
    "numbers": {
     "currency": "NOK",
     "asOf": "2026-12-02",
