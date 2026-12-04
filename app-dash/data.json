@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T10:13:26+00:00",
+ "generatedAt": "2026-12-04T10:27:29+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1306,6 +1306,14 @@
     ],
     "open": [
      {
+      "number": 78,
+      "title": "App Store listing: better search keywords",
+      "draft": false,
+      "createdAt": "2026-12-04T10:26:43+00:00",
+      "branch": "orchestrator/search-keywords",
+      "base": "main"
+     },
+     {
       "number": 77,
       "title": "1.1.0: what to test, as a file beside the release notes",
       "draft": false,
@@ -1513,7 +1521,7 @@
     },
     {
      "priority": 5,
-     "title": "Review “1.1.0: what to test, as a file beside the release notes” in Flat Is Fine",
+     "title": "Go through the 2 open pull requests in Flat Is Fine",
      "why": "#77 has been open since 2026-11-30."
     },
     {
