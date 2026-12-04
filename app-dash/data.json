@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T23:18:54+00:00",
+ "generatedAt": "2026-12-04T23:38:29+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -732,7 +732,7 @@
      "aheadOfBase": 0,
      "comparedTo": "master",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 2
     }
    },
    "status": {
@@ -1134,10 +1134,10 @@
     "nextVersion": "3.1.1",
     "appLanguages": 18,
     "next": {
-     "priority": 3,
-     "title": "Put “valutakalkulator” in 100%'s Norwegian listing",
-     "why": "“valutakalkulator” has popularity 58 in Norway and “valutakalkulator” is nowhere in the title, subtitle or keywords there, so the app cannot rank well for it.",
-     "store": "no"
+     "priority": 2,
+     "title": "Ask for ratings in 100%",
+     "why": "Its code has no StoreKit review request, so it never asks. Apple's prompt, after a moment of success, is the only allowed way to ask, and ratings feed both search rank and the tap from the results.",
+     "store": null
     }
    }
   },
@@ -1332,7 +1332,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 6
+     "worktrees": 7
     }
    },
    "status": {
@@ -1998,7 +1998,12 @@
     "comingLanguages": 0,
     "nextVersion": "1.0",
     "appLanguages": 16,
-    "next": null
+    "next": {
+     "priority": 2,
+     "title": "Put a search phrase in Regrocer's name before it launches",
+     "why": "The name is the field search weighs most, and in every language it is only “Regrocer”, leaving 22 of its 30 characters unused. Small apps that reach the top 10 carry the searched words in the name or subtitle.",
+     "store": null
+    }
    }
   },
   {
@@ -2097,7 +2102,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 1
     }
    },
    "status": {
@@ -2366,10 +2371,10 @@
     "nextVersion": "1.1.0",
     "appLanguages": 1,
     "next": {
-     "priority": 3,
-     "title": "Put “memories” in Little Knots' English (US) listing",
-     "why": "“memories” has popularity 37 in the US and “memories” is nowhere in the title, subtitle or keywords there, so the app cannot rank well for it.",
-     "store": "us"
+     "priority": 2,
+     "title": "Ask for ratings in Little Knots",
+     "why": "Its code has no StoreKit review request, so it never asks. Apple's prompt, after a moment of success, is the only allowed way to ask, and ratings feed both search rank and the tap from the results.",
+     "store": null
     }
    }
   }
