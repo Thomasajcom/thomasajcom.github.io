@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T08:36:45+00:00",
+ "generatedAt": "2026-12-04T10:02:53+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -504,12 +504,14 @@
      "誕生日やクリスマスの贈り物リスト @jp"
     ],
     "listingLanguages": 20,
+    "comingLanguages": 0,
+    "nextVersion": null,
     "appLanguages": 18,
     "next": {
      "priority": 3,
-     "title": "Push “プレゼント記録” into the top 10 in Japan",
-     "why": "Presang is #17 for it (popularity 26), in the title. More ratings in that store is the next lever.",
-     "store": "jp"
+     "title": "Push “gift list” into the top 10 in Canada",
+     "why": "Presang is #27 for it (popularity 49), in the title. More ratings in that store is the next lever.",
+     "store": "ca"
     }
    }
   },
@@ -722,7 +724,7 @@
      "aheadOfBase": 0,
      "comparedTo": "master",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 2
     }
    },
    "status": {
@@ -1105,6 +1107,8 @@
      "증가율 @kr"
     ],
     "listingLanguages": 20,
+    "comingLanguages": 0,
+    "nextVersion": "3.1.1",
     "appLanguages": 18,
     "next": {
      "priority": 3,
@@ -1296,7 +1300,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 6
+     "worktrees": 7
     }
    },
    "status": {
@@ -1574,11 +1578,13 @@
      "flat is fine @us"
     ],
     "listingLanguages": 1,
+    "comingLanguages": 11,
+    "nextVersion": "1.1.0",
     "appLanguages": 12,
     "next": {
-     "priority": 4,
-     "title": "Translate Flat Is Fine's store listing",
-     "why": "The app speaks 12 languages and its listing 1. Every missing language is a set of stores where it can only rank for English words.",
+     "priority": 2,
+     "title": "Release Flat Is Fine 1.1.0 to list it in 11 more languages",
+     "why": "1.1.0 has its listing in 12 languages on App Store Connect (Danish, German, Spanish and 8 more are new). Until it is out, those stores show the English (US) listing, so the app can only rank for those words there.",
      "store": null
     }
    }
@@ -1660,7 +1666,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 2
+     "worktrees": 3
     }
    },
    "status": {
@@ -1874,6 +1880,8 @@
     "down": [],
     "top10List": [],
     "listingLanguages": 1,
+    "comingLanguages": 0,
+    "nextVersion": "1.0",
     "appLanguages": 16,
     "next": {
      "priority": 2,
@@ -1948,7 +1956,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 25,
+      "title": "App Store listing: better search keywords",
+      "draft": false,
+      "createdAt": "2026-12-04T10:02:28+00:00",
+      "branch": "orchestrator/search-keywords",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -1961,7 +1978,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 1
     }
    },
    "status": {
@@ -2140,7 +2157,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “App Store listing: better search keywords” in Little Knots",
+     "why": "#25 has been open since 2026-12-04."
+    }
+   ],
    "numbers": {
     "currency": "NOK",
     "asOf": "2026-12-02",
@@ -2273,6 +2296,8 @@
      "minnebok @no"
     ],
     "listingLanguages": 10,
+    "comingLanguages": 0,
+    "nextVersion": "1.1.0",
     "appLanguages": 1,
     "next": {
      "priority": 3,
