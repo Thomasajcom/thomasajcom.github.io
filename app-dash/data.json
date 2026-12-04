@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T10:02:53+00:00",
+ "generatedAt": "2026-12-04T10:03:50+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -35,10 +35,10 @@
   },
   {
    "priority": 5,
-   "title": "Review “1.1.0: what to test, as a file beside the release notes” in Flat Is Fine",
-   "why": "#77 has been open since 2026-11-30.",
+   "title": "Review “App Store listing: better search keywords” in 100%",
+   "why": "#81 has been open since 2026-12-04.",
    "apps": [
-    "flatisfine"
+    "percent"
    ]
   }
  ],
@@ -711,7 +711,16 @@
       "base": "feat/3.1"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 81,
+      "title": "App Store listing: better search keywords",
+      "draft": false,
+      "createdAt": "2026-12-04T10:03:26+00:00",
+      "branch": "orchestrator/search-keywords",
+      "base": "master"
+     }
+    ],
     "local": {
      "branch": "master",
      "uncommitted": 0,
@@ -908,6 +917,11 @@
      "priority": 2,
      "title": "Test build 5 of 100% 3.1.1, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+    },
+    {
+     "priority": 5,
+     "title": "Review “App Store listing: better search keywords” in 100%",
+     "why": "#81 has been open since 2026-12-04."
     }
    ],
    "numbers": {
