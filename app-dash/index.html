@@ -518,8 +518,9 @@
       they are an estimate and not the bank statement.
       <br><br>
       Search comes from Astro, the keyword tracker on the Mac, by way of <span class="dim">orchestrator/aso.py</span>:
-      how many tracked keywords an app ranks in the top 10 for, and its visibility, which adds up each keyword's
-      popularity weighted by the app's rank for it. Astro checks once a day while it is open. The
+      how many keywords an app ranks in the top 10 for, and its visibility, which adds up each keyword's
+      popularity weighted by the app's rank for it. Keywords at popularity 5, which Apple gives to every word too few
+      people search to measure, count for nothing. Astro checks once a day while it is open. The
       <a href="aso/" class="dim">App Store search</a> page has every keyword, store and listing.
       <br><br>
       Staples are the features an iOS app is expected to grow into. Each is found by looking for its
@@ -646,7 +647,7 @@
     const next = s.next
       ? `<div><span class="label">Next for search</span><div class="do-title" style="font-size:19px">${esc(s.next.title)}</div><div class="do-why">${prose(s.next.why)}</div></div>`
       : `<div><span class="label">Next for search</span><div class="do-why">Nothing to do here right now.</div></div>`;
-    const head = `<div class="top-row"><span class="label">App Store search${s.keywords ? ` · ${plural(s.keywords, "keyword")} in ${plural(s.stores, "store")}` : ""}${s.asOf ? ` · ranks from ${esc(dayTime.format(new Date(s.asOf)))}` : ""}</span>
+    const head = `<div class="top-row"><span class="label">App Store search${s.keywords ? ` · ${plural(s.keywords, "keyword")} in ${plural(s.stores, "store")}${s.searched != null ? `, ${s.searched} that count` : ""}` : ""}${s.asOf ? ` · ranks from ${esc(dayTime.format(new Date(s.asOf)))}` : ""}</span>
       <a class="wn-open" href="aso/#aso-${esc(app.key)}">${SEARCH}<span>Open the search page</span></a></div>`;
     let left;
     if (!s.onStore) {
@@ -654,7 +655,7 @@
     } else if (!s.keywords) {
       left = `<div><p class="empty">Astro tracks no keywords for ${esc(app.name)}, so where it ranks is unknown.${s.tracked ? "" : " Astro does not follow the app yet."}</p></div>`;
     } else {
-      const moved = (k, up) => `<li>${up ? `<span class="delta up">${ARROW_UP}</span>` : `<span class="delta down">${ARROW_DOWN}</span>`}<span class="k">${esc(k.keyword)}</span><span class="r">#${k.rank}</span><span class="was">from #${k.was}</span>${store(k.store)}</li>`;
+      const moved = (k, up) => `<li>${up ? `<span class="delta up">${ARROW_UP}</span>` : `<span class="delta down">${ARROW_DOWN}</span>`}<span class="k">${esc(k.keyword)}</span><span class="r">${k.rank ? `#${k.rank}` : "out"}</span><span class="was">from ${k.was ? `#${k.was}` : "out"}</span>${store(k.store)}</li>`;
       const moving = [...s.up.map((k) => moved(k, true)), ...s.down.map((k) => moved(k, false))];
       left = `<div>
         <div class="search-stats">
