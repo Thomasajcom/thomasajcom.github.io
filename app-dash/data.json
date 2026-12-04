@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T10:27:29+00:00",
+ "generatedAt": "2026-12-04T10:30:38+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1138,9 +1138,9 @@
     "appLanguages": 18,
     "next": {
      "priority": 3,
-     "title": "Push “porcentagem” into the top 10 in Brazil",
-     "why": "100% is #15 for it (popularity 33), in the title. More ratings in that store is the next lever.",
-     "store": "br"
+     "title": "Put “calculatrice” in 100%'s French listing",
+     "why": "“calculatrice” has popularity 72 in France and “calculatrice” is nowhere in the title, subtitle or keywords there, so the app cannot rank well for it.",
+     "store": "fr"
     }
    }
   },
@@ -1581,10 +1581,10 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-04T10:06:56Z",
+    "asOf": "2026-12-04T10:21:16Z",
     "onStore": true,
     "tracked": true,
-    "keywords": 510,
+    "keywords": 572,
     "stores": 12,
     "ranked": 11,
     "top10": 1,
