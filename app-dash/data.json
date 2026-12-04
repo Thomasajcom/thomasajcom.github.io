@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T23:40:50+00:00",
+ "generatedAt": "2026-12-04T08:16:58+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -355,8 +355,115 @@
      "proceeds": 0.0
     },
     "since": 2016,
+    "countries": {
+     "month": [
+      [
+       "VN",
+       10
+      ],
+      [
+       "US",
+       4
+      ],
+      [
+       "DE",
+       2
+      ],
+      [
+       "IT",
+       2
+      ],
+      [
+       "SE",
+       2
+      ],
+      [
+       "CA",
+       1
+      ],
+      [
+       "JP",
+       1
+      ]
+     ],
+     "allTime": [
+      [
+       "US",
+       257
+      ],
+      [
+       "TH",
+       116
+      ],
+      [
+       "GB",
+       17
+      ],
+      [
+       "VN",
+       16
+      ],
+      [
+       "CN",
+       9
+      ],
+      [
+       "IN",
+       8
+      ],
+      [
+       "DE",
+       7
+      ],
+      [
+       "IT",
+       7
+      ],
+      [
+       "AU",
+       6
+      ],
+      [
+       "NO",
+       6
+      ],
+      [
+       "CA",
+       4
+      ],
+      [
+       "DK",
+       3
+      ]
+     ]
+    },
     "subscribers": null,
     "unconverted": []
+   },
+   "aso": {
+    "asOf": null,
+    "onStore": true,
+    "tracked": true,
+    "keywords": 0,
+    "stores": 0,
+    "ranked": 0,
+    "top10": 0,
+    "top3": 0,
+    "visibility": 0,
+    "change7": null,
+    "change30": null,
+    "best": [],
+    "up": [],
+    "down": [],
+    "top10List": [],
+    "listingLanguages": 20,
+    "appLanguages": 18,
+    "next": {
+     "priority": 1,
+     "title": "Track Presang's keywords in Astro",
+     "why": "Astro follows Presang but tracks no keywords, so its rankings are unknown. Its own listing gives 380 phrases in 20 languages to start with: python3 orchestrator/aso.py --seed presang",
+     "store": null
+    }
    }
   },
   {
@@ -779,8 +886,135 @@
      "proceeds": 2444.82
     },
     "since": 2016,
+    "countries": {
+     "month": [
+      [
+       "US",
+       11
+      ],
+      [
+       "ES",
+       4
+      ],
+      [
+       "IT",
+       3
+      ],
+      [
+       "SE",
+       3
+      ],
+      [
+       "DE",
+       2
+      ],
+      [
+       "FR",
+       2
+      ],
+      [
+       "GB",
+       2
+      ],
+      [
+       "AI",
+       1
+      ],
+      [
+       "AT",
+       1
+      ],
+      [
+       "BR",
+       1
+      ],
+      [
+       "CN",
+       1
+      ],
+      [
+       "IQ",
+       1
+      ]
+     ],
+     "allTime": [
+      [
+       "NO",
+       2773
+      ],
+      [
+       "NL",
+       2679
+      ],
+      [
+       "CN",
+       2384
+      ],
+      [
+       "DE",
+       915
+      ],
+      [
+       "US",
+       844
+      ],
+      [
+       "BE",
+       596
+      ],
+      [
+       "GB",
+       112
+      ],
+      [
+       "CA",
+       87
+      ],
+      [
+       "SA",
+       59
+      ],
+      [
+       "CH",
+       55
+      ],
+      [
+       "AT",
+       51
+      ],
+      [
+       "IN",
+       42
+      ]
+     ]
+    },
     "subscribers": null,
     "unconverted": []
+   },
+   "aso": {
+    "asOf": null,
+    "onStore": true,
+    "tracked": true,
+    "keywords": 0,
+    "stores": 0,
+    "ranked": 0,
+    "top10": 0,
+    "top3": 0,
+    "visibility": 0,
+    "change7": null,
+    "change30": null,
+    "best": [],
+    "up": [],
+    "down": [],
+    "top10List": [],
+    "listingLanguages": 20,
+    "appLanguages": 18,
+    "next": {
+     "priority": 1,
+     "title": "Track 100%'s keywords in Astro",
+     "why": "Astro follows 100% but tracks no keywords, so its rankings are unknown. Its own listing gives 339 phrases in 20 languages to start with: python3 orchestrator/aso.py --seed percent",
+     "store": null
+    }
    }
   },
   {
@@ -1186,8 +1420,55 @@
      "proceeds": 0.0
     },
     "since": 2016,
+    "countries": {
+     "month": [
+      [
+       "NO",
+       2
+      ],
+      [
+       "US",
+       1
+      ]
+     ],
+     "allTime": [
+      [
+       "NO",
+       2
+      ],
+      [
+       "US",
+       1
+      ]
+     ]
+    },
     "subscribers": null,
     "unconverted": []
+   },
+   "aso": {
+    "asOf": null,
+    "onStore": true,
+    "tracked": true,
+    "keywords": 0,
+    "stores": 0,
+    "ranked": 0,
+    "top10": 0,
+    "top3": 0,
+    "visibility": 0,
+    "change7": null,
+    "change30": null,
+    "best": [],
+    "up": [],
+    "down": [],
+    "top10List": [],
+    "listingLanguages": 1,
+    "appLanguages": 12,
+    "next": {
+     "priority": 1,
+     "title": "Track Flat Is Fine's keywords in Astro",
+     "why": "Astro follows Flat Is Fine but tracks no keywords, so its rankings are unknown. Its own listing gives 15 phrases in 1 language to start with: python3 orchestrator/aso.py --seed flatisfine",
+     "store": null
+    }
    }
   },
   {
@@ -1463,7 +1744,32 @@
      "why": "The version was created 9 months ago and has no build. The last build uploaded was 0.1 (18)."
     }
    ],
-   "numbers": null
+   "numbers": null,
+   "aso": {
+    "asOf": null,
+    "onStore": false,
+    "tracked": false,
+    "keywords": 0,
+    "stores": 0,
+    "ranked": 0,
+    "top10": 0,
+    "top3": 0,
+    "visibility": 0,
+    "change7": null,
+    "change30": null,
+    "best": [],
+    "up": [],
+    "down": [],
+    "top10List": [],
+    "listingLanguages": 1,
+    "appLanguages": 16,
+    "next": {
+     "priority": 2,
+     "title": "Write Regrocer's subtitle and keyword field before it launches",
+     "why": "The listing for 1.0 has no subtitle and keyword field yet: those are the words search knows the app by.",
+     "store": null
+    }
+   }
   },
   {
    "key": "knots",
@@ -1748,8 +2054,120 @@
      "proceeds": 0.0
     },
     "since": 2016,
+    "countries": {
+     "month": [
+      [
+       "NO",
+       4
+      ]
+     ],
+     "allTime": [
+      [
+       "NO",
+       5
+      ],
+      [
+       "US",
+       2
+      ],
+      [
+       "TR",
+       1
+      ]
+     ]
+    },
     "subscribers": null,
     "unconverted": []
+   },
+   "aso": {
+    "asOf": "2026-12-04T07:33:54Z",
+    "onStore": true,
+    "tracked": true,
+    "keywords": 626,
+    "stores": 11,
+    "ranked": 69,
+    "top10": 15,
+    "top3": 10,
+    "visibility": 59.67,
+    "change7": -4,
+    "change30": null,
+    "best": [
+     {
+      "keyword": "little knots",
+      "store": "br",
+      "rank": 1,
+      "popularity": 5
+     },
+     {
+      "keyword": "eerste keer",
+      "store": "nl",
+      "rank": 5,
+      "popularity": 5
+     },
+     {
+      "keyword": "memory book",
+      "store": "no",
+      "rank": 6,
+      "popularity": 5
+     }
+    ],
+    "up": [
+     {
+      "keyword": "babydagbok",
+      "store": "no",
+      "rank": 13,
+      "was": 18,
+      "popularity": 5
+     },
+     {
+      "keyword": "babyboek",
+      "store": "nl",
+      "rank": 50,
+      "was": 63,
+      "popularity": 5
+     }
+    ],
+    "down": [
+     {
+      "keyword": "little knots",
+      "store": "gb",
+      "rank": 4,
+      "was": 2,
+      "popularity": 5
+     },
+     {
+      "keyword": "baby dagbok",
+      "store": "no",
+      "rank": 10,
+      "was": 6,
+      "popularity": 5
+     }
+    ],
+    "top10List": [
+     "baby dagbok @no",
+     "eerste keer @nl",
+     "little knots @br",
+     "little knots @de",
+     "little knots @dk",
+     "little knots @es",
+     "little knots @fr",
+     "little knots @gb",
+     "little knots @it",
+     "little knots @nl",
+     "little knots @no",
+     "little knots @se",
+     "little knots @us",
+     "memory book @no",
+     "minnebok @no"
+    ],
+    "listingLanguages": 10,
+    "appLanguages": 1,
+    "next": {
+     "priority": 3,
+     "title": "Put “bilder” in Little Knots' Swedish listing",
+     "why": "“bilder” has popularity 63 in Sweden and “bilder” is nowhere in the title, subtitle or keywords there, so the app cannot rank well for it.",
+     "store": "se"
+    }
    }
   }
  ]
