@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T10:30:38+00:00",
+ "generatedAt": "2026-12-04T10:42:20+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -35,10 +35,10 @@
   },
   {
    "priority": 5,
-   "title": "Review “App Store listing: better search keywords” in 100%",
-   "why": "#81 has been open since 2026-12-04.",
+   "title": "Review “Listing notes: the new keywords and subtitles are on App Store Connect” in Flat Is Fine",
+   "why": "#79 has been open since 2026-12-04.",
    "apps": [
-    "percent"
+    "flatisfine"
    ]
   }
  ],
@@ -690,8 +690,14 @@
     "url": "https://github.com/Thomasajcom/100PercentCalculator",
     "base": "master",
     "version": "3.1.1",
-    "lastCommitAt": "2026-11-30T12:57:24+00:00",
+    "lastCommitAt": "2026-12-04T10:38:52+00:00",
     "merged": [
+     {
+      "number": 81,
+      "title": "App Store listing: better search keywords",
+      "mergedAt": "2026-12-04T10:38:52+00:00",
+      "base": "master"
+     },
      {
       "number": 80,
       "title": "3.1.1: version number, release notes and test notes",
@@ -711,16 +717,7 @@
       "base": "feat/3.1"
      }
     ],
-    "open": [
-     {
-      "number": 81,
-      "title": "App Store listing: better search keywords",
-      "draft": false,
-      "createdAt": "2026-12-04T10:03:26+00:00",
-      "branch": "orchestrator/search-keywords",
-      "base": "master"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "master",
      "uncommitted": 0,
@@ -733,7 +730,7 @@
      "aheadOfBase": 0,
      "comparedTo": "master",
      "commits": [],
-     "worktrees": 2
+     "worktrees": 1
     }
    },
    "status": {
@@ -917,11 +914,6 @@
      "priority": 2,
      "title": "Test build 5 of 100% 3.1.1, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
-    },
-    {
-     "priority": 5,
-     "title": "Review “App Store listing: better search keywords” in 100%",
-     "why": "#81 has been open since 2026-12-04."
     }
    ],
    "numbers": {
@@ -1259,8 +1251,20 @@
     "url": "https://github.com/Thomasajcom/the-descartian-way",
     "base": "main",
     "version": "1.1.0",
-    "lastCommitAt": "2026-11-30T07:49:06+00:00",
+    "lastCommitAt": "2026-12-04T10:37:49+00:00",
     "merged": [
+     {
+      "number": 78,
+      "title": "App Store listing: better search keywords",
+      "mergedAt": "2026-12-04T10:37:49+00:00",
+      "base": "main"
+     },
+     {
+      "number": 77,
+      "title": "1.1.0: what to test, as a file beside the release notes",
+      "mergedAt": "2026-12-04T10:37:22+00:00",
+      "base": "main"
+     },
      {
       "number": 76,
       "title": "Listing: 1.1.0 is on App Store Connect in twelve locales, not submitted",
@@ -1306,19 +1310,11 @@
     ],
     "open": [
      {
-      "number": 78,
-      "title": "App Store listing: better search keywords",
+      "number": 79,
+      "title": "Listing notes: the new keywords and subtitles are on App Store Connect",
       "draft": false,
-      "createdAt": "2026-12-04T10:26:43+00:00",
-      "branch": "orchestrator/search-keywords",
-      "base": "main"
-     },
-     {
-      "number": 77,
-      "title": "1.1.0: what to test, as a file beside the release notes",
-      "draft": false,
-      "createdAt": "2026-11-30T08:18:25+00:00",
-      "branch": "orchestrator/test-notes",
+      "createdAt": "2026-12-04T10:42:01+00:00",
+      "branch": "orchestrator/listing-uploaded",
       "base": "main"
      }
     ],
@@ -1502,8 +1498,8 @@
      "key": "test-notes",
      "group": "Release",
      "title": "The next version has test notes in the repo",
-     "state": "fail",
-     "detail": "No metadata/version/1.1.0/test-notes.txt on main."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "testflight-notes",
@@ -1521,13 +1517,8 @@
     },
     {
      "priority": 5,
-     "title": "Go through the 2 open pull requests in Flat Is Fine",
-     "why": "#77 has been open since 2026-11-30."
-    },
-    {
-     "priority": 5,
-     "title": "Write the test notes for Flat Is Fine 1.1.0",
-     "why": "No metadata/version/1.1.0/test-notes.txt on main."
+     "title": "Review “Listing notes: the new keywords and subtitles are on App Store Connect” in Flat Is Fine",
+     "why": "#79 has been open since 2026-12-04."
     }
    ],
    "numbers": {
