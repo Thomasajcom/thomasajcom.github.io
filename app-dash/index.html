@@ -73,6 +73,10 @@
     }
     .updated { text-align: right; font-size: 13.5px; line-height: 1.4; }
     .updated strong { font-weight: 400; }
+    .views { display: flex; gap: 6px; margin-top: 12px; }
+    .views a { font-size: 13px; color: var(--bone-dim); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+    .views a:hover { text-decoration: none; color: var(--bone); border-color: var(--bone-faint); }
+    .views a[aria-current="page"] { color: var(--ink); background: var(--bone); border-color: var(--bone); }
 
     /* ---- status pill: icon + label, never colour alone ---- */
     .pill {
@@ -407,6 +411,35 @@
     .compact .line.rules.ok svg { color: var(--settled); }
     .compact .line.rules.off svg { color: var(--move); }
 
+    /* App Store search, from aso.py: a line on the small card, a band on the open one */
+    .compact .line.search { display: flex; align-items: flex-start; gap: 7px; }
+    .compact .line.search > svg { margin-top: 3px; }
+    .compact .line.search .st { width: 12px; height: 12px; color: var(--bone-faint); stroke-width: 1.6; }
+    .compact .line.search.off svg { width: 11px; height: 11px; flex: none; color: var(--move); }
+    .delta { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+    .delta svg { width: 9px; height: 9px; flex: none; }
+    .delta.up svg { color: var(--good); }
+    .delta.down svg { color: var(--warn); }
+    .card-foot .acts { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+    a.wn-open:hover { text-decoration: none; }
+    .search-band { border-top: 1px solid var(--line-soft); padding: 18px 26px 20px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px 34px; }
+    .search-band .label { display: block; margin-bottom: 10px; }
+    .search-band .top-row { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
+    .search-band .top-row .label { margin-bottom: 0; }
+    .search-stats { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-bottom: 16px; }
+    .search-stats .label { margin-bottom: 2px; }
+    .search-stats .n { font-size: 22px; font-weight: 400; line-height: 1.15; }
+    .search-stats .n .delta { font-size: 12.5px; color: var(--bone-dim); margin-left: 6px; }
+    .kw-list { list-style: none; }
+    .kw-list li { display: flex; align-items: baseline; gap: 8px; font-size: 14px; padding: 5px 0; border-top: 1px solid var(--line-soft); }
+    .kw-list li:first-child { border-top: 0; padding-top: 0; }
+    .kw-list .k { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .kw-list .r { font-weight: 500; font-variant-numeric: tabular-nums; }
+    .kw-list .s { color: var(--bone-faint); font-size: 12.5px; width: 22px; }
+    .kw-list .was { color: var(--bone-faint); font-size: 12.5px; white-space: nowrap; }
+    .search-band .do-why code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px; color: var(--bone);
+      background: var(--ink-well); border: 1px solid var(--line-soft); border-radius: 5px; padding: 1px 6px; overflow-wrap: anywhere; }
+
     footer { margin-top: 36px; font-size: 13px; color: var(--bone-faint); max-width: 70ch; }
     .error { margin: 48px 0; font-size: 16px; color: var(--bone-dim); }
 
@@ -438,7 +471,8 @@
       .wn-body section { padding: 18px 18px 20px; }
       .full-head .wn-open span { display: none; }
       .full-head .wn-open { padding: 8px; }
-      .staple-band { grid-template-columns: 1fr; }
+      .staple-band, .search-band { grid-template-columns: 1fr; }
+      .search-band { padding-left: 20px; padding-right: 20px; }
       /* on a phone, what to test comes before the recommendation */
       .lead .lead-test { order: -1; border-top: 0 !important; }
       .lead:not(.single) > div:first-child { border-top: 1px solid var(--line-soft); }
@@ -468,6 +502,7 @@
       <div>
         <a class="label" href="/">thomasaj.com · internal</a>
         <h1>App dashboard</h1>
+        <nav class="views" aria-label="Dashboard views"><a href="./" aria-current="page">Releases</a><a href="aso/">App Store search</a></nav>
       </div>
       <div class="updated" id="updated" aria-live="polite"></div>
     </header>
@@ -481,6 +516,11 @@
       Downloads and proceeds come from Apple's Sales and Trends reports, which run about a day behind.
       Proceeds are what Apple pays out after its cut, converted to one currency at the day's rates, so
       they are an estimate and not the bank statement.
+      <br><br>
+      Search comes from Astro, the keyword tracker on the Mac, by way of <span class="dim">orchestrator/aso.py</span>:
+      how many tracked keywords an app ranks in the top 10 for, and its visibility, which adds up each keyword's
+      popularity weighted by the app's rank for it. Astro checks once a day while it is open. The
+      <a href="aso/" class="dim">App Store search</a> page has every keyword, store and listing.
       <br><br>
       Staples are the features an iOS app is expected to grow into. Each is found by looking for its
       fingerprint in the code on the default branch, so one can be wrong, and work on a branch does
@@ -569,6 +609,65 @@
   }
 
   const pill = (kind, text) => `<span class="pill ${kind}">${ICONS[kind]}${esc(text)}</span>`;
+
+  // ---- App Store search (aso.py) ----
+  const SEARCH = '<svg class="st" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.2"/><path d="M10.1 10.1l3.4 3.4"/></svg>';
+  const ARROW_UP = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5L9 8H1z" fill="currentColor"/></svg>';
+  const ARROW_DOWN = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 8.5L9 2H1z" fill="currentColor"/></svg>';
+  const one = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+  const vis = (v) => (v < 100 ? one.format(v) : new Intl.NumberFormat("en-GB").format(Math.round(v)));
+  // Advice from aso.py, escaped, with the commands in it set as code.
+  const prose = (text) => esc(text).replace(/python3 orchestrator\/aso\.py --seed [\w-]+/g, "<code>$&</code>");
+  // A change in per cent, with an arrow and a sign: never colour alone.
+  function delta(change, period) {
+    if (change == null) return "";
+    if (change === 0) return `<span class="delta">no change ${period}</span>`;
+    return `<span class="delta ${change > 0 ? "up" : "down"}">${change > 0 ? ARROW_UP : ARROW_DOWN}${change > 0 ? "+" : "−"}${Math.abs(change)}% ${period}</span>`;
+  }
+  const searchLink = (app) => app.aso ? `<a class="wn-open" href="aso/#aso-${esc(app.key)}">${SEARCH}<span>Search</span></a>` : "";
+
+  // One line on the small card.
+  function searchLine(app) {
+    const s = app.aso;
+    if (!s) return "";
+    if (!s.onStore) {
+      return `<span class="line search">${SEARCH}<span>Search: listing in ${s.listingLanguages >= s.appLanguages ? `all ${s.appLanguages}` : `${s.listingLanguages} of ${s.appLanguages}`} languages</span></span>`;
+    }
+    if (!s.keywords) return `<span class="line search off">${ICONS.warn}<span>No keywords tracked for search</span></span>`;
+    return `<span class="line search">${SEARCH}<span><b>${s.top10}</b> in the top 10 · visibility <b>${vis(s.visibility)}</b> ${delta(s.change7, "in 7 days")}</span></span>`;
+  }
+
+  // The band on the open card: where the app stands in search, and the next thing to do for it.
+  function searchBand(app) {
+    const s = app.aso;
+    if (!s) return "";
+    const region = (code) => { try { return new Intl.DisplayNames(["en-GB"], { type: "region" }).of(code.toUpperCase()); } catch (e) { return code.toUpperCase(); } };
+    const store = (code) => `<span class="s" title="${esc(region(code))}">${esc(code.toUpperCase())}</span>`;
+    const next = s.next
+      ? `<div><span class="label">Next for search</span><div class="do-title" style="font-size:19px">${esc(s.next.title)}</div><div class="do-why">${prose(s.next.why)}</div></div>`
+      : `<div><span class="label">Next for search</span><div class="do-why">Nothing to do here right now.</div></div>`;
+    const head = `<div class="top-row"><span class="label">App Store search${s.keywords ? ` · ${plural(s.keywords, "keyword")} in ${plural(s.stores, "store")}` : ""}${s.asOf ? ` · ranks from ${esc(dayTime.format(new Date(s.asOf)))}` : ""}</span>
+      <a class="wn-open" href="aso/#aso-${esc(app.key)}">${SEARCH}<span>Open the search page</span></a></div>`;
+    let left;
+    if (!s.onStore) {
+      left = `<div><p class="empty">Not on the store yet, so it ranks for nothing. The listing is in ${s.listingLanguages} of the app's ${plural(s.appLanguages, "language")}, and it is what search will know the app by.</p></div>`;
+    } else if (!s.keywords) {
+      left = `<div><p class="empty">Astro tracks no keywords for ${esc(app.name)}, so where it ranks is unknown.${s.tracked ? "" : " Astro does not follow the app yet."}</p></div>`;
+    } else {
+      const moved = (k, up) => `<li>${up ? `<span class="delta up">${ARROW_UP}</span>` : `<span class="delta down">${ARROW_DOWN}</span>`}<span class="k">${esc(k.keyword)}</span><span class="r">#${k.rank}</span><span class="was">from #${k.was}</span>${store(k.store)}</li>`;
+      const moving = [...s.up.map((k) => moved(k, true)), ...s.down.map((k) => moved(k, false))];
+      left = `<div>
+        <div class="search-stats">
+          <div><span class="label">Top 10</span><div class="n">${s.top10}</div></div>
+          <div><span class="label">Ranked</span><div class="n">${s.ranked}</div></div>
+          <div><span class="label">Visibility</span><div class="n">${vis(s.visibility)}${delta(s.change7, "in 7 days")}</div></div>
+        </div>
+        ${s.best.length ? `<span class="label">Doing the most</span><ul class="kw-list">${s.best.map((k) => `<li><span class="k">${esc(k.keyword)}</span><span class="r">#${k.rank}</span>${store(k.store)}</li>`).join("")}</ul>` : ""}
+        ${moving.length ? `<span class="label" style="margin-top:14px">Moving this week</span><ul class="kw-list">${moving.join("")}</ul>` : ""}
+      </div>`;
+    }
+    return `<div class="search-band">${head}${left}${next}</div>`;
+  }
 
   // Release notes: a headline, then bullets that open with a short title.
   // Release notes: paragraphs, section headings in capitals, and bullets that
@@ -688,6 +787,7 @@
       <span class="line">${esc(app.status.step)}</span>
       ${test ? `<span class="line test">${ICONS.move}<span><b>${plural(test.items.length, "thing")} to test</b> in build ${esc(test.build)}</span></span>` : ""}
       ${ruleLine(app)}
+      ${searchLine(app)}
       ${stapleRow(app)}
       ${reco ? `<span class="line do"><span class="label">My recommendation</span>${esc(reco.title)}</span>` : ""}
     </button>`;
@@ -795,6 +895,7 @@
       </div>
       <div class="lead ${test ? "" : "single"}">${recoBlock(app)}${test}</div>
       ${stapleBand(app)}
+      ${searchBand(app)}
       <div class="cols">${onSale(app)}${nextRelease(app)}${repository(app)}</div>
     </div>`;
   }
@@ -967,7 +1068,7 @@
     const main = document.getElementById("main");
     main.innerHTML = board(data.apps) + recommendation(data.recommendations, data.apps) +
       `<span class="label details-label">Details · tap a card to open it</span><div class="cards">` +
-      apps.map((app) => `<article class="app" id="app-${esc(app.key)}" style="--accent:${/^#[0-9A-Fa-f]{6}$/.test(app.accent) ? app.accent : "#A19C92"}">${compact(app)}<div class="card-foot">${whatsNewButton(app)}${numbersLine(app)}</div>${fullCard(app)}</article>`).join("") + `</div>`;
+      apps.map((app) => `<article class="app" id="app-${esc(app.key)}" style="--accent:${/^#[0-9A-Fa-f]{6}$/.test(app.accent) ? app.accent : "#A19C92"}">${compact(app)}<div class="card-foot"><span class="acts">${whatsNewButton(app)}${searchLink(app)}</span>${numbersLine(app)}</div>${fullCard(app)}</article>`).join("") + `</div>`;
 
     const dialog = document.getElementById("whatsnew");
     main.querySelectorAll(".wn-open").forEach((button) => button.addEventListener("click", () => {

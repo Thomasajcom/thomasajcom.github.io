@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Store search — Thomas AJ</title>
+  <!-- Internal tooling: reachable, but not for search engines. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B0B10">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* The dashboard's palette and type (see ../index.html). Accents mark an
+       app's identity only; state is carried by the status colours, always
+       with an icon or a word beside them. */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --ink: #0B0B10;
+      --ink-raised: #101017;
+      --ink-well: #15151D;
+      --bone: #F2EDE3;
+      --bone-dim: #A19C92;
+      --bone-faint: #85817A;
+      --line: rgba(242, 237, 227, 0.11);
+      --line-soft: rgba(242, 237, 227, 0.055);
+      --good: #5FCB8F;
+      --warn: #F58F2A;
+      --bad: #E63B5F;
+      --max: 1240px;
+      --serif: "Newsreader", Georgia, serif;
+      --sans: "Outfit", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    }
+    html { color-scheme: dark; }
+    body { font-family: var(--sans); font-weight: 300; background: var(--ink); color: var(--bone); line-height: 1.5;
+      -webkit-font-smoothing: antialiased; padding: 0 28px 80px; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; border-radius: 4px; }
+    .wrap { max-width: var(--max); margin: 0 auto; }
+    .label { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bone-faint); }
+    .dim { color: var(--bone-dim); }
+    .faint { color: var(--bone-faint); }
+    .tab { font-variant-numeric: tabular-nums; }
+    code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px; color: var(--bone);
+      background: var(--ink-well); border: 1px solid var(--line-soft); border-radius: 5px; padding: 1px 6px; overflow-wrap: anywhere; }
+
+    /* ---- masthead ---- */
+    .masthead { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+      padding: 26px 0 16px; border-bottom: 1px solid var(--line); }
+    .masthead h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(28px, 3.4vw, 36px); line-height: 1.05; letter-spacing: -0.01em; margin-top: 6px; }
+    .views { display: flex; gap: 6px; margin-top: 12px; }
+    .views a { font-size: 13px; color: var(--bone-dim); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+    .views a:hover { text-decoration: none; color: var(--bone); border-color: var(--bone-faint); }
+    .views a[aria-current="page"] { color: var(--ink); background: var(--bone); border-color: var(--bone); }
+    .updated { text-align: right; font-size: 13.5px; line-height: 1.4; }
+    .updated strong { font-weight: 400; }
+    .pill { display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px 3px 8px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--ink-well); font-size: 13px; font-weight: 400; color: var(--bone); white-space: nowrap; }
+    .pill svg { width: 12px; height: 12px; flex: none; }
+    .pill.warn { border-color: rgba(245, 143, 42, 0.5); }
+    .pill.warn svg { color: var(--warn); }
+
+    /* ---- stat tiles: the whole portfolio in four numbers ---- */
+    .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 18px 0 14px; }
+    .tile { border: 1px solid var(--line); border-radius: 16px; background: var(--ink-raised); padding: 14px 18px 14px; min-width: 0; }
+    .tile .label { display: block; margin-bottom: 6px; }
+    .tile .value { font-size: 30px; font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; }
+    .tile .sub { font-size: 13px; color: var(--bone-dim); margin-top: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tile .spark { margin-top: 8px; display: block; width: 100%; height: 30px; }
+
+    /* deltas: an arrow and a word carry direction; colour only repeats it */
+    .delta { display: inline-flex; align-items: center; gap: 3px; font-size: 12.5px; font-weight: 400; white-space: nowrap; color: var(--bone-dim); }
+    .delta svg { width: 9px; height: 9px; flex: none; }
+    .delta.up svg { color: var(--good); }
+    .delta.down svg { color: var(--warn); }
+    .delta.flat { color: var(--bone-faint); }
+
+    /* ---- the overview: one row per app ---- */
+    .section-label { display: block; margin: 30px 0 12px; }
+    .overview { border: 1px solid var(--line); border-radius: 16px; background: var(--ink-raised); overflow: hidden; }
+    .overview .row, .overview .head {
+      display: grid; align-items: center; gap: 0 16px; padding: 0 18px;
+      grid-template-columns: minmax(170px, 1.3fr) 82px 70px minmax(96px, 0.7fr) 64px minmax(170px, 1.15fr) minmax(0, 1.9fr);
+    }
+    .overview .head { min-height: 34px; padding-top: 8px; padding-bottom: 7px; align-items: end; border-bottom: 1px solid var(--line); }
+    .overview .head .r, .overview .row .r { text-align: right; }
+    .overview .row { min-height: 62px; padding-top: 9px; padding-bottom: 9px; border-top: 1px solid var(--line-soft); position: relative; }
+    .overview .row:first-of-type { border-top: 0; }
+    .overview a.row:hover { text-decoration: none; background: var(--ink-well); }
+    .overview .row::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--accent); }
+    .who { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .who img, .who .mini { width: 32px; height: 32px; border-radius: 8px; flex: none; border: 1px solid var(--line);
+      background: var(--ink-well); display: grid; place-items: center; font-family: var(--serif); font-size: 16px; }
+    .who .name { font-family: var(--serif); font-size: 19px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .who .sub { font-size: 12.5px; color: var(--bone-faint); white-space: nowrap; }
+    .cell-num { font-size: 15px; font-variant-numeric: tabular-nums; }
+    .cell-num small { display: block; font-size: 12px; color: var(--bone-faint); }
+    .vis { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .vis svg { flex: none; }
+    .vis .v { font-size: 15px; font-variant-numeric: tabular-nums; }
+    .vis .v small { display: block; }
+    .next { font-size: 13.5px; color: var(--bone); min-width: 0; }
+    .next small { display: block; color: var(--bone-faint); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .none { color: var(--bone-faint); }
+
+    /* recommendation across apps */
+    .reco { margin-top: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--ink-raised);
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+    .reco > div { padding: 16px 20px 18px; min-width: 0; }
+    .reco > div + div { border-left: 1px solid var(--line-soft); }
+    .reco .label { display: block; margin-bottom: 8px; }
+    .do-title { font-family: var(--serif); font-size: 21px; line-height: 1.25; }
+    .do-why { font-size: 14px; color: var(--bone-dim); margin-top: 6px; overflow-wrap: anywhere; }
+    .then { list-style: none; counter-reset: then 1; }
+    .then li { counter-increment: then; display: grid; grid-template-columns: 18px 1fr; gap: 6px; font-size: 14px; padding: 6px 0; border-top: 1px solid var(--line-soft); }
+    .then li:first-child { border-top: 0; padding-top: 0; }
+    .then li::before { content: counter(then); color: var(--bone-faint); font-variant-numeric: tabular-nums; }
+    .reco a:hover { text-decoration: none; }
+    .reco a:hover .do-title, .then a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ---- one app ---- */
+    .app { position: relative; margin-top: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--ink-raised); overflow: hidden; scroll-margin-top: 14px; }
+    .app::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--accent); }
+    .app-head { display: flex; align-items: center; gap: 14px; padding: 20px 24px 16px; flex-wrap: wrap; }
+    .app-head .icon { width: 50px; height: 50px; border-radius: 12px; flex: none; border: 1px solid var(--line); background: var(--ink-well);
+      display: grid; place-items: center; font-family: var(--serif); font-size: 24px; object-fit: cover; }
+    .app-head h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.1; }
+    .app-head .meta { font-size: 13px; color: var(--bone-faint); margin-top: 3px; }
+    .app-head .grow { flex: 1; min-width: 200px; }
+    .app-head .links { display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: 13px; color: var(--bone-dim); }
+    .app-head .links a { border-bottom: 1px solid var(--line); }
+    .app-head .links a:hover { text-decoration: none; color: var(--bone); border-color: var(--bone-dim); }
+
+    .strip { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 12px 24px 14px; border-top: 1px solid var(--line-soft); }
+    .strip div { min-width: 0; }
+    .strip .label { display: block; margin-bottom: 2px; }
+    .strip .n { font-size: 22px; font-weight: 400; line-height: 1.15; }
+    .strip .n .delta { margin-left: 6px; }
+
+    .chart-wrap { padding: 6px 24px 14px; border-top: 1px solid var(--line-soft); position: relative; }
+    .chart-wrap .label { display: block; margin: 10px 0 6px; }
+    .chart { display: block; width: 100%; height: 150px; overflow: visible; touch-action: pan-y; }
+    .chart:focus-visible { outline-offset: 6px; }
+    .tip { position: absolute; pointer-events: none; background: var(--ink-well); border: 1px solid var(--line); border-radius: 10px;
+      padding: 7px 10px 8px; font-size: 12.5px; line-height: 1.35; min-width: 120px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); display: none; z-index: 2; }
+    .tip b { display: block; font-size: 15px; font-weight: 500; color: var(--bone); font-variant-numeric: tabular-nums; }
+    .tip span { color: var(--bone-dim); }
+
+    .body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); border-top: 1px solid var(--line-soft); }
+    .body > div { padding: 18px 24px 22px; min-width: 0; }
+    .body > div + div { border-left: 1px solid var(--line-soft); }
+    .block + .block { margin-top: 22px; }
+    .block > .label { display: block; margin-bottom: 9px; }
+
+    /* chips: stores and filters */
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; color: var(--bone-dim); background: none;
+      border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; cursor: pointer; white-space: nowrap; }
+    .chip:hover { color: var(--bone); border-color: var(--bone-faint); }
+    .chip[aria-pressed="true"] { color: var(--ink); background: var(--bone); border-color: var(--bone); }
+    .chip .c { font-variant-numeric: tabular-nums; opacity: 0.8; }
+    .chips.filters .chip { font-size: 12.5px; padding: 3px 10px; }
+
+    /* the keyword table */
+    .kw-scroll { overflow-x: auto; }
+    table.kw { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    table.kw th { text-align: left; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bone-faint);
+      padding: 6px 8px 7px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    table.kw th button { font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+    table.kw th button:hover { color: var(--bone); }
+    table.kw th[aria-sort] button { color: var(--bone); }
+    table.kw th[aria-sort="ascending"] button::after { content: " ↑"; }
+    table.kw th[aria-sort="descending"] button::after { content: " ↓"; }
+    table.kw td { padding: 6px 8px; border-top: 1px solid var(--line-soft); vertical-align: middle; }
+    table.kw tr:first-child td { border-top: 0; }
+    table.kw .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    table.kw th.n { text-align: right; }
+    table.kw td.k { overflow-wrap: anywhere; min-width: 120px; }
+    table.kw .rank { font-weight: 500; }
+    table.kw .out { color: var(--bone-faint); font-weight: 300; }
+    .tag { font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--bone-faint); border: 1px solid var(--line);
+      border-radius: 4px; padding: 0 5px; margin-left: 6px; white-space: nowrap; }
+    .where { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--bone-dim); font-size: 12.5px; }
+    .where i { width: 8px; height: 8px; border-radius: 50%; flex: none; border: 1.5px solid currentColor; }
+    .where.in i { background: var(--good); border-color: var(--good); }
+    .where.part i { background: linear-gradient(90deg, var(--warn) 50%, transparent 50%); border-color: var(--warn); }
+    .where.out i { border-color: var(--bone-faint); }
+    th .short { display: none; }
+    .show-all { margin-top: 10px; font: inherit; font-size: 13px; color: var(--bone); background: none; border: 1px solid var(--line);
+      border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+    .show-all:hover { border-color: var(--bone-faint); }
+    .empty { font-size: 14px; color: var(--bone-faint); }
+    .empty-state p { font-size: 14.5px; color: var(--bone-dim); margin-bottom: 10px; max-width: 62ch; }
+    .empty-state p strong { color: var(--bone); font-weight: 400; }
+
+    /* the side column */
+    .opps { list-style: none; }
+    .opps li { padding: 8px 0; border-top: 1px solid var(--line-soft); font-size: 14px; }
+    .opps li:first-child { border-top: 0; padding-top: 0; }
+    .opps .why { display: block; color: var(--bone-dim); font-size: 13px; margin-top: 2px; overflow-wrap: anywhere; }
+    .places { list-style: none; }
+    .places li { display: grid; grid-template-columns: minmax(0, 1fr) 90px 34px; align-items: center; gap: 10px; font-size: 13.5px; padding: 3px 0; }
+    .places .bar { height: 6px; border-radius: 3px; background: var(--line-soft); overflow: hidden; }
+    .places .bar span { display: block; height: 100%; border-radius: 3px; background: var(--bone-dim); }
+    .places .n { text-align: right; font-variant-numeric: tabular-nums; color: var(--bone-dim); }
+    .places .tracked { font-size: 11px; color: var(--bone-faint); margin-left: 6px; }
+    .places-note { font-size: 12.5px; color: var(--bone-faint); margin-top: 6px; }
+
+    details.lang { border-top: 1px solid var(--line-soft); }
+    details.lang:first-of-type { border-top: 0; }
+    details.lang summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 6px 0; font-size: 13.5px; }
+    details.lang summary::-webkit-details-marker { display: none; }
+    details.lang summary::before { content: "▸"; color: var(--bone-faint); position: absolute; margin-left: -14px; font-size: 11px; }
+    details.lang[open] summary::before { content: "▾"; }
+    details.lang summary .counts { font-size: 12.5px; color: var(--bone-faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    details.lang summary .counts b { font-weight: 400; color: var(--warn); }
+    .langs { padding-left: 14px; }
+    .field { margin: 4px 0 10px; }
+    .field .label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 3px; letter-spacing: 0.1em; }
+    .field .text { font-size: 14px; overflow-wrap: anywhere; }
+    .field .terms { display: flex; flex-wrap: wrap; gap: 4px; }
+    .field .terms span { font-size: 12.5px; border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; background: var(--ink-well); }
+    .field .terms span.twice { border-style: dashed; color: var(--bone-faint); text-decoration: line-through; text-decoration-color: var(--warn); }
+    .field .next { font-size: 12.5px; color: var(--bone-dim); margin-top: 4px; }
+    .meter { height: 4px; border-radius: 2px; background: var(--line-soft); margin-top: 4px; overflow: hidden; }
+    .meter span { display: block; height: 100%; border-radius: 2px; background: var(--bone-dim); }
+
+    footer { margin-top: 36px; font-size: 13px; color: var(--bone-faint); max-width: 74ch; }
+    footer p + p { margin-top: 12px; }
+    footer b { font-weight: 400; color: var(--bone-dim); }
+    .error { margin: 48px 0; font-size: 16px; color: var(--bone-dim); }
+
+    @media (max-width: 1080px) {
+      .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .overview .row, .overview .head { grid-template-columns: minmax(150px, 1.2fr) 76px 64px minmax(90px, 0.7fr) 56px minmax(150px, 1fr); }
+      .overview .next, .overview .head .h-next { display: none; }
+      .body { grid-template-columns: 1fr; }
+      .body > div + div { border-left: 0; border-top: 1px solid var(--line-soft); }
+    }
+    @media (max-width: 680px) {
+      body { padding: 0 14px 60px; }
+      .masthead { padding-top: 18px; }
+      .tiles { gap: 10px; }
+      .tile { padding: 12px 14px; }
+      .tile .value { font-size: 24px; }
+      .overview .head { display: none; }
+      .overview .row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 10px 12px 10px 16px; }
+      .overview .row > .cell-num, .overview .row > .r { display: none; }
+      .overview .row .vis { justify-content: flex-end; }
+      .overview .row .vis svg { display: none; }
+      .overview .row .next { display: block; grid-column: 1 / -1; font-size: 13px; color: var(--bone-dim); }
+      .reco { grid-template-columns: 1fr; }
+      .reco > div + div { border-left: 0; border-top: 1px solid var(--line-soft); }
+      .app-head, .strip, .chart-wrap, .body > div { padding-left: 18px; padding-right: 18px; }
+      table.kw .hide-s { display: none; }
+      /* on a phone the listing column keeps its shapes (filled, half, ring) and says the word only to screen readers */
+      table.kw th, table.kw td { padding-left: 5px; padding-right: 5px; }
+      table.kw td.k { min-width: 96px; }
+      .where .w { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .where .faint { display: none; }
+      th .long { display: none; }
+      th .short { display: inline; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <div>
+        <a class="label" href="/">thomasaj.com · internal</a>
+        <h1>App Store search</h1>
+        <nav class="views" aria-label="Dashboard views"><a href="../">Releases</a><a href="./" aria-current="page">App Store search</a></nav>
+      </div>
+      <div class="updated" id="updated" aria-live="polite"></div>
+    </header>
+    <main id="main"><p class="error">Loading…</p></main>
+    <footer>
+      <p>Built by <span class="dim">orchestrator/aso.py</span> from Astro, the keyword tracker on the Mac, from the App
+        Store listings on App Store Connect, and from Apple's sales reports. Astro checks every keyword once a day while
+        it is open; this page shows what it knew at the last run.</p>
+      <p><b>Popularity</b> is Apple's search popularity for a keyword in one store, from 5 (hardly searched) to 100.
+        <b>Difficulty</b> is Astro's estimate of how hard the apps at the top are to beat. <b>Rank</b> is the app's place
+        in the search results, checked on iPhone; “out” means it is not in them.</p>
+      <p><b>Visibility</b> adds up every tracked keyword's popularity, weighted by rank: the first place counts in full,
+        the tenth place a tenth, nothing past the hundredth. It grows when the app climbs, and also when keywords are
+        added, so read it per app and over time rather than between apps.</p>
+      <p><b>In the listing</b> says where a keyword's words are in the title, subtitle or keyword field of that store's
+        listing (“spread” means every word is there, across the fields), or which words are missing. A keyword whose words
+        are not in the listing is very hard to rank for. Words that are already in the title or subtitle are wasted in the
+        keyword field: search counts each word once.</p>
+    </footer>
+  </div>
+
+<script>
+(() => {
+  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = (url) => (/^(https:\/\/|\/)/.test(url || "") ? esc(url) : "#");
+  const count = new Intl.NumberFormat("en-GB");
+  const one = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+  const dayFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" });
+  const dayTime = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const regions = (() => { try { return new Intl.DisplayNames(["en-GB"], { type: "region" }); } catch (e) { return null; } })();
+  const languages = (() => { try { return new Intl.DisplayNames(["en-GB"], { type: "language", languageDisplay: "standard" }); } catch (e) { return null; } })();
+  const regionName = (code) => { try { return (regions && regions.of(code.toUpperCase())) || code.toUpperCase(); } catch (e) { return code.toUpperCase(); } };
+  const langName = (code) => { try { return (languages && languages.of(code)) || code; } catch (e) { return code; } };
+  const plural = (n, word) => `${count.format(n)} ${word}${n === 1 ? "" : "s"}`;
+  const vis = (v) => (v == null ? "—" : v < 100 ? one.format(v) : count.format(Math.round(v)));
+  // Advice from aso.py, escaped, with the commands in it set as code.
+  const prose = (text) => esc(text).replace(/python3 orchestrator\/aso\.py --seed [\w-]+/g, "<code>$&</code>");
+
+  function ago(iso) {
+    if (!iso) return "";
+    const minutes = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
+    if (minutes < 2) return "just now";
+    if (minutes < 90) return `${minutes} minutes ago`;
+    const hours = Math.round(minutes / 60);
+    if (hours < 36) return `${hours} hours ago`;
+    return `${Math.round(hours / 24)} days ago`;
+  }
+
+  const ARROW_UP = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5L9 8H1z" fill="currentColor"/></svg>';
+  const ARROW_DOWN = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 8.5L9 2H1z" fill="currentColor"/></svg>';
+  const WARN = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.2L11.2 10.6H0.8z" fill="currentColor"/><path d="M6 4.6v3" stroke="#0B0B10" stroke-width="1.3" stroke-linecap="round"/><circle cx="6" cy="9" r="0.7" fill="#0B0B10"/></svg>';
+
+  // A change, with an arrow and words, never colour alone. `better` says whether up is good.
+  function delta(change, unit, period, better = "up") {
+    if (change == null) return "";
+    if (change === 0) return `<span class="delta flat">no change ${esc(period)}</span>`;
+    const up = change > 0, good = (up && better === "up") || (!up && better === "down");
+    return `<span class="delta ${good ? "up" : "down"}">${up ? ARROW_UP : ARROW_DOWN}${up ? "+" : "−"}${count.format(Math.abs(change))}${unit} ${esc(period)}</span>`;
+  }
+
+  // Rank movement: fewer places is better, so climbing shows as up.
+  function rankMove(now, was) {
+    if (was == null) return `<span class="faint">new</span>`;
+    if (!now && !was) return `<span class="faint">–</span>`;
+    if (!was) return `<span class="delta up">${ARROW_UP}in</span>`;
+    if (!now) return `<span class="delta down">${ARROW_DOWN}out</span>`;
+    if (now === was) return `<span class="faint">–</span>`;
+    return now < was ? `<span class="delta up">${ARROW_UP}${was - now}</span>` : `<span class="delta down">${ARROW_DOWN}${now - was}</span>`;
+  }
+
+  // ---- sparklines: one series, 2px line, a ringed end-dot; gaps where there is no rank ----
+  function segments(values, x, y) {
+    const out = [];
+    let run = [];
+    values.forEach((v, i) => {
+      if (v == null || v === 0) { if (run.length) out.push(run); run = []; return; }
+      run.push([x(i), y(v)]);
+    });
+    if (run.length) out.push(run);
+    return out;
+  }
+  const path = (run) => run.map(([px, py], i) => `${i ? "L" : "M"}${px.toFixed(1)},${py.toFixed(1)}`).join("");
+
+  // Ranks: the first place at the top, on a log scale so #1 and #5 are not squashed together.
+  function rankSpark(values, w = 92, h = 24) {
+    const n = values.length, pad = 4;
+    const x = (i) => pad + (i * (w - 2 * pad)) / Math.max(n - 1, 1);
+    const y = (r) => pad + (Math.log(Math.min(r, 250)) / Math.log(250)) * (h - 2 * pad);
+    const runs = segments(values, x, y);
+    const last = values[n - 1];
+    const label = last ? `Rank over 30 days, now ${last}` : "Rank over 30 days, now out of the results";
+    if (!runs.length) return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}"><line x1="${pad}" x2="${w - pad}" y1="${h - pad}" y2="${h - pad}" stroke="rgba(242,237,227,0.11)" stroke-width="1"/></svg>`;
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">
+      ${runs.map((run) => run.length === 1
+        ? `<circle cx="${run[0][0]}" cy="${run[0][1]}" r="1.6" fill="#A19C92"/>`
+        : `<path d="${path(run)}" fill="none" stroke="#A19C92" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}
+      ${last ? `<circle cx="${x(n - 1)}" cy="${y(last)}" r="3" fill="#F2EDE3" stroke="#101017" stroke-width="2"/>` : ""}
+    </svg>`;
+  }
+
+  // Visibility: higher is better, from zero.
+  function visSpark(values, w = 110, h = 30, label = "Visibility") {
+    const n = values.length, pad = 3;
+    const max = Math.max(...values.filter((v) => v != null), 0.0001);
+    const x = (i) => pad + (i * (w - 2 * pad)) / Math.max(n - 1, 1);
+    const y = (v) => h - pad - (v / max) * (h - 2 * pad);
+    const known = values.map((v) => (v == null ? null : v || 0.0000001));
+    const runs = segments(known, x, y);
+    const lastIndex = values.map((v, i) => (v == null ? -1 : i)).reduce((a, b) => Math.max(a, b), -1);
+    if (!runs.length) return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><line x1="${pad}" x2="${w - pad}" y1="${h - pad}" y2="${h - pad}" stroke="rgba(242,237,227,0.11)"/></svg>`;
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">
+      ${runs.map((run) => `<path d="${path(run)}L${run[run.length - 1][0].toFixed(1)},${h - pad}L${run[0][0].toFixed(1)},${h - pad}Z" fill="rgba(242,237,227,0.1)"/>
+        <path d="${path(run)}" fill="none" stroke="#A19C92" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}
+      ${lastIndex >= 0 ? `<circle cx="${x(lastIndex)}" cy="${y(values[lastIndex])}" r="3" fill="#F2EDE3" stroke="#101017" stroke-width="2"/>` : ""}
+    </svg>`;
+  }
+
+  // The large chart on an app: visibility since Astro first ranked it, with a crosshair that finds the day.
+  function visChart(app) {
+    const c = app.chart;
+    if (!c || c.values.length < 2) return "";
+    const title = c.whole ? `Visibility, last ${c.values.length} days` : `Visibility since ${dayFmt.format(new Date(c.days[0]))}`;
+    return `<div class="chart-wrap"><span class="label">${esc(title)}</span>
+      <svg class="chart" data-chart="${esc(app.key)}" viewBox="0 0 1000 150" preserveAspectRatio="none" tabindex="0"
+        role="img" aria-label="${esc(`Search ${title.toLowerCase()}, now ${vis(app.summary.visibility)}. Use the arrow keys to read each day.`)}"></svg>
+      <div class="tip" role="status"></div></div>`;
+  }
+
+  function drawChart(svg, values, top10, days) {
+    const W = 1000, H = 150, top = 12, bottom = 22, left = 4, right = 56;
+    const max = Math.max(...values.filter((v) => v != null)) * 1.15 || 1;
+    const n = values.length;
+    const x = (i) => left + (i * (W - left - right)) / Math.max(n - 1, 1);
+    const y = (v) => H - bottom - (v / max) * (H - top - bottom);
+    const runs = segments(values.map((v) => (v == null ? null : v || 0.0000001)), x, y);
+    const lastIndex = values.map((v, i) => (v == null ? -1 : i)).reduce((a, b) => Math.max(a, b), -1);
+    const ticks = [0, Math.floor((n - 1) / 2), n - 1];
+    svg.innerHTML = `
+      <line x1="${left}" x2="${W - right}" y1="${H - bottom}" y2="${H - bottom}" stroke="rgba(242,237,227,0.11)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      <line x1="${left}" x2="${W - right}" y1="${y(max / 1.15)}" y2="${y(max / 1.15)}" stroke="rgba(242,237,227,0.055)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      ${runs.map((run) => `<path d="${path(run)}L${run[run.length - 1][0].toFixed(1)},${H - bottom}L${run[0][0].toFixed(1)},${H - bottom}Z" fill="rgba(242,237,227,0.1)"/>
+        <path d="${path(run)}" fill="none" stroke="#F2EDE3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`).join("")}
+      <line class="cross" x1="0" x2="0" y1="${top}" y2="${H - bottom}" stroke="#A19C92" stroke-width="1" vector-effect="non-scaling-stroke" visibility="hidden"/>`;
+    // Text and dots are drawn in a second, unscaled layer so they keep their shape.
+    const wrap = svg.parentElement;
+    let overlay = wrap.querySelector(".chart-overlay");
+    if (!overlay) {
+      overlay = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      overlay.setAttribute("class", "chart-overlay");
+      overlay.setAttribute("aria-hidden", "true");
+      overlay.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible";
+      wrap.appendChild(overlay);
+    }
+    const place = () => {
+      const box = svg.getBoundingClientRect(), outer = wrap.getBoundingClientRect();
+      const sx = box.width / W, sy = box.height / H, ox = box.left - outer.left, oy = box.top - outer.top;
+      const px = (i) => ox + x(i) * sx, py = (v) => oy + y(v) * sy;
+      const label = (i, anchor) => `<text x="${px(i)}" y="${oy + (H - bottom + 15) * sy}" fill="#85817A" font-size="11.5" font-family="Outfit, sans-serif" text-anchor="${anchor}">${esc(dayFmt.format(new Date(days[i])))}</text>`;
+      overlay.innerHTML = `${label(ticks[0], "start")}${label(ticks[1], "middle")}${label(ticks[2], "end")}
+        <text x="${ox + (W - right + 8) * sx}" y="${oy + y(max / 1.15) * sy + 4}" fill="#85817A" font-size="11.5" font-family="Outfit, sans-serif">${esc(vis(max / 1.15))}</text>
+        ${lastIndex >= 0 ? `<circle cx="${px(lastIndex)}" cy="${py(values[lastIndex])}" r="4" fill="#F2EDE3" stroke="#101017" stroke-width="2"/>
+          <text x="${px(lastIndex) + 9}" y="${py(values[lastIndex]) + 4}" fill="#F2EDE3" font-size="13" font-family="Outfit, sans-serif">${esc(vis(values[lastIndex]))}</text>` : ""}
+        <circle class="hover-dot" r="4" fill="#F2EDE3" stroke="#101017" stroke-width="2" visibility="hidden"/>`;
+      return { px, py, sx, sy, ox, oy };
+    };
+    let geo = place();
+    new ResizeObserver(() => { geo = place(); }).observe(svg);
+    const tip = wrap.querySelector(".tip"), cross = svg.querySelector(".cross");
+    let index = lastIndex;
+    const show = (i) => {
+      index = Math.max(0, Math.min(n - 1, i));
+      const v = values[index];
+      cross.setAttribute("x1", x(index)); cross.setAttribute("x2", x(index)); cross.setAttribute("visibility", "visible");
+      const dot = overlay.querySelector(".hover-dot");
+      if (v != null) { dot.setAttribute("cx", geo.px(index)); dot.setAttribute("cy", geo.py(v)); dot.setAttribute("visibility", "visible"); }
+      else dot.setAttribute("visibility", "hidden");
+      tip.textContent = "";
+      const value = document.createElement("b");
+      value.textContent = v == null ? "Not tracked yet" : vis(v);
+      const when = document.createElement("span");
+      when.textContent = dayFmt.format(new Date(days[index])) + (top10[index] != null ? ` · ${top10[index]} in the top 10` : "");
+      tip.append(value, when);
+      tip.style.display = "block";
+      // beside the crosshair, at the top of the plot, so it never covers the line it describes
+      const at = geo.px(index);
+      const left = at + 12 + tip.offsetWidth <= wrap.clientWidth ? at + 12 : Math.max(at - tip.offsetWidth - 12, 0);
+      tip.style.left = `${left}px`;
+      tip.style.top = `${geo.oy + top * geo.sy}px`;
+    };
+    const hide = () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); overlay.querySelector(".hover-dot").setAttribute("visibility", "hidden"); };
+    svg.addEventListener("pointermove", (event) => {
+      const box = svg.getBoundingClientRect();
+      const xv = ((event.clientX - box.left) / box.width) * W;
+      show(Math.round(((xv - left) / (W - left - right)) * (n - 1)));
+    });
+    svg.addEventListener("pointerleave", hide);
+    svg.addEventListener("focus", () => show(index));
+    svg.addEventListener("blur", hide);
+    svg.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        show(index + (event.key === "ArrowLeft" ? -1 : 1));
+      }
+    });
+  }
+
+  // ---- the overview ----
+  function appIcon(app, cls = "") {
+    return app.icon
+      ? `<img class="${cls}" src="${safeUrl(app.icon)}" alt="" loading="lazy">`
+      : `<span class="${cls} mini" aria-hidden="true">${esc(app.name[0])}</span>`;
+  }
+
+  function tiles(apps, dash) {
+    const live = apps.filter((a) => a.onStore);
+    const downloads = dash.apps.reduce((t, a) => t + ((a.numbers && a.numbers.month.downloads) || 0), 0);
+    const downloads7 = dash.apps.reduce((t, a) => t + ((a.numbers && a.numbers.week.downloads) || 0), 0);
+    const keywords = apps.reduce((t, a) => t + a.summary.keywords, 0);
+    const tracking = apps.filter((a) => a.summary.keywords).length;
+    const stores = new Set(apps.flatMap((a) => a.stores.map((s) => s.store))).size;
+    const top10 = apps.reduce((t, a) => t + a.summary.top10, 0);
+    const top10Week = apps.reduce((t, a) => t + (a.trend.top10.length > 7 && a.trend.top10[a.trend.top10.length - 8] != null ? a.trend.top10[a.trend.top10.length - 8] : 0), 0);
+    const ranked = apps.reduce((t, a) => t + a.summary.ranked, 0);
+    const length = Math.max(...apps.map((a) => a.trend.visibility.length));
+    const total = Array.from({ length }, (_, i) => {
+      const parts = apps.map((a) => a.trend.visibility[i]).filter((v) => v != null);
+      return parts.length ? parts.reduce((t, v) => t + v, 0) : null;
+    });
+    const now = total[length - 1] || 0, week = total[length - 8];
+    const change = week ? Math.round(((now - week) / week) * 100) : null;
+    return `<section class="tiles" aria-label="All apps">
+      <div class="tile"><span class="label">Downloads · 30 days</span><div class="value">${count.format(downloads)}</div>
+        <div class="sub">${count.format(downloads7)} in the last 7 days</div></div>
+      <div class="tile"><span class="label">Keywords tracked</span><div class="value">${count.format(keywords)}</div>
+        <div class="sub">${tracking ? `for ${tracking} of ${live.length} apps on the store, in ${plural(stores, "store")}` : "for no app yet"}</div></div>
+      <div class="tile"><span class="label">In the top 10</span><div class="value">${count.format(top10)}</div>
+        <div class="sub">${delta(top10 - top10Week, "", "in 7 days")} <span>${count.format(ranked)} ranked at all</span></div></div>
+      <div class="tile"><span class="label">Visibility</span><div class="value">${vis(now)}</div>
+        <div class="sub">${delta(change, "%", "in 7 days")}</div>
+        <span class="spark">${visSpark(total, 260, 30, `All apps' visibility over ${length} days`).replace("<svg ", '<svg style="width:100%" preserveAspectRatio="none" ')}</span></div>
+    </section>`;
+  }
+
+  function overview(apps, byKey, span) {
+    const sorted = [...apps].sort((a, b) => (b.onStore - a.onStore) || (dl(byKey[b.key]) - dl(byKey[a.key])) || (b.summary.visibility - a.summary.visibility));
+    const rows = sorted.map((app) => {
+      const d = byKey[app.key] || {}, s = app.summary, n = d.numbers;
+      const accent = /^#[0-9A-Fa-f]{6}$/.test(d.accent || "") ? d.accent : "#A19C92";
+      const next = app.opportunities[0];
+      const sub = app.onStore ? (d.live ? `${esc(d.live.version)} on sale` : "On the store") : "Not on the store";
+      const rating = d.ratings ? `★ ${d.ratings.average.toFixed(1)}<small>${plural(d.ratings.count, "rating")}</small>` : `<span class="none">—</span>`;
+      const keywords = !app.onStore ? `<span class="none">—</span>`
+        : s.keywords ? `${count.format(s.keywords)}<small>in ${plural(s.stores, "store")}</small>`
+        : `<span class="pill warn">${WARN}None</span>`;
+      return `<a class="row" href="#aso-${esc(app.key)}" style="--accent:${accent}">
+        <span class="who">${appIcon(d.name ? d : { name: app.name })}<span style="min-width:0"><div class="name">${esc(app.name)}</div><div class="sub">${sub}</div></span></span>
+        <span class="cell-num r">${n ? `${count.format(n.month.downloads)}<small>${count.format(n.week.downloads)} in 7 days</small>` : `<span class="none">—</span>`}</span>
+        <span class="cell-num r">${rating}</span>
+        <span class="cell-num r">${keywords}</span>
+        <span class="cell-num r">${s.keywords ? `${count.format(s.top10)}<small>${count.format(s.ranked)} ranked</small>` : `<span class="none">—</span>`}</span>
+        <span class="vis">${s.keywords ? `${visSpark(app.trend.visibility, 96, 30, `Visibility over ${app.trend.visibility.length} days`)}<span class="v">${vis(s.visibility)}<small>${delta(s.change7, "%", "7 days")}</small></span>` : `<span class="none">No rankings</span>`}</span>
+        <span class="next">${next ? `${esc(next.title)}<small>${esc(next.why)}</small>` : `<span class="none">Nothing to do</span>`}</span>
+      </a>`;
+    }).join("");
+    return `<section class="overview" aria-label="Every app">
+      <div class="head"><span class="label">App</span><span class="label r">Downloads · 30 d</span><span class="label r">Rating</span><span class="label r">Keywords</span><span class="label r">Top 10</span><span class="label">Visibility · ${span} days</span><span class="label h-next">Next for search</span></div>
+      ${rows}</section>`;
+  }
+  const dl = (d) => (d && d.numbers ? d.numbers.month.downloads : -1);
+
+  function recommendation(list, apps) {
+    if (!list || !list.length) return "";
+    const name = (key) => (apps.find((a) => a.key === key) || {}).name || key;
+    const [first, ...rest] = list;
+    return `<section class="reco" aria-label="What to do for search">
+      <div><span class="label">For search · do this next</span>
+        <a href="#aso-${esc(first.app)}"><div class="do-title">${esc(first.title)}</div></a><div class="do-why">${prose(first.why)}</div></div>
+      ${rest.length ? `<div><span class="label">Then</span><ol class="then">${rest.slice(0, 5).map((r) => `<li><a href="#aso-${esc(r.app)}" title="${esc(r.why)}">${esc(r.title)}</a></li>`).join("")}</ol></div>` : ""}
+    </section>`;
+  }
+
+  // ---- one app ----
+  const WHERE = {
+    title: ["in", "Title"], subtitle: ["in", "Subtitle"], keywords: ["in", "Keywords"], spread: ["in", "Spread"],
+    partial: ["part", "Partly"], none: ["out", "Missing"],
+  };
+
+  function whereCell(k) {
+    if (!k.where) return `<span class="faint">—</span>`;
+    const [cls, text] = WHERE[k.where];
+    const title = k.missing && k.missing.length ? `Missing: ${k.missing.join(", ")}` : "";
+    return `<span class="where ${cls}"${title ? ` title="${esc(title)}"` : ""}><i aria-hidden="true"></i><span class="w">${text}</span>${k.missing && k.missing.length && k.where === "partial" ? ` <span class="faint">(${esc(k.missing.join(", "))})</span>` : ""}</span>`;
+  }
+
+  const FILTERS = [
+    ["all", "All", () => true],
+    ["top10", "Top 10", (k) => k.rank && k.rank <= 10],
+    ["ranked", "Ranked", (k) => k.rank > 0],
+    ["out", "Not ranked", (k) => !k.rank],
+    ["gaps", "Not in the listing", (k) => k.where === "none" || k.where === "partial"],
+  ];
+  const SORTS = {
+    keyword: (a, b) => a.keyword.localeCompare(b.keyword),
+    popularity: (a, b) => a.popularity - b.popularity,
+    difficulty: (a, b) => a.difficulty - b.difficulty,
+    rank: (a, b) => (a.rank || 9999) - (b.rank || 9999),
+    move: (a, b) => move(a) - move(b),
+  };
+  const move = (k) => (k.rank7 == null ? 0 : (k.rank7 || 300) - (k.rank || 300));
+  const value = (k) => k.popularity * (k.rank && k.rank <= 100 ? 1 / k.rank : 0);
+
+  function keywordRows(list, limit) {
+    return list.slice(0, limit).map((k) => `<tr>
+      <td class="k">${esc(k.keyword)}${k.brand ? '<span class="tag" title="Another app is called this">Brand</span>' : ""}</td>
+      <td class="n">${k.popularity}</td>
+      <td class="n hide-s">${k.difficulty}</td>
+      <td class="n">${k.rank ? `<span class="rank">#${k.rank}</span>` : `<span class="out">out</span>`}</td>
+      <td class="n">${rankMove(k.rank, k.rank7)}</td>
+      <td class="hide-s">${rankSpark(k.history)}</td>
+      <td>${whereCell(k)}</td>
+    </tr>`).join("");
+  }
+
+  function keywordTable(app, state) {
+    const list = app.keywords.filter((k) => k.store === state.store).filter(FILTERS.find((f) => f[0] === state.filter)[2]);
+    const sorter = SORTS[state.sort];
+    list.sort(state.sort === "value" ? (a, b) => value(b) - value(a) || b.popularity - a.popularity : (a, b) => (state.dir === "asc" ? 1 : -1) * sorter(a, b) || b.popularity - a.popularity);
+    const head = (key, text, cls = "") => {
+      const sorted = state.sort === key ? ` aria-sort="${state.dir === "asc" ? "ascending" : "descending"}"` : "";
+      return `<th class="${cls}"${sorted}><button type="button" data-sort="${key}">${text}</button></th>`;
+    };
+    const limit = state.all ? list.length : 25;
+    return `<div class="kw-scroll"><table class="kw">
+      <thead><tr>${head("keyword", "Keyword")}${head("popularity", "Pop.", "n")}${head("difficulty", "Diff.", "n hide-s")}${head("rank", "Rank", "n")}${head("move", "7 days", "n")}<th class="hide-s">30 days</th><th><span class="long">In the listing</span><span class="short">Listed</span></th></tr></thead>
+      <tbody>${list.length ? keywordRows(list, limit) : `<tr><td colspan="7" class="empty">No keywords here.</td></tr>`}</tbody>
+    </table></div>
+    ${list.length > limit ? `<button type="button" class="show-all">Show all ${count.format(list.length)}</button>` : ""}`;
+  }
+
+  function storeChips(app, state) {
+    return `<div class="chips" role="group" aria-label="Store">${app.stores.map((s) => `<button type="button" class="chip" data-store="${esc(s.store)}" aria-pressed="${s.store === state.store}" title="${esc(regionName(s.store))}">${esc(s.store.toUpperCase())}<span class="c">${count.format(s.keywords)}${s.top10 ? ` · ${s.top10} top 10` : ""}</span></button>`).join("")}</div>
+      <div class="chips filters" role="group" aria-label="Show">${FILTERS.map(([key, text, test]) => {
+        const n = app.keywords.filter((k) => k.store === state.store && test(k)).length;
+        return `<button type="button" class="chip" data-filter="${key}" aria-pressed="${key === state.filter}">${text} <span class="c">${count.format(n)}</span></button>`;
+      }).join("")}</div>`;
+  }
+
+  function storeSummary(app, state) {
+    const s = app.stores.find((x) => x.store === state.store);
+    if (!s) return "";
+    return `<p class="empty" style="margin-bottom:10px">${esc(regionName(s.store))}: ${plural(s.keywords, "keyword")}, ${count.format(s.ranked)} ranked, ${count.format(s.top10)} in the top 10, visibility ${vis(s.visibility)}.
+      The store shows the ${esc(langName(s.locale || ""))} listing${s.localized ? "" : ", not one of its own"}.</p>`;
+  }
+
+  function keywordsBlock(app, state) {
+    if (!app.onStore) {
+      return `<div class="empty-state"><p><strong>${esc(app.name)} is not on the App Store yet</strong>, so it ranks for nothing.
+        Its listing, here beside the advice, is what search will know it by on the first day.</p></div>`;
+    }
+    if (!app.summary.keywords) {
+      return `<div class="empty-state">
+        <p><strong>Astro tracks no keywords for ${esc(app.name)}</strong>, so where it ranks is unknown.
+          ${app.astro.tracked ? "Astro follows the app; it only needs keywords." : "Astro does not follow the app yet: add it in Astro first."}</p>
+        <p>The listing already says what the app is about. To track those words in each language's home store, run this on the Mac,
+          look at the list, then run it again with <code>--apply</code>:</p>
+        <p><code>python3 orchestrator/aso.py --seed ${esc(app.key)}</code></p>
+      </div>`;
+    }
+    return `${storeChips(app, state)}${storeSummary(app, state)}<div class="table-slot">${keywordTable(app, state)}</div>`;
+  }
+
+  function places(app, d) {
+    const n = d && d.numbers;
+    if (!n || !n.countries) return "";
+    const list = n.countries.month.length ? n.countries.month : n.countries.allTime;
+    if (!list.length) return "";
+    const which = n.countries.month.length ? "last 30 days" : `since ${n.since}`;
+    const tracked = new Set(app.stores.map((s) => s.store.toUpperCase()));
+    const max = Math.max(...list.map((p) => p[1]));
+    return `<div class="block"><span class="label">Where downloads come from · ${which}</span>
+      <ul class="places">${list.slice(0, 8).map(([code, k]) => `<li><span>${esc(regionName(code))}${tracked.has(code) ? '<span class="tracked">tracked</span>' : ""}</span><span class="bar" aria-hidden="true"><span style="width:${Math.max(4, (k / max) * 100)}%"></span></span><span class="n">${count.format(k)}</span></li>`).join("")}</ul>
+      <div class="places-note">First-time downloads. “Tracked” means Astro follows keywords in that store.</div></div>`;
+  }
+
+  function opportunityList(app) {
+    if (!app.opportunities.length) return "";
+    return `<div class="block"><span class="label">Next for search</span><ul class="opps">${app.opportunities.map((o) =>
+      `<li>${esc(o.title)}<span class="why">${prose(o.why)}</span></li>`).join("")}</ul></div>`;
+  }
+
+  function fieldBlock(name, text, limit, l, upcoming) {
+    const used = text.length;
+    const terms = name === "Keywords" && text ? text.split(",").map((t) => t.trim()).filter(Boolean) : null;
+    const twice = new Set((l.doubled || []).map((w) => w.toLowerCase()));
+    const body = terms
+      ? `<div class="terms">${terms.map((t) => {
+          const doubled = t.split(/\s+/).every((w) => twice.has(w.toLowerCase())) || twice.has(t.toLowerCase());
+          return `<span class="${doubled ? "twice" : ""}"${doubled ? ' title="Already in the title or subtitle"' : ""}>${esc(t)}</span>`;
+        }).join("")}</div>`
+      : `<div class="text">${text ? esc(text) : '<span class="faint">Empty</span>'}</div>`;
+    return `<div class="field"><span class="label"><span>${name}</span><span class="tab">${used} / ${limit}</span></span>${body}
+      <div class="meter" aria-hidden="true"><span style="width:${Math.min(100, (used / limit) * 100)}%"></span></div>
+      ${upcoming != null ? `<div class="next">Next version: ${upcoming ? esc(upcoming) : "empty"}</div>` : ""}</div>`;
+  }
+
+  function listingBlock(app, state) {
+    const listing = app.listing, locales = listing.locales;
+    if (!locales.length) return `<div class="block"><span class="label">The listing</span><p class="empty">No listing could be read from App Store Connect.</p></div>`;
+    const selected = (app.stores.find((s) => s.store === state.store) || {}).locale;
+    const head = listing.shown === "next" ? `The listing for ${esc(listing.nextVersion)}` : `The listing on sale${listing.version ? ` · ${esc(listing.version)}` : ""}`;
+    return `<div class="block"><span class="label">${head} · ${plural(locales.length, "language")}${listing.appLanguages > locales.length ? ` of the app's ${listing.appLanguages}` : ""}</span>
+      <div class="langs">${locales.map((l) => {
+        const next = l.next || {};
+        const flags = [l.free ? `${l.free} free` : "", l.wasted ? `<b>${l.wasted} wasted</b>` : ""].filter(Boolean).join(" · ");
+        return `<details class="lang"${l.locale === selected ? " open" : ""}><summary><span>${esc(langName(l.locale))}${l.stores.length ? ` <span class="faint">· ${esc(l.stores.map((s) => s.toUpperCase()).join(", "))}</span>` : ""}${l.next ? ' <span class="tag">Changes next</span>' : ""}</span><span class="counts">${flags || "full"}</span></summary>
+          ${fieldBlock("Title", l.title, 30, l, next.title)}${fieldBlock("Subtitle", l.subtitle, 30, l, next.subtitle)}${fieldBlock("Keywords", l.keywords, 100, l, next.keywords)}
+          ${l.doubled.length ? `<p class="empty" style="margin-bottom:10px">Already in the title or subtitle, so wasted here: ${esc(l.doubled.join(", "))}.${l.spaces ? ` ${l.spaces} spaces after commas count too.` : ""}</p>` : l.spaces ? `<p class="empty" style="margin-bottom:10px">${l.spaces} spaces after commas count against the 100.</p>` : ""}
+        </details>`;
+      }).join("")}</div></div>`;
+  }
+
+  function appSection(app, d, state) {
+    const s = app.summary;
+    const accent = d && /^#[0-9A-Fa-f]{6}$/.test(d.accent || "") ? d.accent : "#A19C92";
+    const meta = [app.onStore ? (d && d.live ? `${esc(d.live.version)} on sale` : "On the store") : "Not on the store",
+      s.updatedAt ? `ranks from ${esc(dayTime.format(new Date(s.updatedAt)))}` : ""].filter(Boolean).join(" · ");
+    const links = [d && d.links && d.links.appStore && `<a href="${safeUrl(d.links.appStore)}">App Store</a>`,
+      `<a href="${safeUrl(`https://appstoreconnect.apple.com/apps/${app.appId}`)}">App Store Connect</a>`,
+      `<a href="../#app-${esc(app.key)}">Release card</a>`].filter(Boolean).join("");
+    const strip = s.keywords ? `<div class="strip">
+        <div><span class="label">Keywords</span><div class="n">${count.format(s.keywords)} <span class="dim" style="font-size:14px">in ${plural(s.stores, "store")}</span></div></div>
+        <div><span class="label">Ranked</span><div class="n">${count.format(s.ranked)}</div></div>
+        <div><span class="label">Top 10</span><div class="n">${count.format(s.top10)}</div></div>
+        <div><span class="label">Top 3</span><div class="n">${count.format(s.top3)}</div></div>
+        <div><span class="label">Visibility</span><div class="n">${vis(s.visibility)}${delta(s.change7, "%", "in 7 days")}</div></div>
+        <div><span class="label">This week</span><div class="n" style="font-size:15px;padding-top:5px">${count.format(s.improved7)} rose · ${count.format(s.declined7)} fell</div></div>
+      </div>` : "";
+    return `<article class="app" id="aso-${esc(app.key)}" style="--accent:${accent}" data-app="${esc(app.key)}">
+      <div class="app-head">${d && d.icon ? `<img class="icon" src="${safeUrl(d.icon)}" alt="" loading="lazy">` : `<span class="icon" aria-hidden="true">${esc(app.name[0])}</span>`}
+        <div class="grow"><h2>${esc(app.name)}</h2><div class="meta">${meta}</div></div>
+        <div class="links">${links}</div></div>
+      ${strip}
+      ${visChart(app)}
+      <div class="body">
+        <div class="kw-side">${app.onStore && s.keywords ? `<span class="label" style="display:block;margin-bottom:9px">Keywords</span>` : ""}${keywordsBlock(app, state)}</div>
+        <div>${opportunityList(app)}${places(app, d)}${listingBlock(app, state)}</div>
+      </div>
+    </article>`;
+  }
+
+  // ---- wiring ----
+  function render(aso, dash) {
+    const byKey = Object.fromEntries(dash.apps.map((a) => [a.key, a]));
+    const astroAt = aso.astro && aso.astro.updatedAt;
+    const stale = astroAt && Date.now() - new Date(astroAt) > 48 * 3600 * 1000;
+    document.getElementById("updated").innerHTML =
+      `${stale ? `<span class="pill warn">${WARN}Astro has not updated for ${esc(ago(astroAt).replace(" ago", ""))}</span><br>` : ""}<span class="dim">Updated</span> <strong>${esc(ago(aso.generatedAt))}</strong><br><span class="faint">${astroAt ? `Ranks from ${esc(dayTime.format(new Date(astroAt)))}` : esc(dayTime.format(new Date(aso.generatedAt)))}</span>`;
+
+    // Astro's history starts on the day it began tracking. The page leaves out the days before any
+    // app had a rank, and each app's own chart the days before that app had one.
+    const firstOf = (values) => values.findIndex((v) => v != null);
+    const starts = aso.apps.map((a) => firstOf(a.trend.visibility)).filter((i) => i >= 0);
+    const start = starts.length ? Math.min(...starts) : aso.trendDays.length - 1;
+    const days = aso.trendDays.slice(start);
+    for (const app of aso.apps) {
+      app.trend = { visibility: app.trend.visibility.slice(start), top10: app.trend.top10.slice(start) };
+      const from = firstOf(app.trend.visibility);
+      app.chart = from < 0 ? null
+        : { values: app.trend.visibility.slice(from), top10: app.trend.top10.slice(from), days: days.slice(from), whole: start + from === 0 };
+    }
+
+    const states = {};
+    for (const app of aso.apps) {
+      states[app.key] = { store: app.stores.length ? app.stores[0].store : null, filter: "all", sort: "value", dir: "desc", all: false };
+    }
+    const order = [...aso.apps].sort((a, b) => (b.onStore - a.onStore) || (dl(byKey[b.key]) - dl(byKey[a.key])));
+    const main = document.getElementById("main");
+    main.innerHTML = tiles(aso.apps, dash) +
+      `<span class="label section-label">Every app</span>` + overview(aso.apps, byKey, days.length) +
+      recommendation(aso.recommendations, aso.apps) +
+      `<span class="label section-label">Each app</span>` +
+      order.map((app) => appSection(app, byKey[app.key], states[app.key])).join("");
+
+    for (const app of aso.apps) {
+      const card = main.querySelector(`[data-app="${CSS.escape(app.key)}"]`);
+      const svg = card && card.querySelector(".chart");
+      if (svg) drawChart(svg, app.chart.values, app.chart.top10, app.chart.days);
+      if (!card || !app.summary.keywords) continue;
+      const side = card.querySelector(".kw-side");
+      const redraw = () => {
+        const state = states[app.key];
+        side.innerHTML = `<span class="label" style="display:block;margin-bottom:9px">Keywords</span>${keywordsBlock(app, state)}`;
+        const listing = card.querySelector(".langs");
+        const selected = (app.stores.find((s) => s.store === state.store) || {}).locale;
+        if (listing) listing.querySelectorAll("details").forEach((box, i) => { box.open = app.listing.locales[i].locale === selected; });
+      };
+      side.addEventListener("click", (event) => {
+        const state = states[app.key];
+        const button = event.target.closest("button");
+        if (!button) return;
+        if (button.dataset.store) { state.store = button.dataset.store; state.all = false; }
+        else if (button.dataset.filter) { state.filter = button.dataset.filter; state.all = false; }
+        else if (button.dataset.sort) {
+          const key = button.dataset.sort;
+          state.dir = state.sort === key ? (state.dir === "asc" ? "desc" : "asc") : (key === "keyword" || key === "rank" ? "asc" : "desc");
+          state.sort = key;
+        } else if (button.classList.contains("show-all")) { state.all = true; }
+        else return;
+        const focus = button.dataset.store ? `[data-store="${CSS.escape(button.dataset.store)}"]` : button.dataset.filter ? `[data-filter="${CSS.escape(button.dataset.filter)}"]` : button.dataset.sort ? `[data-sort="${CSS.escape(button.dataset.sort)}"]` : null;
+        redraw();
+        const again = focus && side.querySelector(focus);
+        if (again) again.focus();
+      });
+    }
+    if (location.hash) { const target = document.getElementById(location.hash.slice(1)); if (target) target.scrollIntoView(); }
+  }
+
+  const load = (file) => fetch(`../${file}?${Date.now()}`, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  Promise.all([load("aso.json"), load("data.json")])
+    .then(([aso, dash]) => render(aso, dash))
+    .catch(() => { document.getElementById("main").innerHTML = '<p class="error">The search data could not be loaded.</p>'; });
+})();
+</script>
+</body>
+</html>
