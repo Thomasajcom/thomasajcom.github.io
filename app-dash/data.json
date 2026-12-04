@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T13:47:26+00:00",
+ "generatedAt": "2026-12-04T14:08:27+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1658,7 +1658,7 @@
      },
      {
       "number": 113,
-      "title": "Past items come back as they were, restocks keep batches apart, reminders fire once, and 26 more fixes",
+      "title": "Past items come back as they were, restocks keep batches apart, reminders fire once, and 29 more fixes",
       "draft": false,
       "createdAt": "2026-12-03T23:40:30+00:00",
       "branch": "fix/december-audit",
