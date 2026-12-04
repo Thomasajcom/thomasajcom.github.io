@@ -681,19 +681,27 @@
   }
 
   function listingBlock(app, state) {
-    const listing = app.listing, locales = listing.locales;
+    const listing = app.listing, locales = listing.locales, coming = listing.coming || [];
     if (!locales.length) return `<div class="block"><span class="label">The listing</span><p class="empty">No listing could be read from App Store Connect.</p></div>`;
     const selected = (app.stores.find((s) => s.store === state.store) || {}).locale;
     const head = listing.shown === "next" ? `The listing for ${esc(listing.nextVersion)}` : `The listing on sale${listing.version ? ` · ${esc(listing.version)}` : ""}`;
-    return `<div class="block"><span class="label">${head} · ${plural(locales.length, "language")}${listing.appLanguages > locales.length ? ` of the app's ${listing.appLanguages}` : ""}</span>
-      <div class="langs">${locales.map((l) => {
-        const next = l.next || {};
-        const flags = [l.free ? `${l.free} free` : "", l.wasted ? `<b>${l.wasted} wasted</b>` : ""].filter(Boolean).join(" · ");
-        return `<details class="lang"${l.locale === selected ? " open" : ""}><summary><span>${esc(langName(l.locale))}${l.stores.length ? ` <span class="faint">· ${esc(l.stores.map((s) => s.toUpperCase()).join(", "))}</span>` : ""}${l.next ? ' <span class="tag">Changes next</span>' : ""}</span><span class="counts">${flags || "full"}</span></summary>
+    // a language the next version adds opens with the store it will serve
+    const row = (l, isNew) => {
+      const next = l.next || {};
+      const flags = [l.free ? `${l.free} free` : "", l.wasted ? `<b>${l.wasted} wasted</b>` : ""].filter(Boolean).join(" · ");
+      const open = isNew ? l.stores.includes(state.store) : l.locale === selected;
+      const tag = isNew ? "" : l.next ? ' <span class="tag">Changes next</span>' : "";
+      return `<details class="lang" data-locale="${esc(l.locale)}" data-stores="${esc(l.stores.join(","))}"${isNew ? " data-new" : ""}${open ? " open" : ""}><summary><span>${esc(langName(l.locale))}${l.stores.length ? ` <span class="faint">· ${esc(l.stores.map((s) => s.toUpperCase()).join(", "))}</span>` : ""}${tag}</span><span class="counts">${flags || "full"}</span></summary>
           ${fieldBlock("Title", l.title, 30, l, next.title)}${fieldBlock("Subtitle", l.subtitle, 30, l, next.subtitle)}${fieldBlock("Keywords", l.keywords, 100, l, next.keywords)}
           ${l.doubled.length ? `<p class="empty" style="margin-bottom:10px">Already in the title or subtitle, so wasted here: ${esc(l.doubled.join(", "))}.${l.spaces ? ` ${l.spaces} spaces after commas count too.` : ""}</p>` : l.spaces ? `<p class="empty" style="margin-bottom:10px">${l.spaces} spaces after commas count against the 100.</p>` : ""}
         </details>`;
-      }).join("")}</div></div>`;
+    };
+    const total = locales.length + coming.length;
+    return `<div class="block"><span class="label">${head} · ${plural(locales.length, "language")}${listing.appLanguages > locales.length ? ` of the app's ${listing.appLanguages}` : ""}</span>
+      <div class="langs">${locales.map((l) => row(l, false)).join("")}</div></div>
+      ${coming.length ? `<div class="block"><span class="label">New with ${esc(listing.nextVersion)} · ${plural(coming.length, "more language")}${listing.appLanguages > total ? `, ${total} of ${listing.appLanguages}` : ""}</span>
+      <p class="empty" style="margin:-4px 0 8px">Written on App Store Connect. The stores see them once ${esc(listing.nextVersion)} is released.</p>
+      <div class="langs">${coming.map((l) => row(l, true)).join("")}</div></div>` : ""}`;
   }
 
   function appSection(app, d, state) {
@@ -769,9 +777,10 @@
       const redraw = () => {
         const state = states[app.key];
         side.innerHTML = `<span class="label" style="display:block;margin-bottom:9px">Keywords</span>${keywordsBlock(app, state)}`;
-        const listing = card.querySelector(".langs");
         const selected = (app.stores.find((s) => s.store === state.store) || {}).locale;
-        if (listing) listing.querySelectorAll("details").forEach((box, i) => { box.open = app.listing.locales[i].locale === selected; });
+        card.querySelectorAll("details.lang").forEach((box) => {
+          box.open = "new" in box.dataset ? box.dataset.stores.split(",").includes(state.store) : box.dataset.locale === selected;
+        });
       };
       side.addEventListener("click", (event) => {
         const state = states[app.key];
