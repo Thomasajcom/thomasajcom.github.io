@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T21:32:59+00:00",
+ "generatedAt": "2026-12-04T23:06:21+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -335,7 +335,7 @@
     "asOf": "2026-12-03",
     "week": {
      "downloads": 1,
-     "redownloads": 3,
+     "redownloads": 2,
      "updates": 6,
      "purchases": 0,
      "proceeds": 0.0
@@ -922,16 +922,16 @@
     "currency": "NOK",
     "asOf": "2026-12-03",
     "week": {
-     "downloads": 5,
-     "redownloads": 30,
-     "updates": 7,
+     "downloads": 3,
+     "redownloads": 22,
+     "updates": 6,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 36,
-     "redownloads": 116,
-     "updates": 33,
+     "downloads": 33,
+     "redownloads": 109,
+     "updates": 30,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -940,7 +940,7 @@
      "redownloads": 12067,
      "updates": 11560,
      "purchases": 75,
-     "proceeds": 2444.82
+     "proceeds": 2453.51
     },
     "since": 2016,
     "countries": {
@@ -952,14 +952,6 @@
       [
        "ES",
        4
-      ],
-      [
-       "IT",
-       3
-      ],
-      [
-       "SE",
-       3
       ],
       [
        "DE",
@@ -974,8 +966,12 @@
        2
       ],
       [
-       "AI",
-       1
+       "IT",
+       2
+      ],
+      [
+       "SE",
+       2
       ],
       [
        "AT",
@@ -991,6 +987,10 @@
       ],
       [
        "IQ",
+       1
+      ],
+      [
+       "ME",
        1
       ]
      ],
