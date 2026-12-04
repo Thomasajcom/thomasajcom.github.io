@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T11:51:07+00:00",
+ "generatedAt": "2026-12-04T11:59:20+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2320,9 +2320,9 @@
     "appLanguages": 1,
     "next": {
      "priority": 3,
-     "title": "Put “photo” in Little Knots' English (US) listing",
-     "why": "“photo book” has popularity 47 in the UK and “photo” is nowhere in the title, subtitle or keywords there, so the app cannot rank well for it.",
-     "store": "gb"
+     "title": "Put “min baby” in Little Knots' Norwegian listing",
+     "why": "“min baby” has popularity 39 in Norway and its words are nowhere in the title, subtitle or keywords there, so the app cannot rank well for it.",
+     "store": "no"
     }
    }
   }
