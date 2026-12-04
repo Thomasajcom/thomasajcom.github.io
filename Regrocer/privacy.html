@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy — Regrocer</title>
-  <meta name="description" content="Regrocer privacy policy. Your data stays on your device and in your iCloud account. No tracking, no ads, no third-party sharing.">
+  <meta name="description" content="Regrocer privacy policy. Your lists and Pantry live on your devices and in your own iCloud. No accounts, no servers, no analytics, no ads and no tracking.">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="assets/icon.png" type="image/png">
 </head>
@@ -18,7 +18,7 @@
       </a>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
-        <li><a href="mailto:support@thomasaj.com">Support</a></li>
+        <li><a href="support.html">Support</a></li>
       </ul>
     </div>
   </nav>
@@ -26,63 +26,122 @@
   <div class="container">
     <div class="page-header">
       <h1>Privacy Policy</h1>
-      <p>Last updated: March 23, 2026</p>
+      <p>Last updated: December 4, 2026</p>
     </div>
 
     <div class="prose">
-      <h2>Overview</h2>
+      <h2>The short version</h2>
       <p>
-        Regrocer is designed with your privacy in mind. Your data is stored locally on your device and synced through your personal iCloud account. We do not operate any external servers, and we never collect, sell, or share your personal information with third parties.
+        Regrocer collects nothing. Your lists and your Pantry live on your devices and in your own iCloud account. There is no Regrocer account, no server of mine, no analytics, no advertising and no tracking, and I can't see your data.
+      </p>
+      <p>
+        Regrocer is made by Thomas A Johansen, an independent developer in Norway. This policy covers the Regrocer app for iPhone and iPad.
       </p>
 
-      <h2>Data We Store</h2>
-      <p>Regrocer stores the following data on your device and in your iCloud account:</p>
+      <h2>What Regrocer stores</h2>
+      <p>Everything you put into Regrocer is kept in a database on your device:</p>
       <ul>
-        <li>Grocery list contents (item names, quantities, prices, categories)</li>
-        <li>Pantry inventory (items, quantities, storage locations, expiration dates)</li>
-        <li>Purchase history (items checked off, prices, dates)</li>
-        <li>Your profile information (nickname, avatar color and symbol)</li>
-        <li>App preferences and settings</li>
+        <li><strong>Lists</strong>: their names.</li>
+        <li><strong>Items</strong>: the name, quantity and unit, price, category and store; whether the item is on the list or checked off; and how often and when you last added it.</li>
+        <li><strong>Categories, stores and storage zones</strong>: their names, colors and symbols, including the ones you make yourself.</li>
+        <li><strong>The Pantry</strong>: each Pantry item's amount and unit, storage zone, expiry date, and when it was added.</li>
+        <li><strong>Purchase history</strong>: when each item was checked off, and what you paid, if you entered a price.</li>
+        <li><strong>Pantry activity</strong>: a short history of each Pantry item, such as when it was added, used up or removed, moved, given a new amount, category or expiry date, or put back on the list.</li>
+        <li><strong>Your profile</strong>: a name, a color, a symbol and, if you choose one, a photo. Regrocer starts your profile's name from the name on your iCloud account, when iCloud provides it.</li>
+        <li><strong>Who did what</strong>: items, Pantry items, purchases and Pantry activity are marked with the identifier iCloud gives your account for Regrocer, so a shared list can show who added what. It is a random code, not your name, email address or phone number.</li>
+        <li><strong>Settings</strong>: your theme, default tab, reminder settings and similar choices. These stay on the device and aren't synced.</li>
       </ul>
-
-      <h2>How Your Data Is Stored</h2>
       <p>
-        All data is stored locally on your device using Apple's SwiftData framework. If you are signed in to iCloud, your data is automatically synced to your personal iCloud account using Apple's CloudKit service. This sync is handled entirely by Apple's infrastructure — your data is never sent to any other server.
+        Regrocer doesn't ask for your location, contacts, camera, microphone or health data, and has no access to them.
       </p>
 
-      <h2>Shared Lists</h2>
+      <h2>Where your data is kept</h2>
       <p>
-        When you share a grocery list with household members, that list's data is shared through iCloud's sharing infrastructure. Only people you explicitly invite can access the shared list. You can revoke access at any time.
+        Regrocer keeps its database with Apple's Core Data framework. When your device is signed in to iCloud, Regrocer syncs that database through Apple's CloudKit to the private database in <strong>your own iCloud account</strong>, so your lists and Pantry appear on your other devices and come back on a new one. If you aren't signed in to iCloud, everything stays on the device.
+      </p>
+      <p>
+        That iCloud data belongs to your Apple Account, is protected by Apple, and is covered by <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. I have no access to it. Regrocer has no servers and no networking code of its own: the only data it sends goes to iCloud, through Apple's frameworks. The Support and Privacy Policy links in Regrocer's Settings open this website in your browser.
       </p>
 
-      <h2>No Tracking or Analytics</h2>
+      <h2>Shared lists</h2>
       <p>
-        Regrocer does not include any analytics SDKs, advertising frameworks, or tracking tools. We do not collect usage data, device identifiers, or behavioral information. There are no cookies, no fingerprinting, and no third-party scripts.
+        When you share a list, the list and everything that belongs to it stay in your iCloud, and the people you invite reach it through iCloud's sharing. Only the people you invite can open it, and only after they accept. A list someone shares with you is kept in their iCloud in the same way, and counts against their iCloud storage.
+      </p>
+      <p>Everyone on a shared list can see, add to and change:</p>
+      <ul>
+        <li>the list's name and its items, with their quantities, units, prices, categories and stores;</li>
+        <li>the categories, stores and storage zones those items use;</li>
+        <li>the Pantry items that belong to the list's items, with their amounts, storage zones and expiry dates;</li>
+        <li>the purchase history and Pantry activity of those items.</li>
+      </ul>
+      <p>
+        Those records note who added an item, checked it off or changed a Pantry item, with the identifier described above. Everyone on a shared list can see who else is on it, and Regrocer shows who added an item. People are shown by the name on their iCloud account, as Apple's sharing provides it.
+      </p>
+      <p>
+        The people you share a list with don't see your other lists, the Pantry items that belong to them, or your settings. Your profile's name, color, symbol and photo stay on your own devices: people on a shared list see you by the name on your iCloud account instead.
+      </p>
+      <p>
+        The person who shared a list can stop sharing it at any time, and anyone else can leave it. Items you added to a list someone else owns are part of their list, and stay with it after you leave.
       </p>
 
-      <h2>No Third-Party Sharing</h2>
+      <h2>Expiry reminders</h2>
       <p>
-        We do not sell, rent, or share your data with anyone. Your grocery lists, pantry inventory, and personal information are yours alone.
+        Expiry reminders are optional and part of Regrocer Pro. Regrocer asks for permission to send notifications only when you turn them on. They are local notifications: your device schedules them itself from the expiry dates in your Pantry, and nothing is sent to a server. A reminder shows the Pantry item's name and when it expires. You can turn them off in Regrocer's Settings or in your device's Settings.
+      </p>
+      <p>
+        Separately, iCloud sends Regrocer silent signals when synced data changes, so it can fetch the change. They come from Apple, carry none of your lists, and show nothing on screen.
       </p>
 
-      <h2>Data Deletion</h2>
+      <h2>Profile photo</h2>
       <p>
-        You can delete all your data at any time by removing the app from your device. If you use iCloud sync, you can also delete your data from iCloud through your device's Settings under iCloud Storage.
+        A profile photo is optional. Regrocer uses Apple's photo picker, which gives the app only the photo you choose and never your photo library. The photo is shrunk to a small image and kept with your profile, on your devices and in your iCloud. It isn't shown to the people you share lists with. <strong>Remove Photo</strong>, in your profile, takes it away again.
       </p>
 
-      <h2>Children's Privacy</h2>
+      <h2>Purchases</h2>
       <p>
-        Regrocer does not knowingly collect personal information from children under the age of 13. The app is designed for general household use and does not target children specifically.
+        Regrocer Pro is sold through Apple's App Store. Apple handles the payment; I never receive your name, email address or payment details. Whether you have Pro is checked with Apple from your device, with no server of mine in between.
       </p>
 
-      <h2>Changes to This Policy</h2>
+      <h2>What Regrocer doesn't do</h2>
+      <ul>
+        <li><strong>No account.</strong> There's nothing to sign up for beyond the iCloud account you already use.</li>
+        <li><strong>No servers.</strong> I hold no copy of anything you put into Regrocer.</li>
+        <li><strong>No analytics or crash-reporting SDKs.</strong> Regrocer contains no third-party code at all.</li>
+        <li><strong>No advertising</strong>, and no advertising identifiers.</li>
+        <li><strong>No tracking</strong>, in the sense of Apple's App Tracking Transparency and in the everyday sense.</li>
+        <li><strong>No selling or sharing of data.</strong> There is nothing to sell.</li>
+      </ul>
       <p>
-        If we update this privacy policy, we will post the revised version on this page with an updated date. Continued use of the app after changes constitutes acceptance of the updated policy.
+        Regrocer's App Store privacy label is <strong>“Data Not Collected.”</strong>
+      </p>
+      <p>
+        If you let Apple share analytics with app developers (Settings → Privacy &amp; Security → Analytics &amp; Improvements), Apple may send me crash reports and usage statistics for Regrocer. That is Apple's service, not code in Regrocer, and you can turn it off there.
+      </p>
+
+      <h2>Children's privacy</h2>
+      <p>
+        Regrocer is made for households, not for children. It collects no personal information from anyone, children included. What you put into it stays in your iCloud and with the people you share lists with.
+      </p>
+
+      <h2>Deleting your data</h2>
+      <ul>
+        <li>Delete items, lists and Pantry items in the app. Deletions sync to your other devices and, on a shared list, to everyone on it. Deleting a list keeps the Pantry items and purchase history that came from it.</li>
+        <li>Leave a list someone shared with you, or stop sharing one of yours, from the list's <strong>List Info</strong>.</li>
+        <li><strong>Reset Everything</strong>, in Regrocer's Settings under Data, deletes your lists, items, Pantry, purchase history, categories, stores, storage zones, profile and settings from the device and from your iCloud, and your other devices follow. Lists you shared stop being shared, and you leave lists others shared with you. It needs iCloud and an internet connection, and can't be undone.</li>
+        <li>Deleting the app removes the copy on that device only. The copy in your iCloud stays until you use Reset Everything or remove Regrocer's data in your iPhone's iCloud storage settings (Settings → Apple Account → iCloud → Manage Account Storage).</li>
+      </ul>
+      <p>
+        There is nothing for me to delete on your behalf, because nothing is kept on my side.
+      </p>
+
+      <h2>Changes to this policy</h2>
+      <p>
+        If Regrocer changes in a way that affects your privacy, this page is updated first, with a new date at the top.
       </p>
 
       <h2>Contact</h2>
       <p>
-        If you have questions about this privacy policy or your data, please contact us at <a href="mailto:support@thomasaj.com">support@thomasaj.com</a>.
+        Questions about this policy or your data? Email <a href="mailto:support@thomasaj.com?subject=Regrocer%20privacy">support@thomasaj.com</a>. You can also read the <a href="terms.html">terms of use</a> or browse <a href="support.html">support</a>.
       </p>
     </div>
   </div>
@@ -90,8 +149,10 @@
   <footer>
     <div class="container">
       <ul class="footer-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="mailto:support@thomasaj.com">Support</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="/">More apps by Thomas</a></li>
       </ul>
       <p class="copyright">&copy; 2026 Thomas AJ. All rights reserved.</p>
     </div>
