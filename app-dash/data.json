@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T13:06:59+00:00",
+ "generatedAt": "2026-12-04T13:09:10+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1981,7 +1981,7 @@
     "merged": [
      {
       "number": 26,
-      "title": "App Store listing: words for baby books and first times, not pregnancy or photos, in nine languages",
+      "title": "App Store listing: baby-album search words instead of pregnancy and photo ones in five languages",
       "mergedAt": "2026-12-04T13:00:40+00:00",
       "base": "main"
      },
@@ -1998,7 +1998,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 27,
+      "title": "App Store listing: first-times and baby-diary search words instead of pregnancy ones in six languages",
+      "draft": false,
+      "createdAt": "2026-12-04T13:08:47+00:00",
+      "branch": "orchestrator/keyword-fixes",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2200,6 +2209,11 @@
      "priority": 4,
      "title": "Sync Little Knots's local main",
      "why": "It is 2 commits behind GitHub."
+    },
+    {
+     "priority": 5,
+     "title": "Review “App Store listing: first-times and baby-diary search words instead of pregnancy ones in six languages” in Little Knots",
+     "why": "#27 has been open since 2026-12-04."
     }
    ],
    "numbers": {
