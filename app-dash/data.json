@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T21:11:00+00:00",
+ "generatedAt": "2026-12-04T21:32:59+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -35,8 +35,8 @@
   },
   {
    "priority": 5,
-   "title": "Go through the 5 open pull requests in Regrocer",
-   "why": "#112 has been open since 2026-12-03.",
+   "title": "Review “Listing notes: the 1.0 listing is on App Store Connect in 16 languages” in Regrocer",
+   "why": "#115 has been open since 2026-12-04.",
    "apps": [
     "regrocer"
    ]
@@ -1623,8 +1623,15 @@
     "stage": 2,
     "rejected": false,
     "createdAt": "2026-03-03T11:41:51+00:00",
-    "notes": [],
-    "notesSource": "App Store Connect",
+    "notes": [
+     "• LISTS AND PANTRY TOGETHER. Check off an item and it's added to your pantry, so you can see what you have before you buy more.",
+     "• SHARED LISTS. Share a list so the whole household shops from it.",
+     "• FRESHNESS AT A GLANCE. Give a pantry item an expiry date to see how soon it expires, and filter by freshness.",
+     "• EXPIRY REMINDERS. With Regrocer Pro, get a reminder before something in your pantry expires.",
+     "• REGROCER PRO. Lists, sharing and the Pantry are free. Pro adds expiry reminders and every theme, by the month, by the year or once for good, with a free trial and Family Sharing.",
+     "• WHAT'S NEW. Settings has a What's New page that lists what each version brings."
+    ],
+    "notesSource": "the repository",
     "build": null,
     "nextAction": "Prepare metadata and submit for review.",
     "blockers": []
@@ -1645,47 +1652,15 @@
     "url": "https://github.com/Thomasajcom/Regrocer",
     "base": "main",
     "version": "1.0",
-    "lastCommitAt": "2026-12-04T11:44:54+00:00",
+    "lastCommitAt": "2026-12-04T21:20:55+00:00",
     "merged": [],
     "open": [
-     {
-      "number": 117,
-      "title": "A new app icon: a basket with a restock arrow",
-      "draft": false,
-      "createdAt": "2026-12-04T21:10:28+00:00",
-      "branch": "feat/app-icon",
-      "base": "main"
-     },
-     {
-      "number": 116,
-      "title": "Regrocer Pro: expiry reminders and every theme, by subscription or once, with a free trial",
-      "draft": false,
-      "createdAt": "2026-12-04T14:14:25+00:00",
-      "branch": "feat/pro",
-      "base": "main"
-     },
      {
       "number": 115,
       "title": "Listing notes: the 1.0 listing is on App Store Connect in 16 languages",
       "draft": false,
       "createdAt": "2026-12-04T11:49:46+00:00",
       "branch": "orchestrator/listing-uploaded",
-      "base": "main"
-     },
-     {
-      "number": 113,
-      "title": "Past items come back as they were, restocks keep batches apart, reminders fire once, and 29 more fixes",
-      "draft": false,
-      "createdAt": "2026-12-03T23:40:30+00:00",
-      "branch": "fix/december-audit",
-      "base": "main"
-     },
-     {
-      "number": 112,
-      "title": "Settings: a What's New page with each version's highlights",
-      "draft": false,
-      "createdAt": "2026-12-03T23:04:01+00:00",
-      "branch": "feat/whats-new",
       "base": "main"
      }
     ],
@@ -1701,7 +1676,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 5
+     "worktrees": 2
     }
    },
    "status": {
@@ -1762,7 +1737,7 @@
     {
      "key": "purchases",
      "label": "In-app purchases",
-     "has": false
+     "has": true
     },
     {
      "key": "themes",
@@ -1797,7 +1772,7 @@
     {
      "key": "whatsNew",
      "label": "What's New",
-     "has": false
+     "has": true
     },
     {
      "key": "review",
@@ -1869,8 +1844,8 @@
      "key": "test-notes",
      "group": "Release",
      "title": "The next version has test notes in the repo",
-     "state": "fail",
-     "detail": "No metadata/version/1.0/test-notes.txt on main."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "testflight-notes",
@@ -1883,13 +1858,8 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Go through the 5 open pull requests in Regrocer",
-     "why": "#112 has been open since 2026-12-03."
-    },
-    {
-     "priority": 5,
-     "title": "Write the test notes for Regrocer 1.0",
-     "why": "No metadata/version/1.0/test-notes.txt on main."
+     "title": "Review “Listing notes: the 1.0 listing is on App Store Connect in 16 languages” in Regrocer",
+     "why": "#115 has been open since 2026-12-04."
     },
     {
      "priority": 6,
