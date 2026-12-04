@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T13:36:06+00:00",
+ "generatedAt": "2026-12-04T13:45:36+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -26,19 +26,19 @@
    ]
   },
   {
-   "priority": 4,
-   "title": "Sync Little Knots's local main",
-   "why": "It is 2 commits behind GitHub.",
-   "apps": [
-    "knots"
-   ]
-  },
-  {
    "priority": 5,
    "title": "Review “CI: lint, build and unit tests on pull requests (#154)” in Presang",
    "why": "#160 has been open since 2026-11-25.",
    "apps": [
     "presang"
+   ]
+  },
+  {
+   "priority": 5,
+   "title": "Go through the 3 open pull requests in Regrocer",
+   "why": "#112 has been open since 2026-12-03.",
+   "apps": [
+    "regrocer"
    ]
   }
  ],
@@ -445,36 +445,38 @@
     "onStore": true,
     "tracked": true,
     "keywords": 379,
+    "searched": 206,
     "stores": 20,
-    "ranked": 116,
-    "top10": 27,
-    "top3": 15,
-    "visibility": 90.55,
+    "ranked": 21,
+    "top10": 0,
+    "top3": 0,
+    "visibility": 7.28,
     "change7": null,
     "change30": null,
     "best": [
      {
-      "keyword": "presang",
-      "store": "au",
-      "rank": 1,
-      "popularity": 5
+      "keyword": "gift list",
+      "store": "ca",
+      "rank": 27,
+      "popularity": 49
      },
      {
-      "keyword": "禮物清單與送禮紀錄",
-      "store": "tw",
-      "rank": 1,
-      "popularity": 5
+      "keyword": "プレゼント記録",
+      "store": "jp",
+      "rank": 17,
+      "popularity": 26
      },
      {
-      "keyword": "聖誕節規劃小幫手",
-      "store": "tw",
-      "rank": 1,
-      "popularity": 5
+      "keyword": "lista regali",
+      "store": "it",
+      "rank": 23,
+      "popularity": 31
      }
     ],
     "up": [],
     "down": [],
-    "top10List": [
+    "top10List": [],
+    "top10Rare": [
      "bryllupsdag @no",
      "bursdagsgave @no",
      "cadeaulijst @nl",
@@ -1051,11 +1053,12 @@
     "onStore": true,
     "tracked": true,
     "keywords": 823,
+    "searched": 333,
     "stores": 20,
-    "ranked": 260,
-    "top10": 42,
-    "top3": 18,
-    "visibility": 127.22,
+    "ranked": 61,
+    "top10": 1,
+    "top3": 0,
+    "visibility": 30.78,
     "change7": null,
     "change30": null,
     "best": [
@@ -1066,21 +1069,24 @@
       "popularity": 32
      },
      {
-      "keyword": "小费与利润率",
-      "store": "cn",
-      "rank": 1,
-      "popularity": 5
+      "keyword": "percentage calculator",
+      "store": "us",
+      "rank": 16,
+      "popularity": 40
      },
      {
-      "keyword": "prozent taschenrechner",
-      "store": "de",
-      "rank": 1,
-      "popularity": 5
+      "keyword": "porcentagem",
+      "store": "br",
+      "rank": 15,
+      "popularity": 33
      }
     ],
     "up": [],
     "down": [],
     "top10List": [
+     "skatt @no"
+    ],
+    "top10Rare": [
      "alennus ja kate @fi",
      "calcolatrice percentuale @it",
      "dekningsbidrag @no",
@@ -1114,7 +1120,6 @@
      "rabat i marża @pl",
      "rabatt kalkulator @no",
      "rabatträknare @se",
-     "skatt @no",
      "verhouding @nl",
      "winstmarge @nl",
      "利润率 @cn",
@@ -1327,7 +1332,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 7
+     "worktrees": 6
     }
    },
    "status": {
@@ -1568,30 +1573,19 @@
     "onStore": true,
     "tracked": true,
     "keywords": 572,
+    "searched": 259,
     "stores": 12,
-    "ranked": 11,
-    "top10": 1,
-    "top3": 1,
-    "visibility": 6.35,
+    "ranked": 0,
+    "top10": 0,
+    "top3": 0,
+    "visibility": 0,
     "change7": null,
     "change30": null,
-    "best": [
-     {
-      "keyword": "flat is fine",
-      "store": "us",
-      "rank": 1,
-      "popularity": 5
-     },
-     {
-      "keyword": "descartes",
-      "store": "no",
-      "rank": 14,
-      "popularity": 5
-     }
-    ],
+    "best": [],
     "up": [],
     "down": [],
-    "top10List": [
+    "top10List": [],
+    "top10Rare": [
      "flat is fine @us"
     ],
     "listingLanguages": 1,
@@ -1893,6 +1887,7 @@
     "onStore": false,
     "tracked": false,
     "keywords": 0,
+    "searched": 0,
     "stores": 0,
     "ranked": 0,
     "top10": 0,
@@ -1904,6 +1899,7 @@
     "up": [],
     "down": [],
     "top10List": [],
+    "top10Rare": [],
     "listingLanguages": 16,
     "comingLanguages": 0,
     "nextVersion": "1.0",
@@ -1999,7 +1995,7 @@
      "branch": "main",
      "uncommitted": 0,
      "uncommittedHours": null,
-     "behind": 2,
+     "behind": 0,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -2007,7 +2003,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "status": {
@@ -2021,11 +2017,6 @@
      "level": "info",
      "kind": "release",
      "text": "1.1.0 exists on App Store Connect with no build yet."
-    },
-    {
-     "level": "warn",
-     "kind": "repo",
-     "text": "Local main is 2 commits behind GitHub."
     }
    ],
    "errors": [],
@@ -2138,8 +2129,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's main matches GitHub",
-     "state": "fail",
-     "detail": "2 behind, 0 ahead."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "pushed",
@@ -2191,13 +2182,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 4,
-     "title": "Sync Little Knots's local main",
-     "why": "It is 2 commits behind GitHub."
-    }
-   ],
+   "recommendations": [],
    "numbers": {
     "currency": "NOK",
     "asOf": "2026-12-02",
@@ -2253,66 +2238,38 @@
     "onStore": true,
     "tracked": true,
     "keywords": 745,
+    "searched": 320,
     "stores": 11,
-    "ranked": 71,
-    "top10": 15,
-    "top3": 10,
-    "visibility": 59.83,
-    "change7": -4,
+    "ranked": 4,
+    "top10": 0,
+    "top3": 0,
+    "visibility": 0,
+    "change7": null,
     "change30": null,
     "best": [
      {
-      "keyword": "little knots",
-      "store": "br",
-      "rank": 1,
-      "popularity": 5
+      "keyword": "baby book",
+      "store": "us",
+      "rank": 118,
+      "popularity": 28
      },
      {
-      "keyword": "eerste keer",
-      "store": "nl",
-      "rank": 5,
-      "popularity": 5
-     },
-     {
-      "keyword": "memory book",
+      "keyword": "dagbok",
       "store": "no",
-      "rank": 6,
-      "popularity": 5
+      "rank": 132,
+      "popularity": 53
+     },
+     {
+      "keyword": "graviditet",
+      "store": "no",
+      "rank": 157,
+      "popularity": 53
      }
     ],
-    "up": [
-     {
-      "keyword": "babydagbok",
-      "store": "no",
-      "rank": 13,
-      "was": 18,
-      "popularity": 5
-     },
-     {
-      "keyword": "babyboek",
-      "store": "nl",
-      "rank": 50,
-      "was": 63,
-      "popularity": 5
-     }
-    ],
-    "down": [
-     {
-      "keyword": "little knots",
-      "store": "gb",
-      "rank": 4,
-      "was": 2,
-      "popularity": 5
-     },
-     {
-      "keyword": "baby dagbok",
-      "store": "no",
-      "rank": 10,
-      "was": 6,
-      "popularity": 5
-     }
-    ],
-    "top10List": [
+    "up": [],
+    "down": [],
+    "top10List": [],
+    "top10Rare": [
      "baby dagbok @no",
      "eerste keer @nl",
      "little knots @br",
