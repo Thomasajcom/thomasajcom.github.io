@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T23:06:21+00:00",
+ "generatedAt": "2026-12-04T23:09:18+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -18,6 +18,14 @@
    ]
   },
   {
+   "priority": 2,
+   "title": "Test build 1 of Regrocer 1.0, then submit it for review",
+   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
+   "apps": [
+    "regrocer"
+   ]
+  },
+  {
    "priority": 3,
    "title": "Commit and push store-shots/more-frames in Presang",
    "why": "251 uncommitted files exist only on the Mac. Nothing backs them up until the branch is on GitHub.",
@@ -31,14 +39,6 @@
    "why": "#160 has been open since 2026-11-25.",
    "apps": [
     "presang"
-   ]
-  },
-  {
-   "priority": 5,
-   "title": "Review “Listing notes: the 1.0 listing is on App Store Connect in 16 languages” in Regrocer",
-   "why": "#115 has been open since 2026-12-04.",
-   "apps": [
-    "regrocer"
    ]
   }
  ],
@@ -1620,7 +1620,7 @@
     "version": "1.0",
     "state": "PREPARE_FOR_SUBMISSION",
     "stateLabel": "Preparing for submission",
-    "stage": 2,
+    "stage": 3,
     "rejected": false,
     "createdAt": "2026-03-03T11:41:51+00:00",
     "notes": [
@@ -1632,18 +1632,126 @@
      "• WHAT'S NEW. Settings has a What's New page that lists what each version brings."
     ],
     "notesSource": "the repository",
-    "build": null,
+    "build": {
+     "id": "e95b98f2-4687-4cf3-8560-3c4c6035d3b5",
+     "number": "1",
+     "uploadedAt": "2026-12-04T23:07:05+00:00",
+     "processing": "VALID",
+     "testflight": "IN_BETA_TESTING"
+    },
     "nextAction": "Prepare metadata and submit for review.",
     "blockers": []
    },
    "inDevelopment": null,
    "latestBuild": {
-    "version": "0.1",
-    "number": "18",
-    "uploadedAt": "2026-03-28T19:42:39+00:00",
-    "testflight": "EXPIRED"
+    "version": "1.0",
+    "number": "1",
+    "uploadedAt": "2026-12-04T23:07:05+00:00",
+    "testflight": "IN_BETA_TESTING"
    },
-   "test": null,
+   "test": {
+    "version": "1.0",
+    "build": "1",
+    "uploadedAt": "2026-12-04T23:07:05+00:00",
+    "inTestFlight": true,
+    "link": "https://beta.itunes.apple.com/v1/app/6759963638",
+    "source": "the TestFlight notes",
+    "onTestFlight": true,
+    "items": [
+     {
+      "title": "THE ICON",
+      "detail": "Look at Regrocer on the Home Screen. It should be a cream basket on green, with an arrow for its handle. Touch and hold the Home Screen, choose Edit, then Customize, and try Dark, Clear and Tinted. The basket should stay clear and sharp in each, and at the smallest size in Spotlight and Settings."
+     },
+     {
+      "title": "WHAT'S NEW",
+      "detail": "Open Settings and choose What's New under About. It should list four 1.0 highlights, and Back should return to Settings."
+     },
+     {
+      "title": "WHAT'S NEW IN ANOTHER LANGUAGE",
+      "detail": "Switch the phone to Norwegian or Japanese and open What's New again. The title, the Version heading and every highlight should be translated."
+     },
+     {
+      "title": "APPEARANCE NOTE",
+      "detail": "With the phone in any language but English, open Settings, then Appearance. The note under Use category & store colors should be translated."
+     },
+     {
+      "title": "ADD A PAST ITEM",
+      "detail": "Check off Milk, then open Add Item and type Milk. Add & Close should work without choosing a category, and Milk should go back under Dairy."
+     },
+     {
+      "title": "SUGGESTION KEEPS ITS CATEGORY",
+      "detail": "Add Bread under Bakery with Add Another, then choose the Milk suggestion. Milk should come back under Dairy, not as a second Milk under Bakery."
+     },
+     {
+      "title": "SAME BATCH ONLY",
+      "detail": "Add Rice to the Pantry with the unit g, then check off Rice on a list. The Pantry should show two Rice rows, not 751 g."
+     },
+     {
+      "title": "ADD TO PANTRY TWICE",
+      "detail": "Add Milk to the Pantry, then add Milk again with no expiry date. There should be one Milk row with both amounts."
+     },
+     {
+      "title": "ONE REMINDER PER DATE",
+      "detail": "With Pro, turn on Expiry notifications at 3 days and give something an expiry date two days away. One reminder should arrive at 09:00 the next morning, and none the morning after."
+     },
+     {
+      "title": "CATEGORY ORDER",
+      "detail": "In Settings, Categories, drag Dairy to the top. A list with Dairy items should show the Dairy card first, and the Pantry its Dairy section first."
+     },
+     {
+      "title": "RENAME A LIST",
+      "detail": "Open List Info and change the name. The list's title should change at once."
+     },
+     {
+      "title": "REMOVE AND UNDO",
+      "detail": "Swipe an item on a list, choose Remove, then Undo. The item should be back on the list."
+     },
+     {
+      "title": "EDIT A CATEGORY",
+      "detail": "In Settings, Categories, change a category's colour and go Back. The new colour should show on your lists."
+     },
+     {
+      "title": "REMINDERS IN THE TOUR",
+      "detail": "In Settings choose Show App Tour and go to the second page. Without Pro, Turn On Reminders should open Regrocer Pro; after starting the trial and allowing notifications, the page should say Reminders are on, and Expiry notifications should be on in Settings."
+     },
+     {
+      "title": "SHARED LIST STAYS PUT",
+      "detail": "With two accounts, share a list that isn't the owner's default and check off Milk on it. When either person uses up the last Milk in the Pantry, Milk should go back on the shared list for both."
+     },
+     {
+      "title": "PUSH ON A DEVICE",
+      "detail": "On two phones with a shared list, add an item on one. The other should show it within a few seconds without reopening the app."
+     },
+     {
+      "title": "PRO SCREEN",
+      "detail": "Open Settings, then Regrocer Pro. It should list the yearly, monthly and lifetime plans with prices from the App Store, the trial under the subscriptions, and the terms line under the button should change with the plan you choose."
+     },
+     {
+      "title": "FREE TRIAL",
+      "detail": "Choose Yearly and Start Free Trial, then confirm with your sandbox account. The screen should close, and Settings should show Regrocer Pro as On."
+     },
+     {
+      "title": "THEMES NEED PRO",
+      "detail": "Without Pro, open Appearance. Every theme but Regrocer should show a lock, and choosing one should open Regrocer Pro. After buying, the theme you chose should apply."
+     },
+     {
+      "title": "REMINDERS NEED PRO",
+      "detail": "Without Pro, turn on Expiry notifications in Settings. Regrocer Pro should open instead, and after buying, the toggle should be on."
+     },
+     {
+      "title": "RESTORE",
+      "detail": "Delete the app, install it again and open Regrocer Pro. Restore Purchases should bring Pro back."
+     },
+     {
+      "title": "FAMILY SHARING",
+      "detail": "On a second Apple Account in the same family, Regrocer Pro should be On without buying, and say Shared by your family."
+     },
+     {
+      "title": "WHEN PRO ENDS",
+      "detail": "Cancel the sandbox subscription and wait for it to expire. Themes should go back to Regrocer, reminders should stop, and your theme and reminder settings should come back if you subscribe again."
+     }
+    ]
+   },
    "ratings": null,
    "reviews": null,
    "repo": {
@@ -1676,20 +1784,20 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 2
+     "worktrees": 1
     }
    },
    "status": {
-    "level": "progress",
-    "label": "Version created",
-    "step": "1.0 is on App Store Connect and needs a build.",
+    "level": "move",
+    "label": "Ready to test",
+    "step": "Test build 1 in TestFlight, then submit 1.0 for review.",
     "onStore": false
    },
    "attention": [
     {
-     "level": "info",
+     "level": "warn",
      "kind": "release",
-     "text": "1.0 exists on App Store Connect with no build yet."
+     "text": "1.0 has build 1 uploaded but is not submitted for review."
     }
    ],
    "errors": [],
@@ -1851,20 +1959,20 @@
      "key": "testflight-notes",
      "group": "Release",
      "title": "The build on TestFlight says what to test",
-     "state": "na",
+     "state": "pass",
      "detail": ""
     }
    ],
    "recommendations": [
     {
+     "priority": 2,
+     "title": "Test build 1 of Regrocer 1.0, then submit it for review",
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+    },
+    {
      "priority": 5,
      "title": "Review “Listing notes: the 1.0 listing is on App Store Connect in 16 languages” in Regrocer",
      "why": "#115 has been open since 2026-12-04."
-    },
-    {
-     "priority": 6,
-     "title": "Get a build of Regrocer 1.0 onto TestFlight",
-     "why": "The version was created 9 months ago and has no build. The last build uploaded was 0.1 (18)."
     }
    ],
    "numbers": null,
