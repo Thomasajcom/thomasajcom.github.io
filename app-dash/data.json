@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T11:02:31+00:00",
+ "generatedAt": "2026-12-04T11:50:05+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1659,15 +1659,15 @@
     "url": "https://github.com/Thomasajcom/Regrocer",
     "base": "main",
     "version": "1.0",
-    "lastCommitAt": "2026-11-02T09:17:15+00:00",
+    "lastCommitAt": "2026-12-04T11:44:54+00:00",
     "merged": [],
     "open": [
      {
-      "number": 114,
-      "title": "App Store listing: subtitle, keywords and description in 16 languages",
+      "number": 115,
+      "title": "Listing notes: the 1.0 listing is on App Store Connect in 16 languages",
       "draft": false,
-      "createdAt": "2026-12-04T10:13:05+00:00",
-      "branch": "orchestrator/search-keywords",
+      "createdAt": "2026-12-04T11:49:46+00:00",
+      "branch": "orchestrator/listing-uploaded",
       "base": "main"
      },
      {
@@ -1980,8 +1980,14 @@
     "url": "https://github.com/Thomasajcom/milestones-app",
     "base": "main",
     "version": "1.1.0",
-    "lastCommitAt": "2026-12-03T21:22:11+00:00",
+    "lastCommitAt": "2026-12-04T11:44:46+00:00",
     "merged": [
+     {
+      "number": 25,
+      "title": "App Store listing: better search keywords",
+      "mergedAt": "2026-12-04T11:44:47+00:00",
+      "base": "main"
+     },
      {
       "number": 24,
       "title": "The fridge door for the kids' artwork, a Scrapbook tab, and What's new in Settings",
@@ -1989,16 +1995,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 25,
-      "title": "App Store listing: better search keywords",
-      "draft": false,
-      "createdAt": "2026-12-04T10:02:28+00:00",
-      "branch": "orchestrator/search-keywords",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2011,7 +2008,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "status": {
@@ -2190,13 +2187,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “App Store listing: better search keywords” in Little Knots",
-     "why": "#25 has been open since 2026-12-04."
-    }
-   ],
+   "recommendations": [],
    "numbers": {
     "currency": "NOK",
     "asOf": "2026-12-02",
