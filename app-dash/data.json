@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T14:14:58+00:00",
+ "generatedAt": "2026-12-04T14:15:28+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -26,19 +26,19 @@
    ]
   },
   {
-   "priority": 4,
-   "title": "Point Regrocer's open pull requests at main",
-   "why": "#116 goes to fix/december-audit.",
-   "apps": [
-    "regrocer"
-   ]
-  },
-  {
    "priority": 5,
    "title": "Review “CI: lint, build and unit tests on pull requests (#154)” in Presang",
    "why": "#160 has been open since 2026-11-25.",
    "apps": [
     "presang"
+   ]
+  },
+  {
+   "priority": 5,
+   "title": "Go through the 4 open pull requests in Regrocer",
+   "why": "#112 has been open since 2026-12-03.",
+   "apps": [
+    "regrocer"
    ]
   }
  ],
@@ -1654,7 +1654,7 @@
       "draft": false,
       "createdAt": "2026-12-04T14:14:25+00:00",
       "branch": "feat/pro",
-      "base": "fix/december-audit"
+      "base": "main"
      },
      {
       "number": 115,
@@ -1840,8 +1840,8 @@
      "key": "pr-base",
      "group": "Git",
      "title": "Pull requests go to main",
-     "state": "fail",
-     "detail": "#116 goes to fix/december-audit."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "version-set",
@@ -1873,11 +1873,6 @@
     }
    ],
    "recommendations": [
-    {
-     "priority": 4,
-     "title": "Point Regrocer's open pull requests at main",
-     "why": "#116 goes to fix/december-audit."
-    },
     {
      "priority": 5,
      "title": "Go through the 4 open pull requests in Regrocer",
