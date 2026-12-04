@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T10:42:51+00:00",
+ "generatedAt": "2026-12-04T11:02:31+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1130,9 +1130,9 @@
     "appLanguages": 18,
     "next": {
      "priority": 3,
-     "title": "Put “쇼핑” in 100%'s Korean listing",
-     "why": "“쇼핑” has popularity 66 in South Korea and “쇼핑” is nowhere in the title, subtitle or keywords there, so the app cannot rank well for it.",
-     "store": "kr"
+     "title": "Put “valutakalkulator” in 100%'s Norwegian listing",
+     "why": "“valutakalkulator” has popularity 58 in Norway and “valutakalkulator” is nowhere in the title, subtitle or keywords there, so the app cannot rank well for it.",
+     "store": "no"
     }
    }
   },
@@ -2334,9 +2334,9 @@
     "appLanguages": 1,
     "next": {
      "priority": 3,
-     "title": "Put “bilder” in Little Knots' Swedish listing",
-     "why": "“bilder” has popularity 63 in Sweden and “bilder” is nowhere in the title, subtitle or keywords there, so the app cannot rank well for it.",
-     "store": "se"
+     "title": "Put “baby” in Little Knots' Danish listing",
+     "why": "“baby” has popularity 54 in Denmark and “baby” is nowhere in the title, subtitle or keywords there, so the app cannot rank well for it.",
+     "store": "dk"
     }
    }
   }
