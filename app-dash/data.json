@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T14:15:28+00:00",
+ "generatedAt": "2026-12-04T21:11:00+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -35,7 +35,7 @@
   },
   {
    "priority": 5,
-   "title": "Go through the 4 open pull requests in Regrocer",
+   "title": "Go through the 5 open pull requests in Regrocer",
    "why": "#112 has been open since 2026-12-03.",
    "apps": [
     "regrocer"
@@ -115,7 +115,7 @@
     "local": {
      "branch": "store-shots/more-frames",
      "uncommitted": 251,
-     "uncommittedHours": 480,
+     "uncommittedHours": 504,
      "behind": 0,
      "ahead": 0,
      "unpushed": null,
@@ -275,7 +275,7 @@
      "group": "Git",
      "title": "Nothing sits uncommitted for more than a day",
      "state": "fail",
-     "detail": "251 files uncommitted on store-shots/more-frames, the oldest for 20 days."
+     "detail": "251 files uncommitted on store-shots/more-frames, the oldest for 21 days."
     },
     {
      "key": "pr-base",
@@ -332,24 +332,24 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-02",
+    "asOf": "2026-12-03",
     "week": {
      "downloads": 1,
-     "redownloads": 2,
+     "redownloads": 3,
      "updates": 6,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 22,
-     "redownloads": 8,
+     "redownloads": 9,
      "updates": 59,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
      "downloads": 495,
-     "redownloads": 109,
+     "redownloads": 110,
      "updates": 114,
      "purchases": 1,
      "proceeds": 0.0
@@ -920,25 +920,25 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-02",
+    "asOf": "2026-12-03",
     "week": {
      "downloads": 5,
      "redownloads": 30,
-     "updates": 6,
+     "updates": 7,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 36,
      "redownloads": 116,
-     "updates": 32,
+     "updates": 33,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
      "downloads": 11569,
      "redownloads": 12067,
-     "updates": 11559,
+     "updates": 11560,
      "purchases": 75,
      "proceeds": 2444.82
     },
@@ -1520,7 +1520,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-02",
+    "asOf": "2026-12-03",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -1649,6 +1649,14 @@
     "merged": [],
     "open": [
      {
+      "number": 117,
+      "title": "A new app icon: a basket with a restock arrow",
+      "draft": false,
+      "createdAt": "2026-12-04T21:10:28+00:00",
+      "branch": "feat/app-icon",
+      "base": "main"
+     },
+     {
       "number": 116,
       "title": "Regrocer Pro: expiry reminders and every theme, by subscription or once, with a free trial",
       "draft": false,
@@ -1693,7 +1701,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 4
+     "worktrees": 5
     }
    },
    "status": {
@@ -1875,7 +1883,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Go through the 4 open pull requests in Regrocer",
+     "title": "Go through the 5 open pull requests in Regrocer",
      "why": "#112 has been open since 2026-12-03."
     },
     {
@@ -2193,7 +2201,7 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-02",
+    "asOf": "2026-12-03",
     "week": {
      "downloads": 1,
      "redownloads": 0,
