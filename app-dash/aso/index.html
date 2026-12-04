@@ -292,8 +292,11 @@
         the tenth place a tenth, nothing past the hundredth. It grows when the app climbs, and also when keywords are
         added, so read it per app and over time rather than between apps. The changes beside it compare the same
         keywords at both ends: adding keywords never shows as a rise.</p>
-      <p><b>In the listing</b> says where a keyword's words are in the title, subtitle or keyword field of that store's
-        listing (“spread” means every word is there, across the fields), or which words are missing. A keyword whose words
+      <p><b>In the listing</b> says where a keyword's words are in the title, subtitle or keyword field of a listing that
+        store's search reads (“spread” means every word is there, across the fields), or which words are missing. A store
+        reads the listing it shows and the others Apple lists for it: English (U.K.) in most of Europe, nine more languages
+        in the US. A language code beside the place names such another listing. Words count only within one listing, and
+        a plural matches its singular. A keyword whose words
         are not in the listing is very hard to rank for. Words that are already in the title or subtitle are wasted in the
         keyword field: search counts each word once.</p>
     </footer>
@@ -573,7 +576,8 @@
     if (!k.where) return `<span class="faint">—</span>`;
     const [cls, text] = WHERE[k.where];
     const title = k.missing && k.missing.length ? `Missing: ${k.missing.join(", ")}` : "";
-    return `<span class="where ${cls}"${title ? ` title="${esc(title)}"` : ""}><i aria-hidden="true"></i><span class="w">${text}</span>${k.missing && k.missing.length && k.where === "partial" ? ` <span class="faint">(${esc(k.missing.join(", "))})</span>` : ""}</span>`;
+    const via = k.via ? ` <span class="faint" title="${esc(`In the ${langName(k.via)} listing, which search also reads in this store`)}">· ${esc(k.via)}</span>` : "";
+    return `<span class="where ${cls}"${title ? ` title="${esc(title)}"` : ""}><i aria-hidden="true"></i><span class="w">${text}</span>${via}${k.missing && k.missing.length && k.where === "partial" ? ` <span class="faint">(${esc(k.missing.join(", "))})</span>` : ""}</span>`;
   }
 
   // Keywords under aso.minPopularity are too rarely searched to count: listed under "Hardly searched", and in no other count.
@@ -637,11 +641,20 @@
       }).join("")}</div>`;
   }
 
+  // The other listings a store's search reads (Apple's table), named in a sentence.
+  function alsoReads(codes) {
+    if (!codes || !codes.length) return "";
+    const names = codes.map(langName);
+    const shown = names.length > 3 ? [...names.slice(0, 3), `${names.length - 3} more`] : names;
+    const list = shown.length > 1 ? `${shown.slice(0, -1).join(", ")} and ${shown[shown.length - 1]}` : shown[0];
+    return `, and its search also reads the ${esc(list)} listing${codes.length > 1 ? "s" : ""}`;
+  }
+
   function storeSummary(app, state) {
     const s = app.stores.find((x) => x.store === state.store);
     if (!s) return "";
     return `<p class="empty" style="margin-bottom:10px">${esc(regionName(s.store))}: ${count.format(s.searched || 0)} of ${plural(s.keywords, "keyword")} count: ${count.format(s.ranked)} ranked, ${count.format(s.top10)} in the top 10, visibility ${vis(s.visibility)}.
-      The store shows the ${esc(langName(s.locale || ""))} listing${s.localized ? "" : ", not one of its own"}.</p>`;
+      The store shows the ${esc(langName(s.locale || ""))} listing${s.localized ? "" : ", not one of its own"}${alsoReads(s.alsoSearched)}.</p>`;
   }
 
   function keywordsBlock(app, state) {
