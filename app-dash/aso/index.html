@@ -181,6 +181,8 @@
     table.kw .out { color: var(--bone-faint); font-weight: 300; }
     .tag { font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--bone-faint); border: 1px solid var(--line);
       border-radius: 4px; padding: 0 5px; margin-left: 6px; white-space: nowrap; }
+    table.kw tr.has-why td { padding-bottom: 2px; }
+    table.kw tr.why-out td { border-top: 0; padding: 0 8px 7px; font-size: 12px; color: var(--bone-faint); }
     .where { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--bone-dim); font-size: 12.5px; }
     .where i { width: 8px; height: 8px; border-radius: 50%; flex: none; border: 1.5px solid currentColor; }
     .where.in i { background: var(--good); border-color: var(--good); }
@@ -587,15 +589,15 @@
   const value = (k) => k.popularity * (k.rank && k.rank <= 100 ? 1 / k.rank : 0);
 
   function keywordRows(list, limit) {
-    return list.slice(0, limit).map((k) => `<tr>
-      <td class="k">${esc(k.keyword)}${k.brand ? '<span class="tag" title="Another app is called this">Brand</span>' : ""}</td>
+    return list.slice(0, limit).map((k) => `<tr${k.ruledOut ? ' class="has-why"' : ""}>
+      <td class="k">${esc(k.keyword)}${k.brand ? '<span class="tag" title="Another app is called this">Brand</span>' : ""}${k.ruledOut ? '<span class="tag" title="Research ruled this word out, so it is never suggested">Ruled out</span>' : ""}</td>
       <td class="n">${k.popularity}</td>
       <td class="n hide-s">${k.difficulty}</td>
       <td class="n">${k.rank ? `<span class="rank">#${k.rank}</span>` : `<span class="out">out</span>`}</td>
       <td class="n">${rankMove(k.rank, k.rank7)}</td>
       <td class="hide-s">${rankSpark(k.history)}</td>
       <td>${whereCell(k)}</td>
-    </tr>`).join("");
+    </tr>${k.ruledOut ? `<tr class="why-out"><td colspan="7">${esc(k.ruledOut)}</td></tr>` : ""}`).join("");
   }
 
   function keywordTable(app, state) {
