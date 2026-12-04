@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T11:59:20+00:00",
+ "generatedAt": "2026-12-04T12:18:34+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -26,19 +26,19 @@
    ]
   },
   {
+   "priority": 4,
+   "title": "Sync Flat Is Fine's local main",
+   "why": "It is 2 commits behind GitHub.",
+   "apps": [
+    "flatisfine"
+   ]
+  },
+  {
    "priority": 5,
    "title": "Review “CI: lint, build and unit tests on pull requests (#154)” in Presang",
    "why": "#160 has been open since 2026-11-25.",
    "apps": [
     "presang"
-   ]
-  },
-  {
-   "priority": 5,
-   "title": "Review “Listing notes: the new keywords and subtitles are on App Store Connect” in Flat Is Fine",
-   "why": "#79 has been open since 2026-12-04.",
-   "apps": [
-    "flatisfine"
    ]
   }
  ],
@@ -1251,8 +1251,14 @@
     "url": "https://github.com/Thomasajcom/the-descartian-way",
     "base": "main",
     "version": "1.1.0",
-    "lastCommitAt": "2026-12-04T10:37:49+00:00",
+    "lastCommitAt": "2026-12-04T12:17:13+00:00",
     "merged": [
+     {
+      "number": 79,
+      "title": "Listing notes: the new keywords and subtitles are on App Store Connect",
+      "mergedAt": "2026-12-04T12:17:13+00:00",
+      "base": "main"
+     },
      {
       "number": 78,
       "title": "App Store listing: better search keywords",
@@ -1308,21 +1314,12 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 79,
-      "title": "Listing notes: the new keywords and subtitles are on App Store Connect",
-      "draft": false,
-      "createdAt": "2026-12-04T10:42:01+00:00",
-      "branch": "orchestrator/listing-uploaded",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
      "uncommittedHours": null,
-     "behind": 0,
+     "behind": 2,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -1344,6 +1341,11 @@
      "level": "warn",
      "kind": "release",
      "text": "1.1.0 has build 9 uploaded but is not submitted for review."
+    },
+    {
+     "level": "warn",
+     "kind": "repo",
+     "text": "Local main is 2 commits behind GitHub."
     }
    ],
    "errors": [],
@@ -1456,8 +1458,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's main matches GitHub",
-     "state": "pass",
-     "detail": ""
+     "state": "fail",
+     "detail": "2 behind, 0 ahead."
     },
     {
      "key": "pushed",
@@ -1516,9 +1518,9 @@
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     },
     {
-     "priority": 5,
-     "title": "Review “Listing notes: the new keywords and subtitles are on App Store Connect” in Flat Is Fine",
-     "why": "#79 has been open since 2026-12-04."
+     "priority": 4,
+     "title": "Sync Flat Is Fine's local main",
+     "why": "It is 2 commits behind GitHub."
     }
    ],
    "numbers": {
@@ -1954,7 +1956,7 @@
      "• PHOTOS, FULL SCREEN. Tap a photo on any keepsake to see it large. Pinch to zoom, double-tap to zoom in.",
      "• LOOSE ENDS TIED. Editing a memory no longer shifts an approximate date, and screens catch up straight after a save."
     ],
-    "notesSource": "the repository",
+    "notesSource": "App Store Connect",
     "build": null,
     "nextAction": "Prepare metadata and submit for review.",
     "blockers": []
