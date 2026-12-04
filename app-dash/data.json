@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T13:45:36+00:00",
+ "generatedAt": "2026-12-04T13:47:26+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1685,7 +1685,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 3
+     "worktrees": 4
     }
    },
    "status": {
@@ -2246,26 +2246,7 @@
     "visibility": 0,
     "change7": null,
     "change30": null,
-    "best": [
-     {
-      "keyword": "baby book",
-      "store": "us",
-      "rank": 118,
-      "popularity": 28
-     },
-     {
-      "keyword": "dagbok",
-      "store": "no",
-      "rank": 132,
-      "popularity": 53
-     },
-     {
-      "keyword": "graviditet",
-      "store": "no",
-      "rank": 157,
-      "popularity": 53
-     }
-    ],
+    "best": [],
     "up": [],
     "down": [],
     "top10List": [],
