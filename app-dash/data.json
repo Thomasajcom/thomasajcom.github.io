@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T08:01:07+00:00",
+ "generatedAt": "2026-12-05T08:27:20+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1271,7 +1271,68 @@
     "base": "main",
     "version": "1.1.0",
     "lastCommitAt": "2026-12-04T12:17:13+00:00",
-    "merged": [],
+    "merged": [
+     {
+      "number": 79,
+      "title": "Listing notes: the new keywords and subtitles are on App Store Connect",
+      "mergedAt": "2026-12-04T12:17:13+00:00",
+      "base": "main"
+     },
+     {
+      "number": 78,
+      "title": "App Store listing: better search keywords",
+      "mergedAt": "2026-12-04T10:37:49+00:00",
+      "base": "main"
+     },
+     {
+      "number": 77,
+      "title": "1.1.0: what to test, as a file beside the release notes",
+      "mergedAt": "2026-12-04T10:37:22+00:00",
+      "base": "main"
+     },
+     {
+      "number": 76,
+      "title": "Listing: 1.1.0 is on App Store Connect in twelve locales, not submitted",
+      "mergedAt": "2026-11-30T07:49:07+00:00",
+      "base": "main"
+     },
+     {
+      "number": 72,
+      "title": "1.1.0: Flat Is Fine in eleven more languages",
+      "mergedAt": "2026-11-30T07:26:52+00:00",
+      "base": "main"
+     },
+     {
+      "number": 75,
+      "title": "Listing: 1.0.4 is set up on App Store Connect, not yet submitted",
+      "mergedAt": "2026-11-29T23:17:53+00:00",
+      "base": "main"
+     },
+     {
+      "number": 74,
+      "title": "1.0.4: What's New for Today's shorter header and the cards' order",
+      "mergedAt": "2026-11-29T18:40:44+00:00",
+      "base": "main"
+     },
+     {
+      "number": 73,
+      "title": "Listing: 1.0.3 is on the App Store",
+      "mergedAt": "2026-11-29T18:10:51+00:00",
+      "base": "main"
+     },
+     {
+      "number": 68,
+      "title": "Today: a one-row header, and the cards in your own order",
+      "mergedAt": "2026-11-27T21:32:25+00:00",
+      "base": "main"
+     },
+     {
+      "number": 67,
+      "title": "Listing: 1.0.3 withdrawn for the owl's colour, resubmitted with build 7",
+      "mergedAt": "2026-11-27T07:52:11+00:00",
+      "base": "main"
+     }
+    ],
     "open": [],
     "local": {
      "branch": "main",
@@ -1439,7 +1500,7 @@
      "key": "version-set",
      "group": "Release",
      "title": "The next version number is set once work has merged",
-     "state": "na",
+     "state": "pass",
      "detail": ""
     },
     {
@@ -1717,6 +1778,14 @@
     "merged": [],
     "open": [
      {
+      "number": 118,
+      "title": "Tests: the StoreKit tests no longer hang on a fresh simulator",
+      "draft": false,
+      "createdAt": "2026-12-05T08:11:25+00:00",
+      "branch": "fix/storekit-tests-first-run",
+      "base": "main"
+     },
+     {
       "number": 115,
       "title": "Listing notes: the 1.0 listing is on App Store Connect in 16 languages",
       "draft": false,
@@ -1924,7 +1993,7 @@
     },
     {
      "priority": 5,
-     "title": "Review “Listing notes: the 1.0 listing is on App Store Connect in 16 languages” in Regrocer",
+     "title": "Go through the 2 open pull requests in Regrocer",
      "why": "#115 has been open since 2026-12-04."
     }
    ],
@@ -2016,7 +2085,32 @@
     "base": "main",
     "version": "1.1.0",
     "lastCommitAt": "2026-12-04T13:34:18+00:00",
-    "merged": [],
+    "merged": [
+     {
+      "number": 27,
+      "title": "App Store listing: first-times and baby-diary search words instead of pregnancy ones in six languages",
+      "mergedAt": "2026-12-04T13:34:19+00:00",
+      "base": "main"
+     },
+     {
+      "number": 26,
+      "title": "App Store listing: baby-album search words instead of pregnancy and photo ones in five languages",
+      "mergedAt": "2026-12-04T13:00:40+00:00",
+      "base": "main"
+     },
+     {
+      "number": 25,
+      "title": "App Store listing: better search keywords",
+      "mergedAt": "2026-12-04T11:44:47+00:00",
+      "base": "main"
+     },
+     {
+      "number": 24,
+      "title": "The fridge door for the kids' artwork, a Scrapbook tab, and What's new in Settings",
+      "mergedAt": "2026-12-03T21:22:11+00:00",
+      "base": "main"
+     }
+    ],
     "open": [
      {
       "number": 28,
@@ -2193,7 +2287,7 @@
      "key": "version-set",
      "group": "Release",
      "title": "The next version number is set once work has merged",
-     "state": "na",
+     "state": "pass",
      "detail": ""
     },
     {
