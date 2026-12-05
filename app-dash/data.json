@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T08:27:20+00:00",
+ "generatedAt": "2026-12-05T09:02:02+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -534,18 +534,7 @@
    },
    "live": {
     "version": "3.1.0",
-    "notes": [
-     "Changing currencies is finally simple! Separate rows for what you're converting from and what you're converting to, so either one takes a single tap.",
-     "NEW",
-     "• Seven more currencies: Czech koruna, Hungarian forint, Icelandic króna, Israeli shekel, Malaysian ringgit, Philippine peso and Romanian leu.",
-     "• After each update, a short summary of what changed opens automatically. Read it again any time from Settings, or switch it off there.",
-     "IMPROVED",
-     "• The currency converter has its own From and To rows, so changing either side is one tap.",
-     "• Tap any currency code to search the full list by name or code.",
-     "• Travel Mode is down to the essentials: pick your two currencies and turn it on.",
-     "FIXED",
-     "• The Russian ruble and the Taiwan dollar have been removed. The daily exchange rates never covered them, so choosing either produced no result."
-    ],
+    "notes": [],
     "releasedAt": "2026-08-09T20:31:21+00:00"
    },
    "pipeline": {
