@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T23:38:29+00:00",
+ "generatedAt": "2026-12-05T05:54:45+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2089,7 +2089,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 28,
+      "title": "Rating prompt after the third memory, a Rate row in Settings, and a UK listing",
+      "draft": false,
+      "createdAt": "2026-12-05T04:43:22+00:00",
+      "branch": "orchestrator/rate-and-uk-listing",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2281,7 +2290,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “Rating prompt after the third memory, a Rate row in Settings, and a UK listing” in Little Knots",
+     "why": "#28 has been open since 2026-12-05."
+    }
+   ],
    "numbers": {
     "currency": "NOK",
     "asOf": "2026-12-03",
