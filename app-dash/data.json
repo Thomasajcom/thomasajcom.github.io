@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-06T22:51:56+00:00",
+ "generatedAt": "2026-12-06T22:52:49+00:00",
  "recommendations": [
   {
    "priority": 0,
    "title": "Check why App Store Connect could not be read for Presang",
-   "why": "Its status here is unknown until it can be: versions: Error: versions list: rate limited: upstream server asked to wait 8m11s, exceeding the 30s retry cap and the context deadline (29.423s remaining); raise ASC_MAX_DELAY and the request timeout to wait l",
+   "why": "Its status here is unknown until it can be: versions: Error: versions list: rate limited: upstream server asked to wait 7m18s, exceeding the 30s retry cap and the context deadline (29.41s remaining); raise ASC_MAX_DELAY and the request timeout to wait lo",
    "apps": [
     "presang"
    ]
@@ -12,7 +12,7 @@
   {
    "priority": 0,
    "title": "Check why App Store Connect could not be read for 100%",
-   "why": "Its status here is unknown until it can be: versions: Error: versions list: rate limited: upstream server asked to wait 8m12s, exceeding the 30s retry cap and the context deadline (29.418s remaining); raise ASC_MAX_DELAY and the request timeout to wait l",
+   "why": "Its status here is unknown until it can be: versions: Error: versions list: rate limited: upstream server asked to wait 7m18s, exceeding the 30s retry cap and the context deadline (29.408s remaining); raise ASC_MAX_DELAY and the request timeout to wait l",
    "apps": [
     "percent"
    ]
@@ -20,7 +20,7 @@
   {
    "priority": 0,
    "title": "Check why App Store Connect could not be read for Flat Is Fine",
-   "why": "Its status here is unknown until it can be: versions: Error: versions list: rate limited: upstream server asked to wait 8m12s, exceeding the 30s retry cap and the context deadline (29.429s remaining); raise ASC_MAX_DELAY and the request timeout to wait l",
+   "why": "Its status here is unknown until it can be: versions: Error: versions list: rate limited: upstream server asked to wait 7m18s, exceeding the 30s retry cap and the context deadline (29.417s remaining); raise ASC_MAX_DELAY and the request timeout to wait l",
    "apps": [
     "flatisfine"
    ]
@@ -28,7 +28,7 @@
   {
    "priority": 0,
    "title": "Check why App Store Connect could not be read for Regrocer",
-   "why": "Its status here is unknown until it can be: versions: Error: versions list: rate limited: upstream server asked to wait 8m12s, exceeding the 30s retry cap and the context deadline (29.42s remaining); raise ASC_MAX_DELAY and the request timeout to wait lo",
+   "why": "Its status here is unknown until it can be: versions: Error: versions list: rate limited: upstream server asked to wait 7m18s, exceeding the 30s retry cap and the context deadline (29.423s remaining); raise ASC_MAX_DELAY and the request timeout to wait l",
    "apps": [
     "regrocer"
    ]
@@ -36,7 +36,7 @@
   {
    "priority": 0,
    "title": "Check why App Store Connect could not be read for Little Knots",
-   "why": "Its status here is unknown until it can be: versions: Error: versions list: rate limited: upstream server asked to wait 8m12s, exceeding the 30s retry cap and the context deadline (29.427s remaining); raise ASC_MAX_DELAY and the request timeout to wait l",
+   "why": "Its status here is unknown until it can be: versions: Error: versions list: rate limited: upstream server asked to wait 7m18s, exceeding the 30s retry cap and the context deadline (29.42s remaining); raise ASC_MAX_DELAY and the request timeout to wait lo",
    "apps": [
     "knots"
    ]
@@ -119,7 +119,7 @@
    "status": {
     "level": "blocked",
     "label": "No data",
-    "step": "App Store Connect could not be read: versions: Error: versions list: rate limited: upstream server asked to wait 8m11s, exceeding the 30s retry cap and the context deadline (29.423s remaining); raise ASC_MAX_DELAY and the request timeout to wait l",
+    "step": "App Store Connect could not be read: versions: Error: versions list: rate limited: upstream server asked to wait 7m18s, exceeding the 30s retry cap and the context deadline (29.41s remaining); raise ASC_MAX_DELAY and the request timeout to wait lo",
     "onStore": false
    },
    "attention": [
@@ -140,8 +140,8 @@
     }
    ],
    "errors": [
-    "versions: Error: versions list: rate limited: upstream server asked to wait 8m11s, exceeding the 30s retry cap and the context deadline (29.423s remaining); raise ASC_MAX_DELAY and the request timeout to wait l",
-    "status: Error: status: rate limited: upstream server asked to wait 8m11s, exceeding the 30s retry cap and the context deadline (29.498s remaining); raise ASC_MAX_DELAY and the request timeout to wait longer: "
+    "versions: Error: versions list: rate limited: upstream server asked to wait 7m18s, exceeding the 30s retry cap and the context deadline (29.41s remaining); raise ASC_MAX_DELAY and the request timeout to wait lo",
+    "status: Error: status: rate limited: upstream server asked to wait 7m17s, exceeding the 30s retry cap and the context deadline (29.472s remaining); raise ASC_MAX_DELAY and the request timeout to wait longer: "
    ],
    "staples": [
     {
@@ -309,7 +309,7 @@
     {
      "priority": 0,
      "title": "Check why App Store Connect could not be read for Presang",
-     "why": "Its status here is unknown until it can be: versions: Error: versions list: rate limited: upstream server asked to wait 8m11s, exceeding the 30s retry cap and the context deadline (29.423s remaining); raise ASC_MAX_DELAY and the request timeout to wait l"
+     "why": "Its status here is unknown until it can be: versions: Error: versions list: rate limited: upstream server asked to wait 7m18s, exceeding the 30s retry cap and the context deadline (29.41s remaining); raise ASC_MAX_DELAY and the request timeout to wait lo"
     },
     {
      "priority": 3,
@@ -482,7 +482,7 @@
    "status": {
     "level": "blocked",
     "label": "No data",
-    "step": "App Store Connect could not be read: versions: Error: versions list: rate limited: upstream server asked to wait 8m12s, exceeding the 30s retry cap and the context deadline (29.418s remaining); raise ASC_MAX_DELAY and the request timeout to wait l",
+    "step": "App Store Connect could not be read: versions: Error: versions list: rate limited: upstream server asked to wait 7m18s, exceeding the 30s retry cap and the context deadline (29.408s remaining); raise ASC_MAX_DELAY and the request timeout to wait l",
     "onStore": false
    },
    "attention": [
@@ -493,8 +493,8 @@
     }
    ],
    "errors": [
-    "versions: Error: versions list: rate limited: upstream server asked to wait 8m12s, exceeding the 30s retry cap and the context deadline (29.418s remaining); raise ASC_MAX_DELAY and the request timeout to wait l",
-    "status: Error: status: rate limited: upstream server asked to wait 8m11s, exceeding the 30s retry cap and the context deadline (29.502s remaining); raise ASC_MAX_DELAY and the request timeout to wait longer: "
+    "versions: Error: versions list: rate limited: upstream server asked to wait 7m18s, exceeding the 30s retry cap and the context deadline (29.408s remaining); raise ASC_MAX_DELAY and the request timeout to wait l",
+    "status: Error: status: rate limited: upstream server asked to wait 7m17s, exceeding the 30s retry cap and the context deadline (29.47s remaining); raise ASC_MAX_DELAY and the request timeout to wait longer: r"
    ],
    "staples": [
     {
@@ -662,7 +662,7 @@
     {
      "priority": 0,
      "title": "Check why App Store Connect could not be read for 100%",
-     "why": "Its status here is unknown until it can be: versions: Error: versions list: rate limited: upstream server asked to wait 8m12s, exceeding the 30s retry cap and the context deadline (29.418s remaining); raise ASC_MAX_DELAY and the request timeout to wait l"
+     "why": "Its status here is unknown until it can be: versions: Error: versions list: rate limited: upstream server asked to wait 7m18s, exceeding the 30s retry cap and the context deadline (29.408s remaining); raise ASC_MAX_DELAY and the request timeout to wait l"
     },
     {
      "priority": 5,
@@ -826,7 +826,7 @@
    "status": {
     "level": "blocked",
     "label": "No data",
-    "step": "App Store Connect could not be read: versions: Error: versions list: rate limited: upstream server asked to wait 8m12s, exceeding the 30s retry cap and the context deadline (29.429s remaining); raise ASC_MAX_DELAY and the request timeout to wait l",
+    "step": "App Store Connect could not be read: versions: Error: versions list: rate limited: upstream server asked to wait 7m18s, exceeding the 30s retry cap and the context deadline (29.417s remaining); raise ASC_MAX_DELAY and the request timeout to wait l",
     "onStore": false
    },
    "attention": [
@@ -837,8 +837,8 @@
     }
    ],
    "errors": [
-    "versions: Error: versions list: rate limited: upstream server asked to wait 8m12s, exceeding the 30s retry cap and the context deadline (29.429s remaining); raise ASC_MAX_DELAY and the request timeout to wait l",
-    "status: Error: status: rate limited: upstream server asked to wait 8m11s, exceeding the 30s retry cap and the context deadline (29.493s remaining); raise ASC_MAX_DELAY and the request timeout to wait longer: "
+    "versions: Error: versions list: rate limited: upstream server asked to wait 7m18s, exceeding the 30s retry cap and the context deadline (29.417s remaining); raise ASC_MAX_DELAY and the request timeout to wait l",
+    "status: Error: status: rate limited: upstream server asked to wait 7m17s, exceeding the 30s retry cap and the context deadline (29.482s remaining); raise ASC_MAX_DELAY and the request timeout to wait longer: "
    ],
    "staples": [
     {
@@ -1006,7 +1006,7 @@
     {
      "priority": 0,
      "title": "Check why App Store Connect could not be read for Flat Is Fine",
-     "why": "Its status here is unknown until it can be: versions: Error: versions list: rate limited: upstream server asked to wait 8m12s, exceeding the 30s retry cap and the context deadline (29.429s remaining); raise ASC_MAX_DELAY and the request timeout to wait l"
+     "why": "Its status here is unknown until it can be: versions: Error: versions list: rate limited: upstream server asked to wait 7m18s, exceeding the 30s retry cap and the context deadline (29.417s remaining); raise ASC_MAX_DELAY and the request timeout to wait l"
     }
    ],
    "numbers": null,
@@ -1113,7 +1113,7 @@
    "status": {
     "level": "blocked",
     "label": "No data",
-    "step": "App Store Connect could not be read: versions: Error: versions list: rate limited: upstream server asked to wait 8m12s, exceeding the 30s retry cap and the context deadline (29.42s remaining); raise ASC_MAX_DELAY and the request timeout to wait lo",
+    "step": "App Store Connect could not be read: versions: Error: versions list: rate limited: upstream server asked to wait 7m18s, exceeding the 30s retry cap and the context deadline (29.423s remaining); raise ASC_MAX_DELAY and the request timeout to wait l",
     "onStore": false
    },
    "attention": [
@@ -1124,8 +1124,8 @@
     }
    ],
    "errors": [
-    "versions: Error: versions list: rate limited: upstream server asked to wait 8m12s, exceeding the 30s retry cap and the context deadline (29.42s remaining); raise ASC_MAX_DELAY and the request timeout to wait lo",
-    "status: Error: status: rate limited: upstream server asked to wait 8m11s, exceeding the 30s retry cap and the context deadline (29.497s remaining); raise ASC_MAX_DELAY and the request timeout to wait longer: "
+    "versions: Error: versions list: rate limited: upstream server asked to wait 7m18s, exceeding the 30s retry cap and the context deadline (29.423s remaining); raise ASC_MAX_DELAY and the request timeout to wait l",
+    "status: Error: status: rate limited: upstream server asked to wait 7m17s, exceeding the 30s retry cap and the context deadline (29.475s remaining); raise ASC_MAX_DELAY and the request timeout to wait longer: "
    ],
    "staples": [
     {
@@ -1293,7 +1293,7 @@
     {
      "priority": 0,
      "title": "Check why App Store Connect could not be read for Regrocer",
-     "why": "Its status here is unknown until it can be: versions: Error: versions list: rate limited: upstream server asked to wait 8m12s, exceeding the 30s retry cap and the context deadline (29.42s remaining); raise ASC_MAX_DELAY and the request timeout to wait lo"
+     "why": "Its status here is unknown until it can be: versions: Error: versions list: rate limited: upstream server asked to wait 7m18s, exceeding the 30s retry cap and the context deadline (29.423s remaining); raise ASC_MAX_DELAY and the request timeout to wait l"
     },
     {
      "priority": 5,
@@ -1394,7 +1394,7 @@
    "status": {
     "level": "blocked",
     "label": "No data",
-    "step": "App Store Connect could not be read: versions: Error: versions list: rate limited: upstream server asked to wait 8m12s, exceeding the 30s retry cap and the context deadline (29.427s remaining); raise ASC_MAX_DELAY and the request timeout to wait l",
+    "step": "App Store Connect could not be read: versions: Error: versions list: rate limited: upstream server asked to wait 7m18s, exceeding the 30s retry cap and the context deadline (29.42s remaining); raise ASC_MAX_DELAY and the request timeout to wait lo",
     "onStore": false
    },
    "attention": [
@@ -1405,8 +1405,8 @@
     }
    ],
    "errors": [
-    "versions: Error: versions list: rate limited: upstream server asked to wait 8m12s, exceeding the 30s retry cap and the context deadline (29.427s remaining); raise ASC_MAX_DELAY and the request timeout to wait l",
-    "status: Error: status: rate limited: upstream server asked to wait 8m11s, exceeding the 30s retry cap and the context deadline (29.5s remaining); raise ASC_MAX_DELAY and the request timeout to wait longer: ra"
+    "versions: Error: versions list: rate limited: upstream server asked to wait 7m18s, exceeding the 30s retry cap and the context deadline (29.42s remaining); raise ASC_MAX_DELAY and the request timeout to wait lo",
+    "status: Error: status: rate limited: upstream server asked to wait 7m17s, exceeding the 30s retry cap and the context deadline (29.481s remaining); raise ASC_MAX_DELAY and the request timeout to wait longer: "
    ],
    "staples": [
     {
@@ -1574,7 +1574,7 @@
     {
      "priority": 0,
      "title": "Check why App Store Connect could not be read for Little Knots",
-     "why": "Its status here is unknown until it can be: versions: Error: versions list: rate limited: upstream server asked to wait 8m12s, exceeding the 30s retry cap and the context deadline (29.427s remaining); raise ASC_MAX_DELAY and the request timeout to wait l"
+     "why": "Its status here is unknown until it can be: versions: Error: versions list: rate limited: upstream server asked to wait 7m18s, exceeding the 30s retry cap and the context deadline (29.42s remaining); raise ASC_MAX_DELAY and the request timeout to wait lo"
     }
    ],
    "numbers": null,
