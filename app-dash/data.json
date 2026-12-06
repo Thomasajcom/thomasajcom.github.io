@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T22:27:24+00:00",
+ "generatedAt": "2026-12-06T22:28:00+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1354,7 +1354,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 83,
+      "title": "App Store: the Norwegian search video says \"Flat ut lista di\"",
+      "draft": false,
+      "createdAt": "2026-12-06T22:27:16+00:00",
+      "branch": "videos-uploaded-1.1.0",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -1556,6 +1565,11 @@
      "priority": 2,
      "title": "Test build 9 of Flat Is Fine 1.1.0, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+    },
+    {
+     "priority": 5,
+     "title": "Review “App Store: the Norwegian search video says \"Flat ut lista di\"” in Flat Is Fine",
+     "why": "#83 has been open since 2026-12-06."
     }
    ],
    "numbers": {
