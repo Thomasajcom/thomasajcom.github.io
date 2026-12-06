@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T21:06:43+00:00",
+ "generatedAt": "2026-12-06T21:43:43+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1348,7 +1348,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 82,
+      "title": "App Store: the header and search videos in all twelve languages",
+      "draft": false,
+      "createdAt": "2026-12-06T21:43:14+00:00",
+      "branch": "store-videos-languages",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -1550,6 +1559,11 @@
      "priority": 2,
      "title": "Test build 9 of Flat Is Fine 1.1.0, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+    },
+    {
+     "priority": 5,
+     "title": "Review “App Store: the header and search videos in all twelve languages” in Flat Is Fine",
+     "why": "#82 has been open since 2026-12-06."
     }
    ],
    "numbers": {
