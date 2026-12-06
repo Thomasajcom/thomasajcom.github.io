@@ -1,10 +1,18 @@
 {
- "generatedAt": "2026-12-06T22:34:13+00:00",
+ "generatedAt": "2026-12-06T22:40:48+00:00",
  "recommendations": [
   {
    "priority": 2,
    "title": "Test build 5 of 100% 3.1.1, then submit it for review",
    "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
+   "apps": [
+    "percent"
+   ]
+  },
+  {
+   "priority": 2,
+   "title": "Write what to test for 100% 3.1.1",
+   "why": "Build 5 has no What to Test notes. Without them the checklist here is only the release notes.",
    "apps": [
     "percent"
    ]
@@ -19,26 +27,18 @@
   },
   {
    "priority": 2,
+   "title": "Write what to test for Flat Is Fine 1.1.0",
+   "why": "Build 9 has no What to Test notes. Without them the checklist here is only the release notes.",
+   "apps": [
+    "flatisfine"
+   ]
+  },
+  {
+   "priority": 2,
    "title": "Finish setting up Regrocer 1.0 on App Store Connect",
    "why": "It cannot be submitted until this is done: add screenshots, answer the age rating questions, add contact details for App Review, create the purchases the app sells.",
    "apps": [
     "regrocer"
-   ]
-  },
-  {
-   "priority": 2,
-   "title": "Test build 1 of Regrocer 1.0",
-   "why": "The build is on TestFlight. Submitting waits for the setup.",
-   "apps": [
-    "regrocer"
-   ]
-  },
-  {
-   "priority": 2,
-   "title": "Test build 26 of Little Knots 1.1.0, then submit it for review",
-   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 26 still has to be selected for the version when you submit.",
-   "apps": [
-    "knots"
    ]
   }
  ],
@@ -591,8 +591,8 @@
     "uploadedAt": "2026-11-30T13:00:53+00:00",
     "inTestFlight": true,
     "link": "https://beta.itunes.apple.com/v1/app/1080209973",
-    "source": "the TestFlight notes",
-    "onTestFlight": true,
+    "source": "the test notes in the repository",
+    "onTestFlight": false,
     "items": [
      {
       "title": "TIP TOTAL",
@@ -742,11 +742,7 @@
      "worktrees": 2
     }
    },
-   "readiness": {
-    "version": "3.1.1",
-    "todo": [],
-    "attached": true
-   },
+   "readiness": null,
    "status": {
     "level": "move",
     "label": "Ready to test",
@@ -919,8 +915,8 @@
      "key": "testflight-notes",
      "group": "Release",
      "title": "The build on TestFlight says what to test",
-     "state": "pass",
-     "detail": ""
+     "state": "fail",
+     "detail": "Build 5 has no What to Test notes."
     }
    ],
    "recommendations": [
@@ -928,6 +924,11 @@
      "priority": 2,
      "title": "Test build 5 of 100% 3.1.1, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+    },
+    {
+     "priority": 2,
+     "title": "Write what to test for 100% 3.1.1",
+     "why": "Build 5 has no What to Test notes. Without them the checklist here is only the release notes."
     },
     {
      "priority": 5,
@@ -1219,8 +1220,8 @@
     "uploadedAt": "2026-11-30T07:36:36+00:00",
     "inTestFlight": true,
     "link": "https://beta.itunes.apple.com/v1/app/6836066264",
-    "source": "the TestFlight notes",
-    "onTestFlight": true,
+    "source": "the test notes in the repository",
+    "onTestFlight": false,
     "items": [
      {
       "title": "UPDATE OVER 1.0.3",
@@ -1375,11 +1376,7 @@
      "worktrees": 6
     }
    },
-   "readiness": {
-    "version": "1.1.0",
-    "todo": [],
-    "attached": true
-   },
+   "readiness": null,
    "status": {
     "level": "move",
     "label": "Ready to test",
@@ -1552,8 +1549,8 @@
      "key": "testflight-notes",
      "group": "Release",
      "title": "The build on TestFlight says what to test",
-     "state": "pass",
-     "detail": ""
+     "state": "fail",
+     "detail": "Build 9 has no What to Test notes."
     }
    ],
    "recommendations": [
@@ -1561,6 +1558,11 @@
      "priority": 2,
      "title": "Test build 9 of Flat Is Fine 1.1.0, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+    },
+    {
+     "priority": 2,
+     "title": "Write what to test for Flat Is Fine 1.1.0",
+     "why": "Build 9 has no What to Test notes. Without them the checklist here is only the release notes."
     }
    ],
    "numbers": {
@@ -1679,9 +1681,9 @@
     ],
     "notesSource": "the repository",
     "build": {
-     "id": "e95b98f2-4687-4cf3-8560-3c4c6035d3b5",
-     "number": "1",
-     "uploadedAt": "2026-12-04T23:07:05+00:00",
+     "id": "bb2d6f9f-42e5-4e9d-909d-94b7398a90ec",
+     "number": "2",
+     "uploadedAt": "2026-12-06T22:39:13+00:00",
      "processing": "VALID",
      "testflight": "IN_BETA_TESTING"
     },
@@ -1691,14 +1693,14 @@
    "inDevelopment": null,
    "latestBuild": {
     "version": "1.0",
-    "number": "1",
-    "uploadedAt": "2026-12-04T23:07:05+00:00",
+    "number": "2",
+    "uploadedAt": "2026-12-06T22:39:13+00:00",
     "testflight": "IN_BETA_TESTING"
    },
    "test": {
     "version": "1.0",
-    "build": "1",
-    "uploadedAt": "2026-12-04T23:07:05+00:00",
+    "build": "2",
+    "uploadedAt": "2026-12-06T22:39:13+00:00",
     "inTestFlight": true,
     "link": "https://beta.itunes.apple.com/v1/app/6759963638",
     "source": "the TestFlight notes",
@@ -1706,23 +1708,43 @@
     "items": [
      {
       "title": "THE ICON",
-      "detail": "Look at Regrocer on the Home Screen. It should be a cream basket on green, with an arrow for its handle. Touch and hold the Home Screen, choose Edit, then Customize, and try Dark, Clear and Tinted. The basket should stay clear and sharp in each, and at the smallest size in Spotlight and Settings."
+      "detail": "Look at Regrocer on the Home Screen, then in Dark, Clear and Tinted. The cream basket should stay clear in each, and at the smallest size in Settings."
      },
      {
       "title": "WHAT'S NEW",
-      "detail": "Open Settings and choose What's New under About. It should list four 1.0 highlights, and Back should return to Settings."
+      "detail": "Open Settings, then What's New. It should list four highlights, in the phone's language."
      },
      {
-      "title": "WHAT'S NEW IN ANOTHER LANGUAGE",
-      "detail": "Switch the phone to Norwegian or Japanese and open What's New again. The title, the Version heading and every highlight should be translated."
+      "title": "FIRST LAUNCH",
+      "detail": "Install on a second device with the same iCloud account. Lists should say Setting Up, then show your lists, with no category twice."
      },
      {
-      "title": "APPEARANCE NOTE",
-      "detail": "With the phone in any language but English, open Settings, then Appearance. The note under Use category & store colors should be translated."
+      "title": "MOVE ITEMS",
+      "detail": "Touch and hold Milk, then drag it into another category. It should stay where you let go, also after reopening the app. Choose Reorder Items in the list's menu and do the same with the handles."
+     },
+     {
+      "title": "UNDO A CHECK-OFF",
+      "detail": "Check off Milk, wait for Added Milk to Pantry, then choose Undo. Milk should be back on the list and the Pantry as it was."
+     },
+     {
+      "title": "UNDO IN THE PANTRY",
+      "detail": "Use up an entry with −, then choose Undo. It should return to the same place with its expiry date and activity."
+     },
+     {
+      "title": "STEPS BY UNIT",
+      "detail": "In the Pantry, − on 1000 g of flour should give 900 g, and on 1 l of milk 0.5 l."
+     },
+     {
+      "title": "EXPIRED ITEMS",
+      "detail": "Turn Re-add to list when used up or expired off, then on. Things that expired before today should stay off the list, and so should anything you also have a fresh one of."
+     },
+     {
+      "title": "EXPIRY DAY",
+      "detail": "Set an expiry date, then change the phone's time zone. The date should stay the same."
      },
      {
       "title": "ADD A PAST ITEM",
-      "detail": "Check off Milk, then open Add Item and type Milk. Add & Close should work without choosing a category, and Milk should go back under Dairy."
+      "detail": "Check off Milk, then open Add Item and type Milk. Add & Close should put Milk back under Dairy without asking for a category."
      },
      {
       "title": "SUGGESTION KEEPS ITS CATEGORY",
@@ -1745,20 +1767,8 @@
       "detail": "In Settings, Categories, drag Dairy to the top. A list with Dairy items should show the Dairy card first, and the Pantry its Dairy section first."
      },
      {
-      "title": "RENAME A LIST",
-      "detail": "Open List Info and change the name. The list's title should change at once."
-     },
-     {
-      "title": "REMOVE AND UNDO",
-      "detail": "Swipe an item on a list, choose Remove, then Undo. The item should be back on the list."
-     },
-     {
-      "title": "EDIT A CATEGORY",
-      "detail": "In Settings, Categories, change a category's colour and go Back. The new colour should show on your lists."
-     },
-     {
       "title": "REMINDERS IN THE TOUR",
-      "detail": "In Settings choose Show App Tour and go to the second page. Without Pro, Turn On Reminders should open Regrocer Pro; after starting the trial and allowing notifications, the page should say Reminders are on, and Expiry notifications should be on in Settings."
+      "detail": "Without Pro, choose Show App Tour in Settings and go to the second page. Turn On Reminders should open Regrocer Pro; after the trial starts, the page should say Reminders are on."
      },
      {
       "title": "SHARED LIST STAYS PUT",
@@ -1770,7 +1780,7 @@
      },
      {
       "title": "PRO SCREEN",
-      "detail": "Open Settings, then Regrocer Pro. It should list the yearly, monthly and lifetime plans with prices from the App Store, the trial under the subscriptions, and the terms line under the button should change with the plan you choose."
+      "detail": "Open Settings, then Regrocer Pro. It should list the yearly, monthly and lifetime plans with prices and the trial, and the terms line should change with the plan."
      },
      {
       "title": "FREE TRIAL",
@@ -1794,7 +1804,7 @@
      },
      {
       "title": "WHEN PRO ENDS",
-      "detail": "Cancel the sandbox subscription and wait for it to expire. Themes should go back to Regrocer, reminders should stop, and your theme and reminder settings should come back if you subscribe again."
+      "detail": "Cancel the sandbox subscription and wait for it to expire. Themes should go back to Regrocer and reminders should stop. Both should come back if you subscribe again."
      }
     ]
    },
@@ -1809,6 +1819,14 @@
     "lastCommitAt": "2026-12-06T22:25:07+00:00",
     "merged": [],
     "open": [
+     {
+      "number": 120,
+      "title": "Build 2 of 1.0, as uploaded to TestFlight",
+      "draft": false,
+      "createdAt": "2026-12-06T22:40:23+00:00",
+      "branch": "chore/build-2",
+      "base": "main"
+     },
      {
       "number": 115,
       "title": "Listing notes: the 1.0 listing is on App Store Connect in 16 languages",
@@ -1830,7 +1848,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 2
     }
    },
    "readiness": {
@@ -1862,14 +1880,14 @@
    "status": {
     "level": "move",
     "label": "Not ready to submit",
-    "step": "1.0 cannot be submitted yet: 4 things to set up on App Store Connect. Build 1 is in TestFlight.",
+    "step": "1.0 cannot be submitted yet: 4 things to set up on App Store Connect. Build 2 is in TestFlight.",
     "onStore": false
    },
    "attention": [
     {
      "level": "warn",
      "kind": "release",
-     "text": "1.0 has build 1 uploaded but is not submitted for review."
+     "text": "1.0 has build 2 uploaded but is not submitted for review."
     },
     {
      "level": "warn",
@@ -2048,12 +2066,12 @@
     },
     {
      "priority": 2,
-     "title": "Test build 1 of Regrocer 1.0",
+     "title": "Test build 2 of Regrocer 1.0",
      "why": "The build is on TestFlight. Submitting waits for the setup."
     },
     {
      "priority": 5,
-     "title": "Review “Listing notes: the 1.0 listing is on App Store Connect in 16 languages” in Regrocer",
+     "title": "Go through the 2 open pull requests in Regrocer",
      "why": "#115 has been open since 2026-12-04."
     }
    ],
@@ -2148,8 +2166,8 @@
     "uploadedAt": "2026-12-06T15:35:52+00:00",
     "inTestFlight": true,
     "link": "https://beta.itunes.apple.com/v1/app/6779225089",
-    "source": "the TestFlight notes",
-    "onTestFlight": true,
+    "source": "the test notes in the repository",
+    "onTestFlight": false,
     "items": [
      {
       "title": "UPDATING FROM 1.0.0",
@@ -2210,6 +2228,14 @@
      {
       "title": "AFTER A SAVE",
       "detail": "Change a memory's title from its keepsake. The header should show the new title at once. Log a milestone from Catch up. It should leave the checklist at once."
+     },
+     {
+      "title": "RATE LITTLE KNOTS",
+      "detail": "Open Settings and tap \"Rate Little Knots\" under About. The App Store should open on Little Knots' page, ready for a rating or a review. Switch back: Settings should be as you left it."
+     },
+     {
+      "title": "THE RATING WINDOW",
+      "detail": "Save three milestones or quotes. Nothing should pop up, because Apple never shows its rating window in TestFlight. From the App Store, Little Knots asks once per version, a moment after the third save settles, and Apple decides whether the window appears."
      },
      {
       "title": "WITH A PARTNER",
@@ -2286,11 +2312,7 @@
      "worktrees": 1
     }
    },
-   "readiness": {
-    "version": "1.1.0",
-    "todo": [],
-    "attached": false
-   },
+   "readiness": null,
    "status": {
     "level": "move",
     "label": "Ready to test",
@@ -2344,7 +2366,7 @@
     {
      "key": "familySharing",
      "label": "Family Sharing",
-     "has": true
+     "has": false
     },
     {
      "key": "purchases",
@@ -2463,15 +2485,20 @@
      "key": "testflight-notes",
      "group": "Release",
      "title": "The build on TestFlight says what to test",
-     "state": "pass",
-     "detail": ""
+     "state": "fail",
+     "detail": "Build 26 has no What to Test notes."
     }
    ],
    "recommendations": [
     {
      "priority": 2,
      "title": "Test build 26 of Little Knots 1.1.0, then submit it for review",
-     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 26 still has to be selected for the version when you submit."
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+    },
+    {
+     "priority": 2,
+     "title": "Write what to test for Little Knots 1.1.0",
+     "why": "Build 26 has no What to Test notes. Without them the checklist here is only the release notes."
     }
    ],
    "numbers": {
