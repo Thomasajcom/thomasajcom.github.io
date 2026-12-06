@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T23:02:15+00:00",
+ "generatedAt": "2026-12-06T23:03:04+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1274,8 +1274,14 @@
     "url": "https://github.com/Thomasajcom/the-descartian-way",
     "base": "main",
     "version": "1.1.0",
-    "lastCommitAt": "2026-12-06T22:31:17+00:00",
+    "lastCommitAt": "2026-12-06T23:02:37+00:00",
     "merged": [
+     {
+      "number": 84,
+      "title": "Listing notes: the old Norwegian search video is deleted",
+      "mergedAt": "2026-12-06T23:02:37+00:00",
+      "base": "main"
+     },
      {
       "number": 83,
       "title": "App Store: the Norwegian search video says \"Flat ut lista di\"",
@@ -1366,7 +1372,7 @@
      "branch": "main",
      "uncommitted": 0,
      "uncommittedHours": null,
-     "behind": 0,
+     "behind": 2,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -1393,6 +1399,11 @@
      "level": "warn",
      "kind": "release",
      "text": "1.1.0 has build 9 uploaded but is not submitted for review."
+    },
+    {
+     "level": "warn",
+     "kind": "repo",
+     "text": "Local main is 2 commits behind GitHub."
     }
    ],
    "errors": [],
@@ -1505,8 +1516,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's main matches GitHub",
-     "state": "pass",
-     "detail": ""
+     "state": "fail",
+     "detail": "2 behind, 0 ahead."
     },
     {
      "key": "pushed",
@@ -1563,6 +1574,11 @@
      "priority": 2,
      "title": "Test build 9 of Flat Is Fine 1.1.0, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+    },
+    {
+     "priority": 4,
+     "title": "Sync Flat Is Fine's local main",
+     "why": "It is 2 commits behind GitHub."
     }
    ],
    "numbers": {
@@ -2160,8 +2176,8 @@
     "uploadedAt": "2026-12-06T23:01:03+00:00",
     "inTestFlight": true,
     "link": "https://beta.itunes.apple.com/v1/app/6779225089",
-    "source": "the test notes in the repository",
-    "onTestFlight": false,
+    "source": "the TestFlight notes",
+    "onTestFlight": true,
     "items": [
      {
       "title": "UPDATING FROM 1.0.0",
@@ -2229,7 +2245,7 @@
      },
      {
       "title": "THE RATING WINDOW",
-      "detail": "Save three milestones or quotes. Nothing should pop up, because Apple never shows its rating window in TestFlight. From the App Store, Little Knots asks once per version, a moment after the third save settles, and Apple decides whether the window appears."
+      "detail": "Save three milestones or quotes. Nothing should pop up, because Apple never shows its rating window in TestFlight."
      },
      {
       "title": "WITH A PARTNER",
@@ -2483,8 +2499,8 @@
      "key": "testflight-notes",
      "group": "Release",
      "title": "The build on TestFlight says what to test",
-     "state": "fail",
-     "detail": "Build 27 has no What to Test notes."
+     "state": "pass",
+     "detail": ""
     }
    ],
    "recommendations": [
@@ -2492,11 +2508,6 @@
      "priority": 2,
      "title": "Test build 27 of Little Knots 1.1.0, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 27 still has to be selected for the version when you submit."
-    },
-    {
-     "priority": 2,
-     "title": "Write what to test for Little Knots 1.1.0",
-     "why": "Build 27 has no What to Test notes. Without them the checklist here is only the release notes."
     }
    ],
    "numbers": {
