@@ -1,12 +1,36 @@
 {
- "generatedAt": "2026-12-06T17:46:23+00:00",
+ "generatedAt": "2026-12-06T18:07:28+00:00",
  "recommendations": [
   {
-   "priority": 2,
-   "title": "Test build 5 of 100% 3.1.1, then submit it for review",
-   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
+   "priority": 0,
+   "title": "Check why App Store Connect could not be read for Presang",
+   "why": "Its status here is unknown until it can be: status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`).",
+   "apps": [
+    "presang"
+   ]
+  },
+  {
+   "priority": 0,
+   "title": "Check why App Store Connect could not be read for 100%",
+   "why": "Its status here is unknown until it can be: status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`).",
    "apps": [
     "percent"
+   ]
+  },
+  {
+   "priority": 0,
+   "title": "Check why App Store Connect could not be read for Regrocer",
+   "why": "Its status here is unknown until it can be: status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`).",
+   "apps": [
+    "regrocer"
+   ]
+  },
+  {
+   "priority": 0,
+   "title": "Check why App Store Connect could not be read for Little Knots",
+   "why": "Its status here is unknown until it can be: status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`).",
+   "apps": [
+    "knots"
    ]
   },
   {
@@ -15,30 +39,6 @@
    "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
    "apps": [
     "flatisfine"
-   ]
-  },
-  {
-   "priority": 2,
-   "title": "Finish setting up Regrocer 1.0 on App Store Connect",
-   "why": "It cannot be submitted until this is done: add screenshots, set a price, choose the countries it is sold in, set a primary category, and 6 more.",
-   "apps": [
-    "regrocer"
-   ]
-  },
-  {
-   "priority": 2,
-   "title": "Test build 1 of Regrocer 1.0",
-   "why": "The build is on TestFlight. Submitting waits for the setup.",
-   "apps": [
-    "regrocer"
-   ]
-  },
-  {
-   "priority": 2,
-   "title": "Test build 26 of Little Knots 1.1.0, then submit it for review",
-   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 26 still has to be selected for the version when you submit.",
-   "apps": [
-    "knots"
    ]
   }
  ],
@@ -74,12 +74,7 @@
    },
    "pipeline": null,
    "inDevelopment": null,
-   "latestBuild": {
-    "version": "1.1",
-    "number": "5301",
-    "uploadedAt": "2026-11-05T08:32:07+00:00",
-    "testflight": "IN_BETA_TESTING"
-   },
+   "latestBuild": null,
    "test": null,
    "ratings": {
     "average": 5.0,
@@ -129,9 +124,9 @@
    },
    "readiness": null,
    "status": {
-    "level": "progress",
-    "label": "Unreleased changes",
-    "step": "Since 1.1: 1 pull request merged, 1 open. No new version started.",
+    "level": "blocked",
+    "label": "No data",
+    "step": "App Store Connect could not be read: status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`).",
     "onStore": true
    },
    "attention": [
@@ -151,7 +146,9 @@
      "text": "Branch store-shots/more-frames exists only on the Mac."
     }
    ],
-   "errors": [],
+   "errors": [
+    "status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`)."
+   ],
    "staples": [
     {
      "key": "notifications",
@@ -315,6 +312,11 @@
     }
    ],
    "recommendations": [
+    {
+     "priority": 0,
+     "title": "Check why App Store Connect could not be read for Presang",
+     "why": "Its status here is unknown until it can be: status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`)."
+    },
     {
      "priority": 3,
      "title": "Commit and push store-shots/more-frames in Presang",
@@ -549,7 +551,7 @@
     "version": "3.1.1",
     "state": "PREPARE_FOR_SUBMISSION",
     "stateLabel": "Preparing for submission",
-    "stage": 3,
+    "stage": 2,
     "rejected": false,
     "createdAt": "2026-11-30T12:46:17+00:00",
     "notes": [
@@ -567,90 +569,13 @@
      "• MY OTHER APPS. A new card in Settings shows the other apps I have made. Needs iOS 26 or later."
     ],
     "notesSource": "App Store Connect",
-    "build": {
-     "id": "8076092e-23c5-460b-bbb7-e4042968fc31",
-     "number": "5",
-     "uploadedAt": "2026-11-30T13:00:53+00:00",
-     "processing": "VALID",
-     "testflight": "READY_FOR_BETA_TESTING"
-    },
-    "nextAction": "Prepare metadata and submit for review.",
+    "build": null,
+    "nextAction": null,
     "blockers": []
    },
    "inDevelopment": null,
-   "latestBuild": {
-    "version": "3.1.1",
-    "number": "5",
-    "uploadedAt": "2026-11-30T13:00:53+00:00",
-    "testflight": "READY_FOR_BETA_TESTING"
-   },
-   "test": {
-    "version": "3.1.1",
-    "build": "5",
-    "uploadedAt": "2026-11-30T13:00:53+00:00",
-    "inTestFlight": true,
-    "link": "https://beta.itunes.apple.com/v1/app/1080209973",
-    "source": "the TestFlight notes",
-    "onTestFlight": true,
-    "items": [
-     {
-      "title": "TIP TOTAL",
-      "detail": "Open \"How Much Should I Tip?\" and enter 100 with a 15% tip. The total should read 115 and the tip line 15."
-     },
-     {
-      "title": "DECIMAL KEY",
-      "detail": "Set the phone's region to Norway, or any region that writes decimals with a comma. Type 12,5 in a calculator and in a calculator on the Favorites tab. Both should compute with twelve and a half, not 125."
-     },
-     {
-      "title": "SMALL CONVERSIONS",
-      "detail": "In Length, convert 1 of a small unit into a much larger one. The result should show digits, not 0."
-     },
-     {
-      "title": "NEGATIVE TEMPERATURE",
-      "detail": "In Imperial / Metric, choose temperature and tap ±. −10 °C should give 14 °F."
-     },
-     {
-      "title": "ASSISTANT EQUALS",
-      "detail": "On the Assistant numpad type 3.+3 and tap =. It should show 6 without crashing. 7/2 should give 3.5."
-     },
-     {
-      "title": "ASSISTANT LONG CHAT",
-      "detail": "Keep asking typed questions well past twenty turns. Replies should keep coming without Clear chat or a relaunch."
-     },
-     {
-      "title": "FAVORITED CONVERTER",
-      "detail": "Favorite a converter, open the Favorites tab and tap it. The real converter should open."
-     },
-     {
-      "title": "SAVED DEFAULTS",
-      "detail": "Pin a tax rate as the default in \"Show Price With Tax\". Open it from the list and from Favorites. The rate should sit in the Tax rate field both times."
-     },
-     {
-      "title": "HISTORY SAVE",
-      "detail": "Tap Save on a calculation, then open History. The entry should be under Saved."
-     },
-     {
-      "title": "CATEGORY ORDER",
-      "detail": "Reorder the categories, quit and relaunch, then switch the app language. The order should stay as you left it."
-     },
-     {
-      "title": "APP LANGUAGE",
-      "detail": "Set the app language to something other than the phone's. Go through Settings, the Pro screen and a calculator. Nothing should be left in the phone's language."
-     },
-     {
-      "title": "PRO SCREEN OFFLINE",
-      "detail": "Turn on Airplane Mode and open the Pro screen. It should show a failed state with Retry, not a dead button or an endless spinner."
-     },
-     {
-      "title": "RESTORE",
-      "detail": "With nothing purchased, tap Restore Purchases. It should say there is nothing to restore."
-     },
-     {
-      "title": "MY OTHER APPS",
-      "detail": "On iOS 26 or later, scroll Settings to \"My other apps\" and tap a row. The App Store should open on that app. On iOS 18 the card should not be there."
-     }
-    ]
-   },
+   "latestBuild": null,
+   "test": null,
    "ratings": {
     "average": 4.59,
     "count": 17,
@@ -747,19 +672,21 @@
     "attached": true
    },
    "status": {
-    "level": "move",
-    "label": "Ready to test",
-    "step": "Test build 5 in TestFlight, then submit 3.1.1 for review.",
+    "level": "blocked",
+    "label": "No data",
+    "step": "App Store Connect could not be read: status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`).",
     "onStore": true
    },
    "attention": [
     {
-     "level": "warn",
+     "level": "info",
      "kind": "release",
-     "text": "3.1.1 has build 5 uploaded but is not submitted for review."
+     "text": "3.1.1 exists on App Store Connect with no build yet."
     }
    ],
-   "errors": [],
+   "errors": [
+    "status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`)."
+   ],
    "staples": [
     {
      "key": "notifications",
@@ -918,15 +845,15 @@
      "key": "testflight-notes",
      "group": "Release",
      "title": "The build on TestFlight says what to test",
-     "state": "pass",
+     "state": "na",
      "detail": ""
     }
    ],
    "recommendations": [
     {
-     "priority": 2,
-     "title": "Test build 5 of 100% 3.1.1, then submit it for review",
-     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+     "priority": 0,
+     "title": "Check why App Store Connect could not be read for 100%",
+     "why": "Its status here is unknown until it can be: status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`)."
     },
     {
      "priority": 5,
@@ -1656,7 +1583,7 @@
     "version": "1.0",
     "state": "PREPARE_FOR_SUBMISSION",
     "stateLabel": "Preparing for submission",
-    "stage": 3,
+    "stage": 2,
     "rejected": false,
     "createdAt": "2026-03-03T11:41:51+00:00",
     "notes": [
@@ -1668,126 +1595,13 @@
      "• WHAT'S NEW. Settings has a What's New page that lists what each version brings."
     ],
     "notesSource": "the repository",
-    "build": {
-     "id": "e95b98f2-4687-4cf3-8560-3c4c6035d3b5",
-     "number": "1",
-     "uploadedAt": "2026-12-04T23:07:05+00:00",
-     "processing": "VALID",
-     "testflight": "IN_BETA_TESTING"
-    },
-    "nextAction": "Prepare metadata and submit for review.",
+    "build": null,
+    "nextAction": null,
     "blockers": []
    },
    "inDevelopment": null,
-   "latestBuild": {
-    "version": "1.0",
-    "number": "1",
-    "uploadedAt": "2026-12-04T23:07:05+00:00",
-    "testflight": "IN_BETA_TESTING"
-   },
-   "test": {
-    "version": "1.0",
-    "build": "1",
-    "uploadedAt": "2026-12-04T23:07:05+00:00",
-    "inTestFlight": true,
-    "link": "https://beta.itunes.apple.com/v1/app/6759963638",
-    "source": "the TestFlight notes",
-    "onTestFlight": true,
-    "items": [
-     {
-      "title": "THE ICON",
-      "detail": "Look at Regrocer on the Home Screen. It should be a cream basket on green, with an arrow for its handle. Touch and hold the Home Screen, choose Edit, then Customize, and try Dark, Clear and Tinted. The basket should stay clear and sharp in each, and at the smallest size in Spotlight and Settings."
-     },
-     {
-      "title": "WHAT'S NEW",
-      "detail": "Open Settings and choose What's New under About. It should list four 1.0 highlights, and Back should return to Settings."
-     },
-     {
-      "title": "WHAT'S NEW IN ANOTHER LANGUAGE",
-      "detail": "Switch the phone to Norwegian or Japanese and open What's New again. The title, the Version heading and every highlight should be translated."
-     },
-     {
-      "title": "APPEARANCE NOTE",
-      "detail": "With the phone in any language but English, open Settings, then Appearance. The note under Use category & store colors should be translated."
-     },
-     {
-      "title": "ADD A PAST ITEM",
-      "detail": "Check off Milk, then open Add Item and type Milk. Add & Close should work without choosing a category, and Milk should go back under Dairy."
-     },
-     {
-      "title": "SUGGESTION KEEPS ITS CATEGORY",
-      "detail": "Add Bread under Bakery with Add Another, then choose the Milk suggestion. Milk should come back under Dairy, not as a second Milk under Bakery."
-     },
-     {
-      "title": "SAME BATCH ONLY",
-      "detail": "Add Rice to the Pantry with the unit g, then check off Rice on a list. The Pantry should show two Rice rows, not 751 g."
-     },
-     {
-      "title": "ADD TO PANTRY TWICE",
-      "detail": "Add Milk to the Pantry, then add Milk again with no expiry date. There should be one Milk row with both amounts."
-     },
-     {
-      "title": "ONE REMINDER PER DATE",
-      "detail": "With Pro, turn on Expiry notifications at 3 days and give something an expiry date two days away. One reminder should arrive at 09:00 the next morning, and none the morning after."
-     },
-     {
-      "title": "CATEGORY ORDER",
-      "detail": "In Settings, Categories, drag Dairy to the top. A list with Dairy items should show the Dairy card first, and the Pantry its Dairy section first."
-     },
-     {
-      "title": "RENAME A LIST",
-      "detail": "Open List Info and change the name. The list's title should change at once."
-     },
-     {
-      "title": "REMOVE AND UNDO",
-      "detail": "Swipe an item on a list, choose Remove, then Undo. The item should be back on the list."
-     },
-     {
-      "title": "EDIT A CATEGORY",
-      "detail": "In Settings, Categories, change a category's colour and go Back. The new colour should show on your lists."
-     },
-     {
-      "title": "REMINDERS IN THE TOUR",
-      "detail": "In Settings choose Show App Tour and go to the second page. Without Pro, Turn On Reminders should open Regrocer Pro; after starting the trial and allowing notifications, the page should say Reminders are on, and Expiry notifications should be on in Settings."
-     },
-     {
-      "title": "SHARED LIST STAYS PUT",
-      "detail": "With two accounts, share a list that isn't the owner's default and check off Milk on it. When either person uses up the last Milk in the Pantry, Milk should go back on the shared list for both."
-     },
-     {
-      "title": "PUSH ON A DEVICE",
-      "detail": "On two phones with a shared list, add an item on one. The other should show it within a few seconds without reopening the app."
-     },
-     {
-      "title": "PRO SCREEN",
-      "detail": "Open Settings, then Regrocer Pro. It should list the yearly, monthly and lifetime plans with prices from the App Store, the trial under the subscriptions, and the terms line under the button should change with the plan you choose."
-     },
-     {
-      "title": "FREE TRIAL",
-      "detail": "Choose Yearly and Start Free Trial, then confirm with your sandbox account. The screen should close, and Settings should show Regrocer Pro as On."
-     },
-     {
-      "title": "THEMES NEED PRO",
-      "detail": "Without Pro, open Appearance. Every theme but Regrocer should show a lock, and choosing one should open Regrocer Pro. After buying, the theme you chose should apply."
-     },
-     {
-      "title": "REMINDERS NEED PRO",
-      "detail": "Without Pro, turn on Expiry notifications in Settings. Regrocer Pro should open instead, and after buying, the toggle should be on."
-     },
-     {
-      "title": "RESTORE",
-      "detail": "Delete the app, install it again and open Regrocer Pro. Restore Purchases should bring Pro back."
-     },
-     {
-      "title": "FAMILY SHARING",
-      "detail": "On a second Apple Account in the same family, Regrocer Pro should be On without buying, and say Shared by your family."
-     },
-     {
-      "title": "WHEN PRO ENDS",
-      "detail": "Cancel the sandbox subscription and wait for it to expire. Themes should go back to Regrocer, reminders should stop, and your theme and reminder settings should come back if you subscribe again."
-     }
-    ]
-   },
+   "latestBuild": null,
+   "test": null,
    "ratings": null,
    "reviews": null,
    "repo": {
@@ -1896,16 +1710,16 @@
     "attached": false
    },
    "status": {
-    "level": "move",
-    "label": "Not ready to submit",
-    "step": "1.0 cannot be submitted yet: 10 things to set up on App Store Connect. Build 1 is in TestFlight.",
+    "level": "blocked",
+    "label": "No data",
+    "step": "App Store Connect could not be read: status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`).",
     "onStore": false
    },
    "attention": [
     {
-     "level": "warn",
+     "level": "info",
      "kind": "release",
-     "text": "1.0 has build 1 uploaded but is not submitted for review."
+     "text": "1.0 exists on App Store Connect with no build yet."
     },
     {
      "level": "warn",
@@ -1913,7 +1727,9 @@
      "text": "1.0 cannot be submitted yet: 10 things to set up on App Store Connect."
     }
    ],
-   "errors": [],
+   "errors": [
+    "status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`)."
+   ],
    "staples": [
     {
      "key": "notifications",
@@ -2072,20 +1888,20 @@
      "key": "testflight-notes",
      "group": "Release",
      "title": "The build on TestFlight says what to test",
-     "state": "pass",
+     "state": "na",
      "detail": ""
     }
    ],
    "recommendations": [
     {
-     "priority": 2,
-     "title": "Finish setting up Regrocer 1.0 on App Store Connect",
-     "why": "It cannot be submitted until this is done: add screenshots, set a price, choose the countries it is sold in, set a primary category, and 6 more."
+     "priority": 0,
+     "title": "Check why App Store Connect could not be read for Regrocer",
+     "why": "Its status here is unknown until it can be: status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`)."
     },
     {
-     "priority": 2,
-     "title": "Test build 1 of Regrocer 1.0",
-     "why": "The build is on TestFlight. Submitting waits for the setup."
+     "priority": 4,
+     "title": "Set up Regrocer 1.0 on App Store Connect",
+     "why": "None of it needs a build, and all of it is needed before submitting: add screenshots, set a price, choose the countries it is sold in, set a primary category, and 6 more."
     },
     {
      "priority": 5,
@@ -2148,7 +1964,7 @@
     "version": "1.1.0",
     "state": "PREPARE_FOR_SUBMISSION",
     "stateLabel": "Preparing for submission",
-    "stage": 3,
+    "stage": 2,
     "rejected": false,
     "createdAt": "2026-12-03T21:26:01+00:00",
     "notes": [
@@ -2160,98 +1976,13 @@
      "• LOOSE ENDS TIED. Editing a memory no longer shifts an approximate date, and screens catch up straight after a save."
     ],
     "notesSource": "App Store Connect",
-    "build": {
-     "id": "bb146626-a46c-44f4-a434-2afd732357b0",
-     "number": "26",
-     "uploadedAt": "2026-12-06T15:35:52+00:00",
-     "processing": "VALID",
-     "testflight": "IN_BETA_TESTING"
-    },
-    "nextAction": "Prepare metadata and submit for review.",
+    "build": null,
+    "nextAction": null,
     "blockers": []
    },
    "inDevelopment": null,
-   "latestBuild": {
-    "version": "1.1.0",
-    "number": "26",
-    "uploadedAt": "2026-12-06T15:35:52+00:00",
-    "testflight": "IN_BETA_TESTING"
-   },
-   "test": {
-    "version": "1.1.0",
-    "build": "26",
-    "uploadedAt": "2026-12-06T15:35:52+00:00",
-    "inTestFlight": true,
-    "link": "https://beta.itunes.apple.com/v1/app/6779225089",
-    "source": "the TestFlight notes",
-    "onTestFlight": true,
-    "items": [
-     {
-      "title": "UPDATING FROM 1.0.0",
-      "detail": "Install this build over 1.0.0 without deleting the app. Every child, memory, quote, photo and video should still be there, on the Timeline and in the Scrapbook. Nothing should ask to be set up again."
-     },
-     {
-      "title": "THE GEAR'S BADGE",
-      "detail": "After updating, look at the gear on the Timeline. It should wear a red badge. Open Settings: \"What's new\" should come first, with Version 1.1.0 and a NEW mark. Close Settings and the badge should be gone, and stay gone after a restart."
-     },
-     {
-      "title": "A FRESH INSTALL",
-      "detail": "Delete the app, install this build and add a first child. The gear should have no badge. Settings should still list \"What's new\", without the NEW mark."
-     },
-     {
-      "title": "THE SCRAPBOOK SWITCH",
-      "detail": "Open the third tab, now called Scrapbook. Tap the tag that hangs short, then pull the other one down instead. The page should change between Quotes and Fridge door each time, and the chosen tag should hang low and straight."
-     },
-     {
-      "title": "HANG ONE DRAWING",
-      "detail": "On the fridge door, tap \"Scan it\" and scan a drawing, or \"Choose photos\" and pick one. The first scan asks for the camera. Give it a title and what they said it is, then tap \"Hang it up\". It should hang on the door under a magnet in that child's color."
-     },
-     {
-      "title": "HANG SEVERAL AT ONCE",
-      "detail": "Choose several photos. Each should become a piece of its own, dated the day its photo was taken. Do it again with \"These are all one piece\" on. You should get one piece holding all the photos."
-     },
-     {
-      "title": "ON THE THREAD TOO",
-      "detail": "Hang a piece with \"Hang on the thread too\" off. It should not appear on the Timeline. Open it on the door, tap the options button and choose \"Hang on the thread too\". It should now be on the Timeline. \"Take off the thread\" should remove it again, and it should stay on the door either way."
-     },
-     {
-      "title": "LOOK AT A PIECE",
-      "detail": "Tap a piece on the door. It should open full screen. Pinch to zoom, double-tap to zoom in and back out, and swipe to the next piece. Share should work, and so should Edit and Delete under the options button."
-     },
-     {
-      "title": "DOORS AND SECTIONS",
-      "detail": "Pick one child above the door. The pieces should be grouped by their age. Pick Everyone. They should be grouped by year. The button at the top right should switch between papers under magnets and a compact grid. The quote wall should have the same dividers."
-     },
-     {
-      "title": "FROM THE PASSPORT",
-      "detail": "Open a child on the Family tab and tap \"Fridge door\". It should open the Scrapbook on that child's door."
-     },
-     {
-      "title": "THE FREE DOOR",
-      "detail": "Without Pro, hang twelve pieces, then try a thirteenth. Little Knots Pro should be offered instead of the form. The twelve should still open, edit and delete as before."
-     },
-     {
-      "title": "A QUOTE WITH A GROWN-UP",
-      "detail": "Pin a quote, tap \"Add another voice\" and give the new line to \"Someone else…\" with a name such as Dad. Move that line up. The quote should save with both lines in that order, and Dad should be in the list of speakers next time. This should work with only one child."
-     },
-     {
-      "title": "PHOTOS ON A KEEPSAKE",
-      "detail": "Open a memory that has a photo and tap the photo. It should open full screen, with the same zoom as on the fridge door."
-     },
-     {
-      "title": "FUZZY DATES",
-      "detail": "Open Edit on a memory dated \"around\" a month, change nothing and tap Cancel. It should close without asking to discard changes, and the date should read as it did."
-     },
-     {
-      "title": "AFTER A SAVE",
-      "detail": "Change a memory's title from its keepsake. The header should show the new title at once. Log a milestone from Catch up. It should leave the checklist at once."
-     },
-     {
-      "title": "WITH A PARTNER",
-      "detail": "Share the family with a second phone that also runs this build. A piece hung on one phone should appear on the other's fridge door. A phone still on 1.0.0 shows the piece as a milestone, which is expected until it updates."
-     }
-    ]
-   },
+   "latestBuild": null,
+   "test": null,
    "ratings": null,
    "reviews": null,
    "repo": {
@@ -2324,19 +2055,21 @@
     "attached": false
    },
    "status": {
-    "level": "move",
-    "label": "Ready to test",
-    "step": "Test build 26 in TestFlight, then submit 1.1.0 for review.",
+    "level": "blocked",
+    "label": "No data",
+    "step": "App Store Connect could not be read: status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`).",
     "onStore": true
    },
    "attention": [
     {
-     "level": "warn",
+     "level": "info",
      "kind": "release",
-     "text": "1.1.0 has build 26 uploaded but is not submitted for review."
+     "text": "1.1.0 exists on App Store Connect with no build yet."
     }
    ],
-   "errors": [],
+   "errors": [
+    "status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`)."
+   ],
    "staples": [
     {
      "key": "notifications",
@@ -2495,15 +2228,15 @@
      "key": "testflight-notes",
      "group": "Release",
      "title": "The build on TestFlight says what to test",
-     "state": "pass",
+     "state": "na",
      "detail": ""
     }
    ],
    "recommendations": [
     {
-     "priority": 2,
-     "title": "Test build 26 of Little Knots 1.1.0, then submit it for review",
-     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 26 still has to be selected for the version when you submit."
+     "priority": 0,
+     "title": "Check why App Store Connect could not be read for Little Knots",
+     "why": "Its status here is unknown until it can be: status: Hint: Increase the request timeout (e.g. set `ASC_TIMEOUT=90s`)."
     },
     {
      "priority": 5,
