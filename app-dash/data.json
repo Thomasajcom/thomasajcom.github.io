@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T22:09:44+00:00",
+ "generatedAt": "2026-12-06T22:27:24+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1664,7 +1664,8 @@
     "rejected": false,
     "createdAt": "2026-03-03T11:41:51+00:00",
     "notes": [
-     "• LISTS AND PANTRY TOGETHER. Check off an item and it's added to your pantry, so you can see what you have before you buy more.",
+     "• LISTS AND PANTRY TOGETHER. Check off an item and it's added to your pantry, so you can see what you have before you buy more. Undo puts it back.",
+     "• YOUR ORDER. Drag the items on a list into the order you shop, or into another category.",
      "• SHARED LISTS. Share a list so the whole household shops from it.",
      "• FRESHNESS AT A GLANCE. Give a pantry item an expiry date to see how soon it expires, and filter by freshness.",
      "• EXPIRY REMINDERS. With Regrocer Pro, get a reminder before something in your pantry expires.",
@@ -1800,25 +1801,9 @@
     "url": "https://github.com/Thomasajcom/Regrocer",
     "base": "main",
     "version": "1.0",
-    "lastCommitAt": "2026-12-04T21:20:55+00:00",
+    "lastCommitAt": "2026-12-06T22:25:07+00:00",
     "merged": [],
     "open": [
-     {
-      "number": 119,
-      "title": "Lists and Pantry: drag items between categories, undo a check-off, expiry dates that stay put",
-      "draft": false,
-      "createdAt": "2026-12-06T16:08:32+00:00",
-      "branch": "fix/order-undo-expiry",
-      "base": "main"
-     },
-     {
-      "number": 118,
-      "title": "Tests: the StoreKit tests no longer hang on a fresh simulator",
-      "draft": false,
-      "createdAt": "2026-12-05T08:11:25+00:00",
-      "branch": "fix/storekit-tests-first-run",
-      "base": "main"
-     },
      {
       "number": 115,
       "title": "Listing notes: the 1.0 listing is on App Store Connect in 16 languages",
@@ -1840,7 +1825,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 3
+     "worktrees": 1
     }
    },
    "readiness": {
@@ -2063,7 +2048,7 @@
     },
     {
      "priority": 5,
-     "title": "Go through the 3 open pull requests in Regrocer",
+     "title": "Review “Listing notes: the 1.0 listing is on App Store Connect in 16 languages” in Regrocer",
      "why": "#115 has been open since 2026-12-04."
     }
    ],
