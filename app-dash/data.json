@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T20:26:12+00:00",
+ "generatedAt": "2026-12-06T20:29:52+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1342,7 +1342,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 81,
+      "title": "Listing notes: the new names and the UK page are on App Store Connect",
+      "draft": false,
+      "createdAt": "2026-12-06T20:29:25+00:00",
+      "branch": "listing-uploaded-1.1.0",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -1560,6 +1569,11 @@
      "priority": 2,
      "title": "Test build 9 of Flat Is Fine 1.1.0",
      "why": "The build is on TestFlight. Submitting waits for the setup."
+    },
+    {
+     "priority": 5,
+     "title": "Review “Listing notes: the new names and the UK page are on App Store Connect” in Flat Is Fine",
+     "why": "#81 has been open since 2026-12-06."
     }
    ],
    "numbers": {
