@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T15:37:28+00:00",
+ "generatedAt": "2026-12-06T15:45:29+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2161,8 +2161,14 @@
     "url": "https://github.com/Thomasajcom/milestones-app",
     "base": "main",
     "version": "1.1.0",
-    "lastCommitAt": "2026-12-04T13:34:18+00:00",
+    "lastCommitAt": "2026-12-06T15:44:56+00:00",
     "merged": [
+     {
+      "number": 29,
+      "title": "Build number: 26 is recorded as the last upload",
+      "mergedAt": "2026-12-06T15:44:56+00:00",
+      "base": "main"
+     },
      {
       "number": 27,
       "title": "App Store listing: first-times and baby-diary search words instead of pregnancy ones in six languages",
@@ -2190,14 +2196,6 @@
     ],
     "open": [
      {
-      "number": 29,
-      "title": "Build number: 26 is recorded as the last upload",
-      "draft": false,
-      "createdAt": "2026-12-06T15:37:08+00:00",
-      "branch": "orchestrator/build-26",
-      "base": "main"
-     },
-     {
       "number": 28,
       "title": "Rating prompt after the third memory, a Rate row in Settings, and a UK listing",
       "draft": false,
@@ -2218,7 +2216,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 2
+     "worktrees": 1
     }
    },
    "status": {
@@ -2405,7 +2403,7 @@
     },
     {
      "priority": 5,
-     "title": "Go through the 2 open pull requests in Little Knots",
+     "title": "Review “Rating prompt after the third memory, a Rate row in Settings, and a UK listing” in Little Knots",
      "why": "#28 has been open since 2026-12-05."
     }
    ],
