@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T15:31:45+00:00",
+ "generatedAt": "2026-12-06T15:32:01+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -651,9 +651,9 @@
     ]
    },
    "ratings": {
-    "average": 4.62,
-    "count": 16,
-    "countries": 6
+    "average": 4.59,
+    "count": 17,
+    "countries": 7
    },
    "reviews": {
     "latest": [
