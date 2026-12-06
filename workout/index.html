@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workout</title>
+<!-- A personal tool: reachable, but not for search engines. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0B10">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Workout">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+/* The hub's ink and bone (see /style.css), with one accent of its own. */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --ink:#0B0B10;--raised:#14141C;--well:#1C1C27;--line:#2A2A38;
+  --bone:#F2EDE3;--dim:#A8A399;--faint:#7A766E;
+  --acc:#C9F24A;--acc-ink:#10140A;
+  --fig:#F2EDE3;--fig-far:#8B877F;--eq:#5F6678;--pad:#474D5E;--body:#222530;--cable:#737B90;--ground:#2D2E3B;
+}
+html{background:var(--ink);color:var(--bone);-webkit-text-size-adjust:100%;
+  font:17px/1.4 ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;min-height:100dvh;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#app{max-width:480px;margin:0 auto;padding:12px 18px 56px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1{font-size:36px;line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:8px 0 20px}
+h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+small{display:block;color:var(--dim);font-size:15px;font-weight:400}
+
+.top{display:flex;justify-content:space-between;align-items:center;min-height:44px;color:var(--dim);font-size:15px}
+.brand{font-weight:800;color:var(--acc);letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+.back{color:var(--dim);font-size:16px;padding:10px 12px 10px 0;margin-left:-2px}
+
+/* The pictures */
+.pic{display:block;width:100%;height:auto}
+.pic line,.pic polyline{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pic polygon{stroke-linejoin:round}
+.pic .n{stroke:var(--fig)}.pic .nf{fill:var(--fig)}
+.pic .r{stroke:var(--fig-far)}.pic .rf{fill:var(--fig-far)}
+.pic .e{stroke:var(--eq)}.pic .p{stroke:var(--pad)}.pic .ef{fill:var(--pad)}.pic .eb{fill:var(--body)}
+.pic .a{stroke:var(--acc)}.pic .af{fill:var(--acc)}.pic .kf{fill:var(--ink)}
+.pic .c{stroke:var(--cable);stroke-width:1.5}
+.pic .g{stroke:var(--ground);stroke-width:2}
+
+/* Home */
+.tile{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:12px;padding:12px 16px 12px 10px;
+  background:var(--raised);border:1px solid var(--line);border-radius:22px;transition:transform .12s,border-color .12s}
+.tile:active{transform:scale(.98);border-color:var(--acc)}
+.tile .pic{width:44%;flex:none}
+.tile b{display:block;font-size:23px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.tile small{margin-top:5px}
+.resume{display:block;width:100%;margin:0 0 16px;padding:14px 16px;border-radius:16px;background:var(--acc);color:var(--acc-ink);font-weight:700}
+.resume small{color:inherit;opacity:.75}
+.flash{margin:2px 0 4px;color:var(--acc);font-weight:700}
+.did{margin:0 0 16px;padding:14px 16px;border-radius:16px;background:var(--well);font-size:16px}
+.did button{margin:12px 8px 0 0;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);font-weight:700}
+.did button:first-of-type{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+
+.lately{margin-top:26px}
+.strip{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin:12px 0 10px}
+.day{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:var(--faint)}
+.day i{font-style:normal}
+.day b{display:grid;place-items:center;width:100%;aspect-ratio:1;max-width:26px;border-radius:50%;border:1.5px solid var(--line);
+  font-size:11px;font-weight:800;color:var(--acc-ink)}
+.day.on b{background:var(--acc);border-color:var(--acc)}
+.day.now i{color:var(--bone);font-weight:700}
+.day.now b{border-color:var(--dim)}
+.day.now.on b{border-color:var(--acc)}
+.sum{color:var(--dim);font-size:15px}
+.last{list-style:none;margin:8px 0 2px;font-size:15px;color:var(--bone)}
+.last li{padding:7px 0;border-top:1px solid var(--line)}
+.link{color:var(--dim);font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:10px 0}
+.foot{margin-top:22px;color:var(--faint);font-size:13px}
+
+/* The question */
+.ctx{color:var(--dim);margin-top:6px}
+.opt{display:block;width:100%;margin-bottom:12px;padding:18px 18px;background:var(--raised);border:1px solid var(--line);border-radius:20px;transition:transform .12s,border-color .12s}
+.opt:active{transform:scale(.98);border-color:var(--acc)}
+.opt b{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.opt small{margin-top:3px}
+
+/* The workout */
+.meta{color:var(--acc);font-weight:700;font-size:15px;margin:-10px 0 12px}
+.why{color:var(--dim);font-size:16px;margin-bottom:6px}
+.first{margin:16px 0 10px;padding:13px 16px;border-radius:16px;background:var(--well);font-size:16px}
+.first em{font-style:normal;font-weight:800;color:var(--acc);margin-right:6px}
+.list{list-style:none}
+.card{margin-bottom:10px;background:var(--raised);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.card.done{opacity:.5}
+.card.open{opacity:1;border-color:#3b3b4d}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:8px 14px 8px 8px}
+.row .pic{width:104px;flex:none;border-radius:14px;background:var(--ink)}
+.row b,.row-h b{display:block;font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.row small,.row-h small{margin-top:2px}
+.row::after{content:"›";margin-left:auto;padding-left:6px;color:var(--faint);font-size:24px;line-height:1}
+.card.done .row::after{content:"✓";color:var(--acc);font-size:18px;font-weight:800}
+.row-h{position:relative}
+.row-h::after{content:"Close";position:absolute;right:18px;top:20px;color:var(--faint);font-size:14px}
+.dots{display:flex;gap:6px;margin-top:8px}
+.dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--faint)}
+.dots i.on{background:var(--acc);border-color:var(--acc)}
+.row-h{display:block;width:100%;padding:16px 18px 10px}
+.row-h b{font-size:24px}
+.card.open>.pic{background:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.find,.how,.kg,.sets,.vid{margin-left:18px;margin-right:18px}
+.find{margin-top:14px;font-size:16px;color:var(--bone)}
+.find em{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);display:block;margin-bottom:2px}
+.how{margin-top:12px;padding-left:22px;font-size:16px}
+.how li{padding:3px 0 3px 2px}
+.how li::marker{color:var(--faint);font-weight:700}
+.kg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;color:var(--dim);font-size:15px}
+.kg input{width:84px;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--ink);color:var(--bone);font:inherit;font-size:19px;font-weight:700;text-align:center;-moz-appearance:textfield;appearance:textfield}
+.kg input::-webkit-outer-spin-button,.kg input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.kg small{flex-basis:100%;font-size:13px;color:var(--faint)}
+.sets{display:flex;gap:10px;margin-top:16px}
+.set{flex:1;height:58px;border-radius:16px;border:1.5px solid var(--line);background:var(--well);text-align:center;font-size:17px;font-weight:700;color:var(--dim);transition:transform .12s}
+.set:active{transform:scale(.96)}
+.set.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.vid{display:inline-block;margin-top:12px;margin-bottom:16px;padding:6px 0;color:var(--dim);font-size:15px;text-underline-offset:3px}
+.go{display:block;width:100%;margin-top:18px;padding:18px;border-radius:18px;text-align:center;font-size:19px;font-weight:800;
+  background:var(--well);border:1.5px solid var(--line);color:var(--bone)}
+.go.ready{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.go:active{transform:scale(.98)}
+.swap{display:block;margin:10px auto 0;text-align:center}
+
+/* Every picture at once, for checking them: /workout/#all */
+.all{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:18px}
+.all .pic{background:var(--raised);border-radius:8px}
+.all-t{font-size:14px;color:var(--dim);margin:4px 0}
+body.wide #app{max-width:1100px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<noscript><p style="padding:24px">This page needs JavaScript.</p></noscript>
+<script>
+(() => {
+'use strict';
+
+/* ------------------------------------------------------------------
+   The pictures. Every exercise is a small figure drawn from joints:
+   a hip, a lean, and where the hands and feet are. t runs from 0 (the
+   start of a rep) to 1 (the end), so one drawing is also its animation.
+   The canvas is 200 x 150 and the floor is at y = 140.
+   ------------------------------------------------------------------ */
+const D = Math.PI / 180, FL = 140, AY = 135.5;
+const lerp = (a, b, t) => a + (b - a) * t;
+const lp = (p, q, t) => [lerp(p[0], q[0], t), lerp(p[1], q[1], t)];
+const pol = (p, deg, len) => [p[0] + Math.cos(deg * D) * len, p[1] + Math.sin(deg * D) * len];
+const add = (p, q) => [p[0] + q[0], p[1] + q[1]];
+const r1 = n => Math.round(n * 10) / 10;
+let BB = null;   // while measuring: [left, top, right, bottom] of everything drawn
+const see = (x, y, r) => { if (BB) { BB[0] = Math.min(BB[0], x - r); BB[1] = Math.min(BB[1], y - r); BB[2] = Math.max(BB[2], x + r); BB[3] = Math.max(BB[3], y + r); } };
+const ln = (a, b, c, w) => (see(a[0], a[1], (w || 2) / 2), see(b[0], b[1], (w || 2) / 2), '') + `<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" class="${c}"${w ? ` stroke-width="${w}"` : ''}/>`;
+const pl = (pts, c, w) => (pts.forEach(p => see(p[0], p[1], w / 2)), '') + `<polyline points="${pts.map(p => r1(p[0]) + ',' + r1(p[1])).join(' ')}" class="${c}" stroke-width="${w}"/>`;
+const ci = (p, r, c) => (see(p[0], p[1], r), '') + `<circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="${r}" class="${c}"/>`;
+const rc = (x, y, w, h, r, c) => (see(x, y, 0), see(x + w, y + h, 0), '') + `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="${r}" class="${c}"/>`;
+const GROUND = `<line x1="-300" y1="${FL}" x2="500" y2="${FL}" class="g"/>`;
+// A machine's column. It is not measured: a picture may crop it.
+const col = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" class="eb"/>`;
+
+// Two bones from a to b. Of the two ways the joint can bend, take the one
+// that lies furthest in the direction named.
+function ik(a, b, l1, l2, pref) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 0.001;
+  const dc = Math.min(l1 + l2 - 0.01, Math.max(Math.abs(l1 - l2) + 0.01, d));
+  const ux = dx / d, uy = dy / d;
+  const k = (l1 * l1 - l2 * l2 + dc * dc) / (2 * dc), h = Math.sqrt(Math.max(0, l1 * l1 - k * k));
+  const m = [a[0] + ux * k, a[1] + uy * k];
+  const c1 = [m[0] - uy * h, m[1] + ux * h], c2 = [m[0] + uy * h, m[1] - ux * h];
+  const first = { right: c1[0] > c2[0], left: c1[0] < c2[0], up: c1[1] < c2[1], down: c1[1] > c2[1] }[pref];
+  return [first ? c1 : c2, [a[0] + ux * dc, a[1] + uy * dc]];
+}
+
+// s: { hip, lean, head, torso, view:'front', flat, arms:[near, far], legs:[near, far] }
+// A limb is { to:[x,y], bend } (reach for a point) or angles ({ up, fore } / { thigh, shin }).
+// One entry stands for both sides; false leaves that side out.
+function figure(s) {
+  const front = s.view === 'front', flat = front || s.flat;
+  const lean = (s.lean || 0) * D, tl = s.torso || 37;
+  const up = [Math.sin(lean), -Math.cos(lean)], sd = [Math.cos(lean), Math.sin(lean)];
+  const hip = s.hip, neck = [hip[0] + up[0] * tl, hip[1] + up[1] * tl];
+  const ha = lean + (s.head || 0) * D;
+  const head = [neck[0] + Math.sin(ha) * 13, neck[1] - Math.cos(ha) * 13];
+  const sw = front ? 11 : 0, hw = front ? 6.5 : 0;
+  const J = { hip, neck, head, arm: [], leg: [] };
+  for (let i = 0; i < 2; i++) {
+    const sg = i ? -1 : 1, o = (i && !front) ? [-2.4, -1.2] : [0, 0];
+    const a = s.arms && (s.arms[i] === undefined ? s.arms[0] : s.arms[i]);
+    if (a) {
+      const sh = [neck[0] + sd[0] * sw * sg - up[0] * 1.5 + o[0], neck[1] + sd[1] * sw * sg - up[1] * 1.5 + o[1]];
+      const l = a.len || [19.5, 19];
+      let el, hd;
+      if (a.to || a.rel) [el, hd] = ik(sh, add(a.to || add(neck, a.rel), o), l[0], l[1], a.bend || 'left');
+      else { el = pol(sh, a.up, l[0]); hd = pol(el, a.fore, l[1]); }
+      J.arm[i] = { sh, el, hd };
+    }
+    const g = s.legs && (s.legs[i] === undefined ? s.legs[0] : s.legs[i]);
+    if (g) {
+      const hp = [hip[0] + sd[0] * hw * sg + o[0], hip[1] + sd[1] * hw * sg + o[1]];
+      const l = g.len || [27, 27];
+      let kn, an;
+      if (g.to) [kn, an] = ik(hp, add(g.to, o), l[0], l[1], g.bend || 'right');
+      else { kn = pol(hp, g.thigh, l[0]); an = pol(kn, g.shin, l[1]); }
+      const toe = g.toe ? add(g.toe, o) : (g.foot == null ? null : pol(an, g.foot, 10));
+      J.leg[i] = { hp, kn, an, toe };
+    }
+  }
+  const arm = (A, c) => A ? pl([A.sh, A.el, A.hd], c, 8.5) + ci(A.hd, 4.8, c + 'f') : '';
+  const leg = (L, c) => L ? pl([L.hp, L.kn, L.an], c, 9.5) + (L.toe ? ln(L.an, L.toe, c, 8) : '') : '';
+  const fc = flat ? 'n' : 'r';
+  const hd = ci(head, 8.5, 'nf');
+  if (front) {
+    const q = [add(neck, [-sd[0] * 9, -sd[1] * 9 + 3]), add(neck, [sd[0] * 9, sd[1] * 9 + 3]), add(hip, [sd[0] * 5.5, sd[1] * 5.5]), add(hip, [-sd[0] * 5.5, -sd[1] * 5.5])];
+    q.forEach(p => see(p[0], p[1], 4.5));
+    const body = `<polygon points="${q.map(p => r1(p[0]) + ',' + r1(p[1])).join(' ')}" class="n nf" stroke-width="9"/>`;
+    J.svg = leg(J.leg[1], 'n') + leg(J.leg[0], 'n') + body + hd + arm(J.arm[1], 'n') + arm(J.arm[0], 'n');
+  } else {
+    J.svg = arm(J.arm[1], fc) + leg(J.leg[1], fc) + ln(hip, neck, 'n', 13) + leg(J.leg[0], 'n') + hd + arm(J.arm[0], 'n');
+  }
+  return J;
+}
+
+// A dumbbell centred on p, lying along deg.
+const db = (p, deg) => {
+  const a = pol(p, deg, -7), b = pol(p, deg, 7);
+  return ln(a, b, 'a', 3) + ln(pol(a, deg + 90, -4.5), pol(a, deg + 90, 4.5), 'a', 5.5) + ln(pol(b, deg + 90, -4.5), pol(b, deg + 90, 4.5), 'a', 5.5);
+};
+// A cable tower with the weights that rise as you pull.
+const tower = (x, lift) => col(x, -60, 20, FL + 60) + rc(x + 4, 100 - lift, 12, 18, 2, 'af');
+
+const PIC = {
+  legpress(t) {
+    const u = -40, an = pol([86, 98], u, 21 * t);
+    const J = figure({ hip: [60, 116], lean: -58, arms: [{ to: [66, 111], bend: 'down' }], legs: [{ to: an, bend: 'up', toe: pol(an, u - 90, 10) }] });
+    const pc = add(pol(an, u, 6.5), pol([0, 0], u - 90, 3)), base = pol(pc, u - 90, -29);
+    return GROUND + ln([58, 125], [20, 101], 'p', 8) + ln([54, 127], [76, 128], 'p', 8) + ln([64, 132], [64, 138], 'e', 4)
+      + ln([80, 137], pol([80, 137], u, 92), 'e', 4)
+      + J.svg
+      + ln(pol(pc, u - 90, -13), base, 'e', 4) + ci(pol(base, u, 3), 9, 'ef')
+      + ln(pol(pc, u - 90, -13), pol(pc, u - 90, 13), 'a', 5);
+  },
+  pulldown(t) {
+    const y = lerp(34, 67, t), w = lerp(28, 30, t);
+    const J = figure({ view: 'front', hip: [100, 104], arms: [{ to: [100 + w, y], bend: 'down' }, { to: [100 - w, y], bend: 'down' }],
+      legs: [{ thigh: 84, shin: 90, len: [8, 24] }, { thigh: 96, shin: 90, len: [8, 24] }] });
+    return GROUND + col(89, -60, 22, FL + 60) + ci([100, 11], 4, 'ef') + ln([100, 14], [100, y], 'c')
+      + pl([[60, y + 6], [68, y], [132, y], [140, y + 6]], 'a', 4) + rc(84, 104, 32, 8, 3, 'ef')
+      + J.svg;
+  },
+  legcurl(t) {
+    const kn = [87, 100], sh = lerp(8, 112, t), an = pol(kn, sh, 27);
+    const J = figure({ hip: [60, 100], lean: -14, arms: [{ to: [73, 97], bend: 'left' }], legs: [{ thigh: 0, shin: sh, foot: sh - 90 }] });
+    const rol = add(pol(an, sh, -3), pol([0, 0], sh + 90, 9));
+    return GROUND + tower(14, 20 * t) + ln([51, 103], [42, 66], 'p', 8) + ln([50, 108], [90, 108], 'p', 8)
+      + ln([56, 112], [56, 138], 'e', 4) + ln([84, 112], [84, 138], 'e', 4)
+      + J.svg
+      + ln([87, 105], rol, 'e', 3.5) + ci(rol, 5.5, 'af') + ln([75, 90.5], [89, 90.5], 'p', 6);
+  },
+  row(t) {
+    const J = figure({ hip: [62, 112], lean: lerp(7, -3, t), arms: [{ to: lp([101, 92], [77, 99], t), bend: 'left' }], legs: [{ to: [112, 107], bend: 'up', foot: -82 }] });
+    const h = J.arm[0].hd;
+    return GROUND + ln([44, 121], [92, 121], 'p', 8) + ln([50, 125], [50, 138], 'e', 4) + ln([86, 125], [86, 138], 'e', 4)
+      + ln([121, 90], [121, 124], 'e', 5) + ln([121, 124], [134, 138], 'e', 4)
+      + tower(154, 22 * t) + ln(h, [152, 97], 'c') + ci([153, 97], 3.5, 'ef')
+      + J.svg + ln(add(h, [0, -5.5]), add(h, [0, 5.5]), 'a', 3.5);
+  },
+  calf(t) {
+    const ball = [100, 128.5], an = pol(ball, lerp(166, 222, t), 11);
+    const J = figure({ hip: [an[0] + 2, an[1] - 53.6], lean: 2, arms: [{ rel: [9, 7], bend: 'down' }], legs: [{ to: an, bend: 'right', toe: ball }] });
+    return GROUND + rc(96, 130, 30, 10, 2, 'ef') + tower(34, 14 * t)
+      + ln([54, 54], [J.neck[0] - 9, J.neck[1] - 4], 'e', 4) + rc(J.neck[0] - 11, J.neck[1] - 7.5, 22, 6.5, 3, 'af')
+      + J.svg;
+  },
+  facepull(t) {
+    const J = figure({ hip: [84, 81.5], lean: lerp(-2, -7, t),
+      arms: [{ to: lp([121, 45], [93, 36], t), len: [lerp(19.5, 9, t), lerp(19, 13, t)], bend: 'left' }],
+      legs: [{ to: [95, AY], bend: 'right', foot: 0 }, { to: [76, AY], bend: 'right', foot: 0 }] });
+    const h = J.arm[0].hd;
+    return GROUND + tower(160, 20 * t) + ln(h, [158, 44], 'c') + ci([159, 44], 3.5, 'ef')
+      + J.svg + ln(h, add(h, [5, 0.5]), 'a', 3.5);
+  },
+  chestpress(t) {
+    const J = figure({ hip: [66, 110], lean: -8, arms: [{ to: lp([84, 85], [101, 83], t), bend: 'down' }], legs: [{ to: [96, AY], bend: 'up', foot: 0 }] });
+    const h = J.arm[0].hd;
+    return GROUND + tower(18, 18 * t) + ln([46, 138], [46, 36], 'e', 4) + ln([46, 38], [80, 38], 'e', 4) + ln([80, 38], add(h, [0, -6]), 'e', 3.5)
+      + ln([53, 114], [47, 72], 'p', 8) + ln([52, 118], [82, 118], 'p', 8) + ln([66, 122], [66, 138], 'e', 4)
+      + J.svg + ln(add(h, [0, -6]), add(h, [0, 6]), 'a', 3.5);
+  },
+  cablecurl(t) {
+    const fo = lerp(72, -58, t);
+    const J = figure({ hip: [84, 81.5], lean: -3, arms: [{ up: 96, fore: fo }], legs: [{ to: [86, AY], bend: 'right', foot: 0 }] });
+    const h = J.arm[0].hd;
+    return GROUND + tower(154, 18 * t) + ln(h, [152, 131], 'c') + ci([153, 132], 3.5, 'ef')
+      + J.svg + ln(pol(h, fo + 90, -6), pol(h, fo + 90, 6), 'a', 3.5);
+  },
+  pushdown(t) {
+    const fo = lerp(-38, 84, t);
+    const J = figure({ hip: [92, 81.5], lean: 8, arms: [{ up: 98, fore: fo }], legs: [{ to: [92, AY], bend: 'right', foot: 0 }] });
+    const h = J.arm[0].hd;
+    return GROUND + tower(142, 18 * t) + ln([142, 20], [127, 20], 'e', 4) + ci([127, 22], 3.5, 'ef') + ln([127, 24], h, 'c')
+      + J.svg + ln(h, pol(h, fo, 6), 'a', 3.5);
+  },
+  splitsquat(t) {
+    const J = figure({ hip: [89, lerp(87, 110, t)], lean: 5, arms: [{ up: 90, fore: 88 }],
+      legs: [{ to: [112, AY], bend: 'right', foot: 0 }, { to: [66, 129], bend: 'down', toe: [71, 137] }] });
+    return GROUND + J.svg + db(J.arm[0].hd, 0);
+  },
+  dbrow(t) {
+    const J = figure({ hip: [74, 84], lean: 78, head: 8,
+      arms: [{ to: lp([110.5, 113], [99, 89], t), bend: 'left' }, { to: [112, 110], bend: 'left' }],
+      legs: [{ to: [68, AY], bend: 'right', foot: 0 }, { thigh: 84, shin: 178, foot: 172 }] });
+    return GROUND + ln([64, 117], [150, 117], 'p', 8) + ln([72, 121], [72, 138], 'e', 4) + ln([142, 121], [142, 138], 'e', 4)
+      + J.svg + db(J.arm[0].hd, 0);
+  },
+  pushup(t) {
+    const an = [43, 130], sh = lp([128, 98], [133.5, 121], t), dx = sh[0] - an[0], dy = sh[1] - an[1], d = Math.hypot(dx, dy);
+    const J = figure({ hip: [an[0] + dx / d * 54, an[1] + dy / d * 54], lean: Math.atan2(dx, -dy) / D, torso: d - 54, head: -14,
+      arms: [{ to: [122, 135], bend: 'left' }], legs: [{ to: an, bend: 'up', toe: [46.5, 137.5] }] });
+    return GROUND + J.svg;
+  },
+  stepcalf(t) {
+    const ball = [96, 128.5], an = pol(ball, lerp(166, 222, t), 11);
+    const J = figure({ hip: [an[0] + 2, an[1] - 53.6], lean: 3, arms: [{ to: [121, 52], bend: 'down' }, { up: 94, fore: 88 }],
+      legs: [{ to: an, bend: 'right', toe: ball }, { thigh: 78, shin: 150, foot: 70 }] });
+    return GROUND + rc(88, 130, 38, 10, 2, 'ef') + ln([128, 14], [128, FL], 'e', 4) + J.svg;
+  },
+  pullapart(t) {
+    const k = Math.max(.02, t), l = [19.5 * k, 19 * k];
+    const J = figure({ view: 'front', hip: [100, 81.5],
+      arms: [{ to: [111 + 38.5 * t, 49 - 2 * t], len: l, bend: 'down' }, { to: [89 - 38.5 * t, 49 - 2 * t], len: l, bend: 'down' }],
+      legs: [{ to: [109, AY], bend: 'right', toe: [113, 137] }, { to: [91, AY], bend: 'left', toe: [87, 137] }] });
+    const a = J.arm[0].hd, b = J.arm[1].hd;
+    return GROUND + J.svg + ln(b, a, 'a', 3) + [a, b].map(h => ci(h, 6.4, 'kf') + ci(h, 4.8, 'nf')).join('');
+  },
+  sideplank(t) {
+    const neck = [132.8, 114], hip = lp([98.5, 128], [96.7, 122.1], t), dx = neck[0] - hip[0], dy = neck[1] - hip[1];
+    const J = figure({ hip, lean: Math.atan2(dx, -dy) / D, torso: Math.hypot(dx, dy), flat: true,
+      arms: [{ up: 90, fore: 4 }, { to: add(hip, [3, -9]), bend: 'up' }], legs: [{ to: [44, 133.9], bend: 'up', toe: [39, 137.5] }] });
+    return GROUND + rc(28, 137, 136, 3.5, 1.5, 'ef') + J.svg;
+  },
+  dbcurl(t) {
+    const fo = lerp(74, -60, t);
+    const J = figure({ hip: [100, 81.5], lean: -2, arms: [{ up: 95, fore: fo }], legs: [{ to: [102, AY], bend: 'right', foot: 0 }] });
+    return GROUND + J.svg + db(J.arm[0].hd, fo + 90);
+  },
+  triceps(t) {
+    const fo = lerp(150, 276, t);
+    const J = figure({ hip: [90, 108], lean: 1, arms: [{ up: -84, fore: fo }], legs: [{ to: [118, AY], bend: 'up', foot: 0 }] });
+    return GROUND + ln([70, 117], [122, 117], 'p', 8) + ln([78, 121], [78, 138], 'e', 4) + ln([114, 121], [114, 138], 'e', 4)
+      + J.svg + db(pol(J.arm[0].hd, fo, 5), fo);
+  },
+};
+
+// The part of the canvas a picture needs, widened or given headroom to fit a shape.
+const FRAMES = {};
+function frameOf(id, ar) {
+  const key = id + '@' + ar;
+  if (FRAMES[key]) return FRAMES[key];
+  BB = [1e9, 1e9, -1e9, -1e9];
+  for (let i = 0; i <= 8; i++) PIC[id](i / 8);
+  let [x0, y0, x1, y1] = BB; BB = null;
+  x0 -= 7; x1 += 7; y0 -= 6; y1 = FL + 4;
+  let w = x1 - x0, h = y1 - y0;
+  if (w / h < ar) { x0 -= (h * ar - w) / 2; w = h * ar; } else { y0 -= w / ar - h; h = w / ar; }
+  return FRAMES[key] = [x0, y0, w, h].map(r1).join(' ');
+}
+
+/* ------------------------------------------------------------------
+   The exercises and the four workouts.
+   ------------------------------------------------------------------ */
+const EX = {
+  legpress: { still: 0.25, name: 'Leg press', reps: '8–10', rest: '2 min', kg: 1,
+    find: 'The big sled. You sit low with your feet up on a plate and push it away.',
+    how: ['Feet hip-width, in the middle of the plate.', 'Lower until your knees are near 90°. Your lower back stays on the pad.', 'Push back up and stop just short of locking your knees.'],
+    q: 'leg press machine how to' },
+  pulldown: { still: 0.2, name: 'Lat pulldown', reps: '8–12', rest: '90 s', kg: 1,
+    find: 'The tall machine with a long bar hanging overhead and pads that hold your thighs down.',
+    how: ['Grip a bit wider than your shoulders and lock your thighs under the pads.', 'Pull the bar to your upper chest, chest up, elbows down.', 'Let it rise slowly. Always in front of your head, never behind your neck.'],
+    q: 'lat pulldown how to' },
+  legcurl: { still: 0.6, name: 'Leg curl', reps: '10–12', rest: '60 s', kg: 1,
+    find: 'A seat with a padded roller behind your ankles. Some gyms have the kind you lie face-down on, which works the same.',
+    how: ['Roller just above your heels, thigh pad snug.', 'Curl your heels back and under.', 'Let it come back slowly, 2 to 3 seconds.'],
+    q: 'seated leg curl how to' },
+  row: { still: 0.4, name: 'Seated cable row', reps: '10–12', rest: '90 s', kg: 1,
+    find: 'A low cable with a foot plate and a long seat. Take the V-shaped handle.',
+    how: ['Sit tall with your knees slightly bent.', 'Pull the handle to your belly button and squeeze your shoulder blades together for a second.', 'Reach forward again without rounding. No leaning back to help.'],
+    q: 'seated cable row how to' },
+  calf: { name: 'Calf raise', reps: '12–15', rest: '60 s', kg: 1,
+    find: 'The machine with shoulder pads and a small step. None? Use the edge of any step, with a dumbbell in one hand.',
+    how: ['Balls of your feet on the edge, heels hanging off.', 'Rise as high as you can, 2 seconds up.', '2 seconds down, into a full stretch.'],
+    q: 'standing calf raise machine how to' },
+  facepull: { still: 0.45, name: 'Face pull', reps: '15', rest: '60 s', kg: 1,
+    find: 'Any cable tower. Clip on the rope and set the pulley at face height.',
+    how: ['Hold the rope with your thumbs pointing back at you and step away.', 'Pull toward your eyes, elbows high and wide.', 'Keep it light, and keep your shoulders down, away from your ears.'],
+    q: 'cable face pull how to' },
+  chestpress: { still: 0.85, name: 'Chest press', reps: '8–12', rest: '90 s', kg: 1,
+    find: 'A seat with two handles at chest height that you push away from you.',
+    how: ['Set the seat so the handles line up with the middle of your chest.', 'Shoulder blades against the pad. Push until your arms are almost straight.', 'Come back slowly.'],
+    q: 'machine chest press how to' },
+  cablecurl: { still: 0.7, name: 'Cable curl', reps: '12', rest: '60 s', kg: 1,
+    find: 'The cable tower again: pulley at the bottom, short bar or rope.',
+    how: ['Stand tall, elbows pinned to your sides.', 'Curl up to your shoulders.', 'Lower slowly. No swinging.'],
+    q: 'cable biceps curl how to' },
+  pushdown: { still: 0.4, name: 'Triceps pushdown', reps: '12', rest: '60 s', kg: 1,
+    find: 'Same cable tower: pulley at the top, rope on.',
+    how: ['Elbows pinned to your sides, lean in slightly.', 'Push down until your arms are straight, and spread the rope at the bottom.', 'Let it rise to chest height, slowly.'],
+    q: 'rope triceps pushdown how to' },
+  splitsquat: { still: 0.85, name: 'Split squat', reps: '10 each leg', rest: '60 s',
+    find: 'Your heaviest dumbbells. When it gets easy, put the back foot up on the bench.',
+    how: ['Take a long step forward, a dumbbell in each hand.', 'Drop straight down until the back knee almost touches the floor.', 'Push up through the front heel. All reps, then switch legs.'],
+    q: 'dumbbell split squat how to' },
+  dbrow: { still: 0.8, name: 'One-arm row', reps: '12 each side', rest: '45 s',
+    find: 'The bench and your heaviest dumbbell.',
+    how: ['One hand and the same-side knee on the bench, back flat.', 'Pull the dumbbell to your hip, elbow close to your body.', 'Lower it for 3 seconds.'],
+    q: 'one arm dumbbell row how to' },
+  pushup: { still: 0.3, name: 'Push-up', reps: 'your max minus 2', rest: '60 s',
+    find: 'The floor. Hands on the bench makes it easier.',
+    how: ['Hands under your shoulders, body in one straight line.', 'Lower your chest to the floor, elbows about 45° out.', 'Push up. Stop when you have 2 good ones left.'],
+    q: 'push up proper form' },
+  stepcalf: { name: 'One-leg calf raise', reps: '12–15 each leg', rest: '45 s',
+    find: 'A step or the bottom stair, and a wall to steady yourself.',
+    how: ['Ball of one foot on the edge, heel hanging off.', 'Rise as high as you can, 2 seconds up.', '2 seconds down, into a full stretch.'],
+    q: 'single leg calf raise on step how to' },
+  pullapart: { still: 0.8, name: 'Band pull-apart', reps: '15–20', rest: '45 s',
+    find: 'A light band.',
+    how: ['Hold the band in front of your chest with straight arms.', 'Pull it apart until it touches your chest, squeezing your shoulder blades together.', 'Return slowly. Shoulders stay down.'],
+    q: 'band pull apart how to' },
+  sideplank: { name: 'Side plank', reps: '30 s each side', rest: '30 s',
+    find: 'The floor. A mat or towel under your elbow is nice.',
+    how: ['Elbow under your shoulder, feet stacked.', 'Lift your hips until you are one straight line from head to heels.', 'Hold. Too much? Put the lower knee down.'],
+    q: 'side plank how to' },
+  dbcurl: { still: 0.65, name: 'Dumbbell curl', reps: '12–15', rest: '45 s',
+    find: 'Your heaviest dumbbells.',
+    how: ['Stand tall, elbows at your sides.', 'Curl both up to your shoulders.', 'Lower for 3 seconds.'],
+    q: 'dumbbell biceps curl how to' },
+  triceps: { still: 0.8, name: 'Overhead triceps extension', reps: '12–15', rest: '45 s',
+    find: 'The bench and one heavy dumbbell, held in both hands.',
+    how: ['Sit tall and hold the dumbbell straight overhead.', 'Bend your elbows and lower it behind your head.', 'Straighten up again. Elbows stay close to your ears.'],
+    q: 'seated overhead dumbbell triceps extension how to' },
+};
+
+const SESSIONS = {
+  'gym-legs':   { name: 'Legs & back', list: ['legpress', 'pulldown', 'legcurl', 'row', 'calf', 'facepull'] },
+  'gym-upper':  { name: 'Upper body',  list: ['chestpress', 'pulldown', 'row', 'facepull', 'cablecurl', 'pushdown'] },
+  'home-full':  { name: 'Whole body',  list: ['splitsquat', 'dbrow', 'pushup', 'stepcalf', 'pullapart', 'sideplank'] },
+  'home-upper': { name: 'Upper body',  list: ['dbrow', 'pushup', 'pullapart', 'dbcurl', 'triceps', 'sideplank'] },
+};
+
+/* ------------------------------------------------------------------
+   Dates and what is remembered (on this phone only).
+   ------------------------------------------------------------------ */
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const today = () => ymd(new Date());
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const daysAgo = (s, t) => Math.round((parse(t || today()) - parse(s)) / 864e5);
+const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const nice = s => { const d = parse(s); return `${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`; };
+const ago = n => n <= 0 ? 'today' : n === 1 ? 'yesterday' : `${n} days ago`;
+
+const KEY = 'workout.v1';
+let S = (() => {
+  try { const s = JSON.parse(localStorage.getItem(KEY)) || {}; return { log: s.log || [], kg: s.kg || {}, cur: s.cur || null, ask: s.ask || null }; }
+  catch (e) { return { log: [], kg: {}, cur: null, ask: null }; }
+})();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* ------------------------------------------------------------------
+   What you get today. In order:
+   1. A hard or long run today, done or planned: no leg work.
+   2. Legs yesterday (or earlier today): no leg work.
+   3. At the gym, the other one than last time. At home, the whole body.
+   Fewer than four workouts in three weeks: two sets instead of three.
+   ------------------------------------------------------------------ */
+function decide(place, run, log, t) {
+  const past = log.filter(e => daysAgo(e.d, t) >= 0);
+  const lastOf = f => past.filter(f).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0).pop();
+  const lastLegs = lastOf(e => e.kind !== 'upper'), lastGym = lastOf(e => e.place === 'gym');
+  const count = past.filter(e => daysAgo(e.d, t) <= 21).length, starter = count < 4;
+  let kind, why;
+  if (run === 'hard') {
+    kind = 'upper'; why = 'Hard run today, so no leg work. Your legs belong to the run.';
+  } else if (lastLegs && daysAgo(lastLegs.d, t) <= 1) {
+    kind = 'upper';
+    why = daysAgo(lastLegs.d, t) === 0 ? 'You already trained legs today, so this one is upper body.' : 'You trained legs yesterday, so today is upper body.';
+  } else if (place === 'gym') {
+    if (!lastGym) { kind = 'legs'; why = 'No gym visit in the log yet, so you start with legs and back.'; }
+    else if (lastGym.kind === 'legs') { kind = 'upper'; why = `Your last gym visit was legs and back (${ago(daysAgo(lastGym.d, t))}), so today is upper body.`; }
+    else { kind = 'legs'; why = `Your last gym visit was upper body (${ago(daysAgo(lastGym.d, t))}), so today is legs and back.`; }
+  } else {
+    kind = 'full'; why = 'No hard run today, so you get the whole body.';
+  }
+  return { kind, why, count, starter, sets: starter ? 2 : 3 };
+}
+const other = (place, kind) => kind === 'upper' ? (place === 'gym' ? 'legs' : 'full') : 'upper';
+
+/* ------------------------------------------------------------------
+   The screens.
+   ------------------------------------------------------------------ */
+const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const app = document.getElementById('app');
+let view = 'home', place = null, flash = '', undoing = false;
+
+// t: a moment in the rep, or nothing for a picture that moves. ar: width / height.
+function pic(id, t, ar) {
+  const live = t == null && !REDUCED;
+  return `<svg class="pic" viewBox="${frameOf(id, ar || 4 / 3)}" role="img" aria-label="${EX[id].name}"${live ? ` data-live="${id}"` : ''}>${PIC[id](t == null ? still(id) : t)}</svg>`;
+}
+// The moment of the rep a picture shows when it stands still.
+const still = id => EX[id].still == null ? 1 : EX[id].still;
+const sesOf = c => SESSIONS[c.place + '-' + c.kind];
+const doneCount = c => sesOf(c).list.filter(id => (c.ticks[id] || 0) >= c.sets).length;
+
+const entry = c => ({ d: c.d, place: c.place, kind: c.kind, run: c.run, sets: c.sets, done: doneCount(c), of: sesOf(c).list.length });
+const logIt = e => { S.log.push(e); S.log.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0); S.log = S.log.slice(-400); };
+
+// A workout left open from another day. If something was ticked off it counts.
+// If nothing was, the home screen asks once whether it happened.
+function settle() {
+  const c = S.cur;
+  if (c && c.d !== today()) {
+    const e = entry(c);
+    if (e.done) logIt(e); else S.ask = e;
+    S.cur = null; save();
+  }
+  if (S.ask && daysAgo(S.ask.d) > 10) { S.ask = null; save(); }
+}
+
+function homeView() {
+  const c = S.cur;
+  return `
+    <header class="top"><span class="brand">Workout</span><span>${nice(today())}</span></header>
+    ${flash ? `<p class="flash">${flash}</p>` : ''}
+    <h1>Where are you?</h1>
+    ${c ? `<button class="resume" data-act="resume">Carry on with ${sesOf(c).name.toLowerCase()}<small>${doneCount(c)} of ${sesOf(c).list.length} done</small></button>` : ''}
+    ${S.ask ? `<div class="did"><p>${nice(S.ask.d)}: you opened ${SESSIONS[S.ask.place + '-' + S.ask.kind].name.toLowerCase()} ${S.ask.place === 'gym' ? 'at the gym' : 'at home'}. Did you do it?</p>
+      <button data-act="did" data-v="yes">Yes, log it</button><button data-act="did" data-v="">No</button></div>` : ''}
+    <button class="tile" data-act="place" data-v="gym">${pic('pulldown')}<span><b>I’m at the gym</b><small>Machines and cables</small></span></button>
+    <button class="tile" data-act="place" data-v="home">${pic('dbrow')}<span><b>I’m at home</b><small>Dumbbells, band and bench</small></span></button>
+    ${latelyView()}
+    <p class="foot">Your log is kept on this phone only.</p>`;
+}
+
+function latelyView() {
+  const log = S.log, cells = [];
+  for (let i = 13; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const es = log.filter(e => e.d === ymd(d));
+    cells.push(`<span class="day${es.length ? ' on' : ''}${i ? '' : ' now'}"><i>${'SMTWTFS'[d.getDay()]}</i><b>${es.length ? (es.some(e => e.place === 'gym') ? 'G' : 'H') : ''}</b></span>`);
+  }
+  const n7 = log.filter(e => { const n = daysAgo(e.d); return n >= 0 && n < 7; }).length;
+  const last = log.slice(-3).reverse().map(e =>
+    `<li>${nice(e.d)} · ${e.place === 'gym' ? 'Gym' : 'Home'} · ${SESSIONS[e.place + '-' + e.kind].name}${e.run && e.run !== 'none' ? ` · ${e.run} run` : ''}</li>`).join('');
+  return `<section class="lately"><h2>Lately</h2><div class="strip">${cells.join('')}</div>
+    ${log.length
+      ? `<p class="sum">${n7} workout${n7 === 1 ? '' : 's'} in the last 7 days</p><ul class="last">${last}</ul>${undoing
+        ? `<div class="did"><p>Remove ${nice(log[log.length - 1].d)}, ${SESSIONS[log[log.length - 1].place + '-' + log[log.length - 1].kind].name.toLowerCase()}, from the log?</p><button data-act="undo" data-v="yes">Remove</button><button data-act="undo" data-v="no">Keep</button></div>`
+        : `<button class="link" data-act="undo">Remove the last one</button>`}`
+      : `<p class="sum">Nothing logged yet. What you finish shows up here, and decides what you get next.</p>`}
+  </section>`;
+}
+
+function askView() {
+  return `
+    <header class="top"><button class="back" data-act="home">‹ Back</button></header>
+    <p class="ctx">${place === 'gym' ? 'At the gym.' : 'At home.'}</p>
+    <h1>Running today?</h1>
+    <button class="opt" data-act="run" data-v="none"><b>No run</b><small>Strength only</small></button>
+    <button class="opt" data-act="run" data-v="easy"><b>Easy run</b><small>Talking pace. Done already or still to come.</small></button>
+    <button class="opt" data-act="run" data-v="hard"><b>Hard or long run</b><small>Intervals, tempo or a long one. Done already or still to come.</small></button>`;
+}
+
+function firstLine(c) {
+  if (c.run === 'hard') return '<em>Run</em> Still to come? Run before you lift, or keep about 6 hours between the two.';
+  if (c.run === 'easy') return c.place === 'gym'
+    ? '<em>First</em> Your easy run. Run before you lift.'
+    : '<em>Run</em> Run first, or keep a few hours between the two.';
+  return c.place === 'gym'
+    ? '<em>Warm up</em> 5 easy minutes on the bike or the rower.'
+    : '<em>Warm up</em> A minute of arm circles, then 10 slow squats.';
+}
+
+function card(id, c) {
+  const x = EX[id], n = c.ticks[id] || 0, done = n >= c.sets, kg = S.kg[id];
+  const sub = `${c.sets} sets of ${x.reps}`;
+  if (c.open !== id) {
+    const dots = Array.from({ length: c.sets }, (_, k) => `<i class="${k < n ? 'on' : ''}"></i>`).join('');
+    return `<li class="card${done ? ' done' : ''}"><button class="row" data-act="open" data-v="${id}">${pic(id, still(id))}
+      <span><b>${x.name}</b><small>${sub}${kg ? ` · ${kg} kg` : ''}</small><span class="dots">${dots}</span></span></button></li>`;
+  }
+  const sets = Array.from({ length: c.sets }, (_, k) =>
+    `<button class="set${k < n ? ' on' : ''}" data-act="set" data-v="${id}" data-k="${k}" aria-pressed="${k < n}">${k < n ? '✓' : 'Set ' + (k + 1)}</button>`).join('');
+  return `<li class="card open" id="open">
+    <button class="row-h" data-act="open" data-v=""><b>${x.name}</b><small>${sub} · rest ${x.rest}</small></button>
+    ${pic(id, null, 1.6)}
+    <p class="find"><em>${c.place === 'gym' ? 'Find it' : 'You need'}</em>${x.find}</p>
+    <ol class="how">${x.how.map(h => `<li>${h}</li>`).join('')}</ol>
+    ${x.kg ? `<label class="kg">Weight <input type="number" inputmode="decimal" step="0.5" min="0" max="500" data-kg="${id}" value="${kg == null ? '' : kg}" placeholder="–"> kg<small>Got every rep? Add a little next time.</small></label>` : ''}
+    <div class="sets">${sets}</div>
+    <a class="vid" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.q)}" target="_blank" rel="noopener">Watch it on video ↗</a>
+  </li>`;
+}
+
+function workView() {
+  const c = S.cur, ses = sesOf(c), all = doneCount(c) === ses.list.length;
+  const back = other(c.place, c.kind), backName = SESSIONS[c.place + '-' + back].name.toLowerCase();
+  return `
+    <header class="top"><button class="back" data-act="home">‹ Start over</button><span>${nice(c.d)}</span></header>
+    <h1>${ses.name}</h1>
+    <p class="meta">${c.place === 'gym' ? 'Gym' : 'Home'} · ${c.sets} sets of each · about ${c.sets === 2 ? 25 : 35} min</p>
+    <p class="why">${c.why}</p>
+    <p class="why">${c.note}</p>
+    <p class="first">${firstLine(c)}</p>
+    <ol class="list">${ses.list.map(id => card(id, c)).join('')}</ol>
+    <button class="go${all ? ' ready' : ''}" data-act="finish">Done. Log this workout</button>
+    <button class="link swap" data-act="swap">${back === 'upper' ? 'Legs tired, or a long run tomorrow? Switch to upper body' : `Rather do ${backName} today? Switch`}</button>`;
+}
+
+function allView() {
+  return Object.keys(PIC).map(id => `<p class="all-t">${id} · ${EX[id].name}</p><div class="all">${pic(id, 0)}${pic(id, .5)}${pic(id, 1)}${pic(id, null, 1.6)}</div>`).join('');
+}
+
+let shown = '';
+function render(keepScroll) {
+  settle(); shown = today();
+  if (location.hash === '#all') { document.body.className = 'wide'; app.innerHTML = allView(); return; }
+  document.body.className = '';
+  if (view === 'work' && !S.cur) view = 'home';
+  app.innerHTML = view === 'ask' ? askView() : view === 'work' ? workView() : homeView();
+  if (!keepScroll) window.scrollTo(0, 0);
+}
+
+function start(run) {
+  const d = decide(place, run, S.log, today());
+  const ticks = S.cur && S.cur.d === today() ? S.cur.ticks : {};
+  const note = d.starter
+    ? `Easing in, workout ${d.count + 1} of 4: two sets of each, and stop every set with 3 reps left in the tank.`
+    : `${d.count < 6 ? `${d.count} workouts in three weeks, so full sessions now. ` : ''}Stop every set with 2 reps left in the tank.`;
+  S.cur = { d: today(), place, run, kind: d.kind, kind0: d.kind, why: d.why, why0: d.why, note, sets: d.sets, ticks, open: null };
+  save(); view = 'work'; flash = ''; render();
+}
+// The first exercise that still has sets left, looking on from the one just finished.
+function nextOpen(c, after) {
+  const list = sesOf(c).list, from = after ? list.indexOf(after) + 1 : 0;
+  for (let i = 0; i < list.length; i++) { const id = list[(from + i) % list.length]; if ((c.ticks[id] || 0) < c.sets) return id; }
+  return null;
+}
+
+const ACT = {
+  place(v) { place = v; view = 'ask'; undoing = false; render(); },
+  home() { view = 'home'; flash = ''; render(); },
+  resume() { view = 'work'; render(); },
+  run(v) { start(v); },
+  open(v) { S.cur.open = v || null; save(); render(true); if (v) reveal(); },
+  set(v, el) {
+    const c = S.cur, k = +el.dataset.k, n = c.ticks[v] || 0;
+    c.ticks[v] = k < n ? k : k + 1;
+    if (c.ticks[v] >= c.sets) c.open = nextOpen(c, v);
+    save(); render(true);
+    if (c.open && c.open !== v) reveal();
+  },
+  swap() {
+    const c = S.cur;
+    c.kind = other(c.place, c.kind); c.open = null;
+    c.why = c.kind === c.kind0 ? c.why0
+      : c.kind !== 'upper' && c.run === 'hard' ? 'Your call. Keep the legs light: there is a hard run today.'
+      : 'Your call: switched for today.';
+    save(); render();
+  },
+  finish() {
+    logIt(entry(S.cur)); S.cur = null; save();
+    flash = 'Logged. Nice work.'; view = 'home'; render();
+  },
+  did(v) {
+    if (v) logIt(S.ask);
+    S.ask = null; save(); flash = v ? 'Logged.' : ''; render(true);
+  },
+  undo(v) {
+    if (v === 'yes') { S.log.pop(); save(); }
+    undoing = !v; flash = ''; render(true);
+  },
+};
+function reveal() {
+  const el = document.getElementById('open');
+  if (el) el.scrollIntoView({ block: 'start', behavior: REDUCED ? 'auto' : 'smooth' });
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (el && ACT[el.dataset.act]) ACT[el.dataset.act](el.dataset.v, el);
+});
+document.addEventListener('input', e => {
+  const id = e.target.dataset && e.target.dataset.kg;
+  if (!id) return;
+  const v = parseFloat(String(e.target.value).replace(',', '.'));
+  if (v > 0) S.kg[id] = v; else delete S.kg[id];
+  save();
+});
+// Left open overnight: the date, the strip and any unfinished workout belong to a new day.
+document.addEventListener('visibilitychange', () => { if (!document.hidden && shown !== today()) render(); });
+window.addEventListener('hashchange', () => render());
+
+// One rep takes 3.4 seconds: a pause, out, a pause, back.
+const ease = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+function phase(ms) {
+  const x = (ms % 3400) / 3400;
+  return x < .08 ? 0 : x < .44 ? ease((x - .08) / .36) : x < .56 ? 1 : x < .94 ? 1 - ease((x - .56) / .38) : 0;
+}
+function frame(ms) {
+  if (!document.hidden) {
+    const t = phase(ms);
+    document.querySelectorAll('svg[data-live]').forEach(el => { el.innerHTML = PIC[el.dataset.live](t); });
+  }
+  requestAnimationFrame(frame);
+}
+
+settle();
+if (S.cur) view = 'work';
+render();
+if (!REDUCED) requestAnimationFrame(frame);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// For checking the logic from the console and from tests.
+window.__workout = { decide, PIC, EX, SESSIONS };
+})();
+</script>
+</body>
+</html>
