@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T18:26:50+00:00",
+ "generatedAt": "2026-12-06T20:20:56+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -11,8 +11,16 @@
   },
   {
    "priority": 2,
-   "title": "Test build 9 of Flat Is Fine 1.1.0, then submit it for review",
-   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
+   "title": "Finish setting up Flat Is Fine 1.1.0 on App Store Connect",
+   "why": "It cannot be submitted until this is done: bring the listing on App Store Connect in line with the repository.",
+   "apps": [
+    "flatisfine"
+   ]
+  },
+  {
+   "priority": 2,
+   "title": "Test build 9 of Flat Is Fine 1.1.0",
+   "why": "The build is on TestFlight. Submitting waits for the setup.",
    "apps": [
     "flatisfine"
    ]
@@ -31,14 +39,6 @@
    "why": "The build is on TestFlight. Submitting waits for the setup.",
    "apps": [
     "regrocer"
-   ]
-  },
-  {
-   "priority": 2,
-   "title": "Test build 26 of Little Knots 1.1.0, then submit it for review",
-   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 26 still has to be selected for the version when you submit.",
-   "apps": [
-    "knots"
    ]
   }
  ],
@@ -1273,8 +1273,14 @@
     "url": "https://github.com/Thomasajcom/the-descartian-way",
     "base": "main",
     "version": "1.1.0",
-    "lastCommitAt": "2026-12-04T12:17:13+00:00",
+    "lastCommitAt": "2026-12-06T20:20:08+00:00",
     "merged": [
+     {
+      "number": 80,
+      "title": "App Store: \"Flat Is Fine: Not a Life Coach\", its own line in each language, and a UK page",
+      "mergedAt": "2026-12-06T20:20:09+00:00",
+      "base": "main"
+     },
      {
       "number": 79,
       "title": "Listing notes: the new keywords and subtitles are on App Store Connect",
@@ -1336,16 +1342,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 80,
-      "title": "App Store: \"Flat Is Fine: Not a Life Coach\", its own line in each language, and a UK page",
-      "draft": false,
-      "createdAt": "2026-12-06T17:45:52+00:00",
-      "branch": "listing-name-en-gb",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -1363,13 +1360,19 @@
    },
    "readiness": {
     "version": "1.1.0",
-    "todo": [],
+    "todo": [
+     {
+      "key": "listing",
+      "title": "Bring the listing on App Store Connect in line with the repository",
+      "detail": "They differ: name in 13 languages, keywords in 12 languages, subtitle in 3 languages, privacy policy link in 1 language, description in 1 language, marketing link in 1 language, promotional text in 1 language, support link in 1 language, What's New in 1 language."
+     }
+    ],
     "attached": true
    },
    "status": {
     "level": "move",
-    "label": "Ready to test",
-    "step": "Test build 9 in TestFlight, then submit 1.1.0 for review.",
+    "label": "Not ready to submit",
+    "step": "1.1.0 cannot be submitted yet: 1 thing to set up on App Store Connect. Build 9 is in TestFlight.",
     "onStore": true
    },
    "attention": [
@@ -1377,6 +1380,11 @@
      "level": "warn",
      "kind": "release",
      "text": "1.1.0 has build 9 uploaded but is not submitted for review."
+    },
+    {
+     "level": "warn",
+     "kind": "release",
+     "text": "1.1.0 cannot be submitted yet: 1 thing to set up on App Store Connect."
     }
    ],
    "errors": [],
@@ -1545,13 +1553,13 @@
    "recommendations": [
     {
      "priority": 2,
-     "title": "Test build 9 of Flat Is Fine 1.1.0, then submit it for review",
-     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+     "title": "Finish setting up Flat Is Fine 1.1.0 on App Store Connect",
+     "why": "It cannot be submitted until this is done: bring the listing on App Store Connect in line with the repository."
     },
     {
-     "priority": 5,
-     "title": "Review “App Store: \"Flat Is Fine: Not a Life Coach\", its own line in each language, and a UK page” in Flat Is Fine",
-     "why": "#80 has been open since 2026-12-06."
+     "priority": 2,
+     "title": "Test build 9 of Flat Is Fine 1.1.0",
+     "why": "The build is on TestFlight. Submitting waits for the setup."
     }
    ],
    "numbers": {
