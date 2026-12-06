@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T15:45:29+00:00",
+ "generatedAt": "2026-12-06T16:08:53+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1775,6 +1775,14 @@
     "merged": [],
     "open": [
      {
+      "number": 119,
+      "title": "Lists and Pantry: undo a check-off, reorder with handles, expiry dates that stay put",
+      "draft": false,
+      "createdAt": "2026-12-06T16:08:32+00:00",
+      "branch": "fix/order-undo-expiry",
+      "base": "main"
+     },
+     {
       "number": 118,
       "title": "Tests: the StoreKit tests no longer hang on a fresh simulator",
       "draft": false,
@@ -1990,7 +1998,7 @@
     },
     {
      "priority": 5,
-     "title": "Go through the 2 open pull requests in Regrocer",
+     "title": "Go through the 3 open pull requests in Regrocer",
      "why": "#115 has been open since 2026-12-04."
     }
    ],
