@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T20:55:49+00:00",
+ "generatedAt": "2026-12-06T21:06:43+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1361,7 +1361,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 6
+     "worktrees": 7
     }
    },
    "readiness": {
