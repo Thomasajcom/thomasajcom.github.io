@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T20:20:56+00:00",
+ "generatedAt": "2026-12-06T20:26:12+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -28,7 +28,7 @@
   {
    "priority": 2,
    "title": "Finish setting up Regrocer 1.0 on App Store Connect",
-   "why": "It cannot be submitted until this is done: add screenshots, set a price, choose the countries it is sold in, set a primary category, and 5 more.",
+   "why": "It cannot be submitted until this is done: add screenshots, answer the age rating questions, add contact details for App Review, create the purchases the app sells.",
    "apps": [
     "regrocer"
    ]
@@ -1364,7 +1364,7 @@
      {
       "key": "listing",
       "title": "Bring the listing on App Store Connect in line with the repository",
-      "detail": "They differ: name in 13 languages, keywords in 12 languages, subtitle in 3 languages, privacy policy link in 1 language, description in 1 language, marketing link in 1 language, promotional text in 1 language, support link in 1 language, What's New in 1 language."
+      "detail": "They differ: name in 1 language."
      }
     ],
     "attached": true
@@ -1856,34 +1856,9 @@
       "detail": ""
      },
      {
-      "key": "price",
-      "title": "Set a price",
-      "detail": ""
-     },
-     {
-      "key": "availability",
-      "title": "Choose the countries it is sold in",
-      "detail": ""
-     },
-     {
-      "key": "category",
-      "title": "Set a primary category",
-      "detail": ""
-     },
-     {
       "key": "age-rating",
       "title": "Answer the age rating questions",
       "detail": "24 are unanswered."
-     },
-     {
-      "key": "content-rights",
-      "title": "Declare the content rights",
-      "detail": ""
-     },
-     {
-      "key": "copyright",
-      "title": "Add the copyright line",
-      "detail": ""
      },
      {
       "key": "review-details",
@@ -1901,7 +1876,7 @@
    "status": {
     "level": "move",
     "label": "Not ready to submit",
-    "step": "1.0 cannot be submitted yet: 9 things to set up on App Store Connect. Build 1 is in TestFlight.",
+    "step": "1.0 cannot be submitted yet: 4 things to set up on App Store Connect. Build 1 is in TestFlight.",
     "onStore": false
    },
    "attention": [
@@ -1913,7 +1888,7 @@
     {
      "level": "warn",
      "kind": "release",
-     "text": "1.0 cannot be submitted yet: 9 things to set up on App Store Connect."
+     "text": "1.0 cannot be submitted yet: 4 things to set up on App Store Connect."
     }
    ],
    "errors": [],
@@ -2083,7 +2058,7 @@
     {
      "priority": 2,
      "title": "Finish setting up Regrocer 1.0 on App Store Connect",
-     "why": "It cannot be submitted until this is done: add screenshots, set a price, choose the countries it is sold in, set a primary category, and 5 more."
+     "why": "It cannot be submitted until this is done: add screenshots, answer the age rating questions, add contact details for App Review, create the purchases the app sells."
     },
     {
      "priority": 2,
