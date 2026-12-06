@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T09:02:02+00:00",
+ "generatedAt": "2026-12-06T15:31:45+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -115,7 +115,7 @@
     "local": {
      "branch": "store-shots/more-frames",
      "uncommitted": 251,
-     "uncommittedHours": 504,
+     "uncommittedHours": 528,
      "behind": 0,
      "ahead": 0,
      "unpushed": null,
@@ -275,7 +275,7 @@
      "group": "Git",
      "title": "Nothing sits uncommitted for more than a day",
      "state": "fail",
-     "detail": "251 files uncommitted on store-shots/more-frames, the oldest for 21 days."
+     "detail": "251 files uncommitted on store-shots/more-frames, the oldest for 22 days."
     },
     {
      "key": "pr-base",
@@ -332,23 +332,23 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-05",
     "week": {
-     "downloads": 1,
-     "redownloads": 2,
-     "updates": 6,
+     "downloads": 3,
+     "redownloads": 1,
+     "updates": 2,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 22,
-     "redownloads": 9,
+     "downloads": 25,
+     "redownloads": 8,
      "updates": 59,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
-     "downloads": 495,
+     "downloads": 498,
      "redownloads": 110,
      "updates": 114,
      "purchases": 1,
@@ -363,14 +363,18 @@
       ],
       [
        "US",
-       4
+       5
       ],
       [
        "DE",
-       2
+       3
       ],
       [
        "IT",
+       2
+      ],
+      [
+       "JP",
        2
       ],
       [
@@ -380,16 +384,12 @@
       [
        "CA",
        1
-      ],
-      [
-       "JP",
-       1
       ]
      ],
      "allTime": [
       [
        "US",
-       257
+       258
       ],
       [
        "TH",
@@ -408,12 +408,12 @@
        9
       ],
       [
-       "IN",
+       "DE",
        8
       ],
       [
-       "DE",
-       7
+       "IN",
+       8
       ],
       [
        "IT",
@@ -441,35 +441,35 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-04T08:32:07Z",
+    "asOf": "2026-12-05T12:50:25Z",
     "onStore": true,
     "tracked": true,
     "keywords": 379,
     "searched": 206,
     "stores": 20,
-    "ranked": 21,
+    "ranked": 22,
     "top10": 0,
     "top3": 0,
-    "visibility": 7.28,
+    "visibility": 5.95,
     "change7": null,
     "change30": null,
     "best": [
      {
       "keyword": "gift list",
-      "store": "ca",
-      "rank": 27,
-      "popularity": 49
+      "store": "au",
+      "rank": 29,
+      "popularity": 47
      },
      {
       "keyword": "プレゼント記録",
       "store": "jp",
-      "rank": 17,
+      "rank": 18,
       "popularity": 26
      },
      {
       "keyword": "lista regali",
       "store": "it",
-      "rank": 23,
+      "rank": 31,
       "popularity": 31
      }
     ],
@@ -477,7 +477,6 @@
     "down": [],
     "top10List": [],
     "top10Rare": [
-     "bryllupsdag @no",
      "bursdagsgave @no",
      "cadeaulijst @nl",
      "fødselsdagsgave @dk",
@@ -486,7 +485,6 @@
      "presang @ca",
      "presang @cn",
      "presang @de",
-     "presang @dk",
      "presang @es",
      "presang @fr",
      "presang @it",
@@ -495,10 +493,8 @@
      "presang @mx",
      "presang @nl",
      "presang @no",
-     "presang @se",
      "presang @tw",
      "presang @vn",
-     "presentlista @se",
      "礼物清单与记录 @cn",
      "禮物清單與送禮紀錄 @tw",
      "纪念日送礼规划 @cn",
@@ -511,9 +507,9 @@
     "appLanguages": 18,
     "next": {
      "priority": 3,
-     "title": "Push “gift list” into the top 10 in Canada",
-     "why": "Presang is #27 for it (popularity 49), in the title. More ratings in that store is the next lever.",
-     "store": "ca"
+     "title": "Push “gift list” into the top 10 in Australia",
+     "why": "Presang is #29 for it (popularity 47), in the title. More ratings in that store is the next lever.",
+     "store": "au"
     }
    }
   },
@@ -534,7 +530,18 @@
    },
    "live": {
     "version": "3.1.0",
-    "notes": [],
+    "notes": [
+     "Changing currencies is finally simple! Separate rows for what you're converting from and what you're converting to, so either one takes a single tap.",
+     "NEW",
+     "• Seven more currencies: Czech koruna, Hungarian forint, Icelandic króna, Israeli shekel, Malaysian ringgit, Philippine peso and Romanian leu.",
+     "• After each update, a short summary of what changed opens automatically. Read it again any time from Settings, or switch it off there.",
+     "IMPROVED",
+     "• The currency converter has its own From and To rows, so changing either side is one tap.",
+     "• Tap any currency code to search the full list by name or code.",
+     "• Travel Mode is down to the essentials: pick your two currencies and turn it on.",
+     "FIXED",
+     "• The Russian ruble and the Taiwan dollar have been removed. The daily exchange rates never covered them, so choosing either produced no result."
+    ],
     "releasedAt": "2026-08-09T20:31:21+00:00"
    },
    "pipeline": {
@@ -644,9 +651,9 @@
     ]
    },
    "ratings": {
-    "average": 4.59,
-    "count": 17,
-    "countries": 7
+    "average": 4.62,
+    "count": 16,
+    "countries": 6
    },
    "reviews": {
     "latest": [
@@ -923,25 +930,25 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-05",
     "week": {
-     "downloads": 3,
-     "redownloads": 22,
+     "downloads": 7,
+     "redownloads": 25,
      "updates": 6,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 33,
-     "redownloads": 109,
-     "updates": 30,
+     "redownloads": 111,
+     "updates": 29,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
-     "downloads": 11569,
-     "redownloads": 12067,
-     "updates": 11560,
+     "downloads": 11573,
+     "redownloads": 12074,
+     "updates": 11561,
      "purchases": 75,
      "proceeds": 2453.51
     },
@@ -950,18 +957,22 @@
      "month": [
       [
        "US",
-       11
+       12
       ],
       [
        "ES",
        4
       ],
       [
-       "DE",
-       2
+       "FR",
+       3
       ],
       [
-       "FR",
+       "SE",
+       3
+      ],
+      [
+       "DE",
        2
       ],
       [
@@ -973,19 +984,7 @@
        2
       ],
       [
-       "SE",
-       2
-      ],
-      [
-       "AT",
-       1
-      ],
-      [
        "BR",
-       1
-      ],
-      [
-       "CN",
        1
       ],
       [
@@ -993,7 +992,15 @@
        1
       ],
       [
-       "ME",
+       "NL",
+       1
+      ],
+      [
+       "RO",
+       1
+      ],
+      [
+       "TW",
        1
       ]
      ],
@@ -1012,11 +1019,11 @@
       ],
       [
        "DE",
-       915
+       916
       ],
       [
        "US",
-       844
+       845
       ],
       [
        "BE",
@@ -1052,16 +1059,16 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-04T09:49:24Z",
+    "asOf": "2026-12-05T22:50:05Z",
     "onStore": true,
     "tracked": true,
     "keywords": 823,
     "searched": 333,
     "stores": 20,
-    "ranked": 61,
-    "top10": 1,
+    "ranked": 64,
+    "top10": 2,
     "top3": 0,
-    "visibility": 30.78,
+    "visibility": 34.29,
     "change7": null,
     "change30": null,
     "best": [
@@ -1072,21 +1079,22 @@
       "popularity": 32
      },
      {
-      "keyword": "percentage calculator",
-      "store": "us",
-      "rank": 16,
-      "popularity": 40
+      "keyword": "calculadora porcentagem",
+      "store": "br",
+      "rank": 9,
+      "popularity": 31
      },
      {
       "keyword": "porcentagem",
       "store": "br",
-      "rank": 15,
+      "rank": 11,
       "popularity": 33
      }
     ],
     "up": [],
     "down": [],
     "top10List": [
+     "calculadora porcentagem @br",
      "skatt @no"
     ],
     "top10Rare": [
@@ -1095,12 +1103,12 @@
      "dekningsbidrag @no",
      "descuento y propinas @es",
      "dækningsbidrag @dk",
+     "fortjeneste @no",
      "gratuidad @es",
      "juomaraha @fi",
      "kateprosentti @fi",
      "mva kalkulator @no",
      "percent calculator @cn",
-     "percent calculator @jp",
      "percent calculator @us",
      "percentuale sconto @it",
      "procent @dk",
@@ -1523,7 +1531,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-05",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -1572,7 +1580,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-04T10:21:16Z",
+    "asOf": "2026-12-05T22:50:06Z",
     "onStore": true,
     "tracked": true,
     "keywords": 572,
@@ -2310,7 +2318,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-05",
     "week": {
      "downloads": 1,
      "redownloads": 0,
@@ -2359,24 +2367,40 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-04T09:57:42Z",
+    "asOf": "2026-12-06T15:31:19Z",
     "onStore": true,
     "tracked": true,
     "keywords": 745,
     "searched": 320,
     "stores": 11,
-    "ranked": 4,
+    "ranked": 5,
     "top10": 0,
     "top3": 0,
     "visibility": 0,
-    "change7": null,
+    "change7": -100,
     "change30": null,
     "best": [],
     "up": [],
-    "down": [],
+    "down": [
+     {
+      "keyword": "memory book",
+      "store": "us",
+      "rank": 0,
+      "was": 25,
+      "popularity": 21
+     },
+     {
+      "keyword": "baby app",
+      "store": "us",
+      "rank": 0,
+      "was": 61,
+      "popularity": 35
+     }
+    ],
     "top10List": [],
     "top10Rare": [
      "baby dagbok @no",
+     "babydagbok @no",
      "eerste keer @nl",
      "little knots @br",
      "little knots @de",
@@ -2390,6 +2414,8 @@
      "little knots @se",
      "little knots @us",
      "memory book @no",
+     "milepæl @no",
+     "milepæler @no",
      "minnebok @no"
     ],
     "listingLanguages": 10,
