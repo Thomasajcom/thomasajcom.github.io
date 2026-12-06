@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T22:06:10+00:00",
+ "generatedAt": "2026-12-06T22:09:44+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -35,8 +35,8 @@
   },
   {
    "priority": 2,
-   "title": "Finish setting up Little Knots 1.1.0 on App Store Connect",
-   "why": "It cannot be submitted until this is done: bring the listing on App Store Connect in line with the repository.",
+   "title": "Test build 26 of Little Knots 1.1.0, then submit it for review",
+   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 26 still has to be selected for the version when you submit.",
    "apps": [
     "knots"
    ]
@@ -2131,7 +2131,8 @@
      "• THE SCRAPBOOK. Quotes and the fridge door share the third tab now. Tap a tag on the thread, or pull it down, to switch.",
      "• QUOTES WITH GROWN-UPS IN THEM. Add the question that made the answer funny. Any line of a quote can be spoken by someone who isn't one of the kids.",
      "• PHOTOS, FULL SCREEN. Tap a photo on any keepsake to see it large. Pinch to zoom, double-tap to zoom in.",
-     "• LOOSE ENDS TIED. Editing a memory no longer shifts an approximate date, and screens catch up straight after a save."
+     "• LOOSE ENDS TIED. Editing a memory no longer shifts an approximate date, and screens catch up straight after a save.",
+     "• RATE LITTLE KNOTS. A new row in the app's settings takes you to the App Store to rate it or write a review."
     ],
     "notesSource": "App Store Connect",
     "build": {
@@ -2297,19 +2298,13 @@
    },
    "readiness": {
     "version": "1.1.0",
-    "todo": [
-     {
-      "key": "listing",
-      "title": "Bring the listing on App Store Connect in line with the repository",
-      "detail": "They differ: description in 11 languages, What's New in 11 languages, name in 1 language, privacy policy link in 1 language, subtitle in 1 language, keywords in 1 language, marketing link in 1 language, promotional text in 1 language, support link in 1 language."
-     }
-    ],
+    "todo": [],
     "attached": false
    },
    "status": {
     "level": "move",
-    "label": "Not ready to submit",
-    "step": "1.1.0 cannot be submitted yet: 1 thing to set up on App Store Connect. Build 26 is in TestFlight.",
+    "label": "Ready to test",
+    "step": "Test build 26 in TestFlight, then submit 1.1.0 for review.",
     "onStore": true
    },
    "attention": [
@@ -2317,11 +2312,6 @@
      "level": "warn",
      "kind": "release",
      "text": "1.1.0 has build 26 uploaded but is not submitted for review."
-    },
-    {
-     "level": "warn",
-     "kind": "release",
-     "text": "1.1.0 cannot be submitted yet: 1 thing to set up on App Store Connect."
     }
    ],
    "errors": [],
@@ -2490,13 +2480,8 @@
    "recommendations": [
     {
      "priority": 2,
-     "title": "Finish setting up Little Knots 1.1.0 on App Store Connect",
-     "why": "It cannot be submitted until this is done: bring the listing on App Store Connect in line with the repository."
-    },
-    {
-     "priority": 2,
-     "title": "Test build 26 of Little Knots 1.1.0",
-     "why": "The build is on TestFlight. Submitting waits for the setup."
+     "title": "Test build 26 of Little Knots 1.1.0, then submit it for review",
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 26 still has to be selected for the version when you submit."
     }
    ],
    "numbers": {
