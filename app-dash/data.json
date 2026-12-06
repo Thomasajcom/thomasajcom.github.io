@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T22:28:00+00:00",
+ "generatedAt": "2026-12-06T22:34:13+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -442,25 +442,19 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-05T12:50:25Z",
+    "asOf": "2026-12-06T15:45:19Z",
     "onStore": true,
     "tracked": true,
     "keywords": 379,
     "searched": 206,
     "stores": 20,
-    "ranked": 22,
+    "ranked": 21,
     "top10": 0,
     "top3": 0,
-    "visibility": 5.95,
+    "visibility": 3.42,
     "change7": null,
     "change30": null,
     "best": [
-     {
-      "keyword": "gift list",
-      "store": "au",
-      "rank": 29,
-      "popularity": 47
-     },
      {
       "keyword": "プレゼント記録",
       "store": "jp",
@@ -468,9 +462,15 @@
       "popularity": 26
      },
      {
+      "keyword": "verjaardagskalender",
+      "store": "nl",
+      "rank": 49,
+      "popularity": 34
+     },
+     {
       "keyword": "lista regali",
       "store": "it",
-      "rank": 31,
+      "rank": 60,
       "popularity": 31
      }
     ],
@@ -500,7 +500,8 @@
      "禮物清單與送禮紀錄 @tw",
      "纪念日送礼规划 @cn",
      "聖誕節規劃小幫手 @tw",
-     "誕生日やクリスマスの贈り物リスト @jp"
+     "誕生日やクリスマスの贈り物リスト @jp",
+     "頂き物 @jp"
     ],
     "listingLanguages": 20,
     "comingLanguages": 0,
@@ -508,9 +509,9 @@
     "appLanguages": 18,
     "next": {
      "priority": 3,
-     "title": "Push “gift list” into the top 10 in Australia",
-     "why": "Presang is #29 for it (popularity 47), in the title. More ratings in that store is the next lever.",
-     "store": "au"
+     "title": "Push “プレゼント記録” into the top 10 in Japan",
+     "why": "Presang is #18 for it (popularity 26), in the title. More ratings in that store is the next lever.",
+     "store": "jp"
     }
    }
   },
@@ -1065,16 +1066,16 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-05T22:50:05Z",
+    "asOf": "2026-12-06T15:56:24Z",
     "onStore": true,
     "tracked": true,
     "keywords": 823,
     "searched": 333,
     "stores": 20,
-    "ranked": 64,
-    "top10": 2,
+    "ranked": 63,
+    "top10": 1,
     "top3": 0,
-    "visibility": 34.29,
+    "visibility": 33.8,
     "change7": null,
     "change30": null,
     "best": [
@@ -1085,10 +1086,10 @@
       "popularity": 32
      },
      {
-      "keyword": "calculadora porcentagem",
-      "store": "br",
-      "rank": 9,
-      "popularity": 31
+      "keyword": "prozentrechner",
+      "store": "de",
+      "rank": 11,
+      "popularity": 36
      },
      {
       "keyword": "porcentagem",
@@ -1100,7 +1101,6 @@
     "up": [],
     "down": [],
     "top10List": [
-     "calculadora porcentagem @br",
      "skatt @no"
     ],
     "top10Rare": [
@@ -1113,6 +1113,7 @@
      "gratuidad @es",
      "juomaraha @fi",
      "kateprosentti @fi",
+     "momsräknare @se",
      "mva kalkulator @no",
      "percent calculator @cn",
      "percent calculator @us",
@@ -1142,9 +1143,7 @@
      "利润率 @cn",
      "利益率の電卓 @jp",
      "小费与利润率 @cn",
-     "打折计算器 @cn",
-     "掛け率 @jp",
-     "증가율 @kr"
+     "掛け率 @jp"
     ],
     "listingLanguages": 20,
     "comingLanguages": 0,
@@ -1273,8 +1272,14 @@
     "url": "https://github.com/Thomasajcom/the-descartian-way",
     "base": "main",
     "version": "1.1.0",
-    "lastCommitAt": "2026-12-06T21:54:41+00:00",
+    "lastCommitAt": "2026-12-06T22:31:17+00:00",
     "merged": [
+     {
+      "number": 83,
+      "title": "App Store: the Norwegian search video says \"Flat ut lista di\"",
+      "mergedAt": "2026-12-06T22:31:17+00:00",
+      "base": "main"
+     },
      {
       "number": 82,
       "title": "App Store: the header and search videos in all twelve languages",
@@ -1354,16 +1359,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 83,
-      "title": "App Store: the Norwegian search video says \"Flat ut lista di\"",
-      "draft": false,
-      "createdAt": "2026-12-06T22:27:16+00:00",
-      "branch": "videos-uploaded-1.1.0",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -1376,7 +1372,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 7
+     "worktrees": 6
     }
    },
    "readiness": {
@@ -1565,11 +1561,6 @@
      "priority": 2,
      "title": "Test build 9 of Flat Is Fine 1.1.0, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
-    },
-    {
-     "priority": 5,
-     "title": "Review “App Store: the Norwegian search video says \"Flat ut lista di\"” in Flat Is Fine",
-     "why": "#83 has been open since 2026-12-06."
     }
    ],
    "numbers": {
@@ -1623,7 +1614,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-05T22:50:06Z",
+    "asOf": "2026-12-06T16:00:00Z",
     "onStore": true,
     "tracked": true,
     "keywords": 572,
@@ -1643,13 +1634,13 @@
      "flat is fine @us"
     ],
     "listingLanguages": 1,
-    "comingLanguages": 11,
+    "comingLanguages": 12,
     "nextVersion": "1.1.0",
     "appLanguages": 12,
     "next": {
      "priority": 2,
-     "title": "Release Flat Is Fine 1.1.0 to list it in 11 more languages",
-     "why": "1.1.0 has its listing in 12 languages on App Store Connect (Danish, German, Spanish and 8 more are new). Until it is out, those stores show the English (US) listing, so the app can only rank for those words there.",
+     "title": "Release Flat Is Fine 1.1.0 to list it in 12 more languages",
+     "why": "1.1.0 has its listing in 13 languages on App Store Connect (Danish, German, English (UK) and 9 more are new). Until it is out, those stores show the English (US) listing, so the app can only rank for those words there.",
      "store": null
     }
    }
@@ -2534,13 +2525,13 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-06T15:31:19Z",
+    "asOf": "2026-12-06T15:58:24Z",
     "onStore": true,
     "tracked": true,
     "keywords": 745,
     "searched": 320,
     "stores": 11,
-    "ranked": 5,
+    "ranked": 3,
     "top10": 0,
     "top3": 0,
     "visibility": 0,
@@ -2567,7 +2558,6 @@
     "top10List": [],
     "top10Rare": [
      "baby dagbok @no",
-     "babydagbok @no",
      "eerste keer @nl",
      "little knots @br",
      "little knots @de",
@@ -2581,18 +2571,16 @@
      "little knots @se",
      "little knots @us",
      "memory book @no",
-     "milepæl @no",
-     "milepæler @no",
      "minnebok @no"
     ],
     "listingLanguages": 10,
-    "comingLanguages": 0,
+    "comingLanguages": 1,
     "nextVersion": "1.1.0",
     "appLanguages": 1,
     "next": {
      "priority": 2,
-     "title": "Ask for ratings in Little Knots",
-     "why": "Its code has no StoreKit review request, so it never asks. Apple's prompt, after a moment of success, is the only allowed way to ask, and ratings feed both search rank and the tap from the results.",
+     "title": "Release Little Knots 1.1.0 to list it in 1 more language",
+     "why": "1.1.0 has its listing in 11 languages on App Store Connect (English (UK) are new). Until it is out, those stores show the English (US) listing, so the app can only rank for those words there.",
      "store": null
     }
    }
