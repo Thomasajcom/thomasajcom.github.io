@@ -148,6 +148,14 @@
     }
     .board .step .also svg { width: 10px; height: 10px; flex: none; color: var(--move); }
     .board .step .also span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* App Store Connect did not answer, so this is what it said before. Wraps: the end says when that was. */
+    .unread { display: flex; gap: 8px; font-size: 13.5px; line-height: 1.4; color: var(--bone-dim); }
+    .unread svg { width: 12px; height: 12px; flex: none; margin-top: 3px; color: var(--move); }
+    .unread.all { padding: 11px 18px; margin-bottom: 12px; border: 1px solid rgba(245, 143, 42, 0.5); border-radius: 12px; font-size: 14px; color: var(--bone); }
+    .unread.all svg { margin-top: 4px; }
+    .board .step .unread { font-size: 12.5px; gap: 6px; margin-top: 2px; }
+    .board .step .unread svg { width: 10px; height: 10px; }
+    .full > .unread { padding: 0 26px 18px; }
     .board-foot {
       display: flex; align-items: center; flex-wrap: wrap; gap: 4px 22px; padding: 9px 18px 10px;
       border-top: 1px solid var(--line); font-size: 13px; color: var(--bone-faint); font-variant-numeric: tabular-nums;
@@ -467,7 +475,7 @@
       .counts .means { display: none; }
       .cards, .cols, .lead, .reco { grid-template-columns: 1fr; }
       .lead > div + div, .reco > div + div { border-left: 0; border-top: 1px solid var(--line-soft); }
-      .lead > div, .full-head, .staple-band { padding-left: 20px; padding-right: 20px; }
+      .lead > div, .full-head, .staple-band, .full > .unread { padding-left: 20px; padding-right: 20px; }
       .wn-body { grid-template-columns: 1fr; }
       .wn-body section + section { border-left: 0; border-top: 1px solid var(--line-soft); }
       .wn-body section { padding: 18px 18px 20px; }
@@ -513,7 +521,8 @@
     <footer>
       Built from App Store Connect, GitHub and the checkouts on the Mac by
       <span class="dim">orchestrator/dashboard.py</span>. It shows what it knew when it was
-      last run, not the present.
+      last run, not the present. When App Store Connect does not answer, an app keeps what it last
+      said, with a note that tells since when. After 36 hours of that it is red, with no data.
       <br><br>
       Downloads and proceeds come from Apple's Sales and Trends reports, which run about a day behind.
       Proceeds are what Apple pays out after its cut, converted to one currency at the day's rates, so
@@ -612,6 +621,16 @@
   }
 
   const pill = (kind, text) => `<span class="pill ${kind}">${ICONS[kind]}${esc(text)}</span>`;
+
+  // App Store Connect does not always answer. dashboard.py then goes by its last answer and says so in `stale`:
+  // why, since when, and whether that is all of it or some. With nothing it can go by, the app has `errors` instead.
+  const unread = (stale, who = "") => `App Store Connect could not be read${stale.all ? "" : " in full"}${who}: ${stale.why}. ` +
+    (stale.since ? `${stale.all ? "What" : "Some of what"} it says here is from ${dayTime.format(new Date(stale.since)).replace(/ /g, "\u00a0")}.`
+      : "Some of what it says is missing here.");
+  const note = (text, cls = "") => `<span class="unread ${cls}">${ICONS.warn}<span>${esc(text)}</span></span>`;
+  // The same for every app: said once, above the board, and not again on each row and small card.
+  const sameForAll = (apps) => apps.length > 1 && apps.every((a) => a.stale && JSON.stringify(a.stale) === JSON.stringify(apps[0].stale));
+  const unknown = (app) => Boolean(app.errors && app.errors.length);
 
   // ---- App Store search (aso.py) ----
   const SEARCH = '<svg class="st" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.2"/><path d="M10.1 10.1l3.4 3.4"/></svg>';
@@ -766,7 +785,7 @@
           ? `<span class="star">★</span> <span class="num">${r.average.toFixed(1)}</span> <span class="dim">from ${plural(r.count, "rating")}${r.countries > 1 ? ` in ${r.countries} countries` : ""}</span>`
           : `<span class="faint">No ratings yet</span>`}</div>${reviewLine(app)}`;
     } else {
-      live = `<div class="version none">Not released yet</div>`;
+      live = `<div class="version none">${unknown(app) ? "Not known" : "Not released yet"}</div>`;
     }
     return `<div class="col">
       <span class="label">On sale</span>
@@ -777,7 +796,7 @@
   }
 
   // The small card: status, versions, what happens next, and what I would do.
-  function compact(app) {
+  function compact(app, saidAbove) {
     const next = app.pipeline || app.inDevelopment;
     const at = app.pipeline ? app.pipeline.stage : app.inDevelopment ? 1 : 0;
     const ticks = next ? `<span class="ticks">${STEPS.map((_, i) => `<i class="${i + 1 < at ? "done" : i + 1 === at ? "now" : ""}"></i>`).join("")}</span>` : "";
@@ -786,8 +805,9 @@
     return `<button class="compact" type="button" aria-expanded="false" aria-controls="full-${esc(app.key)}">
       <span class="top"><span class="light ${app.status.level}">${ICONS[app.status.level]}</span>${appIcon(app, "")}
         <span class="names"><span class="name">${esc(app.name)}</span><span class="state">${esc(app.status.label)}</span></span>${CHEV}</span>
-      <span class="vers">${app.live ? esc(app.live.version) : `<span class="none">Not on the store</span>`}${next ? `<span class="arrow">→</span>${esc(next.version)}${ticks}` : ""}</span>
+      <span class="vers">${app.live ? esc(app.live.version) : `<span class="none">${unknown(app) ? "Versions not known" : "Not on the store"}</span>`}${next ? `<span class="arrow">→</span>${esc(next.version)}${ticks}` : ""}</span>
       <span class="line">${esc(app.status.step)}</span>
+      ${app.stale && !saidAbove ? note(unread(app.stale)) : ""}
       ${test ? `<span class="line test">${ICONS.move}<span><b>${plural(test.items.length, "thing")} to test</b> in build ${esc(test.build)}</span></span>` : ""}
       ${ruleLine(app)}
       ${searchLine(app)}
@@ -859,7 +879,7 @@
     const next = app.pipeline || app.inDevelopment;
     let released;
     if (!app.live) {
-      released = `<div class="wn-ver"><span class="version none">Not released yet</span></div>`;
+      released = `<div class="wn-ver"><span class="version none">${unknown(app) ? "Not known" : "Not released yet"}</span></div>`;
     } else {
       released = `<div class="wn-ver"><span class="version num">${esc(app.live.version)}</span>${pill("settled", "On sale")}</div>
         <div class="wn-when">${app.live.releasedAt ? `Released ${date(app.live.releasedAt)} · ${ago(app.live.releasedAt)}` : "On the App Store"}</div>
@@ -867,7 +887,9 @@
           : `<p class="empty">No What's New text. A first release has none on the App Store.</p>`}`;
     }
     let upcoming;
-    if (!next) {
+    if (unknown(app)) {
+      upcoming = `<div class="wn-ver"><span class="version none">Not known</span></div>`;
+    } else if (!next) {
       upcoming = `<div class="wn-ver"><span class="version none">No next version started</span></div>
         <p class="empty">${app.repo.merged.length ? `${plural(app.repo.merged.length, "pull request")} merged since the release, with nothing written about them yet.` : "Nothing has merged since the release."}</p>`;
     } else {
@@ -896,6 +918,7 @@
         ${whatsNewButton(app)}
         <button class="collapse" type="button" aria-controls="full-${esc(app.key)}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 8.8l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Collapse</span></button>
       </div>
+      ${app.stale ? note(unread(app.stale)) : ""}
       <div class="lead ${test ? "" : "single"}">${recoBlock(app)}${test}</div>
       ${stapleBand(app)}
       ${searchBand(app)}
@@ -963,6 +986,8 @@
         ${stepper(1, "")}
         <div class="facts"><div>On ${esc(d.where)}</div><div>Not on App Store Connect yet</div></div>
         <div class="block"><span class="label">What is in it · latest commits</span>${what}</div>`;
+    } else if (unknown(app)) {
+      body = `<div class="next-head"><span class="version none">Not known</span></div><div class="facts"><div>${esc(app.errors[0])}</div></div>`;
     } else {
       body = `<div class="next-head"><span class="version none">Nothing in the pipeline</span></div>
         <div class="facts"><div>${repo.merged.length || repo.open.length
@@ -978,7 +1003,7 @@
     const merged = repo.merged.length
       ? `<ul class="list">${repo.merged.slice(0, 6).map((pr) => `<li>${esc(pr.title)}<span class="aside">#${pr.number} · ${date(pr.mergedAt).replace(/ \d{4}$/, "")}</span></li>`).join("")}</ul>
          ${repo.merged.length > 6 ? `<p class="empty">and ${repo.merged.length - 6} more</p>` : ""}`
-      : `<p class="empty">${app.live ? "Nothing merged since the release." : "No pull requests yet."}</p>`;
+      : `<p class="empty">${app.live ? "Nothing merged since the release." : unknown(app) ? "Not known: App Store Connect says when that was." : "No pull requests yet."}</p>`;
     const open = repo.open.length
       ? `<ul class="list">${repo.open.map((pr) => `<li>${esc(pr.title)}${pr.draft ? '<span class="tag">Draft</span>' : ""}<span class="aside">#${pr.number} · opened ${ago(pr.createdAt)}</span></li>`).join("")}</ul>`
       : `<p class="empty">None open.</p>`;
@@ -993,7 +1018,7 @@
         ? `<li>${ICONS.good}<span>${esc(r.title)}</span></li>`
         : `<li class="na">${ICONS.idle}<span>${esc(r.title)} <span class="faint">· not yet relevant</span></span></li>`).join("")}</ul>`;
     return `<div class="col">
-      <span class="label">Merged since ${app.live ? esc(app.live.version) : "the start"}</span>${merged}
+      <span class="label">Merged since ${app.live ? esc(app.live.version) : unknown(app) ? "the last release" : "the start"}</span>${merged}
       <div class="block"><span class="label">Open pull requests</span>${open}</div>
       <div class="block mac"><span class="label">Checkout on the Mac</span>
         <div>On <code>${esc(local.branch)}</code>${state.length ? ` · ${state.join(" · ")}` : ""}${local.worktrees ? ` · ${plural(local.worktrees, "worktree")}` : ""}</div>
@@ -1018,7 +1043,7 @@
     </div>`;
   }
 
-  function board(apps) {
+  function board(apps, saidAbove) {
     const rank = Object.fromEntries(LEVELS.map(([level], index) => [level, index]));
     const stage = (a) => (a.pipeline ? a.pipeline.stage : a.inDevelopment ? 1 : 0);
     const sorted = [...apps].sort((a, b) => rank[a.status.level] - rank[b.status.level] || stage(b) - stage(a));
@@ -1037,12 +1062,13 @@
         <span class="who">${icon}<span style="min-width:0"><div class="name">${esc(app.name)}</div><div class="state">${esc(app.status.label)}</div></span></span>
         <span class="sale">${app.live
           ? `<div class="ver">${esc(app.live.version)}</div><div class="sub">${app.live.releasedAt ? ago(app.live.releasedAt) : "on the store"}</div>`
-          : `<div class="ver none">Not on the store</div>`}</span>
+          : `<div class="ver none">${unknown(app) ? "Not known" : "Not on the store"}</div>`}</span>
         <span class="next ${next ? "" : "none"}">${next ? `<span class="ver">${esc(next.version)}</span>${ticks}` : `<span class="ver none">—</span>`}</span>
-        <span class="step">${esc(app.status.step)}${also.length ? `<div class="also">${ICONS.warn}<span>${esc(also[0].text)}</span></div>` : ""}</span>
+        <span class="step">${esc(app.status.step)}${app.stale && !saidAbove ? note(unread(app.stale)) : ""}${also.length ? `<div class="also">${ICONS.warn}<span>${esc(also[0].text)}</span></div>` : ""}</span>
       </a>`;
     }).join("");
     return `<ul class="counts" aria-label="Apps by status">${counts}</ul>
+      ${saidAbove ? note(unread(apps[0].stale, " for any app"), "all") : ""}
       <section class="board" aria-label="Every app at a glance">
         <div class="head"><span></span><span class="label">App</span><span class="label">On sale</span><span class="label">Next</span><span class="label">What happens next</span></div>
         ${rows}
@@ -1078,9 +1104,10 @@
     const stage = (a) => (a.pipeline ? a.pipeline.stage : a.inDevelopment ? 1 : 0);
     const apps = [...data.apps].sort((a, b) => rank[a.status.level] - rank[b.status.level] || stage(b) - stage(a));
     const main = document.getElementById("main");
-    main.innerHTML = board(data.apps) + recommendation(data.recommendations, data.apps) +
+    const saidAbove = sameForAll(data.apps);
+    main.innerHTML = board(data.apps, saidAbove) + recommendation(data.recommendations, data.apps) +
       `<span class="label details-label">Details · tap a card to open it</span><div class="cards">` +
-      apps.map((app) => `<article class="app" id="app-${esc(app.key)}" style="--accent:${/^#[0-9A-Fa-f]{6}$/.test(app.accent) ? app.accent : "#A19C92"}">${compact(app)}<div class="card-foot"><span class="acts">${whatsNewButton(app)}${searchLink(app)}</span>${numbersLine(app)}</div>${fullCard(app)}</article>`).join("") + `</div>`;
+      apps.map((app) => `<article class="app" id="app-${esc(app.key)}" style="--accent:${/^#[0-9A-Fa-f]{6}$/.test(app.accent) ? app.accent : "#A19C92"}">${compact(app, saidAbove)}<div class="card-foot"><span class="acts">${whatsNewButton(app)}${searchLink(app)}</span>${numbersLine(app)}</div>${fullCard(app)}</article>`).join("") + `</div>`;
 
     const dialog = document.getElementById("whatsnew");
     main.querySelectorAll(".wn-open").forEach((button) => button.addEventListener("click", () => {
