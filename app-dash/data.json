@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T17:31:19+00:00",
+ "generatedAt": "2026-12-06T17:46:23+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1336,7 +1336,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 80,
+      "title": "App Store: \"Flat Is Fine: Not a Life Coach\", its own line in each language, and a UK page",
+      "draft": false,
+      "createdAt": "2026-12-06T17:45:52+00:00",
+      "branch": "listing-name-en-gb",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -1538,6 +1547,11 @@
      "priority": 2,
      "title": "Test build 9 of Flat Is Fine 1.1.0, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+    },
+    {
+     "priority": 5,
+     "title": "Review “App Store: \"Flat Is Fine: Not a Life Coach\", its own line in each language, and a UK page” in Flat Is Fine",
+     "why": "#80 has been open since 2026-12-06."
     }
    ],
    "numbers": {
