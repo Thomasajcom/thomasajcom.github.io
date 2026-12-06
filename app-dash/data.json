@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T20:29:52+00:00",
+ "generatedAt": "2026-12-06T20:37:38+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -11,16 +11,8 @@
   },
   {
    "priority": 2,
-   "title": "Finish setting up Flat Is Fine 1.1.0 on App Store Connect",
-   "why": "It cannot be submitted until this is done: bring the listing on App Store Connect in line with the repository.",
-   "apps": [
-    "flatisfine"
-   ]
-  },
-  {
-   "priority": 2,
-   "title": "Test build 9 of Flat Is Fine 1.1.0",
-   "why": "The build is on TestFlight. Submitting waits for the setup.",
+   "title": "Test build 9 of Flat Is Fine 1.1.0, then submit it for review",
+   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
    "apps": [
     "flatisfine"
    ]
@@ -39,6 +31,14 @@
    "why": "The build is on TestFlight. Submitting waits for the setup.",
    "apps": [
     "regrocer"
+   ]
+  },
+  {
+   "priority": 2,
+   "title": "Test build 26 of Little Knots 1.1.0, then submit it for review",
+   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 26 still has to be selected for the version when you submit.",
+   "apps": [
+    "knots"
    ]
   }
  ],
@@ -1273,8 +1273,14 @@
     "url": "https://github.com/Thomasajcom/the-descartian-way",
     "base": "main",
     "version": "1.1.0",
-    "lastCommitAt": "2026-12-06T20:20:08+00:00",
+    "lastCommitAt": "2026-12-06T20:36:58+00:00",
     "merged": [
+     {
+      "number": 81,
+      "title": "Listing notes: the new names and the UK page are on App Store Connect",
+      "mergedAt": "2026-12-06T20:36:59+00:00",
+      "base": "main"
+     },
      {
       "number": 80,
       "title": "App Store: \"Flat Is Fine: Not a Life Coach\", its own line in each language, and a UK page",
@@ -1342,16 +1348,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 81,
-      "title": "Listing notes: the new names and the UK page are on App Store Connect",
-      "draft": false,
-      "createdAt": "2026-12-06T20:29:25+00:00",
-      "branch": "listing-uploaded-1.1.0",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -1369,19 +1366,13 @@
    },
    "readiness": {
     "version": "1.1.0",
-    "todo": [
-     {
-      "key": "listing",
-      "title": "Bring the listing on App Store Connect in line with the repository",
-      "detail": "They differ: name in 1 language."
-     }
-    ],
+    "todo": [],
     "attached": true
    },
    "status": {
     "level": "move",
-    "label": "Not ready to submit",
-    "step": "1.1.0 cannot be submitted yet: 1 thing to set up on App Store Connect. Build 9 is in TestFlight.",
+    "label": "Ready to test",
+    "step": "Test build 9 in TestFlight, then submit 1.1.0 for review.",
     "onStore": true
    },
    "attention": [
@@ -1389,11 +1380,6 @@
      "level": "warn",
      "kind": "release",
      "text": "1.1.0 has build 9 uploaded but is not submitted for review."
-    },
-    {
-     "level": "warn",
-     "kind": "release",
-     "text": "1.1.0 cannot be submitted yet: 1 thing to set up on App Store Connect."
     }
    ],
    "errors": [],
@@ -1562,18 +1548,8 @@
    "recommendations": [
     {
      "priority": 2,
-     "title": "Finish setting up Flat Is Fine 1.1.0 on App Store Connect",
-     "why": "It cannot be submitted until this is done: bring the listing on App Store Connect in line with the repository."
-    },
-    {
-     "priority": 2,
-     "title": "Test build 9 of Flat Is Fine 1.1.0",
-     "why": "The build is on TestFlight. Submitting waits for the setup."
-    },
-    {
-     "priority": 5,
-     "title": "Review “Listing notes: the new names and the UK page are on App Store Connect” in Flat Is Fine",
-     "why": "#81 has been open since 2026-12-06."
+     "title": "Test build 9 of Flat Is Fine 1.1.0, then submit it for review",
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     }
    ],
    "numbers": {
