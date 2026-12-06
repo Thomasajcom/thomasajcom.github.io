@@ -387,6 +387,8 @@
       font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--bone-faint);
       border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-left: 6px;
     }
+    .list.todo li::before { background: var(--move); }
+    .list.todo li .d { display: block; color: var(--bone-dim); font-size: 13px; margin-top: 1px; }
     .empty { font-size: 14.5px; color: var(--bone-faint); }
 
     .mac { font-size: 14px; color: var(--bone-dim); }
@@ -938,9 +940,18 @@
       const what = p.notes.length
         ? `<div class="block"><span class="label">What is in it · from ${esc(p.notesSource)}</span>${notes(p.notes, `notes-${app.key}`)}</div>`
         : `<div class="block"><span class="label">What is in it</span><p class="empty">No release notes written yet.</p></div>`;
+      // What App Store Connect still needs before this version can be submitted (readiness in dashboard.py).
+      const ready = app.readiness;
+      const setup = ready && ready.todo.length
+        ? `<div class="block"><span class="label">Before it can be submitted · ${ready.todo.length} to set up</span>
+            <ul class="list todo">${ready.todo.map((item) => `<li>${esc(item.title)}${item.detail ? `<span class="d">${esc(item.detail)}</span>` : ""}</li>`).join("")}</ul></div>`
+        : "";
+      const readyFact = ready && !ready.todo.length
+        ? `<div>Nothing found missing for submission${p.build && !ready.attached ? ` · build ${esc(p.build.number)} not selected for the version yet` : ""}</div>`
+        : "";
       body = `<div class="next-head"><span class="version num">${esc(p.version)}</span>${pill(kind, label)}</div>
         ${stepper(p.stage, kind === "blocked" ? "bad" : kind === "move" ? "warn" : "")}
-        <div class="facts">${facts}</div>${what}`;
+        <div class="facts">${facts}${readyFact}</div>${setup}${what}`;
     } else if (d) {
       const commits = repo.local.commits || [];
       const what = d.notes && d.notes.length
