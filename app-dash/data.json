@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T15:34:41+00:00",
+ "generatedAt": "2026-12-06T15:37:28+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -26,17 +26,17 @@
    ]
   },
   {
-   "priority": 3,
-   "title": "Commit and push store-shots/more-frames in Presang",
-   "why": "251 uncommitted files exist only on the Mac. Nothing backs them up until the branch is on GitHub.",
+   "priority": 2,
+   "title": "Test build 26 of Little Knots 1.1.0, then submit it for review",
+   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
    "apps": [
-    "presang"
+    "knots"
    ]
   },
   {
-   "priority": 5,
-   "title": "Review “CI: lint, build and unit tests on pull requests (#154)” in Presang",
-   "why": "#160 has been open since 2026-11-25.",
+   "priority": 3,
+   "title": "Commit and push store-shots/more-frames in Presang",
+   "why": "251 uncommitted files exist only on the Mac. Nothing backs them up until the branch is on GitHub.",
    "apps": [
     "presang"
    ]
@@ -2049,7 +2049,7 @@
     "version": "1.1.0",
     "state": "PREPARE_FOR_SUBMISSION",
     "stateLabel": "Preparing for submission",
-    "stage": 2,
+    "stage": 3,
     "rejected": false,
     "createdAt": "2026-12-03T21:26:01+00:00",
     "notes": [
@@ -2061,18 +2061,98 @@
      "• LOOSE ENDS TIED. Editing a memory no longer shifts an approximate date, and screens catch up straight after a save."
     ],
     "notesSource": "App Store Connect",
-    "build": null,
+    "build": {
+     "id": "bb146626-a46c-44f4-a434-2afd732357b0",
+     "number": "26",
+     "uploadedAt": "2026-12-06T15:35:52+00:00",
+     "processing": "VALID",
+     "testflight": "IN_BETA_TESTING"
+    },
     "nextAction": "Prepare metadata and submit for review.",
     "blockers": []
    },
    "inDevelopment": null,
    "latestBuild": {
-    "version": "1.0.0",
-    "number": "25",
-    "uploadedAt": "2026-10-05T09:37:02+00:00",
+    "version": "1.1.0",
+    "number": "26",
+    "uploadedAt": "2026-12-06T15:35:52+00:00",
     "testflight": "IN_BETA_TESTING"
    },
-   "test": null,
+   "test": {
+    "version": "1.1.0",
+    "build": "26",
+    "uploadedAt": "2026-12-06T15:35:52+00:00",
+    "inTestFlight": true,
+    "link": "https://beta.itunes.apple.com/v1/app/6779225089",
+    "source": "the TestFlight notes",
+    "onTestFlight": true,
+    "items": [
+     {
+      "title": "UPDATING FROM 1.0.0",
+      "detail": "Install this build over 1.0.0 without deleting the app. Every child, memory, quote, photo and video should still be there, on the Timeline and in the Scrapbook. Nothing should ask to be set up again."
+     },
+     {
+      "title": "THE GEAR'S BADGE",
+      "detail": "After updating, look at the gear on the Timeline. It should wear a red badge. Open Settings: \"What's new\" should come first, with Version 1.1.0 and a NEW mark. Close Settings and the badge should be gone, and stay gone after a restart."
+     },
+     {
+      "title": "A FRESH INSTALL",
+      "detail": "Delete the app, install this build and add a first child. The gear should have no badge. Settings should still list \"What's new\", without the NEW mark."
+     },
+     {
+      "title": "THE SCRAPBOOK SWITCH",
+      "detail": "Open the third tab, now called Scrapbook. Tap the tag that hangs short, then pull the other one down instead. The page should change between Quotes and Fridge door each time, and the chosen tag should hang low and straight."
+     },
+     {
+      "title": "HANG ONE DRAWING",
+      "detail": "On the fridge door, tap \"Scan it\" and scan a drawing, or \"Choose photos\" and pick one. The first scan asks for the camera. Give it a title and what they said it is, then tap \"Hang it up\". It should hang on the door under a magnet in that child's color."
+     },
+     {
+      "title": "HANG SEVERAL AT ONCE",
+      "detail": "Choose several photos. Each should become a piece of its own, dated the day its photo was taken. Do it again with \"These are all one piece\" on. You should get one piece holding all the photos."
+     },
+     {
+      "title": "ON THE THREAD TOO",
+      "detail": "Hang a piece with \"Hang on the thread too\" off. It should not appear on the Timeline. Open it on the door, tap the options button and choose \"Hang on the thread too\". It should now be on the Timeline. \"Take off the thread\" should remove it again, and it should stay on the door either way."
+     },
+     {
+      "title": "LOOK AT A PIECE",
+      "detail": "Tap a piece on the door. It should open full screen. Pinch to zoom, double-tap to zoom in and back out, and swipe to the next piece. Share should work, and so should Edit and Delete under the options button."
+     },
+     {
+      "title": "DOORS AND SECTIONS",
+      "detail": "Pick one child above the door. The pieces should be grouped by their age. Pick Everyone. They should be grouped by year. The button at the top right should switch between papers under magnets and a compact grid. The quote wall should have the same dividers."
+     },
+     {
+      "title": "FROM THE PASSPORT",
+      "detail": "Open a child on the Family tab and tap \"Fridge door\". It should open the Scrapbook on that child's door."
+     },
+     {
+      "title": "THE FREE DOOR",
+      "detail": "Without Pro, hang twelve pieces, then try a thirteenth. Little Knots Pro should be offered instead of the form. The twelve should still open, edit and delete as before."
+     },
+     {
+      "title": "A QUOTE WITH A GROWN-UP",
+      "detail": "Pin a quote, tap \"Add another voice\" and give the new line to \"Someone else…\" with a name such as Dad. Move that line up. The quote should save with both lines in that order, and Dad should be in the list of speakers next time. This should work with only one child."
+     },
+     {
+      "title": "PHOTOS ON A KEEPSAKE",
+      "detail": "Open a memory that has a photo and tap the photo. It should open full screen, with the same zoom as on the fridge door."
+     },
+     {
+      "title": "FUZZY DATES",
+      "detail": "Open Edit on a memory dated \"around\" a month, change nothing and tap Cancel. It should close without asking to discard changes, and the date should read as it did."
+     },
+     {
+      "title": "AFTER A SAVE",
+      "detail": "Change a memory's title from its keepsake. The header should show the new title at once. Log a milestone from Catch up. It should leave the checklist at once."
+     },
+     {
+      "title": "WITH A PARTNER",
+      "detail": "Share the family with a second phone that also runs this build. A piece hung on one phone should appear on the other's fridge door. A phone still on 1.0.0 shows the piece as a milestone, which is expected until it updates."
+     }
+    ]
+   },
    "ratings": null,
    "reviews": null,
    "repo": {
@@ -2110,6 +2190,14 @@
     ],
     "open": [
      {
+      "number": 29,
+      "title": "Build number: 26 is recorded as the last upload",
+      "draft": false,
+      "createdAt": "2026-12-06T15:37:08+00:00",
+      "branch": "orchestrator/build-26",
+      "base": "main"
+     },
+     {
       "number": 28,
       "title": "Rating prompt after the third memory, a Rate row in Settings, and a UK listing",
       "draft": false,
@@ -2134,16 +2222,16 @@
     }
    },
    "status": {
-    "level": "progress",
-    "label": "Version created",
-    "step": "1.1.0 is on App Store Connect and needs a build.",
+    "level": "move",
+    "label": "Ready to test",
+    "step": "Test build 26 in TestFlight, then submit 1.1.0 for review.",
     "onStore": true
    },
    "attention": [
     {
-     "level": "info",
+     "level": "warn",
      "kind": "release",
-     "text": "1.1.0 exists on App Store Connect with no build yet."
+     "text": "1.1.0 has build 26 uploaded but is not submitted for review."
     }
    ],
    "errors": [],
@@ -2305,14 +2393,19 @@
      "key": "testflight-notes",
      "group": "Release",
      "title": "The build on TestFlight says what to test",
-     "state": "na",
+     "state": "pass",
      "detail": ""
     }
    ],
    "recommendations": [
     {
+     "priority": 2,
+     "title": "Test build 26 of Little Knots 1.1.0, then submit it for review",
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+    },
+    {
      "priority": 5,
-     "title": "Review “Rating prompt after the third memory, a Rate row in Settings, and a UK listing” in Little Knots",
+     "title": "Go through the 2 open pull requests in Little Knots",
      "why": "#28 has been open since 2026-12-05."
     }
    ],
