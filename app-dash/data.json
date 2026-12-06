@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T16:08:53+00:00",
+ "generatedAt": "2026-12-06T17:31:19+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -19,8 +19,16 @@
   },
   {
    "priority": 2,
-   "title": "Test build 1 of Regrocer 1.0, then submit it for review",
-   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
+   "title": "Finish setting up Regrocer 1.0 on App Store Connect",
+   "why": "It cannot be submitted until this is done: add screenshots, set a price, choose the countries it is sold in, set a primary category, and 6 more.",
+   "apps": [
+    "regrocer"
+   ]
+  },
+  {
+   "priority": 2,
+   "title": "Test build 1 of Regrocer 1.0",
+   "why": "The build is on TestFlight. Submitting waits for the setup.",
    "apps": [
     "regrocer"
    ]
@@ -28,17 +36,9 @@
   {
    "priority": 2,
    "title": "Test build 26 of Little Knots 1.1.0, then submit it for review",
-   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
+   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 26 still has to be selected for the version when you submit.",
    "apps": [
     "knots"
-   ]
-  },
-  {
-   "priority": 3,
-   "title": "Commit and push store-shots/more-frames in Presang",
-   "why": "251 uncommitted files exist only on the Mac. Nothing backs them up until the branch is on GitHub.",
-   "apps": [
-    "presang"
    ]
   }
  ],
@@ -115,7 +115,7 @@
     "local": {
      "branch": "store-shots/more-frames",
      "uncommitted": 251,
-     "uncommittedHours": 528,
+     "uncommittedHours": 552,
      "behind": 0,
      "ahead": 0,
      "unpushed": null,
@@ -127,6 +127,7 @@
      "worktrees": 0
     }
    },
+   "readiness": null,
    "status": {
     "level": "progress",
     "label": "Unreleased changes",
@@ -275,7 +276,7 @@
      "group": "Git",
      "title": "Nothing sits uncommitted for more than a day",
      "state": "fail",
-     "detail": "251 files uncommitted on store-shots/more-frames, the oldest for 22 days."
+     "detail": "251 files uncommitted on store-shots/more-frames, the oldest for 23 days."
     },
     {
      "key": "pr-base",
@@ -739,6 +740,11 @@
      "commits": [],
      "worktrees": 2
     }
+   },
+   "readiness": {
+    "version": "3.1.1",
+    "todo": [],
+    "attached": true
    },
    "status": {
     "level": "move",
@@ -1346,6 +1352,11 @@
      "worktrees": 7
     }
    },
+   "readiness": {
+    "version": "1.1.0",
+    "todo": [],
+    "attached": true
+   },
    "status": {
     "level": "move",
     "label": "Ready to test",
@@ -1814,10 +1825,66 @@
      "worktrees": 3
     }
    },
+   "readiness": {
+    "version": "1.0",
+    "todo": [
+     {
+      "key": "screenshots",
+      "title": "Add screenshots",
+      "detail": ""
+     },
+     {
+      "key": "price",
+      "title": "Set a price",
+      "detail": ""
+     },
+     {
+      "key": "availability",
+      "title": "Choose the countries it is sold in",
+      "detail": ""
+     },
+     {
+      "key": "category",
+      "title": "Set a primary category",
+      "detail": ""
+     },
+     {
+      "key": "age-rating",
+      "title": "Answer the age rating questions",
+      "detail": "24 are unanswered."
+     },
+     {
+      "key": "content-rights",
+      "title": "Declare the content rights",
+      "detail": ""
+     },
+     {
+      "key": "copyright",
+      "title": "Add the copyright line",
+      "detail": ""
+     },
+     {
+      "key": "review-details",
+      "title": "Add contact details for App Review",
+      "detail": ""
+     },
+     {
+      "key": "purchases",
+      "title": "Create the purchases the app sells",
+      "detail": "3 of 3 are not on App Store Connect: lifetime, monthly, yearly."
+     },
+     {
+      "key": "listing",
+      "title": "Bring the listing on App Store Connect in line with the repository",
+      "detail": "They differ: description in 16 languages."
+     }
+    ],
+    "attached": false
+   },
    "status": {
     "level": "move",
-    "label": "Ready to test",
-    "step": "Test build 1 in TestFlight, then submit 1.0 for review.",
+    "label": "Not ready to submit",
+    "step": "1.0 cannot be submitted yet: 10 things to set up on App Store Connect. Build 1 is in TestFlight.",
     "onStore": false
    },
    "attention": [
@@ -1825,6 +1892,11 @@
      "level": "warn",
      "kind": "release",
      "text": "1.0 has build 1 uploaded but is not submitted for review."
+    },
+    {
+     "level": "warn",
+     "kind": "release",
+     "text": "1.0 cannot be submitted yet: 10 things to set up on App Store Connect."
     }
    ],
    "errors": [],
@@ -1993,8 +2065,13 @@
    "recommendations": [
     {
      "priority": 2,
-     "title": "Test build 1 of Regrocer 1.0, then submit it for review",
-     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+     "title": "Finish setting up Regrocer 1.0 on App Store Connect",
+     "why": "It cannot be submitted until this is done: add screenshots, set a price, choose the countries it is sold in, set a primary category, and 6 more."
+    },
+    {
+     "priority": 2,
+     "title": "Test build 1 of Regrocer 1.0",
+     "why": "The build is on TestFlight. Submitting waits for the setup."
     },
     {
      "priority": 5,
@@ -2227,6 +2304,11 @@
      "worktrees": 1
     }
    },
+   "readiness": {
+    "version": "1.1.0",
+    "todo": [],
+    "attached": false
+   },
    "status": {
     "level": "move",
     "label": "Ready to test",
@@ -2407,7 +2489,7 @@
     {
      "priority": 2,
      "title": "Test build 26 of Little Knots 1.1.0, then submit it for review",
-     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 26 still has to be selected for the version when you submit."
     },
     {
      "priority": 5,
