@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T20:37:38+00:00",
+ "generatedAt": "2026-12-06T20:55:49+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1361,7 +1361,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 7
+     "worktrees": 6
     }
    },
    "readiness": {
@@ -2263,6 +2263,14 @@
     ],
     "open": [
      {
+      "number": 30,
+      "title": "App Store page: the fridge door and quotes with grown-ups in the description",
+      "draft": false,
+      "createdAt": "2026-12-06T20:55:23+00:00",
+      "branch": "orchestrator/fridge-door-description",
+      "base": "main"
+     },
+     {
       "number": 28,
       "title": "Rating prompt after the third memory, a Rate row in Settings, and a UK listing",
       "draft": false,
@@ -2283,7 +2291,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 2
     }
    },
    "readiness": {
@@ -2475,7 +2483,7 @@
     },
     {
      "priority": 5,
-     "title": "Review “Rating prompt after the third memory, a Rate row in Settings, and a UK listing” in Little Knots",
+     "title": "Go through the 2 open pull requests in Little Knots",
      "why": "#28 has been open since 2026-12-05."
     }
    ],
