@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T23:03:04+00:00",
+ "generatedAt": "2026-12-06T23:03:38+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1372,7 +1372,7 @@
      "branch": "main",
      "uncommitted": 0,
      "uncommittedHours": null,
-     "behind": 2,
+     "behind": 0,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -1380,7 +1380,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 7
+     "worktrees": 6
     }
    },
    "readiness": {
@@ -1399,11 +1399,6 @@
      "level": "warn",
      "kind": "release",
      "text": "1.1.0 has build 9 uploaded but is not submitted for review."
-    },
-    {
-     "level": "warn",
-     "kind": "repo",
-     "text": "Local main is 2 commits behind GitHub."
     }
    ],
    "errors": [],
@@ -1516,8 +1511,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's main matches GitHub",
-     "state": "fail",
-     "detail": "2 behind, 0 ahead."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "pushed",
@@ -1574,11 +1569,6 @@
      "priority": 2,
      "title": "Test build 9 of Flat Is Fine 1.1.0, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
-    },
-    {
-     "priority": 4,
-     "title": "Sync Flat Is Fine's local main",
-     "why": "It is 2 commits behind GitHub."
     }
    ],
    "numbers": {
@@ -2306,7 +2296,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 31,
+      "title": "Build number: 27 is recorded as the last upload",
+      "draft": false,
+      "createdAt": "2026-12-06T23:03:04+00:00",
+      "branch": "orchestrator/build-27",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2508,6 +2507,11 @@
      "priority": 2,
      "title": "Test build 27 of Little Knots 1.1.0, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 27 still has to be selected for the version when you submit."
+    },
+    {
+     "priority": 5,
+     "title": "Review “Build number: 27 is recorded as the last upload” in Little Knots",
+     "why": "#31 has been open since 2026-12-06."
     }
    ],
    "numbers": {
