@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-07T10:46:38+00:00",
+ "generatedAt": "2026-12-07T10:55:43+00:00",
  "recommendations": [
   {
    "priority": 2,
    "title": "Test build 6 of 100% 3.1.1, then submit it for review",
-   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 5 is still the one selected for the version, so select build 6 before you submit.",
+   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
    "apps": [
     "percent"
    ]
@@ -580,7 +580,7 @@
      "testflight": "READY_FOR_BETA_TESTING",
      "lacks": []
     },
-    "selected": "5",
+    "selected": "6",
     "nextAction": "Prepare metadata and submit for review.",
     "blockers": []
    },
@@ -752,12 +752,12 @@
    "readiness": {
     "version": "3.1.1",
     "todo": [],
-    "attached": false
+    "attached": true
    },
    "status": {
     "level": "move",
     "label": "Ready to test",
-    "step": "Test build 6 in TestFlight, select it for 3.1.1 instead of build 5, then submit.",
+    "step": "Test build 6 in TestFlight, then submit 3.1.1 for review.",
     "onStore": true
    },
    "attention": [
@@ -934,7 +934,7 @@
     {
      "priority": 2,
      "title": "Test build 6 of 100% 3.1.1, then submit it for review",
-     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 5 is still the one selected for the version, so select build 6 before you submit."
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     }
    ],
    "numbers": {
@@ -2651,7 +2651,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 1
     }
    },
    "readiness": null,
