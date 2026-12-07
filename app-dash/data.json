@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T18:33:42+00:00",
+ "generatedAt": "2026-12-07T18:40:07+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2837,7 +2837,7 @@
      "• ONE TAP PER SET. The reps and your last weight are already filled in. Change them only when they were different. The screen stays on while you train, and the phone thumps when your rest is over.",
      "• WHERE YOU STAND. The first screen shows your last workout, the muscle that has waited longest, and what comes next.",
      "• HISTORY AND STATS. This month as a calendar, workouts per week, and what got heavier.",
-     "• WHERE THE WORK WENT. A body where each muscle is bright when the work is fresh and fades over 10 days without it. Under it, every muscle with the day it was last trained and its sets this week.",
+     "• WHERE THE WORK WENT. One body beside the list of muscles. Each is bright when the work is fresh and fades over 10 days without it. Scroll the list and the body follows: the muscle you are on is outlined, and the body turns round for the back.",
      "• LIGHT, DARK, YOUR COLOUR. Extra Gear follows your iPhone, or stays light or dark if you say so. Volt is its colour; four more are in Settings.",
      "• YOUR RUNS, RIDES AND SWIMS. With Apple Health, they show up next to your strength days, in the calendar and on the first screen. Reading them is one switch. Saving your strength sessions to Health is another, off until you turn it on.",
      "• SIRI. Ask \"What's my workout in Extra Gear\" and it reads you the plan."
@@ -2853,8 +2853,14 @@
     "url": "https://github.com/Thomasajcom/also-lift",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-07T18:22:29+00:00",
+    "lastCommitAt": "2026-12-07T18:39:43+00:00",
     "merged": [
+     {
+      "number": 14,
+      "title": "Stats: one body beside the muscle list, turning as you scroll",
+      "mergedAt": "2026-12-07T18:39:43+00:00",
+      "base": "main"
+     },
      {
       "number": 13,
       "title": "Today: under Lately, your last workout, the muscle that has waited longest and what comes next",
@@ -2934,16 +2940,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 14,
-      "title": "Stats: one body beside the muscle list, turning as you scroll",
-      "draft": false,
-      "createdAt": "2026-12-07T18:33:30+00:00",
-      "branch": "where-the-work-went",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2956,7 +2953,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "readiness": null,
@@ -3136,13 +3133,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “Stats: one body beside the muscle list, turning as you scroll” in Extra Gear",
-     "why": "#14 has been open since 2026-12-07."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
