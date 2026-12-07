@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T13:44:48+00:00",
+ "generatedAt": "2026-12-07T13:53:49+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2884,7 +2884,7 @@
     "open": [
      {
       "number": 6,
-      "title": "Workout: swap is easy to find, add an exercise, shorter rests",
+      "title": "After the first gym trip: swap, add an exercise, shorter rests, runs you can see",
       "draft": false,
       "createdAt": "2026-12-07T13:44:18+00:00",
       "branch": "after-the-gym",
@@ -3086,7 +3086,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Review “Workout: swap is easy to find, add an exercise, shorter rests” in Extra Gear",
+     "title": "Review “After the first gym trip: swap, add an exercise, shorter rests, runs you can see” in Extra Gear",
      "why": "#6 has been open since 2026-12-07."
     }
    ],
