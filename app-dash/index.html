@@ -636,7 +636,7 @@
     (stale.since ? `The pull requests here are from ${onDay(stale.since)}.` : "The pull requests are missing here.");
   const note = (text, cls = "") => `<span class="unread ${cls}">${ICONS.warn}<span>${esc(text)}</span></span>`;
   // The same for every app: said once, above the board, and not again on each row and small card.
-  const sameForAll = (apps, stale) => apps.length > 1 && apps.every((a) => stale(a) && JSON.stringify(stale(a)) === JSON.stringify(stale(apps[0])));
+  const sameForAll = (apps, stale) => apps.length > 1 && apps.every((a) => stale(a) && JSON.stringify(stale(a)) === JSON.stringify(stale(apps[0]))) && stale(apps[0]);
   // What a row and a small card say. The pull requests matter there only when the light goes by them.
   const notesOn = (app, saidAbove) => (app.stale && !saidAbove.connect ? note(unread(app.stale)) : "") +
     (app.repo.stale && !saidAbove.github && !app.pipeline && !app.inDevelopment ? note(unreadPulls(app.repo.stale)) : "");
@@ -1085,8 +1085,8 @@
       </a>`;
     }).join("");
     return `<ul class="counts" aria-label="Apps by status">${counts}</ul>
-      ${saidAbove.connect ? note(unread(apps[0].stale, " for any app"), "all") : ""}
-      ${saidAbove.github ? note(unreadPulls(apps[0].repo.stale, " for any app"), "all") : ""}
+      ${saidAbove.connect ? note(unread(saidAbove.connect, " for any app"), "all") : ""}
+      ${saidAbove.github ? note(unreadPulls(saidAbove.github, " for any app"), "all") : ""}
       <section class="board" aria-label="Every app at a glance">
         <div class="head"><span></span><span class="label">App</span><span class="label">On sale</span><span class="label">Next</span><span class="label">What happens next</span></div>
         ${rows}
@@ -1122,7 +1122,8 @@
     const stage = (a) => (a.pipeline ? a.pipeline.stage : a.inDevelopment ? 1 : 0);
     const apps = [...data.apps].sort((a, b) => rank[a.status.level] - rank[b.status.level] || stage(b) - stage(a));
     const main = document.getElementById("main");
-    const saidAbove = { connect: sameForAll(data.apps, (a) => a.stale), github: sameForAll(data.apps, (a) => a.repo.stale) };
+    const onConnect = data.apps.filter((a) => a.links.connect);     // an app with no record there has nothing to be read
+    const saidAbove = { connect: sameForAll(onConnect, (a) => a.stale), github: sameForAll(data.apps, (a) => a.repo.stale) };
     main.innerHTML = board(data.apps, saidAbove) + recommendation(data.recommendations, data.apps) +
       `<span class="label details-label">Details · tap a card to open it</span><div class="cards">` +
       apps.map((app) => `<article class="app" id="app-${esc(app.key)}" style="--accent:${/^#[0-9A-Fa-f]{6}$/.test(app.accent) ? app.accent : "#A19C92"}">${compact(app, saidAbove)}<div class="card-foot"><span class="acts">${whatsNewButton(app)}${searchLink(app)}</span>${numbersLine(app)}</div>${fullCard(app)}</article>`).join("") + `</div>`;
