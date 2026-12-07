@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T16:50:01+00:00",
+ "generatedAt": "2026-12-07T18:21:05+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2915,7 +2915,32 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 13,
+      "title": "Today: under Lately, your last workout, the muscle that has waited longest and what comes next",
+      "draft": false,
+      "createdAt": "2026-12-07T18:20:33+00:00",
+      "branch": "today-at-a-glance",
+      "base": "main"
+     },
+     {
+      "number": 12,
+      "title": "Plan: swipe between your sessions, see every exercise and machine as a picture, and edit right there",
+      "draft": false,
+      "createdAt": "2026-12-07T18:18:52+00:00",
+      "branch": "plan-in-pictures",
+      "base": "main"
+     },
+     {
+      "number": 11,
+      "title": "Injury prevention with your neck in it, and Settings on one screen",
+      "draft": false,
+      "createdAt": "2026-12-07T18:15:06+00:00",
+      "branch": "prevention-and-settings",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2928,7 +2953,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 1
     }
    },
    "readiness": null,
@@ -3108,7 +3133,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Go through the 3 open pull requests in Extra Gear",
+     "why": "#11 has been open since 2026-12-07."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
