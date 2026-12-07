@@ -148,7 +148,7 @@
     }
     .board .step .also svg { width: 10px; height: 10px; flex: none; color: var(--move); }
     .board .step .also span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    /* App Store Connect did not answer, so this is what it said before. Wraps: the end says when that was. */
+    /* App Store Connect or GitHub did not answer, so this is what it said before. Wraps: the end says when that was. */
     .unread { display: flex; gap: 8px; font-size: 13.5px; line-height: 1.4; color: var(--bone-dim); }
     .unread svg { width: 12px; height: 12px; flex: none; margin-top: 3px; color: var(--move); }
     .unread.all { padding: 11px 18px; margin-bottom: 12px; border: 1px solid rgba(245, 143, 42, 0.5); border-radius: 12px; font-size: 14px; color: var(--bone); }
@@ -156,6 +156,7 @@
     .board .step .unread { font-size: 12.5px; gap: 6px; margin-top: 2px; }
     .board .step .unread svg { width: 10px; height: 10px; }
     .full > .unread { padding: 0 26px 18px; }
+    .col > .unread { margin-bottom: 16px; }
     .board-foot {
       display: flex; align-items: center; flex-wrap: wrap; gap: 4px 22px; padding: 9px 18px 10px;
       border-top: 1px solid var(--line); font-size: 13px; color: var(--bone-faint); font-variant-numeric: tabular-nums;
@@ -521,8 +522,9 @@
     <footer>
       Built from App Store Connect, GitHub and the checkouts on the Mac by
       <span class="dim">orchestrator/dashboard.py</span>. It shows what it knew when it was
-      last run, not the present. When App Store Connect does not answer, an app keeps what it last
-      said, with a note that tells since when. After 36 hours of that it is red, with no data.
+      last run, not the present. When App Store Connect or GitHub does not answer, an app keeps what
+      it last said, with a note that tells since when. After 36 hours without App Store Connect it
+      is red, with no data.
       <br><br>
       Downloads and proceeds come from Apple's Sales and Trends reports, which run about a day behind.
       Proceeds are what Apple pays out after its cut, converted to one currency at the day's rates, so
@@ -622,17 +624,24 @@
 
   const pill = (kind, text) => `<span class="pill ${kind}">${ICONS[kind]}${esc(text)}</span>`;
 
+  const onDay = (iso) => dayTime.format(new Date(iso)).replace(/ /g, "\u00a0");      // not broken over two lines
   // App Store Connect does not always answer. dashboard.py then goes by its last answer and says so in `stale`:
   // why, since when, and whether that is all of it or some. With nothing it can go by, the app has `errors` instead.
   const unread = (stale, who = "") => `App Store Connect could not be read${stale.all ? "" : " in full"}${who}: ${stale.why}. ` +
-    (stale.since ? `${stale.all ? "What" : "Some of what"} it says here is from ${dayTime.format(new Date(stale.since)).replace(/ /g, "\u00a0")}.`
+    (stale.since ? `${stale.all ? "What" : "Some of what"} it says here is from ${onDay(stale.since)}.`
       : "Some of what it says is missing here.");
+  // GitHub does not always answer either. `repo.stale` then says why, and when the pull requests are from.
+  const unreadPulls = (stale, who = "") => `GitHub could not be read${who}: ${stale.why}. ` +
+    (stale.since ? `The pull requests here are from ${onDay(stale.since)}.` : "The pull requests are missing here.");
   const note = (text, cls = "") => `<span class="unread ${cls}">${ICONS.warn}<span>${esc(text)}</span></span>`;
   // The same for every app: said once, above the board, and not again on each row and small card.
-  const sameForAll = (apps) => apps.length > 1 && apps.every((a) => a.stale && JSON.stringify(a.stale) === JSON.stringify(apps[0].stale));
+  const sameForAll = (apps, stale) => apps.length > 1 && apps.every((a) => stale(a) && JSON.stringify(stale(a)) === JSON.stringify(stale(apps[0])));
+  // What a row and a small card say. The pull requests matter there only when the light goes by them.
+  const notesOn = (app, saidAbove) => (app.stale && !saidAbove.connect ? note(unread(app.stale)) : "") +
+    (app.repo.stale && !saidAbove.github && !app.pipeline && !app.inDevelopment ? note(unreadPulls(app.repo.stale)) : "");
   const unknown = (app) => Boolean(app.errors && app.errors.length);
-  // Notes are [] when there are none, and null when App Store Connect did not say.
-  const noNotes = (list, text) => `<p class="empty">${list === null ? "Not known. App Store Connect could not be read." : text}</p>`;
+  // A list is [] when there is nothing in it, and null when that is not known, because it was never read.
+  const none = (list, text, from = "App Store Connect") => `<p class="empty">${list === null ? `Not known. ${from} could not be read.` : text}</p>`;
 
   // ---- App Store search (aso.py) ----
   const SEARCH = '<svg class="st" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.2"/><path d="M10.1 10.1l3.4 3.4"/></svg>';
@@ -809,7 +818,7 @@
         <span class="names"><span class="name">${esc(app.name)}</span><span class="state">${esc(app.status.label)}</span></span>${CHEV}</span>
       <span class="vers">${app.live ? esc(app.live.version) : `<span class="none">${unknown(app) ? "Versions not known" : "Not on the store"}</span>`}${next ? `<span class="arrow">→</span>${esc(next.version)}${ticks}` : ""}</span>
       <span class="line">${esc(app.status.step)}</span>
-      ${app.stale && !saidAbove ? note(unread(app.stale)) : ""}
+      ${notesOn(app, saidAbove)}
       ${test ? `<span class="line test">${ICONS.move}<span><b>${plural(test.items.length, "thing")} to test</b> in build ${esc(test.build)}</span></span>` : ""}
       ${ruleLine(app)}
       ${searchLine(app)}
@@ -886,21 +895,21 @@
       released = `<div class="wn-ver"><span class="version num">${esc(app.live.version)}</span>${pill("settled", "On sale")}</div>
         <div class="wn-when">${app.live.releasedAt ? `Released ${date(app.live.releasedAt)} · ${ago(app.live.releasedAt)}` : "On the App Store"}</div>
         ${app.live.notes && app.live.notes.length ? notes(app.live.notes, "wn-live", true)
-          : noNotes(app.live.notes, "No What's New text. A first release has none on the App Store.")}`;
+          : none(app.live.notes, "No What's New text. A first release has none on the App Store.")}`;
     }
     let upcoming;
     if (unknown(app)) {
       upcoming = `<div class="wn-ver"><span class="version none">Not known</span></div>`;
     } else if (!next) {
       upcoming = `<div class="wn-ver"><span class="version none">No next version started</span></div>
-        <p class="empty">${app.repo.merged.length ? `${plural(app.repo.merged.length, "pull request")} merged since the release, with nothing written about them yet.` : "Nothing has merged since the release."}</p>`;
+        ${none(app.repo.merged, app.repo.merged?.length ? `${plural(app.repo.merged.length, "pull request")} merged since the release, with nothing written about them yet.` : "Nothing has merged since the release.", "GitHub")}`;
     } else {
       const state = app.pipeline ? app.status.level === "move" ? app.status.label : app.pipeline.stateLabel : "In development";
       const source = app.pipeline ? app.pipeline.notesSource : "the repository";
       upcoming = `<div class="wn-ver"><span class="version num">${esc(next.version)}</span>${pill(app.status.level === "move" ? "move" : "work", state)}</div>
         <div class="wn-when">${next.notes && next.notes.length ? `As written in ${esc(source)}` : "Not released"}</div>
         ${next.notes && next.notes.length ? notes(next.notes, "wn-next", true)
-          : noNotes(next.notes, `No release notes written for ${esc(next.version)} yet.`)}`;
+          : none(next.notes, `No release notes written for ${esc(next.version)} yet.`)}`;
     }
     return `<div class="wn-head">${appIcon(app, "icon")}<h2 id="wn-title">What's New in ${esc(app.name)}</h2>
         <button class="wn-close" type="button" aria-label="Close">${ICONS.bad}</button></div>
@@ -964,7 +973,7 @@
       ].filter(Boolean).map((f) => `<div>${f}</div>`).join("");
       const what = p.notes && p.notes.length
         ? `<div class="block"><span class="label">What is in it · from ${esc(p.notesSource)}</span>${notes(p.notes, `notes-${app.key}`)}</div>`
-        : `<div class="block"><span class="label">What is in it</span>${noNotes(p.notes, "No release notes written yet.")}</div>`;
+        : `<div class="block"><span class="label">What is in it</span>${none(p.notes, "No release notes written yet.")}</div>`;
       // What App Store Connect still needs before this version can be submitted (readiness in dashboard.py).
       const ready = app.readiness;
       const setup = ready && ready.todo.length
@@ -992,7 +1001,9 @@
       body = `<div class="next-head"><span class="version none">Not known</span></div><div class="facts"><div>${esc(app.errors[0])}</div></div>`;
     } else {
       body = `<div class="next-head"><span class="version none">Nothing in the pipeline</span></div>
-        <div class="facts"><div>${repo.merged.length || repo.open.length
+        <div class="facts"><div>${repo.merged === null
+          ? "No new version started. Whether anything has merged since the last release is not known."
+          : repo.merged.length || repo.open.length
           ? "Work has landed or is open since the last release, but no new version has been started."
           : "No new version started, and nothing merged since the last release."}</div></div>
         ${app.live && app.live.notes && app.live.notes.length ? `<div class="block"><span class="label">What ${esc(app.live.version)} shipped</span>${notes(app.live.notes, `notes-${app.key}`)}</div>` : ""}`;
@@ -1002,13 +1013,13 @@
 
   function repository(app) {
     const repo = app.repo, local = repo.local;
-    const merged = repo.merged.length
+    const merged = repo.merged?.length
       ? `<ul class="list">${repo.merged.slice(0, 6).map((pr) => `<li>${esc(pr.title)}<span class="aside">#${pr.number} · ${date(pr.mergedAt).replace(/ \d{4}$/, "")}</span></li>`).join("")}</ul>
          ${repo.merged.length > 6 ? `<p class="empty">and ${repo.merged.length - 6} more</p>` : ""}`
-      : `<p class="empty">${app.live ? "Nothing merged since the release." : unknown(app) ? "Not known: App Store Connect says when that was." : "No pull requests yet."}</p>`;
-    const open = repo.open.length
+      : none(repo.merged, app.live ? "Nothing merged since the release." : unknown(app) ? "Not known: App Store Connect says when that was." : "No pull requests yet.", "GitHub");
+    const open = repo.open?.length
       ? `<ul class="list">${repo.open.map((pr) => `<li>${esc(pr.title)}${pr.draft ? '<span class="tag">Draft</span>' : ""}<span class="aside">#${pr.number} · opened ${ago(pr.createdAt)}</span></li>`).join("")}</ul>`
-      : `<p class="empty">None open.</p>`;
+      : none(repo.open, "None open.", "GitHub");
     const state = [];
     if (local.branch !== repo.base && local.aheadOfBase) state.push(`${plural(local.aheadOfBase, "commit")} ahead of ${esc(local.comparedTo)}`);
     const rules = app.rules || [];
@@ -1020,6 +1031,7 @@
         ? `<li>${ICONS.good}<span>${esc(r.title)}</span></li>`
         : `<li class="na">${ICONS.idle}<span>${esc(r.title)} <span class="faint">· not yet relevant</span></span></li>`).join("")}</ul>`;
     return `<div class="col">
+      ${repo.stale ? note(unreadPulls(repo.stale)) : ""}
       <span class="label">Merged since ${app.live ? esc(app.live.version) : unknown(app) ? "the last release" : "the start"}</span>${merged}
       <div class="block"><span class="label">Open pull requests</span>${open}</div>
       <div class="block mac"><span class="label">Checkout on the Mac</span>
@@ -1066,11 +1078,12 @@
           ? `<div class="ver">${esc(app.live.version)}</div><div class="sub">${app.live.releasedAt ? ago(app.live.releasedAt) : "on the store"}</div>`
           : `<div class="ver none">${unknown(app) ? "Not known" : "Not on the store"}</div>`}</span>
         <span class="next ${next ? "" : "none"}">${next ? `<span class="ver">${esc(next.version)}</span>${ticks}` : `<span class="ver none">—</span>`}</span>
-        <span class="step">${esc(app.status.step)}${app.stale && !saidAbove ? note(unread(app.stale)) : ""}${also.length ? `<div class="also">${ICONS.warn}<span>${esc(also[0].text)}</span></div>` : ""}</span>
+        <span class="step">${esc(app.status.step)}${notesOn(app, saidAbove)}${also.length ? `<div class="also">${ICONS.warn}<span>${esc(also[0].text)}</span></div>` : ""}</span>
       </a>`;
     }).join("");
     return `<ul class="counts" aria-label="Apps by status">${counts}</ul>
-      ${saidAbove ? note(unread(apps[0].stale, " for any app"), "all") : ""}
+      ${saidAbove.connect ? note(unread(apps[0].stale, " for any app"), "all") : ""}
+      ${saidAbove.github ? note(unreadPulls(apps[0].repo.stale, " for any app"), "all") : ""}
       <section class="board" aria-label="Every app at a glance">
         <div class="head"><span></span><span class="label">App</span><span class="label">On sale</span><span class="label">Next</span><span class="label">What happens next</span></div>
         ${rows}
@@ -1106,7 +1119,7 @@
     const stage = (a) => (a.pipeline ? a.pipeline.stage : a.inDevelopment ? 1 : 0);
     const apps = [...data.apps].sort((a, b) => rank[a.status.level] - rank[b.status.level] || stage(b) - stage(a));
     const main = document.getElementById("main");
-    const saidAbove = sameForAll(data.apps);
+    const saidAbove = { connect: sameForAll(data.apps, (a) => a.stale), github: sameForAll(data.apps, (a) => a.repo.stale) };
     main.innerHTML = board(data.apps, saidAbove) + recommendation(data.recommendations, data.apps) +
       `<span class="label details-label">Details · tap a card to open it</span><div class="cards">` +
       apps.map((app) => `<article class="app" id="app-${esc(app.key)}" style="--accent:${/^#[0-9A-Fa-f]{6}$/.test(app.accent) ? app.accent : "#A19C92"}">${compact(app, saidAbove)}<div class="card-foot"><span class="acts">${whatsNewButton(app)}${searchLink(app)}</span>${numbersLine(app)}</div>${fullCard(app)}</article>`).join("") + `</div>`;
