@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T11:38:46+00:00",
+ "generatedAt": "2026-12-07T11:43:30+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2620,7 +2620,7 @@
      "• TWO QUESTIONS. Where are you, and what is your run or ride like today. That is the whole setup for a session.",
      "• ONE SHORT PLAN. Up to six exercises, machines first at the gym, each with a moving picture, where to find it and three steps. Hard run today means no leg work.",
      "• TELL IT ANYTHING. Write \"sore knee, only 20 minutes\" and the plan bends around it. It is read on your iPhone and goes nowhere.",
-     "• ONE TAP PER SET. The reps and your last weight are already filled in. Change them only when they were different.",
+     "• ONE TAP PER SET. The reps and your last weight are already filled in. Change them only when they were different. The screen stays on while you train, and the phone thumps when your rest is over.",
      "• HISTORY AND STATS. This month as a calendar, workouts per week, where the work went on the body, and what got heavier.",
      "• LIGHT, DARK, YOUR COLOUR. Extra Gear follows your iPhone, or stays light or dark if you say so. Volt is its colour; four more are in Settings.",
      "• APPLE HEALTH. It can see your runs and rides, and save your strength sessions next to them. Optional.",
@@ -2637,18 +2637,9 @@
     "url": "https://github.com/Thomasajcom/also-lift",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-07T11:31:11+00:00",
+    "lastCommitAt": "2026-12-07T11:43:10+00:00",
     "merged": [],
-    "open": [
-     {
-      "number": 5,
-      "title": "Workout: the screen stays on, and a thump when the rest is over",
-      "draft": false,
-      "createdAt": "2026-12-07T11:38:33+00:00",
-      "branch": "gym-ready",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2661,7 +2652,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "readiness": null,
@@ -2841,13 +2832,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “Workout: the screen stays on, and a thump when the rest is over” in Extra Gear",
-     "why": "#5 has been open since 2026-12-07."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
