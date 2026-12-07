@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T11:28:53+00:00",
+ "generatedAt": "2026-12-07T11:31:35+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2622,6 +2622,7 @@
      "• TELL IT ANYTHING. Write \"sore knee, only 20 minutes\" and the plan bends around it. It is read on your iPhone and goes nowhere.",
      "• ONE TAP PER SET. The reps and your last weight are already filled in. Change them only when they were different.",
      "• HISTORY AND STATS. This month as a calendar, workouts per week, where the work went on the body, and what got heavier.",
+     "• LIGHT, DARK, YOUR COLOUR. Extra Gear follows your iPhone, or stays light or dark if you say so. Volt is its colour; four more are in Settings.",
      "• APPLE HEALTH. It can see your runs and rides, and save your strength sessions next to them. Optional.",
      "• SIRI. Ask \"What's my workout in Extra Gear\" and it reads you the plan."
     ]
@@ -2636,18 +2637,9 @@
     "url": "https://github.com/Thomasajcom/also-lift",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-07T11:12:27+00:00",
+    "lastCommitAt": "2026-12-07T11:31:11+00:00",
     "merged": [],
-    "open": [
-     {
-      "number": 4,
-      "title": "Light and dark, and your own accent colour",
-      "draft": false,
-      "createdAt": "2026-12-07T11:28:40+00:00",
-      "branch": "appearance",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2660,7 +2652,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "readiness": null,
@@ -2840,13 +2832,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “Light and dark, and your own accent colour” in Extra Gear",
-     "why": "#4 has been open since 2026-12-07."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
