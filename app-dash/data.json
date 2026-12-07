@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T11:43:30+00:00",
+ "generatedAt": "2026-12-07T11:47:46+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1823,7 +1823,218 @@
     "base": "main",
     "version": "1.0",
     "lastCommitAt": "2026-12-07T09:11:52+00:00",
-    "merged": [],
+    "merged": [
+     {
+      "number": 115,
+      "title": "Listing notes: the 1.0 listing is on App Store Connect in 16 languages",
+      "mergedAt": "2026-12-07T09:11:53+00:00",
+      "base": "main"
+     },
+     {
+      "number": 120,
+      "title": "Build 2 of 1.0, as uploaded to TestFlight",
+      "mergedAt": "2026-12-06T22:51:12+00:00",
+      "base": "main"
+     },
+     {
+      "number": 119,
+      "title": "Lists and Pantry: drag items between categories, undo a check-off, expiry dates that stay put",
+      "mergedAt": "2026-12-06T22:25:07+00:00",
+      "base": "main"
+     },
+     {
+      "number": 118,
+      "title": "Tests: the StoreKit tests no longer hang on a fresh simulator",
+      "mergedAt": "2026-12-06T22:24:52+00:00",
+      "base": "main"
+     },
+     {
+      "number": 117,
+      "title": "A new app icon: a basket with a restock arrow",
+      "mergedAt": "2026-12-04T21:20:55+00:00",
+      "base": "main"
+     },
+     {
+      "number": 116,
+      "title": "Regrocer Pro: expiry reminders and every theme, by subscription or once, with a free trial",
+      "mergedAt": "2026-12-04T21:20:33+00:00",
+      "base": "main"
+     },
+     {
+      "number": 113,
+      "title": "Past items come back as they were, restocks keep batches apart, reminders fire once, and 29 more fixes",
+      "mergedAt": "2026-12-04T21:20:12+00:00",
+      "base": "main"
+     },
+     {
+      "number": 112,
+      "title": "Settings: a What's New page with each version's highlights",
+      "mergedAt": "2026-12-04T21:18:09+00:00",
+      "base": "main"
+     },
+     {
+      "number": 114,
+      "title": "App Store listing: subtitle, keywords and description in 16 languages",
+      "mergedAt": "2026-12-04T11:44:54+00:00",
+      "base": "main"
+     },
+     {
+      "number": 26,
+      "title": "fix: prevent share sheet from hanging",
+      "mergedAt": "2026-03-26T12:54:05+00:00",
+      "base": "main"
+     },
+     {
+      "number": 25,
+      "title": "feat: Core Data migration with full skills audit",
+      "mergedAt": "2026-03-26T09:03:16+00:00",
+      "base": "main"
+     },
+     {
+      "number": 24,
+      "title": "refactor: SwiftUI audit for item views and search",
+      "mergedAt": "2026-03-26T09:02:53+00:00",
+      "base": "feat/core-data-migration"
+     },
+     {
+      "number": 23,
+      "title": "refactor: extract pantry views into composable View structs",
+      "mergedAt": "2026-03-26T08:59:39+00:00",
+      "base": "feat/core-data-migration"
+     },
+     {
+      "number": 22,
+      "title": "fix: SwiftUI best practices for utilities and shared components",
+      "mergedAt": "2026-03-26T08:59:36+00:00",
+      "base": "feat/core-data-migration"
+     },
+     {
+      "number": 21,
+      "title": "fix: code quality for Settings, Insights, and Onboarding views",
+      "mergedAt": "2026-03-26T08:59:34+00:00",
+      "base": "feat/core-data-migration"
+     },
+     {
+      "number": 20,
+      "title": "refactor: extract View structs from List view computed properties",
+      "mergedAt": "2026-03-26T08:59:31+00:00",
+      "base": "feat/core-data-migration"
+     },
+     {
+      "number": 19,
+      "title": "fix: Core Data models and PersistenceController quality improvements",
+      "mergedAt": "2026-03-26T08:59:29+00:00",
+      "base": "feat/core-data-migration"
+     },
+     {
+      "number": 18,
+      "title": "fix: SwiftData audit fixes",
+      "mergedAt": "2026-03-25T08:15:20+00:00",
+      "base": "main"
+     },
+     {
+      "number": 17,
+      "title": "fix: share-before-metadata save order, fetchExistingShare, paywall glass",
+      "mergedAt": "2026-03-25T07:34:43+00:00",
+      "base": "main"
+     },
+     {
+      "number": 16,
+      "title": "feat: global search tab, sharing improvements, settings expansion",
+      "mergedAt": "2026-03-24T22:00:15+00:00",
+      "base": "main"
+     },
+     {
+      "number": 15,
+      "title": "Fix add item button hit target in tab bar accessory",
+      "mergedAt": "2026-03-23T19:15:45+00:00",
+      "base": "main"
+     },
+     {
+      "number": 14,
+      "title": "feat: pantry, sharing, themes, and polish",
+      "mergedAt": "2026-03-23T12:53:52+00:00",
+      "base": "main"
+     },
+     {
+      "number": 13,
+      "title": "fix: larger checkbox hit target and CLAUDE.md debugging guidance",
+      "mergedAt": "2026-03-20T08:30:41+00:00",
+      "base": "main"
+     },
+     {
+      "number": 12,
+      "title": "refactor: project-wide code review and SwiftLint setup",
+      "mergedAt": "2026-03-20T08:24:19+00:00",
+      "base": "main"
+     },
+     {
+      "number": 11,
+      "title": "feat: road to release — sharing, components, and UI polish",
+      "mergedAt": "2026-03-20T07:48:26+00:00",
+      "base": "main"
+     },
+     {
+      "number": 10,
+      "title": "fix: ProPaywallSheet close button not dismissing",
+      "mergedAt": "2026-03-20T07:45:11+00:00",
+      "base": "main"
+     },
+     {
+      "number": 8,
+      "title": "SwiftUI patterns audit and CloudKit polish",
+      "mergedAt": "2026-03-17T13:52:48+00:00",
+      "base": "main"
+     },
+     {
+      "number": 9,
+      "title": "feat: Pantry tab, CloudKit sync, and UI patterns audit",
+      "mergedAt": "2026-03-17T13:52:46+00:00",
+      "base": "main"
+     },
+     {
+      "number": 7,
+      "title": "feat: list view redesign, onboarding, and Pro IAP scaffolding",
+      "mergedAt": "2026-03-04T13:20:17+00:00",
+      "base": "main"
+     },
+     {
+      "number": 6,
+      "title": "feat: list view improvements, store theming, and settings redesign",
+      "mergedAt": "2026-03-03T09:50:18+00:00",
+      "base": "main"
+     },
+     {
+      "number": 5,
+      "title": "Adding themes and more",
+      "mergedAt": "2026-03-02T11:57:31+00:00",
+      "base": "main"
+     },
+     {
+      "number": 4,
+      "title": "Rename GroceryItem/GroceryList to RegrocerItem/RegrocerList",
+      "mergedAt": "2026-03-02T08:11:42+00:00",
+      "base": "main"
+     },
+     {
+      "number": 3,
+      "title": "Lists revisioning: undo, reorder, smart nav, search, category sorting",
+      "mergedAt": "2026-02-27T13:08:33+00:00",
+      "base": "main"
+     },
+     {
+      "number": 2,
+      "title": "List tab polish: collapsible categories, icons, reorder tabs",
+      "mergedAt": "2026-02-27T11:49:50+00:00",
+      "base": "main"
+     },
+     {
+      "number": 1,
+      "title": "Implement full Regrocer app",
+      "mergedAt": "2026-02-27T10:19:46+00:00",
+      "base": "main"
+     }
+    ],
     "open": [],
     "local": {
      "branch": "main",
@@ -2638,7 +2849,38 @@
     "base": "main",
     "version": "1.0.0",
     "lastCommitAt": "2026-12-07T11:43:10+00:00",
-    "merged": [],
+    "merged": [
+     {
+      "number": 5,
+      "title": "Workout: the screen stays on, and a thump when the rest is over",
+      "mergedAt": "2026-12-07T11:43:11+00:00",
+      "base": "main"
+     },
+     {
+      "number": 4,
+      "title": "Light and dark, and your own accent colour",
+      "mergedAt": "2026-12-07T11:31:11+00:00",
+      "base": "main"
+     },
+     {
+      "number": 3,
+      "title": "The body shows its muscles, front and back",
+      "mergedAt": "2026-12-07T11:12:27+00:00",
+      "base": "main"
+     },
+     {
+      "number": 2,
+      "title": "The app is called Extra Gear",
+      "mergedAt": "2026-12-07T10:58:25+00:00",
+      "base": "main"
+     },
+     {
+      "number": 1,
+      "title": "The first build: pick your sport, say where you are, get today's session",
+      "mergedAt": "2026-12-07T10:41:59+00:00",
+      "base": "main"
+     }
+    ],
     "open": [],
     "local": {
      "branch": "main",
