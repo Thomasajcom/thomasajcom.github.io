@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T08:55:07+00:00",
+ "generatedAt": "2026-12-07T08:58:13+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2255,8 +2255,14 @@
     "url": "https://github.com/Thomasajcom/milestones-app",
     "base": "main",
     "version": "1.1.0",
-    "lastCommitAt": "2026-12-06T23:06:13+00:00",
+    "lastCommitAt": "2026-12-07T08:57:18+00:00",
     "merged": [
+     {
+      "number": 32,
+      "title": "Project notes: the CloudKit field for 1.1.0 is in Production",
+      "mergedAt": "2026-12-07T08:57:18+00:00",
+      "base": "main"
+     },
      {
       "number": 31,
       "title": "Build number: 27 is recorded as the last upload",
@@ -2306,16 +2312,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 32,
-      "title": "Project notes: the CloudKit field for 1.1.0 is in Production",
-      "draft": false,
-      "createdAt": "2026-12-07T08:54:09+00:00",
-      "branch": "orchestrator/cloudkit-field-deployed",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2328,7 +2325,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "readiness": {
@@ -2517,11 +2514,6 @@
      "priority": 2,
      "title": "Test build 27 of Little Knots 1.1.0, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 27 still has to be selected for the version when you submit."
-    },
-    {
-     "priority": 5,
-     "title": "Review “Project notes: the CloudKit field for 1.1.0 is in Production” in Little Knots",
-     "why": "#32 has been open since 2026-12-07."
     }
    ],
    "numbers": {
