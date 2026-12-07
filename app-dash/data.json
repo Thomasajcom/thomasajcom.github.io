@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-07T10:44:30+00:00",
+ "generatedAt": "2026-12-07T10:46:13+00:00",
  "recommendations": [
   {
    "priority": 2,
-   "title": "Upload a new build of 100% 3.1.1",
-   "why": "Build 5 lacks “Ask for a rating with Apple's prompt after the fourth copied result” (#82), merged after it was uploaded. Test and submit the new build instead. Build 5 is still the one selected for the version, so select the new build before you submit.",
+   "title": "Test build 6 of 100% 3.1.1, then submit it for review",
+   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 5 is still the one selected for the version, so select build 6 before you submit.",
    "apps": [
     "percent"
    ]
@@ -573,17 +573,12 @@
     ],
     "notesSource": "App Store Connect",
     "build": {
-     "id": "8076092e-23c5-460b-bbb7-e4042968fc31",
-     "number": "5",
-     "uploadedAt": "2026-11-30T13:00:53+00:00",
+     "id": "fbbc615c-a974-44f8-b1bc-7a6358cab03d",
+     "number": "6",
+     "uploadedAt": "2026-12-07T10:44:50+00:00",
      "processing": "VALID",
      "testflight": "READY_FOR_BETA_TESTING",
-     "lacks": [
-      {
-       "number": 82,
-       "title": "Ask for a rating with Apple's prompt after the fourth copied result"
-      }
-     ]
+     "lacks": []
     },
     "selected": "5",
     "nextAction": "Prepare metadata and submit for review.",
@@ -592,19 +587,80 @@
    "inDevelopment": null,
    "latestBuild": {
     "version": "3.1.1",
-    "number": "5",
-    "uploadedAt": "2026-11-30T13:00:53+00:00",
+    "number": "6",
+    "uploadedAt": "2026-12-07T10:44:50+00:00",
     "testflight": "READY_FOR_BETA_TESTING"
    },
    "test": {
     "version": "3.1.1",
-    "build": "5",
-    "uploadedAt": "2026-11-30T13:00:53+00:00",
+    "build": "6",
+    "uploadedAt": "2026-12-07T10:44:50+00:00",
     "inTestFlight": true,
     "link": "https://beta.itunes.apple.com/v1/app/1080209973",
     "source": "the TestFlight notes",
     "onTestFlight": true,
-    "items": []
+    "items": [
+     {
+      "title": "TIP TOTAL",
+      "detail": "Open \"How Much Should I Tip?\" and enter 100 with a 15% tip. The total should read 115 and the tip line 15."
+     },
+     {
+      "title": "DECIMAL KEY",
+      "detail": "Set the phone's region to Norway, or any region that writes decimals with a comma. Type 12,5 in a calculator and in a calculator on the Favorites tab. Both should compute with twelve and a half, not 125."
+     },
+     {
+      "title": "SMALL CONVERSIONS",
+      "detail": "In Length, convert 1 of a small unit into a much larger one. The result should show digits, not 0."
+     },
+     {
+      "title": "NEGATIVE TEMPERATURE",
+      "detail": "In Imperial / Metric, choose temperature and tap ±. −10 °C should give 14 °F."
+     },
+     {
+      "title": "ASSISTANT EQUALS",
+      "detail": "On the Assistant numpad type 3.+3 and tap =. It should show 6 without crashing. 7/2 should give 3.5."
+     },
+     {
+      "title": "ASSISTANT LONG CHAT",
+      "detail": "Keep asking typed questions well past twenty turns. Replies should keep coming without Clear chat or a relaunch."
+     },
+     {
+      "title": "FAVORITED CONVERTER",
+      "detail": "Favorite a converter, open the Favorites tab and tap it. The real converter should open."
+     },
+     {
+      "title": "SAVED DEFAULTS",
+      "detail": "Pin a tax rate as the default in \"Show Price With Tax\". Open it from the list and from Favorites. The rate should sit in the Tax rate field both times."
+     },
+     {
+      "title": "HISTORY SAVE",
+      "detail": "Tap Save on a calculation, then open History. The entry should be under Saved."
+     },
+     {
+      "title": "CATEGORY ORDER",
+      "detail": "Reorder the categories, quit and relaunch, then switch the app language. The order should stay as you left it."
+     },
+     {
+      "title": "APP LANGUAGE",
+      "detail": "Set the app language to something other than the phone's. Go through Settings, the Pro screen and a calculator. Nothing should be left in the phone's language."
+     },
+     {
+      "title": "PRO SCREEN OFFLINE",
+      "detail": "Turn on Airplane Mode and open the Pro screen. It should show a failed state with Retry, not a dead button or an endless spinner."
+     },
+     {
+      "title": "RESTORE",
+      "detail": "With nothing purchased, tap Restore Purchases. It should say there is nothing to restore."
+     },
+     {
+      "title": "MY OTHER APPS",
+      "detail": "On iOS 26 or later, scroll Settings to \"My other apps\" and tap a row. The App Store should open on that app. On iOS 18 the card should not be there."
+     },
+     {
+      "title": "RATING PROMPT",
+      "detail": "Copy four results. On TestFlight Apple never shows its rating prompt, so nothing should appear and copying should work as before. Run from Xcode on a fresh install, the prompt should appear about two seconds after the fourth copy and not again after later copies."
+     }
+    ]
    },
    "ratings": {
     "average": 4.59,
@@ -695,26 +751,20 @@
    },
    "readiness": {
     "version": "3.1.1",
-    "todo": [
-     {
-      "key": "build",
-      "title": "Upload a new build",
-      "detail": "Build 5 lacks “Ask for a rating with Apple's prompt after the fourth copied result” (#82)."
-     }
-    ],
-    "attached": true
+    "todo": [],
+    "attached": false
    },
    "status": {
     "level": "move",
-    "label": "New build needed",
-    "step": "Upload a new build, then test it and submit 3.1.1. Build 5 lacks “Ask for a rating with Apple's prompt after the fourth copied result” (#82).",
+    "label": "Ready to test",
+    "step": "Test build 6 in TestFlight, select it for 3.1.1 instead of build 5, then submit.",
     "onStore": true
    },
    "attention": [
     {
      "level": "warn",
      "kind": "release",
-     "text": "3.1.1 needs a new build. Build 5 lacks “Ask for a rating with Apple's prompt after the fourth copied result” (#82)."
+     "text": "3.1.1 has build 6 uploaded but is not submitted for review."
     }
    ],
    "errors": [],
@@ -883,8 +933,8 @@
    "recommendations": [
     {
      "priority": 2,
-     "title": "Upload a new build of 100% 3.1.1",
-     "why": "Build 5 lacks “Ask for a rating with Apple's prompt after the fourth copied result” (#82), merged after it was uploaded. Test and submit the new build instead. Build 5 is still the one selected for the version, so select the new build before you submit."
+     "title": "Test build 6 of 100% 3.1.1, then submit it for review",
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 5 is still the one selected for the version, so select build 6 before you submit."
     }
    ],
    "numbers": {
