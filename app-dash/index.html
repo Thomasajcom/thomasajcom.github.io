@@ -783,9 +783,9 @@
   function onSale(app) {
     const links = [
       app.links.appStore && `<a href="${safeUrl(app.links.appStore)}">App Store</a>`,
-      `<a href="${safeUrl(app.links.connect)}">App Store Connect</a>`,
+      app.links.connect && `<a href="${safeUrl(app.links.connect)}">App Store Connect</a>`,
       `<a href="${safeUrl(app.links.github)}">GitHub</a>`,
-      `<a href="${safeUrl(app.links.site)}">Site</a>`,
+      app.links.site && `<a href="${safeUrl(app.links.site)}">Site</a>`,
     ].filter(Boolean).join("");
     let live;
     if (app.live) {
