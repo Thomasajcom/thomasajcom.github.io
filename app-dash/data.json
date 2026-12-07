@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T10:55:43+00:00",
+ "generatedAt": "2026-12-07T10:56:38+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2596,7 +2596,7 @@
   },
   {
    "key": "alsolift",
-   "name": "Also Lift",
+   "name": "Extra Gear",
    "accent": "#C9F24A",
    "icon": null,
    "price": null,
@@ -2638,7 +2638,16 @@
     "version": "1.0.0",
     "lastCommitAt": "2026-12-07T10:41:58+00:00",
     "merged": [],
-    "open": [],
+    "open": [
+     {
+      "number": 2,
+      "title": "The app is called Extra Gear",
+      "draft": false,
+      "createdAt": "2026-12-07T10:56:09+00:00",
+      "branch": "extra-gear",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2831,7 +2840,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “The app is called Extra Gear” in Extra Gear",
+     "why": "#2 has been open since 2026-12-07."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
