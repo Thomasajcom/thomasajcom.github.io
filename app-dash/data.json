@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T11:31:35+00:00",
+ "generatedAt": "2026-12-07T11:38:46+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2639,7 +2639,16 @@
     "version": "1.0.0",
     "lastCommitAt": "2026-12-07T11:31:11+00:00",
     "merged": [],
-    "open": [],
+    "open": [
+     {
+      "number": 5,
+      "title": "Workout: the screen stays on, and a thump when the rest is over",
+      "draft": false,
+      "createdAt": "2026-12-07T11:38:33+00:00",
+      "branch": "gym-ready",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2652,7 +2661,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 1
     }
    },
    "readiness": null,
@@ -2832,7 +2841,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “Workout: the screen stays on, and a thump when the rest is over” in Extra Gear",
+     "why": "#5 has been open since 2026-12-07."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
