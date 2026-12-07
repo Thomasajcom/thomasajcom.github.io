@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T11:00:11+00:00",
+ "generatedAt": "2026-12-07T11:08:19+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2638,7 +2638,16 @@
     "version": "1.0.0",
     "lastCommitAt": "2026-12-07T10:58:25+00:00",
     "merged": [],
-    "open": [],
+    "open": [
+     {
+      "number": 3,
+      "title": "The body shows its muscles, front and back",
+      "draft": false,
+      "createdAt": "2026-12-07T11:08:06+00:00",
+      "branch": "body-map",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2831,7 +2840,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “The body shows its muscles, front and back” in Extra Gear",
+     "why": "#3 has been open since 2026-12-07."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
