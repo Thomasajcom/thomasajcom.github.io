@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T18:40:07+00:00",
+ "generatedAt": "2026-12-07T20:41:46+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -333,25 +333,25 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-05",
+    "asOf": "2026-12-06",
     "week": {
      "downloads": 3,
      "redownloads": 1,
-     "updates": 1,
+     "updates": 3,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 25,
      "redownloads": 8,
-     "updates": 59,
+     "updates": 61,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
      "downloads": 498,
      "redownloads": 110,
-     "updates": 114,
+     "updates": 116,
      "purchases": 1,
      "proceeds": 0.0
     },
@@ -939,25 +939,25 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-05",
+    "asOf": "2026-12-06",
     "week": {
      "downloads": 7,
-     "redownloads": 21,
-     "updates": 4,
+     "redownloads": 25,
+     "updates": 5,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 31,
-     "redownloads": 104,
-     "updates": 25,
+     "redownloads": 108,
+     "updates": 26,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
      "downloads": 11573,
-     "redownloads": 12074,
-     "updates": 11561,
+     "redownloads": 12078,
+     "updates": 11562,
      "purchases": 75,
      "proceeds": 2453.51
     },
@@ -1571,7 +1571,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-05",
+    "asOf": "2026-12-06",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -2711,7 +2711,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-05",
+    "asOf": "2026-12-06",
     "week": {
      "downloads": 1,
      "redownloads": 0,
