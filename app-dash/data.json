@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T00:01:15+00:00",
+ "generatedAt": "2026-12-07T00:19:09+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -576,6 +576,7 @@
      "testflight": "READY_FOR_BETA_TESTING",
      "lacks": []
     },
+    "selected": "5",
     "nextAction": "Prepare metadata and submit for review.",
     "blockers": []
    },
@@ -1205,6 +1206,7 @@
      "testflight": "IN_BETA_TESTING",
      "lacks": []
     },
+    "selected": "9",
     "nextAction": "Prepare metadata and submit for review.",
     "blockers": []
    },
@@ -1694,6 +1696,7 @@
      "testflight": "IN_BETA_TESTING",
      "lacks": []
     },
+    "selected": null,
     "nextAction": "Prepare metadata and submit for review.",
     "blockers": []
    },
@@ -2150,6 +2153,7 @@
      "testflight": "IN_BETA_TESTING",
      "lacks": []
     },
+    "selected": null,
     "nextAction": "Prepare metadata and submit for review.",
     "blockers": []
    },
