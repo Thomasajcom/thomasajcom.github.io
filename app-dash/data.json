@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T18:23:01+00:00",
+ "generatedAt": "2026-12-07T18:33:42+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2934,7 +2934,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 14,
+      "title": "Stats: one body beside the muscle list, turning as you scroll",
+      "draft": false,
+      "createdAt": "2026-12-07T18:33:30+00:00",
+      "branch": "where-the-work-went",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2947,7 +2956,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 1
     }
    },
    "readiness": null,
@@ -3127,7 +3136,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “Stats: one body beside the muscle list, turning as you scroll” in Extra Gear",
+     "why": "#14 has been open since 2026-12-07."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
