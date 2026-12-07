@@ -631,6 +631,8 @@
   // The same for every app: said once, above the board, and not again on each row and small card.
   const sameForAll = (apps) => apps.length > 1 && apps.every((a) => a.stale && JSON.stringify(a.stale) === JSON.stringify(apps[0].stale));
   const unknown = (app) => Boolean(app.errors && app.errors.length);
+  // Notes are [] when there are none, and null when App Store Connect did not say.
+  const noNotes = (list, text) => `<p class="empty">${list === null ? "Not known. App Store Connect could not be read." : text}</p>`;
 
   // ---- App Store search (aso.py) ----
   const SEARCH = '<svg class="st" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.2"/><path d="M10.1 10.1l3.4 3.4"/></svg>';
@@ -883,8 +885,8 @@
     } else {
       released = `<div class="wn-ver"><span class="version num">${esc(app.live.version)}</span>${pill("settled", "On sale")}</div>
         <div class="wn-when">${app.live.releasedAt ? `Released ${date(app.live.releasedAt)} · ${ago(app.live.releasedAt)}` : "On the App Store"}</div>
-        ${app.live.notes.length ? notes(app.live.notes, "wn-live", true)
-          : `<p class="empty">No What's New text. A first release has none on the App Store.</p>`}`;
+        ${app.live.notes && app.live.notes.length ? notes(app.live.notes, "wn-live", true)
+          : noNotes(app.live.notes, "No What's New text. A first release has none on the App Store.")}`;
     }
     let upcoming;
     if (unknown(app)) {
@@ -898,7 +900,7 @@
       upcoming = `<div class="wn-ver"><span class="version num">${esc(next.version)}</span>${pill(app.status.level === "move" ? "move" : "work", state)}</div>
         <div class="wn-when">${next.notes && next.notes.length ? `As written in ${esc(source)}` : "Not released"}</div>
         ${next.notes && next.notes.length ? notes(next.notes, "wn-next", true)
-          : `<p class="empty">No release notes written for ${esc(next.version)} yet.</p>`}`;
+          : noNotes(next.notes, `No release notes written for ${esc(next.version)} yet.`)}`;
     }
     return `<div class="wn-head">${appIcon(app, "icon")}<h2 id="wn-title">What's New in ${esc(app.name)}</h2>
         <button class="wn-close" type="button" aria-label="Close">${ICONS.bad}</button></div>
@@ -960,9 +962,9 @@
           : "No build uploaded for this version",
         p.createdAt && `Version created ${date(p.createdAt)} · ${ago(p.createdAt)}`,
       ].filter(Boolean).map((f) => `<div>${f}</div>`).join("");
-      const what = p.notes.length
+      const what = p.notes && p.notes.length
         ? `<div class="block"><span class="label">What is in it · from ${esc(p.notesSource)}</span>${notes(p.notes, `notes-${app.key}`)}</div>`
-        : `<div class="block"><span class="label">What is in it</span><p class="empty">No release notes written yet.</p></div>`;
+        : `<div class="block"><span class="label">What is in it</span>${noNotes(p.notes, "No release notes written yet.")}</div>`;
       // What App Store Connect still needs before this version can be submitted (readiness in dashboard.py).
       const ready = app.readiness;
       const setup = ready && ready.todo.length
@@ -993,7 +995,7 @@
         <div class="facts"><div>${repo.merged.length || repo.open.length
           ? "Work has landed or is open since the last release, but no new version has been started."
           : "No new version started, and nothing merged since the last release."}</div></div>
-        ${app.live && app.live.notes.length ? `<div class="block"><span class="label">What ${esc(app.live.version)} shipped</span>${notes(app.live.notes, `notes-${app.key}`)}</div>` : ""}`;
+        ${app.live && app.live.notes && app.live.notes.length ? `<div class="block"><span class="label">What ${esc(app.live.version)} shipped</span>${notes(app.live.notes, `notes-${app.key}`)}</div>` : ""}`;
     }
     return `<div class="col"><span class="label">Next release</span>${body}</div>`;
   }
