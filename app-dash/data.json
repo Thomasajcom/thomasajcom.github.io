@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T13:53:49+00:00",
+ "generatedAt": "2026-12-07T16:08:53+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2829,12 +2829,12 @@
      "The first build. Strength training for people whose main sport is something else.",
      "• YOUR SPORT. Pick running or cycling. Extra Gear lights up the muscles that sport needs on a body drawn with its muscles, front and back, and you add or remove what you like. Want arms anyway? Tap them.",
      "• TWO QUESTIONS. Where are you, and what is your run or ride like today. That is the whole setup for a session.",
-     "• ONE SHORT PLAN. Up to six exercises, machines first at the gym, each with a moving picture, where to find it and three steps. Hard run today means no leg work.",
+     "• ONE SHORT PLAN. Up to six exercises, machines first at the gym, each with a moving picture, where to find it and three steps. Hard run today means no leg work. Any exercise can be swapped for another, and you can add more.",
      "• TELL IT ANYTHING. Write \"sore knee, only 20 minutes\" and the plan bends around it. It is read on your iPhone and goes nowhere.",
      "• ONE TAP PER SET. The reps and your last weight are already filled in. Change them only when they were different. The screen stays on while you train, and the phone thumps when your rest is over.",
      "• HISTORY AND STATS. This month as a calendar, workouts per week, where the work went on the body, and what got heavier.",
      "• LIGHT, DARK, YOUR COLOUR. Extra Gear follows your iPhone, or stays light or dark if you say so. Volt is its colour; four more are in Settings.",
-     "• APPLE HEALTH. It can see your runs and rides, and save your strength sessions next to them. Optional.",
+     "• YOUR RUNS AND RIDES. With Apple Health, they show up next to your strength days, in the calendar and on the first screen. Extra Gear only reads. It can save your strength sessions to Health too, if you ask it to.",
      "• SIRI. Ask \"What's my workout in Extra Gear\" and it reads you the plan."
     ]
    },
@@ -2848,8 +2848,14 @@
     "url": "https://github.com/Thomasajcom/also-lift",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-07T11:43:10+00:00",
+    "lastCommitAt": "2026-12-07T16:08:17+00:00",
     "merged": [
+     {
+      "number": 6,
+      "title": "After the first gym trip: swap, add an exercise, shorter rests, runs you can see",
+      "mergedAt": "2026-12-07T16:08:18+00:00",
+      "base": "main"
+     },
      {
       "number": 5,
       "title": "Workout: the screen stays on, and a thump when the rest is over",
@@ -2881,16 +2887,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 6,
-      "title": "After the first gym trip: swap, add an exercise, shorter rests, runs you can see",
-      "draft": false,
-      "createdAt": "2026-12-07T13:44:18+00:00",
-      "branch": "after-the-gym",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2903,7 +2900,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "readiness": null,
@@ -3083,13 +3080,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “After the first gym trip: swap, add an exercise, shorter rests, runs you can see” in Extra Gear",
-     "why": "#6 has been open since 2026-12-07."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
