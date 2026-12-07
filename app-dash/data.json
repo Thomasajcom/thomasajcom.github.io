@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T11:08:19+00:00",
+ "generatedAt": "2026-12-07T11:12:56+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2616,7 +2616,7 @@
     "where": "main",
     "notes": [
      "The first build. Strength training for people whose main sport is something else.",
-     "• YOUR SPORT. Pick running or cycling. Extra Gear lights up the muscles that sport needs on a body, and you add or remove what you like. Want arms anyway? Tap them.",
+     "• YOUR SPORT. Pick running or cycling. Extra Gear lights up the muscles that sport needs on a body drawn with its muscles, front and back, and you add or remove what you like. Want arms anyway? Tap them.",
      "• TWO QUESTIONS. Where are you, and what is your run or ride like today. That is the whole setup for a session.",
      "• ONE SHORT PLAN. Up to six exercises, machines first at the gym, each with a moving picture, where to find it and three steps. Hard run today means no leg work.",
      "• TELL IT ANYTHING. Write \"sore knee, only 20 minutes\" and the plan bends around it. It is read on your iPhone and goes nowhere.",
@@ -2636,18 +2636,9 @@
     "url": "https://github.com/Thomasajcom/also-lift",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-07T10:58:25+00:00",
+    "lastCommitAt": "2026-12-07T11:12:27+00:00",
     "merged": [],
-    "open": [
-     {
-      "number": 3,
-      "title": "The body shows its muscles, front and back",
-      "draft": false,
-      "createdAt": "2026-12-07T11:08:06+00:00",
-      "branch": "body-map",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2660,7 +2651,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "readiness": null,
@@ -2840,13 +2831,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “The body shows its muscles, front and back” in Extra Gear",
-     "why": "#3 has been open since 2026-12-07."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
