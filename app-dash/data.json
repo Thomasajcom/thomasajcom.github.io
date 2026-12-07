@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T18:21:05+00:00",
+ "generatedAt": "2026-12-07T18:23:01+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2830,11 +2830,12 @@
      "• YOUR SPORT. Pick running, cycling, swimming or triathlon. Extra Gear lights up the muscles that sport needs on a body drawn with its muscles, front and back, and you add or remove what you like. Want arms anyway? Tap them.",
      "• TWO QUESTIONS. Where are you, and what does your sport ask of you today. That is the whole setup for a session. Train in one place only, say so, and it is one question.",
      "• ONE SHORT PLAN. Up to six exercises, machines first at the gym, each with a moving picture, where to find it and three steps. Hard run today means no leg work. Hard swim today means nothing for the shoulders. Any exercise can be swapped for another, and you can add more.",
-     "• YOUR WHOLE PLAN. The Plan tab shows every session made from your choices: when you get it, the muscles it reaches and the equipment it uses.",
-     "• EVERY EXERCISE. Browse all 31, with the muscles each one works and how much skill it takes. A squat asks more of you than a leg press. Each one keeps your numbers: times done, heaviest weight, what you did last time.",
-     "• PROTECT AN AREA. Knees, shins, Achilles, hips, hamstrings, lower back or shoulders: pick what you want to stay ahead of trouble in, and each session gets an exercise or two for it. Never on the day your sport needs those muscles.",
+     "• YOUR WHOLE PLAN. The Plan tab shows every session made from your choices. Swipe between them: when you get each one, the muscles it reaches, and every exercise and piece of equipment as a picture. Tap Edit to change the choices right there.",
+     "• EVERY EXERCISE. Browse all 34, with the muscles each one works and how much skill it takes. A squat asks more of you than a leg press. Each one keeps your numbers: times done, heaviest weight, what you did last time.",
+     "• INJURY PREVENTION. Neck, knees, shins, Achilles, hips, hamstrings, lower back or shoulders: pick what you want to stay ahead of trouble in, and each session gets an exercise or two for it, also when you do not train those muscles otherwise. Never on the day your sport needs them.",
      "• TELL IT ANYTHING. Write \"sore knee, only 20 minutes\" and the plan bends around it. It is read on your iPhone and goes nowhere.",
      "• ONE TAP PER SET. The reps and your last weight are already filled in. Change them only when they were different. The screen stays on while you train, and the phone thumps when your rest is over.",
+     "• WHERE YOU STAND. The first screen shows your last workout, the muscle that has waited longest, and what comes next.",
      "• HISTORY AND STATS. This month as a calendar, workouts per week, and what got heavier.",
      "• WHERE THE WORK WENT. A body where each muscle is bright when the work is fresh and fades over 10 days without it. Under it, every muscle with the day it was last trained and its sets this week.",
      "• LIGHT, DARK, YOUR COLOUR. Extra Gear follows your iPhone, or stays light or dark if you say so. Volt is its colour; four more are in Settings.",
@@ -2852,8 +2853,26 @@
     "url": "https://github.com/Thomasajcom/also-lift",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-07T16:45:59+00:00",
+    "lastCommitAt": "2026-12-07T18:22:29+00:00",
     "merged": [
+     {
+      "number": 13,
+      "title": "Today: under Lately, your last workout, the muscle that has waited longest and what comes next",
+      "mergedAt": "2026-12-07T18:22:29+00:00",
+      "base": "main"
+     },
+     {
+      "number": 12,
+      "title": "Plan: swipe between your sessions, see every exercise and machine as a picture, and edit right there",
+      "mergedAt": "2026-12-07T18:22:22+00:00",
+      "base": "main"
+     },
+     {
+      "number": 11,
+      "title": "Injury prevention with your neck in it, and Settings on one screen",
+      "mergedAt": "2026-12-07T18:22:15+00:00",
+      "base": "main"
+     },
      {
       "number": 10,
       "title": "Muscles fade in Stats, your numbers on each exercise, Settings in pages with Health read and write apart",
@@ -2915,32 +2934,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 13,
-      "title": "Today: under Lately, your last workout, the muscle that has waited longest and what comes next",
-      "draft": false,
-      "createdAt": "2026-12-07T18:20:33+00:00",
-      "branch": "today-at-a-glance",
-      "base": "main"
-     },
-     {
-      "number": 12,
-      "title": "Plan: swipe between your sessions, see every exercise and machine as a picture, and edit right there",
-      "draft": false,
-      "createdAt": "2026-12-07T18:18:52+00:00",
-      "branch": "plan-in-pictures",
-      "base": "main"
-     },
-     {
-      "number": 11,
-      "title": "Injury prevention with your neck in it, and Settings on one screen",
-      "draft": false,
-      "createdAt": "2026-12-07T18:15:06+00:00",
-      "branch": "prevention-and-settings",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2953,7 +2947,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "readiness": null,
@@ -3133,13 +3127,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Go through the 3 open pull requests in Extra Gear",
-     "why": "#11 has been open since 2026-12-07."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
