@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T00:19:09+00:00",
+ "generatedAt": "2026-12-07T07:02:54+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -719,16 +719,7 @@
       "base": "feat/3.1"
      }
     ],
-    "open": [
-     {
-      "number": 82,
-      "title": "Ask for a rating with Apple's prompt after the fourth copied result",
-      "draft": false,
-      "createdAt": "2026-12-05T07:08:56+00:00",
-      "branch": "feat/rating-prompt",
-      "base": "master"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "master",
      "uncommitted": 0,
@@ -930,11 +921,6 @@
      "priority": 2,
      "title": "Test build 5 of 100% 3.1.1, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
-    },
-    {
-     "priority": 5,
-     "title": "Review “Ask for a rating with Apple's prompt after the fourth copied result” in 100%",
-     "why": "#82 has been open since 2026-12-05."
     }
    ],
    "numbers": {
