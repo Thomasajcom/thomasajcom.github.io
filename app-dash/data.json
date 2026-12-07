@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T16:41:14+00:00",
+ "generatedAt": "2026-12-07T16:46:41+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2827,14 +2827,18 @@
     "where": "main",
     "notes": [
      "The first build. Strength training for people whose main sport is something else.",
-     "• YOUR SPORT. Pick running or cycling. Extra Gear lights up the muscles that sport needs on a body drawn with its muscles, front and back, and you add or remove what you like. Want arms anyway? Tap them.",
-     "• TWO QUESTIONS. Where are you, and what is your run or ride like today. That is the whole setup for a session.",
-     "• ONE SHORT PLAN. Up to six exercises, machines first at the gym, each with a moving picture, where to find it and three steps. Hard run today means no leg work. Any exercise can be swapped for another, and you can add more.",
+     "• YOUR SPORT. Pick running, cycling, swimming or triathlon. Extra Gear lights up the muscles that sport needs on a body drawn with its muscles, front and back, and you add or remove what you like. Want arms anyway? Tap them.",
+     "• TWO QUESTIONS. Where are you, and what does your sport ask of you today. That is the whole setup for a session. Train in one place only, say so, and it is one question.",
+     "• ONE SHORT PLAN. Up to six exercises, machines first at the gym, each with a moving picture, where to find it and three steps. Hard run today means no leg work. Hard swim today means nothing for the shoulders. Any exercise can be swapped for another, and you can add more.",
+     "• YOUR WHOLE PLAN. The Plan tab shows every session made from your choices: when you get it, the muscles it reaches and the equipment it uses.",
+     "• EVERY EXERCISE. Browse all 31, with the muscles each one works and how much skill it takes. A squat asks more of you than a leg press. Each one keeps your numbers: times done, heaviest weight, what you did last time.",
+     "• PROTECT AN AREA. Knees, shins, Achilles, hips, hamstrings, lower back or shoulders: pick what you want to stay ahead of trouble in, and each session gets an exercise or two for it. Never on the day your sport needs those muscles.",
      "• TELL IT ANYTHING. Write \"sore knee, only 20 minutes\" and the plan bends around it. It is read on your iPhone and goes nowhere.",
      "• ONE TAP PER SET. The reps and your last weight are already filled in. Change them only when they were different. The screen stays on while you train, and the phone thumps when your rest is over.",
-     "• HISTORY AND STATS. This month as a calendar, workouts per week, where the work went on the body, and what got heavier.",
+     "• HISTORY AND STATS. This month as a calendar, workouts per week, and what got heavier.",
+     "• WHERE THE WORK WENT. A body where each muscle is bright when the work is fresh and fades over 10 days without it. Under it, every muscle with the day it was last trained and its sets this week.",
      "• LIGHT, DARK, YOUR COLOUR. Extra Gear follows your iPhone, or stays light or dark if you say so. Volt is its colour; four more are in Settings.",
-     "• YOUR RUNS AND RIDES. With Apple Health, they show up next to your strength days, in the calendar and on the first screen. Extra Gear only reads. It can save your strength sessions to Health too, if you ask it to.",
+     "• YOUR RUNS, RIDES AND SWIMS. With Apple Health, they show up next to your strength days, in the calendar and on the first screen. Reading them is one switch. Saving your strength sessions to Health is another, off until you turn it on.",
      "• SIRI. Ask \"What's my workout in Extra Gear\" and it reads you the plan."
     ]
    },
@@ -2848,8 +2852,32 @@
     "url": "https://github.com/Thomasajcom/also-lift",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-07T16:08:17+00:00",
+    "lastCommitAt": "2026-12-07T16:45:59+00:00",
     "merged": [
+     {
+      "number": 10,
+      "title": "Muscles fade in Stats, your numbers on each exercise, Settings in pages with Health read and write apart",
+      "mergedAt": "2026-12-07T16:46:00+00:00",
+      "base": "main"
+     },
+     {
+      "number": 9,
+      "title": "Areas to protect: knees, shins, hips and more get their own exercises in each session",
+      "mergedAt": "2026-12-07T16:45:52+00:00",
+      "base": "main"
+     },
+     {
+      "number": 8,
+      "title": "A Plan tab: your whole plan, and every exercise with its muscles and skill level",
+      "mergedAt": "2026-12-07T16:45:45+00:00",
+      "base": "main"
+     },
+     {
+      "number": 7,
+      "title": "Swimming and triathlon, and only the gym or only at home",
+      "mergedAt": "2026-12-07T16:45:37+00:00",
+      "base": "main"
+     },
      {
       "number": 6,
       "title": "After the first gym trip: swap, add an exercise, shorter rests, runs you can see",
@@ -2887,40 +2915,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 10,
-      "title": "Muscles fade in Stats, your numbers on each exercise, Settings in pages with Health read and write apart",
-      "draft": false,
-      "createdAt": "2026-12-07T16:41:00+00:00",
-      "branch": "stats-and-settings",
-      "base": "main"
-     },
-     {
-      "number": 9,
-      "title": "Areas to protect: knees, shins, hips and more get their own exercises in each session",
-      "draft": false,
-      "createdAt": "2026-12-07T16:31:36+00:00",
-      "branch": "protect-areas",
-      "base": "main"
-     },
-     {
-      "number": 8,
-      "title": "A Plan tab: your whole plan, and every exercise with its muscles and skill level",
-      "draft": false,
-      "createdAt": "2026-12-07T16:26:48+00:00",
-      "branch": "plan-and-library",
-      "base": "main"
-     },
-     {
-      "number": 7,
-      "title": "Swimming and triathlon, and only the gym or only at home",
-      "draft": false,
-      "createdAt": "2026-12-07T16:20:56+00:00",
-      "branch": "sports-and-places",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2933,7 +2928,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "readiness": null,
@@ -3113,13 +3108,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Go through the 4 open pull requests in Extra Gear",
-     "why": "#7 has been open since 2026-12-07."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
