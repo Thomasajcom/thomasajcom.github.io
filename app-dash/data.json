@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T11:12:56+00:00",
+ "generatedAt": "2026-12-07T11:28:53+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2638,7 +2638,16 @@
     "version": "1.0.0",
     "lastCommitAt": "2026-12-07T11:12:27+00:00",
     "merged": [],
-    "open": [],
+    "open": [
+     {
+      "number": 4,
+      "title": "Light and dark, and your own accent colour",
+      "draft": false,
+      "createdAt": "2026-12-07T11:28:40+00:00",
+      "branch": "appearance",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2651,7 +2660,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 1
     }
    },
    "readiness": null,
@@ -2831,7 +2840,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “Light and dark, and your own accent colour” in Extra Gear",
+     "why": "#4 has been open since 2026-12-07."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
