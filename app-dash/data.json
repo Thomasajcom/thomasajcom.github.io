@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T16:08:53+00:00",
+ "generatedAt": "2026-12-07T16:41:14+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -115,7 +115,7 @@
     "local": {
      "branch": "store-shots/more-frames",
      "uncommitted": 251,
-     "uncommittedHours": 552,
+     "uncommittedHours": 576,
      "behind": 0,
      "ahead": 0,
      "unpushed": null,
@@ -276,7 +276,7 @@
      "group": "Git",
      "title": "Nothing sits uncommitted for more than a day",
      "state": "fail",
-     "detail": "251 files uncommitted on store-shots/more-frames, the oldest for 23 days."
+     "detail": "251 files uncommitted on store-shots/more-frames, the oldest for 24 days."
     },
     {
      "key": "pr-base",
@@ -2887,7 +2887,40 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 10,
+      "title": "Muscles fade in Stats, your numbers on each exercise, Settings in pages with Health read and write apart",
+      "draft": false,
+      "createdAt": "2026-12-07T16:41:00+00:00",
+      "branch": "stats-and-settings",
+      "base": "main"
+     },
+     {
+      "number": 9,
+      "title": "Areas to protect: knees, shins, hips and more get their own exercises in each session",
+      "draft": false,
+      "createdAt": "2026-12-07T16:31:36+00:00",
+      "branch": "protect-areas",
+      "base": "main"
+     },
+     {
+      "number": 8,
+      "title": "A Plan tab: your whole plan, and every exercise with its muscles and skill level",
+      "draft": false,
+      "createdAt": "2026-12-07T16:26:48+00:00",
+      "branch": "plan-and-library",
+      "base": "main"
+     },
+     {
+      "number": 7,
+      "title": "Swimming and triathlon, and only the gym or only at home",
+      "draft": false,
+      "createdAt": "2026-12-07T16:20:56+00:00",
+      "branch": "sports-and-places",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2900,7 +2933,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 1
     }
    },
    "readiness": null,
@@ -3080,7 +3113,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Go through the 4 open pull requests in Extra Gear",
+     "why": "#7 has been open since 2026-12-07."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
