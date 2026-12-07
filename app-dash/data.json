@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T10:56:38+00:00",
+ "generatedAt": "2026-12-07T10:58:55+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2616,14 +2616,14 @@
     "where": "main",
     "notes": [
      "The first build. Strength training for people whose main sport is something else.",
-     "• YOUR SPORT. Pick running or cycling. Also Lift lights up the muscles that sport needs on a body, and you add or remove what you like. Want arms anyway? Tap them.",
+     "• YOUR SPORT. Pick running or cycling. Extra Gear lights up the muscles that sport needs on a body, and you add or remove what you like. Want arms anyway? Tap them.",
      "• TWO QUESTIONS. Where are you, and what is your run or ride like today. That is the whole setup for a session.",
      "• ONE SHORT PLAN. Up to six exercises, machines first at the gym, each with a moving picture, where to find it and three steps. Hard run today means no leg work.",
      "• TELL IT ANYTHING. Write \"sore knee, only 20 minutes\" and the plan bends around it. It is read on your iPhone and goes nowhere.",
      "• ONE TAP PER SET. The reps and your last weight are already filled in. Change them only when they were different.",
      "• HISTORY AND STATS. This month as a calendar, workouts per week, where the work went on the body, and what got heavier.",
      "• APPLE HEALTH. It can see your runs and rides, and save your strength sessions next to them. Optional.",
-     "• SIRI. Ask \"What's my workout in Also Lift\" and it reads you the plan."
+     "• SIRI. Ask \"What's my workout in Extra Gear\" and it reads you the plan."
     ]
    },
    "latestBuild": null,
@@ -2636,18 +2636,9 @@
     "url": "https://github.com/Thomasajcom/also-lift",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-07T10:41:58+00:00",
+    "lastCommitAt": "2026-12-07T10:58:25+00:00",
     "merged": [],
-    "open": [
-     {
-      "number": 2,
-      "title": "The app is called Extra Gear",
-      "draft": false,
-      "createdAt": "2026-12-07T10:56:09+00:00",
-      "branch": "extra-gear",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2660,7 +2651,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "readiness": null,
@@ -2840,13 +2831,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “The app is called Extra Gear” in Extra Gear",
-     "why": "#2 has been open since 2026-12-07."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
