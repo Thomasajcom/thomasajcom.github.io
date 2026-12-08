@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T22:20:16+00:00",
+ "generatedAt": "2026-12-08T08:18:10+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -337,13 +337,13 @@
     "week": {
      "downloads": 3,
      "redownloads": 1,
-     "updates": 3,
+     "updates": 2,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 25,
-     "redownloads": 8,
+     "downloads": 24,
+     "redownloads": 7,
      "updates": 61,
      "purchases": 0,
      "proceeds": 0.0
@@ -364,7 +364,7 @@
       ],
       [
        "US",
-       5
+       4
       ],
       [
        "DE",
@@ -941,16 +941,16 @@
     "currency": "NOK",
     "asOf": "2026-12-06",
     "week": {
-     "downloads": 7,
-     "redownloads": 25,
+     "downloads": 5,
+     "redownloads": 18,
      "updates": 5,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 31,
-     "redownloads": 108,
-     "updates": 26,
+     "redownloads": 105,
+     "updates": 25,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -959,7 +959,7 @@
      "redownloads": 12078,
      "updates": 11562,
      "purchases": 75,
-     "proceeds": 2453.51
+     "proceeds": 2450.62
     },
     "since": 2016,
     "countries": {
@@ -1378,7 +1378,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 7
+     "worktrees": 6
     }
    },
    "readiness": {
@@ -2518,7 +2518,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "readiness": {
