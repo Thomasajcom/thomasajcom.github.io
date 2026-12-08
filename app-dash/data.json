@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T18:17:55+00:00",
+ "generatedAt": "2026-12-08T18:25:27+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -12,7 +12,7 @@
   {
    "priority": 2,
    "title": "Test build 11 of Flat Is Fine 1.1.0, then submit it for review",
-   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 10 is still the one selected for the version, so select build 11 before you submit.",
+   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
    "apps": [
     "flatisfine"
    ]
@@ -1203,7 +1203,7 @@
      "testflight": "IN_BETA_TESTING",
      "lacks": []
     },
-    "selected": "10",
+    "selected": "11",
     "nextAction": "Prepare metadata and submit for review.",
     "blockers": []
    },
@@ -1388,8 +1388,14 @@
     "url": "https://github.com/Thomasajcom/the-descartian-way",
     "base": "main",
     "version": "1.1.0",
-    "lastCommitAt": "2026-12-08T14:24:54+00:00",
+    "lastCommitAt": "2026-12-08T18:24:51+00:00",
     "merged": [
+     {
+      "number": 88,
+      "title": "Build number: 11 is recorded as the last upload",
+      "mergedAt": "2026-12-08T18:24:51+00:00",
+      "base": "main"
+     },
      {
       "number": 87,
       "title": "Widgets keep up with Today and no longer crash, and words fit in every language",
@@ -1499,16 +1505,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 88,
-      "title": "Build number: 11 is recorded as the last upload",
-      "draft": false,
-      "createdAt": "2026-12-08T14:42:49+00:00",
-      "branch": "orchestrator/build-11",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -1527,12 +1524,12 @@
    "readiness": {
     "version": "1.1.0",
     "todo": [],
-    "attached": false
+    "attached": true
    },
    "status": {
     "level": "move",
     "label": "Ready to test",
-    "step": "Test build 11 in TestFlight, select it for 1.1.0 instead of build 10, then submit.",
+    "step": "Test build 11 in TestFlight, then submit 1.1.0 for review.",
     "onStore": true
    },
    "attention": [
@@ -1709,12 +1706,7 @@
     {
      "priority": 2,
      "title": "Test build 11 of Flat Is Fine 1.1.0, then submit it for review",
-     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 10 is still the one selected for the version, so select build 11 before you submit."
-    },
-    {
-     "priority": 5,
-     "title": "Review “Build number: 11 is recorded as the last upload” in Flat Is Fine",
-     "why": "#88 has been open since 2026-12-08."
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     }
    ],
    "numbers": {
