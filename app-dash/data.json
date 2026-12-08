@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T08:46:46+00:00",
+ "generatedAt": "2026-12-08T09:03:06+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1365,7 +1365,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 85,
+      "title": "Onboarding fits the smallest iPhone, the owl keeps its word, Restore answers, and three more fixes",
+      "draft": false,
+      "createdAt": "2026-12-08T09:02:18+00:00",
+      "branch": "orchestrator/audit-fixes",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -1567,6 +1576,11 @@
      "priority": 2,
      "title": "Test build 9 of Flat Is Fine 1.1.0, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+    },
+    {
+     "priority": 5,
+     "title": "Review “Onboarding fits the smallest iPhone, the owl keeps its word, Restore answers, and three more fixes” in Flat Is Fine",
+     "why": "#85 has been open since 2026-12-08."
     }
    ],
    "numbers": {
