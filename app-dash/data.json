@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T10:37:13+00:00",
+ "generatedAt": "2026-12-08T14:23:12+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -663,9 +663,9 @@
     ]
    },
    "ratings": {
-    "average": 4.59,
-    "count": 17,
-    "countries": 7
+    "average": 4.57,
+    "count": 7,
+    "countries": 5
    },
    "reviews": {
     "latest": [
@@ -1493,7 +1493,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 87,
+      "title": "Widgets keep up with Today and no longer crash, and words fit in every language",
+      "draft": false,
+      "createdAt": "2026-12-08T14:22:31+00:00",
+      "branch": "orchestrator/test-findings",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -1506,7 +1515,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 8
+     "worktrees": 7
     }
    },
    "readiness": {
@@ -1695,6 +1704,11 @@
      "priority": 2,
      "title": "Test build 10 of Flat Is Fine 1.1.0, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+    },
+    {
+     "priority": 5,
+     "title": "Review “Widgets keep up with Today and no longer crash, and words fit in every language” in Flat Is Fine",
+     "why": "#87 has been open since 2026-12-08."
     }
    ],
    "numbers": {
