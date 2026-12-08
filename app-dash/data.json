@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T08:21:17+00:00",
+ "generatedAt": "2026-12-08T08:46:46+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2505,7 +2505,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 33,
+      "title": "Fridge door, quotes and partner notifications: ten fixes from the 1.1.0 audit",
+      "draft": false,
+      "createdAt": "2026-12-08T08:46:24+00:00",
+      "branch": "orchestrator/audit-fixes",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2707,6 +2716,11 @@
      "priority": 2,
      "title": "Test build 27 of Little Knots 1.1.0, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+    },
+    {
+     "priority": 5,
+     "title": "Review “Fridge door, quotes and partner notifications: ten fixes from the 1.1.0 audit” in Little Knots",
+     "why": "#33 has been open since 2026-12-08."
     }
    ],
    "numbers": {
