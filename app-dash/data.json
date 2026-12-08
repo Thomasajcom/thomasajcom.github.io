@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T18:25:27+00:00",
+ "generatedAt": "2026-12-08T18:43:44+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1505,7 +1505,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 89,
+      "title": "Wording fixed in ten languages, and the owl's button stays above the keyboard",
+      "draft": false,
+      "createdAt": "2026-12-08T18:42:02+00:00",
+      "branch": "orchestrator/wording-and-owl-button",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -1707,6 +1716,11 @@
      "priority": 2,
      "title": "Test build 11 of Flat Is Fine 1.1.0, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+    },
+    {
+     "priority": 5,
+     "title": "Review “Wording fixed in ten languages, and the owl's button stays above the keyboard” in Flat Is Fine",
+     "why": "#89 has been open since 2026-12-08."
     }
    ],
    "numbers": {
