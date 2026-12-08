@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T09:16:09+00:00",
+ "generatedAt": "2026-12-08T09:21:49+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1352,7 +1352,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 6
+     "worktrees": 7
     }
    },
    "readiness": {
@@ -2334,17 +2334,12 @@
     ],
     "notesSource": "App Store Connect",
     "build": {
-     "id": "3d4c009f-e0cc-4a52-b947-7ec457db0225",
-     "number": "27",
-     "uploadedAt": "2026-12-06T23:01:03+00:00",
+     "id": "90d91098-35ce-44e3-8545-9242998bfc0a",
+     "number": "28",
+     "uploadedAt": "2026-12-08T09:20:48+00:00",
      "processing": "VALID",
-     "testflight": "IN_BETA_TESTING",
-     "lacks": [
-      {
-       "number": 33,
-       "title": "Fridge door, quotes and partner notifications: ten fixes from the 1.1.0 audit"
-      }
-     ]
+     "testflight": null,
+     "lacks": []
     },
     "selected": "27",
     "nextAction": "Prepare metadata and submit for review.",
@@ -2353,19 +2348,96 @@
    "inDevelopment": null,
    "latestBuild": {
     "version": "1.1.0",
-    "number": "27",
-    "uploadedAt": "2026-12-06T23:01:03+00:00",
-    "testflight": "IN_BETA_TESTING"
+    "number": "28",
+    "uploadedAt": "2026-12-08T09:20:48+00:00",
+    "testflight": null
    },
    "test": {
     "version": "1.1.0",
-    "build": "27",
-    "uploadedAt": "2026-12-06T23:01:03+00:00",
-    "inTestFlight": true,
+    "build": "28",
+    "uploadedAt": "2026-12-08T09:20:48+00:00",
+    "inTestFlight": false,
     "link": "https://beta.itunes.apple.com/v1/app/6779225089",
-    "source": "the TestFlight notes",
-    "onTestFlight": true,
-    "items": []
+    "source": "the test notes in the repository",
+    "onTestFlight": false,
+    "items": [
+     {
+      "title": "UPDATING FROM 1.0.0",
+      "detail": "Install this build over 1.0.0 without deleting the app. Every child, memory, quote, photo and video should still be on the Timeline and in the Scrapbook, with nothing to set up again."
+     },
+     {
+      "title": "THE GEAR'S BADGE",
+      "detail": "The Timeline's gear should wear a red badge. Settings should list \"What's new\" first, with Version 1.1.0 and a NEW mark. Close it. The badge should be gone, also after a restart."
+     },
+     {
+      "title": "A FRESH INSTALL",
+      "detail": "Delete the app, install this build and add a first child. The gear should have no badge, and \"What's new\" in Settings no NEW mark."
+     },
+     {
+      "title": "THE SCRAPBOOK SWITCH",
+      "detail": "On the third tab, now Scrapbook, tap the tag that hangs short, then pull the other down. Each should switch between Quotes and Fridge door and leave the chosen tag low and straight."
+     },
+     {
+      "title": "HANG ONE DRAWING",
+      "detail": "On the door, tap \"Scan it\" and scan a drawing, or \"Choose photos\" and pick one. A tap just above or below the words should work. The first scan asks for the camera. Add a title and what they said it is, and tap \"Hang it up\". It should hang under a magnet in that child's color."
+     },
+     {
+      "title": "CAMERA OFF",
+      "detail": "With Little Knots' camera off in iOS Settings, \"Scan it\" should offer \"Open Settings\" and \"Choose photos\". Both should work."
+     },
+     {
+      "title": "HANG SEVERAL AT ONCE",
+      "detail": "Choose several photos and tap \"Hang them up\" twice, fast. Each should become one piece, dated the day it was taken, even in another time zone. With \"These are all one piece\" on, one piece should hold them all."
+     },
+     {
+      "title": "ON THE THREAD TOO",
+      "detail": "A piece hung with \"Hang on the thread too\" off should stay off the Timeline. Under its options button on the door, \"Hang on the thread too\" should put it there and \"Take off the thread\" remove it. The door should keep it either way."
+     },
+     {
+      "title": "LOOK AT A PIECE",
+      "detail": "A piece tapped on the door should open full screen. Pinch to zoom, double-tap to zoom in and back out, and swipe to the next piece, also after zooming one photo and tapping another thumbnail. Share should work, and Edit and Delete under the options button."
+     },
+     {
+      "title": "DOORS AND SECTIONS",
+      "detail": "Pick a child above the door. Pieces should be grouped by age, one dated on a birthday under the new age. Pick Everyone. By year. The top right button should switch between papers under magnets and a compact grid. The quote wall should have the same dividers."
+     },
+     {
+      "title": "FROM THE PASSPORT",
+      "detail": "\"Fridge door\" on a child on the Family tab should open the Scrapbook on that child's door."
+     },
+     {
+      "title": "THE FREE DOOR",
+      "detail": "Without Pro, hang twelve pieces, then try a thirteenth. Little Knots Pro should be offered instead of the form. The twelve should still open, edit and delete."
+     },
+     {
+      "title": "A QUOTE WITH A GROWN-UP",
+      "detail": "Pin a quote and tap \"Add another voice\". With only one child the line starts as \"Who?\". Type, and a hint should say to tap it, with saving shut until you do, in Edit too. Give the line to \"Someone else…\", say Dad, and move it up. Both lines should save in that order, with Dad among the speakers next time."
+     },
+     {
+      "title": "PHOTOS ON A KEEPSAKE",
+      "detail": "A photo tapped on a memory should open full screen, with the same zoom as on the door."
+     },
+     {
+      "title": "FUZZY DATES",
+      "detail": "Open Edit on a memory dated \"around\" a month, change nothing and tap Cancel. It should close without asking to discard, the date unchanged."
+     },
+     {
+      "title": "AFTER A SAVE",
+      "detail": "Change a memory's title from its keepsake. The header should show it at once. Log a milestone from Catch up. It should leave the checklist at once."
+     },
+     {
+      "title": "RATE LITTLE KNOTS",
+      "detail": "Tap \"Rate Little Knots\" under About in Settings. The App Store should open on Little Knots' page, ready to rate or review. Switch back. Settings should be as you left it."
+     },
+     {
+      "title": "THE RATING WINDOW",
+      "detail": "Save three milestones or quotes. Nothing should pop up. Apple shows no rating window in TestFlight."
+     },
+     {
+      "title": "WITH A PARTNER",
+      "detail": "Share the family with a second phone on this build. A piece hung on one should appear on the other's fridge door. Off the thread, its notification should name the fridge door, not a memory, and open it. A phone on 1.0.0 shows the piece as a milestone until it updates, as expected."
+     }
+    ]
    },
    "ratings": null,
    "reviews": null,
@@ -2438,7 +2510,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 34,
+      "title": "Build number: 28 is recorded as the last upload",
+      "draft": false,
+      "createdAt": "2026-12-08T09:20:28+00:00",
+      "branch": "orchestrator/build-28",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2451,31 +2532,25 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 1
     }
    },
    "readiness": {
     "version": "1.1.0",
-    "todo": [
-     {
-      "key": "build",
-      "title": "Upload a new build",
-      "detail": "Build 27 lacks “Fridge door, quotes and partner notifications: ten fixes from the 1.1.0 audit” (#33)."
-     }
-    ],
-    "attached": true
+    "todo": [],
+    "attached": false
    },
    "status": {
     "level": "move",
-    "label": "New build needed",
-    "step": "Upload a new build, then test it and submit 1.1.0. Build 27 lacks “Fridge door, quotes and partner notifications: ten fixes from the 1.1.0 audit” (#33).",
+    "label": "Ready to test",
+    "step": "Test build 28 in TestFlight, select it for 1.1.0 instead of build 27, then submit.",
     "onStore": true
    },
    "attention": [
     {
      "level": "warn",
      "kind": "release",
-     "text": "1.1.0 needs a new build. Build 27 lacks “Fridge door, quotes and partner notifications: ten fixes from the 1.1.0 audit” (#33)."
+     "text": "1.1.0 has build 28 uploaded but is not submitted for review."
     }
    ],
    "errors": [],
@@ -2637,15 +2712,25 @@
      "key": "testflight-notes",
      "group": "Release",
      "title": "The build on TestFlight says what to test",
-     "state": "pass",
-     "detail": ""
+     "state": "fail",
+     "detail": "Build 28 has no What to Test notes."
     }
    ],
    "recommendations": [
     {
      "priority": 2,
-     "title": "Upload a new build of Little Knots 1.1.0",
-     "why": "Build 27 lacks “Fridge door, quotes and partner notifications: ten fixes from the 1.1.0 audit” (#33), merged after it was uploaded. Test and submit the new build instead. Build 27 is still the one selected for the version, so select the new build before you submit."
+     "title": "Test build 28 of Little Knots 1.1.0, then submit it for review",
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 27 is still the one selected for the version, so select build 28 before you submit."
+    },
+    {
+     "priority": 2,
+     "title": "Write what to test for Little Knots 1.1.0",
+     "why": "Build 28 has no What to Test notes. Without them the checklist here is only the release notes."
+    },
+    {
+     "priority": 5,
+     "title": "Review “Build number: 28 is recorded as the last upload” in Little Knots",
+     "why": "#34 has been open since 2026-12-08."
     }
    ],
    "numbers": {
