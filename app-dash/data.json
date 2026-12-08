@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T09:23:26+00:00",
+ "generatedAt": "2026-12-08T09:38:51+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -12,7 +12,7 @@
   {
    "priority": 2,
    "title": "Test build 10 of Flat Is Fine 1.1.0, then submit it for review",
-   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 9 is still the one selected for the version, so select build 10 before you submit.",
+   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
    "apps": [
     "flatisfine"
    ]
@@ -36,7 +36,7 @@
   {
    "priority": 2,
    "title": "Test build 28 of Little Knots 1.1.0, then submit it for review",
-   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 27 is still the one selected for the version, so select build 28 before you submit.",
+   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
    "apps": [
     "knots"
    ]
@@ -1203,7 +1203,7 @@
      "testflight": "IN_BETA_TESTING",
      "lacks": []
     },
-    "selected": "9",
+    "selected": "10",
     "nextAction": "Prepare metadata and submit for review.",
     "blockers": []
    },
@@ -1297,8 +1297,14 @@
     "url": "https://github.com/Thomasajcom/the-descartian-way",
     "base": "main",
     "version": "1.1.0",
-    "lastCommitAt": "2026-12-08T09:15:21+00:00",
+    "lastCommitAt": "2026-12-08T09:38:03+00:00",
     "merged": [
+     {
+      "number": 86,
+      "title": "Build number: 10 is recorded as the last upload",
+      "mergedAt": "2026-12-08T09:38:04+00:00",
+      "base": "main"
+     },
      {
       "number": 85,
       "title": "Onboarding fits the smallest iPhone, the owl keeps its word, Restore answers, and three more fixes",
@@ -1396,16 +1402,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 86,
-      "title": "Build number: 10 is recorded as the last upload",
-      "draft": false,
-      "createdAt": "2026-12-08T09:23:04+00:00",
-      "branch": "orchestrator/build-10",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -1418,18 +1415,18 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 7
+     "worktrees": 6
     }
    },
    "readiness": {
     "version": "1.1.0",
     "todo": [],
-    "attached": false
+    "attached": true
    },
    "status": {
     "level": "move",
     "label": "Ready to test",
-    "step": "Test build 10 in TestFlight, select it for 1.1.0 instead of build 9, then submit.",
+    "step": "Test build 10 in TestFlight, then submit 1.1.0 for review.",
     "onStore": true
    },
    "attention": [
@@ -1606,12 +1603,7 @@
     {
      "priority": 2,
      "title": "Test build 10 of Flat Is Fine 1.1.0, then submit it for review",
-     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 9 is still the one selected for the version, so select build 10 before you submit."
-    },
-    {
-     "priority": 5,
-     "title": "Review “Build number: 10 is recorded as the last upload” in Flat Is Fine",
-     "why": "#86 has been open since 2026-12-08."
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     }
    ],
    "numbers": {
@@ -2391,7 +2383,7 @@
      "testflight": "IN_BETA_TESTING",
      "lacks": []
     },
-    "selected": "27",
+    "selected": "28",
     "nextAction": "Prepare metadata and submit for review.",
     "blockers": []
    },
@@ -2497,8 +2489,14 @@
     "url": "https://github.com/Thomasajcom/milestones-app",
     "base": "main",
     "version": "1.1.0",
-    "lastCommitAt": "2026-12-08T09:15:25+00:00",
+    "lastCommitAt": "2026-12-08T09:38:08+00:00",
     "merged": [
+     {
+      "number": 34,
+      "title": "Build number: 28 is recorded as the last upload",
+      "mergedAt": "2026-12-08T09:38:09+00:00",
+      "base": "main"
+     },
      {
       "number": 33,
       "title": "Fridge door, quotes and partner notifications: ten fixes from the 1.1.0 audit",
@@ -2560,16 +2558,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 34,
-      "title": "Build number: 28 is recorded as the last upload",
-      "draft": false,
-      "createdAt": "2026-12-08T09:20:28+00:00",
-      "branch": "orchestrator/build-28",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2582,18 +2571,18 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "readiness": {
     "version": "1.1.0",
     "todo": [],
-    "attached": false
+    "attached": true
    },
    "status": {
     "level": "move",
     "label": "Ready to test",
-    "step": "Test build 28 in TestFlight, select it for 1.1.0 instead of build 27, then submit.",
+    "step": "Test build 28 in TestFlight, then submit 1.1.0 for review.",
     "onStore": true
    },
    "attention": [
@@ -2770,12 +2759,7 @@
     {
      "priority": 2,
      "title": "Test build 28 of Little Knots 1.1.0, then submit it for review",
-     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 27 is still the one selected for the version, so select build 28 before you submit."
-    },
-    {
-     "priority": 5,
-     "title": "Review “Build number: 28 is recorded as the last upload” in Little Knots",
-     "why": "#34 has been open since 2026-12-08."
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     }
    ],
    "numbers": {
