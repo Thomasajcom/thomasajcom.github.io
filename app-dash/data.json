@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T09:21:49+00:00",
+ "generatedAt": "2026-12-08T09:23:26+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -11,16 +11,8 @@
   },
   {
    "priority": 2,
-   "title": "Finish setting up Flat Is Fine 1.1.0 on App Store Connect",
-   "why": "It cannot be submitted until this is done: bring the listing on App Store Connect in line with the repository.",
-   "apps": [
-    "flatisfine"
-   ]
-  },
-  {
-   "priority": 2,
-   "title": "Upload a new build of Flat Is Fine 1.1.0",
-   "why": "Build 9 lacks “Onboarding fits the smallest iPhone, the owl keeps its word, Restore answers, and three more fixes” (#85), merged after it was uploaded. Submitting waits for the setup too. Build 9 is still the one selected for the version, so select the new build before you submit.",
+   "title": "Test build 10 of Flat Is Fine 1.1.0, then submit it for review",
+   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 9 is still the one selected for the version, so select build 10 before you submit.",
    "apps": [
     "flatisfine"
    ]
@@ -39,6 +31,14 @@
    "why": "The build is on TestFlight. Submitting waits for the setup.",
    "apps": [
     "regrocer"
+   ]
+  },
+  {
+   "priority": 2,
+   "title": "Test build 28 of Little Knots 1.1.0, then submit it for review",
+   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 27 is still the one selected for the version, so select build 28 before you submit.",
+   "apps": [
+    "knots"
    ]
   }
  ],
@@ -1191,21 +1191,17 @@
      "Eleven more languages, and Today got out of the way.",
      "• ELEVEN LANGUAGES. Flat Is Fine now also comes in Norwegian, Swedish, Danish, Finnish, German, Dutch, French, Spanish, Italian, Portuguese and Polish. It follows your iPhone. The jokes were rewritten for each language, not translated. If one fell flat where you live, and not in the good way, say so: Settings, then Send feedback.",
      "• A SHORTER HELLO. The top of Today used to be a logo, the date and a greeting in very large letters. It took a quarter of the screen to say good morning. It is one line now, and everything under it has moved up. The greeting is still there. It has stopped shouting.",
-     "• YOUR ORDER. The cards on Today can go in whatever order you like. Put the thought first, the week last, the level where you will actually see it. Scroll to the bottom of Today, tap \"Change the order of this page\" and drag. News, like a page that just opened in the library, still turns up on top. It doesn't stay long."
+     "• YOUR ORDER. The cards on Today can go in whatever order you like. Put the thought first, the week last, the level where you will actually see it. Scroll to the bottom of Today, tap \"Change the order of this page\" and drag. News, like a page that just opened in the library, still turns up on top. It doesn't stay long.",
+     "• TWO REPAIRS. Ask the owl for one more night and it now keeps what you handed it. It used to let it go the day after. And Restore purchases in Settings now answers. It used to do nothing, which for once was wrong."
     ],
     "notesSource": "App Store Connect",
     "build": {
-     "id": "b9deb02b-b7d2-4c37-a16f-c5125713d2e7",
-     "number": "9",
-     "uploadedAt": "2026-11-30T07:36:36+00:00",
+     "id": "860cbfc5-eb0d-47bc-8605-ec15ce1df27e",
+     "number": "10",
+     "uploadedAt": "2026-12-08T09:21:18+00:00",
      "processing": "VALID",
      "testflight": "IN_BETA_TESTING",
-     "lacks": [
-      {
-       "number": 85,
-       "title": "Onboarding fits the smallest iPhone, the owl keeps its word, Restore answers, and three more fixes"
-      }
-     ]
+     "lacks": []
     },
     "selected": "9",
     "nextAction": "Prepare metadata and submit for review.",
@@ -1214,19 +1210,80 @@
    "inDevelopment": null,
    "latestBuild": {
     "version": "1.1.0",
-    "number": "9",
-    "uploadedAt": "2026-11-30T07:36:36+00:00",
+    "number": "10",
+    "uploadedAt": "2026-12-08T09:21:18+00:00",
     "testflight": "IN_BETA_TESTING"
    },
    "test": {
     "version": "1.1.0",
-    "build": "9",
-    "uploadedAt": "2026-11-30T07:36:36+00:00",
+    "build": "10",
+    "uploadedAt": "2026-12-08T09:21:18+00:00",
     "inTestFlight": true,
     "link": "https://beta.itunes.apple.com/v1/app/6836066264",
     "source": "the TestFlight notes",
     "onTestFlight": true,
-    "items": []
+    "items": [
+     {
+      "title": "UPDATE OVER 1.0.3",
+      "detail": "Install this over the App Store version, not on a clean phone. Your mountains, the ledger, the plain and your theme should all still be there, and Today should show the What's New card once."
+     },
+     {
+      "title": "ENGLISH IS UNCHANGED",
+      "detail": "With the phone in English, walk the four tabs, each tool and Settings. Nothing should read differently from 1.0.3, and nothing should show a placeholder like %@ or a key instead of a sentence."
+     },
+     {
+      "title": "SWITCH LANGUAGE",
+      "detail": "Settings has a Language card. It should name the language the app is in and open the app's page in the iPhone's Settings. Choose Norwegian there and come back: the whole app should now be in Norwegian."
+     },
+     {
+      "title": "NOTHING LEFT IN ENGLISH",
+      "detail": "In Norwegian, open every tool, the Library, the tour, the plans and Settings. Note any word still in English, and any sentence that reads as translated instead of written."
+     },
+     {
+      "title": "LONG WORDS FIT",
+      "detail": "Switch to German or Finnish. Look for text that is cut off or squeezed on buttons, the tab bar, the level slopes and the plans."
+     },
+     {
+      "title": "COUNTS, DATES AND PRICES",
+      "detail": "With one mountain and then with two, the counts should read right in the language. Dates, heights and prices should follow the phone's region, not English."
+     },
+     {
+      "title": "THE SHORTER HEADER",
+      "detail": "The top of Today is one row: the date, the greeting, Settings. The greeting stays on one line at the normal text size, and wraps to two at the largest sizes without running into anything."
+     },
+     {
+      "title": "YOUR ORDER",
+      "detail": "At the bottom of Today, tap \"Change the order of this page\" and drag the thought to the top. Today should follow at once and keep the order after the app is closed and opened again. Dragging everything back gives the original order."
+     },
+     {
+      "title": "WIDGETS",
+      "detail": "Add the thought widget and the plain widget. Both should be in the app's language, and a tap should open the page or the plain."
+     },
+     {
+      "title": "SMALLEST IPHONE",
+      "detail": "On an iPhone SE, or the smallest iPhone to hand, delete the app, set the phone to French or Finnish and install this build. On all three opening pages the Flat Is Fine row at the top and the whole button at the bottom should be on screen, with nothing cut off. On the third page, with the keyboard up, the button should sit just above it."
+     },
+     {
+      "title": "THE OWL KEEPS ITS WORD",
+      "detail": "Hand the owl something at night (Settings can move the night watch to the hour it is now). Leave it for two days, then answer \"One more night\". The day after, it should be back again, not let go. Leave it alone from there and the owl lets it go three days after that answer, and Today says so once."
+     },
+     {
+      "title": "RESTORE ANSWERS",
+      "detail": "Without a plan, or in airplane mode, tap Restore purchases in Settings. A message should come up there. Then open the plans: the same message should not come up a second time."
+     },
+     {
+      "title": "HEADLINES IN ONE PIECE",
+      "detail": "In Polish, take a mountain through the Method to rule three. In Finnish, open the Terrain and finish a Lie Flat rest. In German, open Settings, tap \"I'm really confused about this app\" and go to the second question. No word in the large type should break in the middle."
+     },
+     {
+      "title": "LEFTOVERS IN GERMAN",
+      "detail": "In German, open the Flat Week in a week after one where something waited. On the card about last week the two buttons now sit one above the other, in every language. Neither label should be split in the middle of a word."
+     },
+     {
+      "title": "CLOSE, READ ALOUD",
+      "detail": "With VoiceOver on and the phone in any language but English, open a tool. The round button with the cross should be read as Close in that language."
+     }
+    ]
    },
    "ratings": {
     "average": 5.0,
@@ -1339,7 +1396,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 86,
+      "title": "Build number: 10 is recorded as the last upload",
+      "draft": false,
+      "createdAt": "2026-12-08T09:23:04+00:00",
+      "branch": "orchestrator/build-10",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -1357,36 +1423,20 @@
    },
    "readiness": {
     "version": "1.1.0",
-    "todo": [
-     {
-      "key": "listing",
-      "title": "Bring the listing on App Store Connect in line with the repository",
-      "detail": "They differ: What's New in 13 languages."
-     },
-     {
-      "key": "build",
-      "title": "Upload a new build",
-      "detail": "Build 9 lacks “Onboarding fits the smallest iPhone, the owl keeps its word, Restore answers, and three more fixes” (#85)."
-     }
-    ],
-    "attached": true
+    "todo": [],
+    "attached": false
    },
    "status": {
     "level": "move",
-    "label": "Not ready to submit",
-    "step": "1.1.0 cannot be submitted yet: 1 thing to set up on App Store Connect, and a new build to upload. Build 9 lacks “Onboarding fits the smallest iPhone, the owl keeps its word, Restore answers, and three more fixes” (#85).",
+    "label": "Ready to test",
+    "step": "Test build 10 in TestFlight, select it for 1.1.0 instead of build 9, then submit.",
     "onStore": true
    },
    "attention": [
     {
      "level": "warn",
      "kind": "release",
-     "text": "1.1.0 needs a new build. Build 9 lacks “Onboarding fits the smallest iPhone, the owl keeps its word, Restore answers, and three more fixes” (#85)."
-    },
-    {
-     "level": "warn",
-     "kind": "release",
-     "text": "1.1.0 cannot be submitted yet: 1 thing to set up on App Store Connect."
+     "text": "1.1.0 has build 10 uploaded but is not submitted for review."
     }
    ],
    "errors": [],
@@ -1555,13 +1605,13 @@
    "recommendations": [
     {
      "priority": 2,
-     "title": "Finish setting up Flat Is Fine 1.1.0 on App Store Connect",
-     "why": "It cannot be submitted until this is done: bring the listing on App Store Connect in line with the repository."
+     "title": "Test build 10 of Flat Is Fine 1.1.0, then submit it for review",
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 9 is still the one selected for the version, so select build 10 before you submit."
     },
     {
-     "priority": 2,
-     "title": "Upload a new build of Flat Is Fine 1.1.0",
-     "why": "Build 9 lacks “Onboarding fits the smallest iPhone, the owl keeps its word, Restore answers, and three more fixes” (#85), merged after it was uploaded. Submitting waits for the setup too. Build 9 is still the one selected for the version, so select the new build before you submit."
+     "priority": 5,
+     "title": "Review “Build number: 10 is recorded as the last upload” in Flat Is Fine",
+     "why": "#86 has been open since 2026-12-08."
     }
    ],
    "numbers": {
@@ -2338,7 +2388,7 @@
      "number": "28",
      "uploadedAt": "2026-12-08T09:20:48+00:00",
      "processing": "VALID",
-     "testflight": null,
+     "testflight": "IN_BETA_TESTING",
      "lacks": []
     },
     "selected": "27",
@@ -2350,16 +2400,16 @@
     "version": "1.1.0",
     "number": "28",
     "uploadedAt": "2026-12-08T09:20:48+00:00",
-    "testflight": null
+    "testflight": "IN_BETA_TESTING"
    },
    "test": {
     "version": "1.1.0",
     "build": "28",
     "uploadedAt": "2026-12-08T09:20:48+00:00",
-    "inTestFlight": false,
+    "inTestFlight": true,
     "link": "https://beta.itunes.apple.com/v1/app/6779225089",
-    "source": "the test notes in the repository",
-    "onTestFlight": false,
+    "source": "the TestFlight notes",
+    "onTestFlight": true,
     "items": [
      {
       "title": "UPDATING FROM 1.0.0",
@@ -2712,8 +2762,8 @@
      "key": "testflight-notes",
      "group": "Release",
      "title": "The build on TestFlight says what to test",
-     "state": "fail",
-     "detail": "Build 28 has no What to Test notes."
+     "state": "pass",
+     "detail": ""
     }
    ],
    "recommendations": [
@@ -2721,11 +2771,6 @@
      "priority": 2,
      "title": "Test build 28 of Little Knots 1.1.0, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 27 is still the one selected for the version, so select build 28 before you submit."
-    },
-    {
-     "priority": 2,
-     "title": "Write what to test for Little Knots 1.1.0",
-     "why": "Build 28 has no What to Test notes. Without them the checklist here is only the release notes."
     },
     {
      "priority": 5,
