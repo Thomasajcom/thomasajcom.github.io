@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T09:03:06+00:00",
+ "generatedAt": "2026-12-08T09:16:09+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -11,8 +11,16 @@
   },
   {
    "priority": 2,
-   "title": "Test build 9 of Flat Is Fine 1.1.0, then submit it for review",
-   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
+   "title": "Finish setting up Flat Is Fine 1.1.0 on App Store Connect",
+   "why": "It cannot be submitted until this is done: bring the listing on App Store Connect in line with the repository.",
+   "apps": [
+    "flatisfine"
+   ]
+  },
+  {
+   "priority": 2,
+   "title": "Upload a new build of Flat Is Fine 1.1.0",
+   "why": "Build 9 lacks “Onboarding fits the smallest iPhone, the owl keeps its word, Restore answers, and three more fixes” (#85), merged after it was uploaded. Submitting waits for the setup too. Build 9 is still the one selected for the version, so select the new build before you submit.",
    "apps": [
     "flatisfine"
    ]
@@ -31,14 +39,6 @@
    "why": "The build is on TestFlight. Submitting waits for the setup.",
    "apps": [
     "regrocer"
-   ]
-  },
-  {
-   "priority": 2,
-   "title": "Test build 27 of Little Knots 1.1.0, then submit it for review",
-   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
-   "apps": [
-    "knots"
    ]
   }
  ],
@@ -1200,7 +1200,12 @@
      "uploadedAt": "2026-11-30T07:36:36+00:00",
      "processing": "VALID",
      "testflight": "IN_BETA_TESTING",
-     "lacks": []
+     "lacks": [
+      {
+       "number": 85,
+       "title": "Onboarding fits the smallest iPhone, the owl keeps its word, Restore answers, and three more fixes"
+      }
+     ]
     },
     "selected": "9",
     "nextAction": "Prepare metadata and submit for review.",
@@ -1221,44 +1226,7 @@
     "link": "https://beta.itunes.apple.com/v1/app/6836066264",
     "source": "the TestFlight notes",
     "onTestFlight": true,
-    "items": [
-     {
-      "title": "UPDATE OVER 1.0.3",
-      "detail": "Install this over the App Store version, not on a clean phone. Your mountains, the ledger, the plain and your theme should all still be there, and Today should show the What's New card once."
-     },
-     {
-      "title": "ENGLISH IS UNCHANGED",
-      "detail": "With the phone in English, walk the four tabs, each tool and Settings. Nothing should read differently from 1.0.3, and nothing should show a placeholder like %@ or a key instead of a sentence."
-     },
-     {
-      "title": "SWITCH LANGUAGE",
-      "detail": "Settings has a Language card. It should name the language the app is in and open the app's page in the iPhone's Settings. Choose Norwegian there and come back: the whole app should now be in Norwegian."
-     },
-     {
-      "title": "NOTHING LEFT IN ENGLISH",
-      "detail": "In Norwegian, open every tool, the Library, the tour, the plans and Settings. Note any word still in English, and any sentence that reads as translated instead of written."
-     },
-     {
-      "title": "LONG WORDS FIT",
-      "detail": "Switch to German or Finnish. Look for text that is cut off or squeezed on buttons, the tab bar, the level slopes and the plans."
-     },
-     {
-      "title": "COUNTS, DATES AND PRICES",
-      "detail": "With one mountain and then with two, the counts should read right in the language. Dates, heights and prices should follow the phone's region, not English."
-     },
-     {
-      "title": "THE SHORTER HEADER",
-      "detail": "The top of Today is one row: the date, the greeting, Settings. The greeting stays on one line at the normal text size, and wraps to two at the largest sizes without running into anything."
-     },
-     {
-      "title": "YOUR ORDER",
-      "detail": "At the bottom of Today, tap \"Change the order of this page\" and drag the thought to the top. Today should follow at once and keep the order after the app is closed and opened again. Dragging everything back gives the original order."
-     },
-     {
-      "title": "WIDGETS",
-      "detail": "Add the thought widget and the plain widget. Both should be in the app's language, and a tap should open the page or the plain."
-     }
-    ]
+    "items": []
    },
    "ratings": {
     "average": 5.0,
@@ -1272,8 +1240,14 @@
     "url": "https://github.com/Thomasajcom/the-descartian-way",
     "base": "main",
     "version": "1.1.0",
-    "lastCommitAt": "2026-12-06T23:02:37+00:00",
+    "lastCommitAt": "2026-12-08T09:15:21+00:00",
     "merged": [
+     {
+      "number": 85,
+      "title": "Onboarding fits the smallest iPhone, the owl keeps its word, Restore answers, and three more fixes",
+      "mergedAt": "2026-12-08T09:15:21+00:00",
+      "base": "main"
+     },
      {
       "number": 84,
       "title": "Listing notes: the old Norwegian search video is deleted",
@@ -1365,16 +1339,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 85,
-      "title": "Onboarding fits the smallest iPhone, the owl keeps its word, Restore answers, and three more fixes",
-      "draft": false,
-      "createdAt": "2026-12-08T09:02:18+00:00",
-      "branch": "orchestrator/audit-fixes",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -1387,25 +1352,41 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 7
+     "worktrees": 6
     }
    },
    "readiness": {
     "version": "1.1.0",
-    "todo": [],
+    "todo": [
+     {
+      "key": "listing",
+      "title": "Bring the listing on App Store Connect in line with the repository",
+      "detail": "They differ: What's New in 13 languages."
+     },
+     {
+      "key": "build",
+      "title": "Upload a new build",
+      "detail": "Build 9 lacks “Onboarding fits the smallest iPhone, the owl keeps its word, Restore answers, and three more fixes” (#85)."
+     }
+    ],
     "attached": true
    },
    "status": {
     "level": "move",
-    "label": "Ready to test",
-    "step": "Test build 9 in TestFlight, then submit 1.1.0 for review.",
+    "label": "Not ready to submit",
+    "step": "1.1.0 cannot be submitted yet: 1 thing to set up on App Store Connect, and a new build to upload. Build 9 lacks “Onboarding fits the smallest iPhone, the owl keeps its word, Restore answers, and three more fixes” (#85).",
     "onStore": true
    },
    "attention": [
     {
      "level": "warn",
      "kind": "release",
-     "text": "1.1.0 has build 9 uploaded but is not submitted for review."
+     "text": "1.1.0 needs a new build. Build 9 lacks “Onboarding fits the smallest iPhone, the owl keeps its word, Restore answers, and three more fixes” (#85)."
+    },
+    {
+     "level": "warn",
+     "kind": "release",
+     "text": "1.1.0 cannot be submitted yet: 1 thing to set up on App Store Connect."
     }
    ],
    "errors": [],
@@ -1574,13 +1555,13 @@
    "recommendations": [
     {
      "priority": 2,
-     "title": "Test build 9 of Flat Is Fine 1.1.0, then submit it for review",
-     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+     "title": "Finish setting up Flat Is Fine 1.1.0 on App Store Connect",
+     "why": "It cannot be submitted until this is done: bring the listing on App Store Connect in line with the repository."
     },
     {
-     "priority": 5,
-     "title": "Review “Onboarding fits the smallest iPhone, the owl keeps its word, Restore answers, and three more fixes” in Flat Is Fine",
-     "why": "#85 has been open since 2026-12-08."
+     "priority": 2,
+     "title": "Upload a new build of Flat Is Fine 1.1.0",
+     "why": "Build 9 lacks “Onboarding fits the smallest iPhone, the owl keeps its word, Restore answers, and three more fixes” (#85), merged after it was uploaded. Submitting waits for the setup too. Build 9 is still the one selected for the version, so select the new build before you submit."
     }
    ],
    "numbers": {
@@ -2358,7 +2339,12 @@
      "uploadedAt": "2026-12-06T23:01:03+00:00",
      "processing": "VALID",
      "testflight": "IN_BETA_TESTING",
-     "lacks": []
+     "lacks": [
+      {
+       "number": 33,
+       "title": "Fridge door, quotes and partner notifications: ten fixes from the 1.1.0 audit"
+      }
+     ]
     },
     "selected": "27",
     "nextAction": "Prepare metadata and submit for review.",
@@ -2379,80 +2365,7 @@
     "link": "https://beta.itunes.apple.com/v1/app/6779225089",
     "source": "the TestFlight notes",
     "onTestFlight": true,
-    "items": [
-     {
-      "title": "UPDATING FROM 1.0.0",
-      "detail": "Install this build over 1.0.0 without deleting the app. Every child, memory, quote, photo and video should still be there, on the Timeline and in the Scrapbook. Nothing should ask to be set up again."
-     },
-     {
-      "title": "THE GEAR'S BADGE",
-      "detail": "After updating, look at the gear on the Timeline. It should wear a red badge. Open Settings: \"What's new\" should come first, with Version 1.1.0 and a NEW mark. Close Settings and the badge should be gone, and stay gone after a restart."
-     },
-     {
-      "title": "A FRESH INSTALL",
-      "detail": "Delete the app, install this build and add a first child. The gear should have no badge. Settings should still list \"What's new\", without the NEW mark."
-     },
-     {
-      "title": "THE SCRAPBOOK SWITCH",
-      "detail": "Open the third tab, now called Scrapbook. Tap the tag that hangs short, then pull the other one down instead. The page should change between Quotes and Fridge door each time, and the chosen tag should hang low and straight."
-     },
-     {
-      "title": "HANG ONE DRAWING",
-      "detail": "On the fridge door, tap \"Scan it\" and scan a drawing, or \"Choose photos\" and pick one. The first scan asks for the camera. Give it a title and what they said it is, then tap \"Hang it up\". It should hang on the door under a magnet in that child's color."
-     },
-     {
-      "title": "HANG SEVERAL AT ONCE",
-      "detail": "Choose several photos. Each should become a piece of its own, dated the day its photo was taken. Do it again with \"These are all one piece\" on. You should get one piece holding all the photos."
-     },
-     {
-      "title": "ON THE THREAD TOO",
-      "detail": "Hang a piece with \"Hang on the thread too\" off. It should not appear on the Timeline. Open it on the door, tap the options button and choose \"Hang on the thread too\". It should now be on the Timeline. \"Take off the thread\" should remove it again, and it should stay on the door either way."
-     },
-     {
-      "title": "LOOK AT A PIECE",
-      "detail": "Tap a piece on the door. It should open full screen. Pinch to zoom, double-tap to zoom in and back out, and swipe to the next piece. Share should work, and so should Edit and Delete under the options button."
-     },
-     {
-      "title": "DOORS AND SECTIONS",
-      "detail": "Pick one child above the door. The pieces should be grouped by their age. Pick Everyone. They should be grouped by year. The button at the top right should switch between papers under magnets and a compact grid. The quote wall should have the same dividers."
-     },
-     {
-      "title": "FROM THE PASSPORT",
-      "detail": "Open a child on the Family tab and tap \"Fridge door\". It should open the Scrapbook on that child's door."
-     },
-     {
-      "title": "THE FREE DOOR",
-      "detail": "Without Pro, hang twelve pieces, then try a thirteenth. Little Knots Pro should be offered instead of the form. The twelve should still open, edit and delete as before."
-     },
-     {
-      "title": "A QUOTE WITH A GROWN-UP",
-      "detail": "Pin a quote, tap \"Add another voice\" and give the new line to \"Someone else…\" with a name such as Dad. Move that line up. The quote should save with both lines in that order, and Dad should be in the list of speakers next time. This should work with only one child."
-     },
-     {
-      "title": "PHOTOS ON A KEEPSAKE",
-      "detail": "Open a memory that has a photo and tap the photo. It should open full screen, with the same zoom as on the fridge door."
-     },
-     {
-      "title": "FUZZY DATES",
-      "detail": "Open Edit on a memory dated \"around\" a month, change nothing and tap Cancel. It should close without asking to discard changes, and the date should read as it did."
-     },
-     {
-      "title": "AFTER A SAVE",
-      "detail": "Change a memory's title from its keepsake. The header should show the new title at once. Log a milestone from Catch up. It should leave the checklist at once."
-     },
-     {
-      "title": "RATE LITTLE KNOTS",
-      "detail": "Open Settings and tap \"Rate Little Knots\" under About. The App Store should open on Little Knots' page, ready for a rating or a review. Switch back: Settings should be as you left it."
-     },
-     {
-      "title": "THE RATING WINDOW",
-      "detail": "Save three milestones or quotes. Nothing should pop up, because Apple never shows its rating window in TestFlight."
-     },
-     {
-      "title": "WITH A PARTNER",
-      "detail": "Share the family with a second phone that also runs this build. A piece hung on one phone should appear on the other's fridge door. A phone still on 1.0.0 shows the piece as a milestone, which is expected until it updates."
-     }
-    ]
+    "items": []
    },
    "ratings": null,
    "reviews": null,
@@ -2462,8 +2375,14 @@
     "url": "https://github.com/Thomasajcom/milestones-app",
     "base": "main",
     "version": "1.1.0",
-    "lastCommitAt": "2026-12-07T08:57:18+00:00",
+    "lastCommitAt": "2026-12-08T09:15:25+00:00",
     "merged": [
+     {
+      "number": 33,
+      "title": "Fridge door, quotes and partner notifications: ten fixes from the 1.1.0 audit",
+      "mergedAt": "2026-12-08T09:15:26+00:00",
+      "base": "main"
+     },
      {
       "number": 32,
       "title": "Project notes: the CloudKit field for 1.1.0 is in Production",
@@ -2519,16 +2438,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 33,
-      "title": "Fridge door, quotes and partner notifications: ten fixes from the 1.1.0 audit",
-      "draft": false,
-      "createdAt": "2026-12-08T08:46:24+00:00",
-      "branch": "orchestrator/audit-fixes",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2541,25 +2451,31 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "readiness": {
     "version": "1.1.0",
-    "todo": [],
+    "todo": [
+     {
+      "key": "build",
+      "title": "Upload a new build",
+      "detail": "Build 27 lacks “Fridge door, quotes and partner notifications: ten fixes from the 1.1.0 audit” (#33)."
+     }
+    ],
     "attached": true
    },
    "status": {
     "level": "move",
-    "label": "Ready to test",
-    "step": "Test build 27 in TestFlight, then submit 1.1.0 for review.",
+    "label": "New build needed",
+    "step": "Upload a new build, then test it and submit 1.1.0. Build 27 lacks “Fridge door, quotes and partner notifications: ten fixes from the 1.1.0 audit” (#33).",
     "onStore": true
    },
    "attention": [
     {
      "level": "warn",
      "kind": "release",
-     "text": "1.1.0 has build 27 uploaded but is not submitted for review."
+     "text": "1.1.0 needs a new build. Build 27 lacks “Fridge door, quotes and partner notifications: ten fixes from the 1.1.0 audit” (#33)."
     }
    ],
    "errors": [],
@@ -2728,13 +2644,8 @@
    "recommendations": [
     {
      "priority": 2,
-     "title": "Test build 27 of Little Knots 1.1.0, then submit it for review",
-     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
-    },
-    {
-     "priority": 5,
-     "title": "Review “Fridge door, quotes and partner notifications: ten fixes from the 1.1.0 audit” in Little Knots",
-     "why": "#33 has been open since 2026-12-08."
+     "title": "Upload a new build of Little Knots 1.1.0",
+     "why": "Build 27 lacks “Fridge door, quotes and partner notifications: ten fixes from the 1.1.0 audit” (#33), merged after it was uploaded. Test and submit the new build instead. Build 27 is still the one selected for the version, so select the new build before you submit."
     }
    ],
    "numbers": {
