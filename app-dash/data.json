@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T14:23:12+00:00",
+ "generatedAt": "2026-12-08T14:50:18+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -11,8 +11,8 @@
   },
   {
    "priority": 2,
-   "title": "Test build 10 of Flat Is Fine 1.1.0, then submit it for review",
-   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
+   "title": "Test build 11 of Flat Is Fine 1.1.0, then submit it for review",
+   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 10 is still the one selected for the version, so select build 11 before you submit.",
    "apps": [
     "flatisfine"
    ]
@@ -1192,13 +1192,13 @@
      "• ELEVEN LANGUAGES. Flat Is Fine now also comes in Norwegian, Swedish, Danish, Finnish, German, Dutch, French, Spanish, Italian, Portuguese and Polish. It follows your iPhone. The jokes were rewritten for each language, not translated. If one fell flat where you live, and not in the good way, say so: Settings, then Send feedback.",
      "• A SHORTER HELLO. The top of Today used to be a logo, the date and a greeting in very large letters. It took a quarter of the screen to say good morning. It is one line now, and everything under it has moved up. The greeting is still there. It has stopped shouting.",
      "• YOUR ORDER. The cards on Today can go in whatever order you like. Put the thought first, the week last, the level where you will actually see it. Scroll to the bottom of Today, tap \"Change the order of this page\" and drag. News, like a page that just opened in the library, still turns up on top. It doesn't stay long.",
-     "• TWO REPAIRS. Ask the owl for one more night and it now keeps what you handed it. It used to let it go the day after. And Restore purchases in Settings now answers. It used to do nothing, which for once was wrong."
+     "• THREE REPAIRS. Ask the owl for one more night and it now keeps what you handed it. It used to let it go the day after. And Restore purchases in Settings now answers. It used to do nothing, which for once was wrong. And the thought on the widget is now the one on Today. It could be a day behind, which was relaxed of it. Going from one widget to the other no longer closes the app."
     ],
     "notesSource": "App Store Connect",
     "build": {
-     "id": "860cbfc5-eb0d-47bc-8605-ec15ce1df27e",
-     "number": "10",
-     "uploadedAt": "2026-12-08T09:21:18+00:00",
+     "id": "76a85fba-21bd-46ab-97d6-42e1b61fbf25",
+     "number": "11",
+     "uploadedAt": "2026-12-08T14:28:55+00:00",
      "processing": "VALID",
      "testflight": "IN_BETA_TESTING",
      "lacks": []
@@ -1210,14 +1210,14 @@
    "inDevelopment": null,
    "latestBuild": {
     "version": "1.1.0",
-    "number": "10",
-    "uploadedAt": "2026-12-08T09:21:18+00:00",
+    "number": "11",
+    "uploadedAt": "2026-12-08T14:28:55+00:00",
     "testflight": "IN_BETA_TESTING"
    },
    "test": {
     "version": "1.1.0",
-    "build": "10",
-    "uploadedAt": "2026-12-08T09:21:18+00:00",
+    "build": "11",
+    "uploadedAt": "2026-12-08T14:28:55+00:00",
     "inTestFlight": true,
     "link": "https://beta.itunes.apple.com/v1/app/6836066264",
     "source": "the TestFlight notes",
@@ -1225,156 +1225,65 @@
     "items": [
      {
       "title": "UPDATE OVER 1.0.3",
-      "detail": "Install this over the App Store version, not on a clean phone. Your mountains, the ledger, the plain and your theme should all still be there, and Today should show the What's New card once.",
-      "agent": {
-       "ok": true,
-       "failed": false,
-       "on": "2026-12-08",
-       "note": "Made mountains, ledger entries, a named cow and the Meadow theme in 1.0.3, then installed 1.1.0 over it. All still there, and the card did not come back after it was read."
-      }
+      "detail": "Install this over the App Store version, not on a clean phone. Your mountains, the ledger, the plain and your theme should all still be there, and Today should show the What's New card once."
      },
      {
       "title": "ENGLISH IS UNCHANGED",
-      "detail": "With the phone in English, walk the four tabs, each tool and Settings. Nothing should read differently from 1.0.3, and nothing should show a placeholder like %@ or a key instead of a sentence.",
-      "agent": {
-       "ok": false,
-       "failed": false,
-       "on": "2026-12-08",
-       "note": "The four tabs, every tool and Settings read the same, with no placeholders. One line differs, and it is a correction: after one minute of Lie Flat, \"1 minutes\" is now \"1 minute\". Most single library pages were compared in the code only."
-      }
+      "detail": "With the phone in English, walk the four tabs, each tool and Settings. Nothing should read differently from 1.0.3, and nothing should show a placeholder like %@ or a key instead of a sentence."
      },
      {
       "title": "SWITCH LANGUAGE",
-      "detail": "Settings has a Language card. It should name the language the app is in and open the app's page in the iPhone's Settings. Choose Norwegian there and come back: the whole app should now be in Norwegian.",
-      "agent": {
-       "ok": false,
-       "failed": false,
-       "on": "2026-12-08",
-       "note": "The card names the language, and choosing Norwegian in Settings turns the whole app Norwegian. In the simulator the button opens the top of Settings, so check on the phone that it opens the app's own page and that Language is there."
-      }
+      "detail": "Settings has a Language card. It should name the language the app is in and open the app's page in the iPhone's Settings. Choose Norwegian there and come back: the whole app should now be in Norwegian."
      },
      {
       "title": "NOTHING LEFT IN ENGLISH",
-      "detail": "In Norwegian, open every tool, the Library, the tour, the plans and Settings. Note any word still in English, and any sentence that reads as translated instead of written.",
-      "agent": {
-       "ok": false,
-       "failed": false,
-       "on": "2026-12-08",
-       "note": "Went through Today, the range, every tool, the 22 open library pages, the tour, the plans and Settings in Norwegian. English left: the plan names, which come from the App Store, and \"streak\" on the Terrain and in the tour. Whether it reads as written is yours to judge."
-      }
+      "detail": "In Norwegian, open every tool, the Library, the tour, the plans and Settings. Note any word still in English, and any sentence that reads as translated instead of written."
      },
      {
       "title": "LONG WORDS FIT",
-      "detail": "Switch to German or Finnish. Look for text that is cut off or squeezed on buttons, the tab bar, the level slopes and the plans.",
-      "agent": {
-       "ok": false,
-       "failed": true,
-       "on": "2026-12-08",
-       "note": "The tour's Next button splits its word in seven languages on an iPhone SE, and in Spanish, Finnish, French, Dutch and Portuguese on an iPhone 17e. The last heading of the German Flat Week is cut off."
-      }
+      "detail": "Switch to German or Finnish. Look for text that is cut off or squeezed on the tour's buttons, the tab bar, the level slopes, the Flat Week's headings and the plans. No button should split a word."
      },
      {
       "title": "COUNTS, DATES AND PRICES",
-      "detail": "With one mountain and then with two, the counts should read right in the language. Dates, heights and prices should follow the phone's region, not English.",
-      "agent": {
-       "ok": false,
-       "failed": true,
-       "on": "2026-12-08",
-       "note": "The Terrain's totals stay plural with one: \"1 mountains flattened\", \"1 days on the level\". The other counts, the dates and the heights are right in Norwegian and German. Prices need the phone."
-      }
+      "detail": "With one mountain and then with two, the counts should read right in the language, also under the numbers in the Terrain. Dates, heights and prices should follow the phone's region, not English."
      },
      {
       "title": "THE SHORTER HEADER",
-      "detail": "The top of Today is one row: the date, the greeting, Settings. The greeting stays on one line at the normal text size, and wraps to two at the largest sizes without running into anything.",
-      "agent": {
-       "ok": false,
-       "failed": true,
-       "on": "2026-12-08",
-       "note": "On an iPhone 17e the morning greeting takes two lines in every language, English too, and the midday one in ten of twelve. At the largest sizes nothing runs into anything."
-      }
+      "detail": "The top of Today is one row: the date, the greeting, Settings. The greeting stays on one line at the normal text size, and wraps to two at the largest sizes without running into anything."
      },
      {
       "title": "YOUR ORDER",
-      "detail": "At the bottom of Today, tap \"Change the order of this page\" and drag the thought to the top. Today should follow at once and keep the order after the app is closed and opened again. Dragging everything back gives the original order.",
-      "agent": {
-       "ok": true,
-       "failed": false,
-       "on": "2026-12-08",
-       "note": "Dragged, closed, opened again and dragged back, in English with saved data."
-      }
+      "detail": "At the bottom of Today, tap \"Change the order of this page\" and drag the thought to the top. Today should follow at once and keep the order after the app is closed and opened again. Dragging everything back gives the original order."
      },
      {
       "title": "WIDGETS",
-      "detail": "Add the thought widget and the plain widget. Both should be in the app's language, and a tap should open the page or the plain.",
-      "agent": {
-       "ok": false,
-       "failed": true,
-       "on": "2026-12-08",
-       "note": "Language and single taps are fine. With a page already open, the plain widget does not open the plain, and going back and forth between the two widgets crashed the app twice. In Norway the thought widget is a day behind Today."
-      }
+      "detail": "Add the thought widget and the plain widget. Both should be in the app's language, and the thought should be the one on Today. Tap one, go Home, tap the other, a few times over: each tap should open the page or the plain, also with a page already open."
      },
      {
       "title": "SMALLEST IPHONE",
-      "detail": "On an iPhone SE, or the smallest iPhone to hand, delete the app, set the phone to French or Finnish and install this build. On all three opening pages the Flat Is Fine row at the top and the whole button at the bottom should be on screen, with nothing cut off. On the third page, with the keyboard up, the button should sit just above it.",
-      "agent": {
-       "ok": true,
-       "failed": false,
-       "on": "2026-12-08",
-       "note": "iPhone SE, clean installs in French and in Finnish, all three pages and the keyboard."
-      }
+      "detail": "On an iPhone SE, or the smallest iPhone to hand, delete the app, set the phone to French or Finnish and install this build. On all three opening pages the Flat Is Fine row at the top and the whole button at the bottom should be on screen, with nothing cut off. On the third page, with the keyboard up, the button should sit just above it."
      },
      {
       "title": "THE OWL KEEPS ITS WORD",
-      "detail": "Hand the owl something at night (Settings can move the night watch to the hour it is now). Leave it for two days, then answer \"One more night\". The day after, it should be back again, not let go. Leave it alone from there and the owl lets it go three days after that answer, and Today says so once.",
-      "agent": {
-       "ok": true,
-       "failed": false,
-       "on": "2026-12-08",
-       "note": "Every step seen on screen. The days were made to pass by moving the saved dates back."
-      }
+      "detail": "Hand the owl something at night (Settings can move the night watch to the hour it is now). Leave it for two days, then answer \"One more night\". The day after, it should be back again, not let go. Leave it alone from there and the owl lets it go three days after that answer, and Today says so once."
      },
      {
       "title": "RESTORE ANSWERS",
-      "detail": "Without a plan, or in airplane mode, tap Restore purchases in Settings. A message should come up there. Then open the plans: the same message should not come up a second time.",
-      "agent": {
-       "ok": true,
-       "failed": false,
-       "on": "2026-12-08",
-       "note": "Without a plan, and with the App Store sign-in cancelled. The message came once, in Settings."
-      }
+      "detail": "Without a plan, or in airplane mode, tap Restore purchases in Settings. A message should come up there. Then open the plans: the same message should not come up a second time."
      },
      {
       "title": "HEADLINES IN ONE PIECE",
-      "detail": "In Polish, take a mountain through the Method to rule three. In Finnish, open the Terrain and finish a Lie Flat rest. In German, open Settings, tap \"I'm really confused about this app\" and go to the second question. No word in the large type should break in the middle.",
-      "agent": {
-       "ok": true,
-       "failed": false,
-       "on": "2026-12-08",
-       "note": "All of it on an iPhone SE, in Polish, Finnish and German."
-      }
+      "detail": "In Polish, take a mountain through the Method to rule three. In Finnish, open the Terrain and finish a Lie Flat rest. In German, open Settings, tap \"I'm really confused about this app\" and go to the second question. No word in the large type should break in the middle."
      },
      {
       "title": "LEFTOVERS IN GERMAN",
-      "detail": "In German, open the Flat Week in a week after one where something waited. On the card about last week the two buttons now sit one above the other, in every language. Neither label should be split in the middle of a word.",
-      "agent": {
-       "ok": true,
-       "failed": false,
-       "on": "2026-12-08",
-       "note": "On an iPhone SE, and the same card in all twelve languages."
-      }
+      "detail": "In German, open the Flat Week in a week after one where something waited. On the card about last week the two buttons now sit one above the other, in every language. Neither label should be split in the middle of a word."
      },
      {
       "title": "CLOSE, READ ALOUD",
-      "detail": "With VoiceOver on and the phone in any language but English, open a tool. The round button with the cross should be read as Close in that language.",
-      "agent": {
-       "ok": false,
-       "failed": false,
-       "on": "2026-12-08",
-       "note": "The simulator has no VoiceOver. The label is translated in all eleven languages; hearing it needs the phone."
-      }
+      "detail": "With VoiceOver on and the phone in any language but English, open a tool. The round button with the cross should be read as Close in that language."
      }
-    ],
-    "agentHow": "Run in the iOS Simulator (iPhone SE, 17, 17e and Air, iOS 27.2) on a debug build of the code build 10 was made from, not on the TestFlight build or a real phone."
+    ]
    },
    "ratings": {
     "average": 5.0,
@@ -1388,8 +1297,14 @@
     "url": "https://github.com/Thomasajcom/the-descartian-way",
     "base": "main",
     "version": "1.1.0",
-    "lastCommitAt": "2026-12-08T09:38:03+00:00",
+    "lastCommitAt": "2026-12-08T14:24:54+00:00",
     "merged": [
+     {
+      "number": 87,
+      "title": "Widgets keep up with Today and no longer crash, and words fit in every language",
+      "mergedAt": "2026-12-08T14:24:55+00:00",
+      "base": "main"
+     },
      {
       "number": 86,
       "title": "Build number: 10 is recorded as the last upload",
@@ -1495,11 +1410,11 @@
     ],
     "open": [
      {
-      "number": 87,
-      "title": "Widgets keep up with Today and no longer crash, and words fit in every language",
+      "number": 88,
+      "title": "Build number: 11 is recorded as the last upload",
       "draft": false,
-      "createdAt": "2026-12-08T14:22:31+00:00",
-      "branch": "orchestrator/test-findings",
+      "createdAt": "2026-12-08T14:42:49+00:00",
+      "branch": "orchestrator/build-11",
       "base": "main"
      }
     ],
@@ -1521,19 +1436,19 @@
    "readiness": {
     "version": "1.1.0",
     "todo": [],
-    "attached": true
+    "attached": false
    },
    "status": {
     "level": "move",
     "label": "Ready to test",
-    "step": "Test build 10 in TestFlight, then submit 1.1.0 for review.",
+    "step": "Test build 11 in TestFlight, select it for 1.1.0 instead of build 10, then submit.",
     "onStore": true
    },
    "attention": [
     {
      "level": "warn",
      "kind": "release",
-     "text": "1.1.0 has build 10 uploaded but is not submitted for review."
+     "text": "1.1.0 has build 11 uploaded but is not submitted for review."
     }
    ],
    "errors": [],
@@ -1702,13 +1617,13 @@
    "recommendations": [
     {
      "priority": 2,
-     "title": "Test build 10 of Flat Is Fine 1.1.0, then submit it for review",
-     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+     "title": "Test build 11 of Flat Is Fine 1.1.0, then submit it for review",
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 10 is still the one selected for the version, so select build 11 before you submit."
     },
     {
      "priority": 5,
-     "title": "Review “Widgets keep up with Today and no longer crash, and words fit in every language” in Flat Is Fine",
-     "why": "#87 has been open since 2026-12-08."
+     "title": "Review “Build number: 11 is recorded as the last upload” in Flat Is Fine",
+     "why": "#88 has been open since 2026-12-08."
     }
    ],
    "numbers": {
