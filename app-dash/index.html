@@ -224,7 +224,8 @@
     .tests { list-style: none; }
     .tests li { border-top: 1px solid var(--line-soft); }
     .tests li:first-child { border-top: 0; }
-    .tests label { display: flex; gap: 12px; padding: 10px 0; cursor: pointer; align-items: flex-start; }
+    .tests li { display: flex; align-items: flex-start; gap: 6px 16px; }
+    .tests label { display: flex; gap: 12px; padding: 10px 0; cursor: pointer; align-items: flex-start; flex: 1; min-width: 0; }
     .tests input { appearance: none; -webkit-appearance: none; flex: none; width: 22px; height: 22px; margin-top: 1px;
       border: 1.5px solid var(--bone-faint); border-radius: 6px; background: var(--ink-well); cursor: pointer; display: grid; place-items: center; }
     .tests input:checked { background: var(--settled); border-color: var(--settled); }
@@ -233,7 +234,17 @@
     .tests .t.caps { font-size: 12.5px; font-weight: 500; letter-spacing: 0.08em; padding-top: 3px; }
     .tests .d { font-size: 13.5px; color: var(--bone-dim); margin-top: 2px; }
     .tests input:checked + span .t { text-decoration: line-through; color: var(--bone-dim); }
-    .tests input:checked + span .d { display: none; }
+    .tests input:checked + span .d, .tests input:checked + span .a { display: none; }
+    /* beside his tick: what Claude ran itself and saw pass. Read from the data, not his to tick. */
+    .tests .a { font-size: 13px; color: var(--bone-faint); margin-top: 4px; }
+    .tests .a b { font-weight: 500; }
+    .tests .a.failed { color: var(--bone); }
+    .tests .a.failed b { color: var(--move); }
+    .tests label.agent { flex: none; gap: 7px; padding: 12px 0 0; cursor: default; align-items: center; font-size: 12.5px; color: var(--bone-faint); white-space: nowrap; }
+    .tests label.agent input { width: 16px; height: 16px; margin: 0; border-radius: 5px; border-color: var(--line); cursor: default; }
+    .tests label.agent input:checked { background: var(--bone); border-color: var(--bone); }
+    .tests label.agent input:checked::after { width: 7px; height: 3.5px; }
+    .tests label.agent.ok { color: var(--bone); }
     .test-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13.5px; color: var(--bone-dim); margin-bottom: 6px; }
     .test-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 10px; font-size: 13px; color: var(--bone-faint); }
     .test-foot a, .test-foot button { color: var(--bone); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; background: none; font: inherit; font-size: 13px; cursor: pointer; }
@@ -467,6 +478,8 @@
         gap: 0 14px;
       }
       .ticks i { width: 10px; }
+      .tests li { flex-direction: column; gap: 0; }
+      .tests label.agent { padding: 0 0 12px 34px; }
     }
     @media (max-width: 680px) {
       body { padding: 0 14px 60px; }
@@ -863,14 +876,18 @@
     if (!test || !test.items.length) return "";
     const items = test.items.map((item, index) => {
       const key = `appdash:${app.key}:${test.version}:${test.build}:${index}`;
+      const agent = item.agent;
+      const said = agent && agent.note ? `<div class="a${agent.failed ? " failed" : ""}"><b>${agent.ok ? "Agent" : agent.failed ? "Agent found a problem" : "Left for you"}:</b> ${esc(agent.note)}</div>` : "";
       return `<li><label><input type="checkbox" data-key="${esc(key)}"${store.get(key) ? " checked" : ""}>
-        <span><div class="t${item.title === item.title.toUpperCase() ? " caps" : ""}">${esc(item.title)}</div>${item.detail ? `<div class="d">${esc(item.detail)}</div>` : ""}</span></label></li>`;
+        <span><div class="t${item.title === item.title.toUpperCase() ? " caps" : ""}">${esc(item.title)}</div>${item.detail ? `<div class="d">${esc(item.detail)}</div>` : ""}${said}</span></label>
+        <label class="agent${agent && agent.ok ? " ok" : ""}"><input type="checkbox" class="by-agent" disabled${agent && agent.ok ? " checked" : ""}>Agent verified OK</label></li>`;
     }).join("");
+    const how = test.agentHow ? `<div class="test-foot"><span>Agent verified OK: Claude ran the case itself and saw it pass. ${esc(test.agentHow)}</span></div>` : "";
     return `<div class="lead-test">
       <span class="label">What to test · ${esc(test.version)} build ${esc(test.build)}</span>
       <div class="test-meta"><span class="tally"></span><span>From ${esc(test.source)}${test.inTestFlight ? "" : " · not in TestFlight yet"}</span></div>
       <ul class="tests">${items}</ul>
-      <div class="test-foot"><a href="${safeUrl(test.link)}">Open in TestFlight</a><button type="button" class="untick">Clear ticks</button><span>Ticks are kept on this device only.</span></div>
+      <div class="test-foot"><a href="${safeUrl(test.link)}">Open in TestFlight</a><button type="button" class="untick">Clear ticks</button><span>Ticks are kept on this device only.</span></div>${how}
     </div>`;
   }
 
@@ -1107,11 +1124,14 @@
   }
 
   function tally(card) {
-    const boxes = [...card.querySelectorAll(".tests input")];
+    const boxes = [...card.querySelectorAll(".tests input[data-key]")];
+    const agent = card.querySelectorAll(".tests input.by-agent:checked").length;
+    const failed = card.querySelectorAll(".tests .a.failed").length;
     const out = card.querySelector(".tally");
     if (!out) return;
     const done = boxes.filter((b) => b.checked).length;
-    out.innerHTML = done === boxes.length ? pill("settled", "All tested") : pill("move", `${done} of ${boxes.length} tested`);
+    out.innerHTML = (done === boxes.length ? pill("settled", "All tested") : pill("move", `${done} of ${boxes.length} tested`))
+      + (agent || failed ? ` <span>${agent} of ${boxes.length} agent verified${failed ? `, ${plural(failed, "problem")} found` : ""}</span>` : "");
   }
 
   function render(data) {
@@ -1146,13 +1166,13 @@
         if (location.hash === "#" + card.id) history.replaceState(null, "", location.pathname);
         card.querySelector(".compact").focus();
       });
-      card.querySelectorAll(".tests input").forEach((box) => box.addEventListener("change", () => {
+      card.querySelectorAll(".tests input[data-key]").forEach((box) => box.addEventListener("change", () => {
         store.set(box.dataset.key, box.checked);
         tally(card);
       }));
       const untick = card.querySelector(".untick");
       if (untick) untick.addEventListener("click", () => {
-        card.querySelectorAll(".tests input").forEach((box) => { box.checked = false; store.set(box.dataset.key, false); });
+        card.querySelectorAll(".tests input[data-key]").forEach((box) => { box.checked = false; store.set(box.dataset.key, false); });
         tally(card);
       });
       tally(card);
