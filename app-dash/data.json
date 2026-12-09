@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T12:28:47+00:00",
+ "generatedAt": "2026-12-09T12:32:55+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3023,7 +3023,7 @@
      "• INJURY PREVENTION. Neck, knees, shins, Achilles, hips, hamstrings, lower back or shoulders: pick what you want to stay ahead of trouble in, and each session gets an exercise or two for it, also when you do not train those muscles otherwise. Never on the day your sport needs them.",
      "• TELL IT ANYTHING. Write \"sore knee, only 20 minutes\" and the plan bends around it. It is read on your iPhone and goes nowhere.",
      "• ONE TAP PER SET. Each exercise shows its target: last time's weight, a step heavier when you made every rep without going all out. The numbers start there, so you only change them when today is different.",
-     "• A REST YOU CAN SEE. Put the phone on the floor: the seconds fill the screen, and all of it lights up when it is time to go. The screen stays on while you train. Log the next set right there.",
+     "• A REST YOU CAN SEE. Put the phone on the floor: the seconds fill the screen, and all of it lights up when it is time to go. The screen stays on while you train. Get the next weight ready, and when the rest is over it is back to the workout with the next set open.",
      "• HOW HARD. Easy, good, hard or all out, one tap after a set. The figure answers each one, and a set that went all out keeps the weight where it is next time.",
      "• A CHEER FOR EACH SET. The figure jumps for every set you log, and a weight heavier than ever is a new best.",
      "• STEPS THAT FIT. Weights go up in steps the equipment has: fives on a machine, twos on dumbbells. Pick another step for any exercise.",
@@ -3048,8 +3048,14 @@
     "url": "https://github.com/Thomasajcom/also-lift",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-09T12:15:09+00:00",
+    "lastCommitAt": "2026-12-09T12:31:33+00:00",
     "merged": [
+     {
+      "number": 19,
+      "title": "The rest: get the next set ready, then back to the workout by itself",
+      "mergedAt": "2026-12-09T12:31:33+00:00",
+      "base": "main"
+     },
      {
       "number": 18,
       "title": "Workout: tick off the run, and it gets out of the way",
@@ -3159,16 +3165,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 19,
-      "title": "The rest: get the next set ready, then back to the workout by itself",
-      "draft": false,
-      "createdAt": "2026-12-09T12:28:34+00:00",
-      "branch": "rest-then-the-set",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -3361,13 +3358,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “The rest: get the next set ready, then back to the workout by itself” in Extra Gear",
-     "why": "#19 has been open since 2026-12-09."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
