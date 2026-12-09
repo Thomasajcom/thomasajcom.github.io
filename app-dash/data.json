@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T12:05:15+00:00",
+ "generatedAt": "2026-12-09T12:13:50+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3128,6 +3128,14 @@
     ],
     "open": [
      {
+      "number": 18,
+      "title": "Workout: tick off the run, and it gets out of the way",
+      "draft": false,
+      "createdAt": "2026-12-09T12:13:37+00:00",
+      "branch": "run-checked-off",
+      "base": "main"
+     },
+     {
       "number": 17,
       "title": "Rest you can read from the floor, how hard each set was, and a cheer for it",
       "draft": false,
@@ -3347,7 +3355,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Go through the 3 open pull requests in Extra Gear",
+     "title": "Go through the 4 open pull requests in Extra Gear",
      "why": "#15 has been open since 2026-12-09."
     }
    ],
