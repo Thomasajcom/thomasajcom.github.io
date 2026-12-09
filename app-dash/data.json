@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T11:24:48+00:00",
+ "generatedAt": "2026-12-09T11:40:46+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3029,7 +3029,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 15,
+      "title": "At the gym: leave out equipment your gym does not have, and name your gyms",
+      "draft": false,
+      "createdAt": "2026-12-09T11:37:03+00:00",
+      "branch": "gyms-and-missing-gear",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -3042,7 +3051,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 1
     }
    },
    "readiness": null,
@@ -3222,7 +3231,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “At the gym: leave out equipment your gym does not have, and name your gyms” in Extra Gear",
+     "why": "#15 has been open since 2026-12-09."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
