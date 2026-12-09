@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T13:09:13+00:00",
+ "generatedAt": "2026-12-09T16:00:34+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2895,8 +2895,14 @@
     "url": "https://github.com/Thomasajcom/also-lift",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-09T12:39:37+00:00",
+    "lastCommitAt": "2026-12-09T15:57:31+00:00",
     "merged": [
+     {
+      "number": 21,
+      "title": "Ready for the App Store: privacy and support links, test notes that fit TestFlight",
+      "mergedAt": "2026-12-09T15:57:32+00:00",
+      "base": "main"
+     },
      {
       "number": 20,
       "title": "How hard it was, shown beside last time",
@@ -3018,16 +3024,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 21,
-      "title": "Ready for the App Store: privacy and support links, test notes that fit TestFlight",
-      "draft": false,
-      "createdAt": "2026-12-09T13:08:59+00:00",
-      "branch": "ready-for-the-store",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -3040,7 +3037,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "readiness": null,
@@ -3220,13 +3217,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “Ready for the App Store: privacy and support links, test notes that fit TestFlight” in Extra Gear",
-     "why": "#21 has been open since 2026-12-09."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
