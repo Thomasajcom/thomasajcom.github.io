@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T16:30:20+00:00",
+ "generatedAt": "2026-12-09T16:52:04+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -115,7 +115,7 @@
     "local": {
      "branch": "store-shots/more-frames",
      "uncommitted": 251,
-     "uncommittedHours": 600,
+     "uncommittedHours": 624,
      "behind": 0,
      "ahead": 0,
      "unpushed": null,
@@ -276,7 +276,7 @@
      "group": "Git",
      "title": "Nothing sits uncommitted for more than a day",
      "state": "fail",
-     "detail": "251 files uncommitted on store-shots/more-frames, the oldest for 25 days."
+     "detail": "251 files uncommitted on store-shots/more-frames, the oldest for 26 days."
     },
     {
      "key": "pr-base",
@@ -2895,8 +2895,14 @@
     "url": "https://github.com/Thomasajcom/also-lift",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-09T16:29:11+00:00",
+    "lastCommitAt": "2026-12-09T16:51:38+00:00",
     "merged": [
+     {
+      "number": 23,
+      "title": "Nothing changes in the app: the developer notes on logging back in order",
+      "mergedAt": "2026-12-09T16:51:39+00:00",
+      "base": "main"
+     },
      {
       "number": 22,
       "title": "Pounds and miles, and a card in Settings with the ideas for Pro",
@@ -3030,16 +3036,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 23,
-      "title": "Nothing changes in the app: the developer notes on logging back in order",
-      "draft": false,
-      "createdAt": "2026-12-09T16:30:05+00:00",
-      "branch": "claude-md-logging-order",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -3052,7 +3049,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "readiness": null,
@@ -3232,13 +3229,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “Nothing changes in the app: the developer notes on logging back in order” in Extra Gear",
-     "why": "#23 has been open since 2026-12-09."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
