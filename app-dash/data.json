@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T12:13:50+00:00",
+ "generatedAt": "2026-12-09T12:15:07+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3016,11 +3016,15 @@
      "• YOUR SPORT. Pick running, cycling, swimming or triathlon. Extra Gear lights up the muscles that sport needs on a body drawn with its muscles, front and back, and you add or remove what you like. Want arms anyway? Tap them.",
      "• TWO QUESTIONS. Where are you, and what does your sport ask of you today. That is the whole setup for a session. Train in one place only, say so, and it is one question.",
      "• ONE SHORT PLAN. Up to six exercises, machines first at the gym, each with a moving picture, where to find it and three steps. Hard run today means no leg work. Hard swim today means nothing for the shoulders. Any exercise can be swapped for another, and you can add more.",
+     "• YOUR GYMS. A machine your gym does not have? Mark it as not at this gym and it is not suggested there again. Name your gyms and pick the one you are at.",
      "• YOUR WHOLE PLAN. The Plan tab shows every session made from your choices. Swipe between them: when you get each one, the muscles it reaches, and every exercise and piece of equipment as a picture. Tap Edit to change the choices right there.",
      "• EVERY EXERCISE. Browse all 34, with the muscles each one works and how much skill it takes. A squat asks more of you than a leg press. Each one keeps your numbers: times done, heaviest weight, what you did last time.",
      "• INJURY PREVENTION. Neck, knees, shins, Achilles, hips, hamstrings, lower back or shoulders: pick what you want to stay ahead of trouble in, and each session gets an exercise or two for it, also when you do not train those muscles otherwise. Never on the day your sport needs them.",
      "• TELL IT ANYTHING. Write \"sore knee, only 20 minutes\" and the plan bends around it. It is read on your iPhone and goes nowhere.",
-     "• ONE TAP PER SET. The reps and your last weight are already filled in. Change them only when they were different. The screen stays on while you train, and the phone thumps when your rest is over.",
+     "• ONE TAP PER SET. Each exercise shows its target: last time's weight, a step heavier when you made every rep. The numbers start there, so you only change them when today is different. The screen stays on while you train, and the phone thumps when your rest is over.",
+     "• STEPS THAT FIT. Weights go up in steps the equipment has: fives on a machine, twos on dumbbells. Pick another step for any exercise.",
+     "• EACH ARM. Log left and right apart, or skip a side.",
+     "• MACHINE SETTINGS. Write down the seat and the pad once. They are there next time at that gym.",
      "• WHERE YOU STAND. The first screen shows your last workout, the muscle that has waited longest, and what comes next.",
      "• HISTORY AND STATS. This month as a calendar, workouts per week, and what got heavier.",
      "• WHERE THE WORK WENT. One body beside the list of muscles. Each is bright when the work is fresh and fades over 10 days without it. Scroll the list and the body follows: the muscle you are on is outlined, and the body turns round for the back.",
@@ -3039,8 +3043,20 @@
     "url": "https://github.com/Thomasajcom/also-lift",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-07T18:39:43+00:00",
+    "lastCommitAt": "2026-12-09T12:14:59+00:00",
     "merged": [
+     {
+      "number": 16,
+      "title": "Logging a set: a target to start from, weight steps that fit, each arm apart, machine settings",
+      "mergedAt": "2026-12-09T12:15:00+00:00",
+      "base": "main"
+     },
+     {
+      "number": 15,
+      "title": "At the gym: leave out equipment your gym does not have, and name your gyms",
+      "mergedAt": "2026-12-09T12:14:56+00:00",
+      "base": "main"
+     },
      {
       "number": 14,
       "title": "Stats: one body beside the muscle list, turning as you scroll",
@@ -3142,29 +3158,13 @@
       "createdAt": "2026-12-09T12:04:59+00:00",
       "branch": "rest-and-cheers",
       "base": "main"
-     },
-     {
-      "number": 16,
-      "title": "Logging a set: a target to start from, weight steps that fit, each arm apart, machine settings",
-      "draft": false,
-      "createdAt": "2026-12-09T11:42:30+00:00",
-      "branch": "logging-a-set",
-      "base": "main"
-     },
-     {
-      "number": 15,
-      "title": "At the gym: leave out equipment your gym does not have, and name your gyms",
-      "draft": false,
-      "createdAt": "2026-12-09T11:37:03+00:00",
-      "branch": "gyms-and-missing-gear",
-      "base": "main"
      }
     ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
      "uncommittedHours": null,
-     "behind": 0,
+     "behind": 4,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -3187,6 +3187,11 @@
      "level": "info",
      "kind": "release",
      "text": "1.0.0 is in progress on main, not yet on App Store Connect."
+    },
+    {
+     "level": "warn",
+     "kind": "repo",
+     "text": "Local main is 4 commits behind GitHub."
     }
    ],
    "errors": [],
@@ -3299,8 +3304,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's main matches GitHub",
-     "state": "pass",
-     "detail": ""
+     "state": "fail",
+     "detail": "4 behind, 0 ahead."
     },
     {
      "key": "pushed",
@@ -3354,9 +3359,14 @@
    ],
    "recommendations": [
     {
+     "priority": 4,
+     "title": "Sync Extra Gear's local main",
+     "why": "It is 4 commits behind GitHub."
+    },
+    {
      "priority": 5,
-     "title": "Go through the 4 open pull requests in Extra Gear",
-     "why": "#15 has been open since 2026-12-09."
+     "title": "Go through the 2 open pull requests in Extra Gear",
+     "why": "#17 has been open since 2026-12-09."
     }
    ],
    "numbers": null,
