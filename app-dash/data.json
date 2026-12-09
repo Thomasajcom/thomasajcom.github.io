@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T16:26:41+00:00",
+ "generatedAt": "2026-12-09T16:30:20+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1389,7 +1389,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 7
+     "worktrees": 6
     }
    },
    "readiness": {
@@ -2865,7 +2865,7 @@
      "• ONE SHORT PLAN. Up to six exercises, machines first at the gym, each with a moving picture and, under it, where to find it and three steps, one at a time. Hard run today means no leg work. Hard swim today means nothing for the shoulders. Any exercise can be swapped for another, and you can add more.",
      "• RUN DONE. Tick off the run, or the warm-up, and it gets out of the way.",
      "• YOUR GYMS. A machine your gym does not have? Mark it as not at this gym and it is not suggested there again. Name your gyms and pick the one you are at.",
-     "• YOUR WHOLE PLAN. The Plan tab shows every session made from your choices. Swipe between them: when you get each one, the muscles it reaches, and every exercise and piece of equipment as a picture. Tap Edit to change the choices right there.",
+     "• YOUR WHOLE PLAN. The Plan tab shows every session made from your choices. Swipe between them: when you get each one, the muscles it reaches, and every exercise and piece of equipment as a picture. Edit changes them right there.",
      "• EVERY EXERCISE. Browse all 34, with the muscles each one works and how much skill it takes. A squat asks more of you than a leg press. Each one keeps your numbers: times done, heaviest weight, what you did last time.",
      "• INJURY PREVENTION. Neck, knees, shins, Achilles, hips, hamstrings, lower back or shoulders: pick what you want to stay ahead of trouble in, and each session gets an exercise or two for it, also when you do not train those muscles otherwise. Never on the day your sport needs them.",
      "• TELL IT ANYTHING. Write \"sore knee, only 20 minutes\" and the plan bends around it. It is read on your iPhone and goes nowhere.",
@@ -2873,10 +2873,10 @@
      "• A REST YOU CAN SEE. Put the phone on the floor: the seconds fill the screen, and all of it lights up when it is time to go. The screen stays on while you train. Get the next weight ready, and when the rest is over it is back to the workout with the next set open.",
      "• HOW HARD. Easy, good, hard or all out, one tap after a set. The figure answers, and shows it again beside last time. A set that went all out keeps the weight next time.",
      "• A CHEER FOR EACH SET. The figure jumps for every set you log, and a weight heavier than ever is a new best.",
-     "• STEPS THAT FIT. Weights go up in steps the equipment has: fives on a machine, twos on dumbbells. Pick another step for any exercise.",
+     "• KILOS OR POUNDS. Kilos and kilometres, or pounds and miles. Weights go up in steps the equipment has, 5 kg or 10 lb on a machine. Pick another step for any exercise.",
      "• EACH ARM. Log left and right apart, or skip a side.",
      "• MACHINE SETTINGS. Write down the seat and the pad once. They are there next time at that gym.",
-     "• THE END OF A WORKOUT. Your sets, kilos moved and minutes, and any new best. Tap the body where you felt it most, and History keeps it.",
+     "• THE END OF A WORKOUT. Your sets, the weight moved and minutes, and any new best. Tap the body where you felt it most, and History keeps it.",
      "• WHERE YOU STAND. The first screen shows your last workout, the muscle that has waited longest, and what comes next.",
      "• HISTORY AND STATS. This month as a calendar, workouts per week, and what got heavier.",
      "• WHERE THE WORK WENT. One body beside the list of muscles. Each is bright when the work is fresh and fades over 10 days without it. Scroll the list and the body follows: the muscle you are on is outlined, and the body turns round for the back.",
@@ -2895,8 +2895,14 @@
     "url": "https://github.com/Thomasajcom/also-lift",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-09T15:57:31+00:00",
+    "lastCommitAt": "2026-12-09T16:29:11+00:00",
     "merged": [
+     {
+      "number": 22,
+      "title": "Pounds and miles, and a card in Settings with the ideas for Pro",
+      "mergedAt": "2026-12-09T16:29:11+00:00",
+      "base": "main"
+     },
      {
       "number": 21,
       "title": "Ready for the App Store: privacy and support links, test notes that fit TestFlight",
@@ -3026,11 +3032,11 @@
     ],
     "open": [
      {
-      "number": 22,
-      "title": "Pounds and miles, and a card in Settings with the ideas for Pro",
+      "number": 23,
+      "title": "Nothing changes in the app: the developer notes on logging back in order",
       "draft": false,
-      "createdAt": "2026-12-09T16:26:26+00:00",
-      "branch": "pounds-and-pro-ideas",
+      "createdAt": "2026-12-09T16:30:05+00:00",
+      "branch": "claude-md-logging-order",
       "base": "main"
      }
     ],
@@ -3229,8 +3235,8 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Review “Pounds and miles, and a card in Settings with the ideas for Pro” in Extra Gear",
-     "why": "#22 has been open since 2026-12-09."
+     "title": "Review “Nothing changes in the app: the developer notes on logging back in order” in Extra Gear",
+     "why": "#23 has been open since 2026-12-09."
     }
    ],
    "numbers": null,
