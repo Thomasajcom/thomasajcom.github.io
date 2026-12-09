@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T19:29:44+00:00",
+ "generatedAt": "2026-12-09T19:30:47+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3042,6 +3042,14 @@
     ],
     "open": [
      {
+      "number": 25,
+      "title": "Ideas for later: yoga, way more stats and five more on the Settings card (your builds only)",
+      "draft": false,
+      "createdAt": "2026-12-09T19:30:31+00:00",
+      "branch": "more-pro-ideas",
+      "base": "main"
+     },
+     {
       "number": 24,
       "title": "The rest on the card only while it counts down: no more \"Go when you are ready\"",
       "draft": false,
@@ -3245,7 +3253,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Review “The rest on the card only while it counts down: no more \"Go when you are ready\"” in Extra Gear",
+     "title": "Go through the 2 open pull requests in Extra Gear",
      "why": "#24 has been open since 2026-12-09."
     }
    ],
