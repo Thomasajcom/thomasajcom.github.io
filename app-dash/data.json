@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T12:32:55+00:00",
+ "generatedAt": "2026-12-09T12:37:39+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3165,7 +3165,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 20,
+      "title": "How hard it was, shown beside last time",
+      "draft": false,
+      "createdAt": "2026-12-09T12:37:27+00:00",
+      "branch": "how-hard-last-time",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -3358,7 +3367,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “How hard it was, shown beside last time” in Extra Gear",
+     "why": "#20 has been open since 2026-12-09."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
