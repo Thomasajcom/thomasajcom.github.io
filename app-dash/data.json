@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T16:52:04+00:00",
+ "generatedAt": "2026-12-09T19:29:44+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -333,23 +333,23 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-07",
+    "asOf": "2026-12-08",
     "week": {
-     "downloads": 4,
+     "downloads": 5,
      "redownloads": 1,
      "updates": 2,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 25,
+     "downloads": 26,
      "redownloads": 7,
      "updates": 61,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
-     "downloads": 499,
+     "downloads": 500,
      "redownloads": 110,
      "updates": 116,
      "purchases": 1,
@@ -381,6 +381,10 @@
       [
        "SE",
        2
+      ],
+      [
+       "AU",
+       1
       ],
       [
        "CA",
@@ -417,12 +421,12 @@
        8
       ],
       [
-       "IT",
+       "AU",
        7
       ],
       [
-       "AU",
-       6
+       "IT",
+       7
       ],
       [
        "NO",
@@ -940,25 +944,25 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-07",
+    "asOf": "2026-12-08",
     "week": {
-     "downloads": 6,
-     "redownloads": 13,
-     "updates": 7,
+     "downloads": 7,
+     "redownloads": 18,
+     "updates": 8,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 32,
-     "redownloads": 103,
-     "updates": 25,
+     "downloads": 33,
+     "redownloads": 108,
+     "updates": 26,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
-     "downloads": 11574,
-     "redownloads": 12078,
-     "updates": 11565,
+     "downloads": 11575,
+     "redownloads": 12083,
+     "updates": 11566,
      "purchases": 75,
      "proceeds": 2446.12
     },
@@ -979,7 +983,7 @@
       ],
       [
        "SE",
-       3
+       4
       ],
       [
        "GB",
@@ -1588,7 +1592,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-07",
+    "asOf": "2026-12-08",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -2744,7 +2748,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-07",
+    "asOf": "2026-12-08",
     "week": {
      "downloads": 1,
      "redownloads": 0,
@@ -3036,7 +3040,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 24,
+      "title": "The rest on the card only while it counts down: no more \"Go when you are ready\"",
+      "draft": false,
+      "createdAt": "2026-12-09T19:29:17+00:00",
+      "branch": "rest-line-only-while-resting",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -3049,7 +3062,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 2
     }
    },
    "readiness": null,
@@ -3229,7 +3242,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “The rest on the card only while it counts down: no more \"Go when you are ready\"” in Extra Gear",
+     "why": "#24 has been open since 2026-12-09."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
