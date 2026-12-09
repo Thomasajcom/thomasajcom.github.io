@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T20:23:57+00:00",
+ "generatedAt": "2026-12-09T11:24:48+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -943,15 +943,15 @@
     "asOf": "2026-12-07",
     "week": {
      "downloads": 6,
-     "redownloads": 18,
-     "updates": 8,
+     "redownloads": 13,
+     "updates": 7,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 32,
-     "redownloads": 105,
-     "updates": 28,
+     "redownloads": 103,
+     "updates": 25,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -960,7 +960,7 @@
      "redownloads": 12078,
      "updates": 11565,
      "purchases": 75,
-     "proceeds": 2450.62
+     "proceeds": 2446.12
     },
     "since": 2016,
     "countries": {
@@ -1438,7 +1438,7 @@
      "branch": "main",
      "uncommitted": 0,
      "uncommittedHours": null,
-     "behind": 5,
+     "behind": 0,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -1465,11 +1465,6 @@
      "level": "warn",
      "kind": "release",
      "text": "1.1.0 has build 12 uploaded but is not submitted for review."
-    },
-    {
-     "level": "warn",
-     "kind": "repo",
-     "text": "Local main is 5 commits behind GitHub."
     }
    ],
    "errors": [],
@@ -1582,8 +1577,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's main matches GitHub",
-     "state": "fail",
-     "detail": "5 behind, 0 ahead."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "pushed",
@@ -1640,11 +1635,6 @@
      "priority": 2,
      "title": "Test build 12 of Flat Is Fine 1.1.0, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
-    },
-    {
-     "priority": 4,
-     "title": "Sync Flat Is Fine's local main",
-     "why": "It is 5 commits behind GitHub."
     },
     {
      "priority": 5,
@@ -2859,7 +2849,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-08T08:00:16Z",
+    "asOf": "2026-12-09T11:23:24Z",
     "onStore": true,
     "tracked": true,
     "keywords": 745,
