@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T12:44:08+00:00",
+ "generatedAt": "2026-12-09T12:49:18+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1523,6 +1523,14 @@
     ],
     "open": [
      {
+      "number": 91,
+      "title": "Counts read right in Polish and the ledger, and hints fit on small iPhones",
+      "draft": false,
+      "createdAt": "2026-12-09T12:47:17+00:00",
+      "branch": "orchestrator/build-13",
+      "base": "main"
+     },
+     {
       "number": 90,
       "title": "Build 12 is the one to test and submit, and its test notes fit in TestFlight",
       "draft": false,
@@ -1735,7 +1743,7 @@
     },
     {
      "priority": 5,
-     "title": "Review “Build 12 is the one to test and submit, and its test notes fit in TestFlight” in Flat Is Fine",
+     "title": "Go through the 2 open pull requests in Flat Is Fine",
      "why": "#90 has been open since 2026-12-08."
     }
    ],
