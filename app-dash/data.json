@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T12:27:56+00:00",
+ "generatedAt": "2026-12-09T12:28:47+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3159,7 +3159,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 19,
+      "title": "The rest: get the next set ready, then back to the workout by itself",
+      "draft": false,
+      "createdAt": "2026-12-09T12:28:34+00:00",
+      "branch": "rest-then-the-set",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -3352,7 +3361,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “The rest: get the next set ready, then back to the workout by itself” in Extra Gear",
+     "why": "#19 has been open since 2026-12-09."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
