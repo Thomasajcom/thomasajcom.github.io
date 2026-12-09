@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T16:00:34+00:00",
+ "generatedAt": "2026-12-09T16:26:41+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3024,7 +3024,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 22,
+      "title": "Pounds and miles, and a card in Settings with the ideas for Pro",
+      "draft": false,
+      "createdAt": "2026-12-09T16:26:26+00:00",
+      "branch": "pounds-and-pro-ideas",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -3037,7 +3046,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 1
     }
    },
    "readiness": null,
@@ -3217,7 +3226,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “Pounds and miles, and a card in Settings with the ideas for Pro” in Extra Gear",
+     "why": "#22 has been open since 2026-12-09."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
