@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T21:33:21+00:00",
+ "generatedAt": "2026-12-10T22:04:24+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1378,7 +1378,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 92,
+      "title": "Hints fit in every language, Polish Today counts right, and the widget keeps its red line",
+      "draft": false,
+      "createdAt": "2026-12-10T22:03:04+00:00",
+      "branch": "orchestrator/build-14",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -1586,6 +1595,11 @@
      "priority": 2,
      "title": "Upload a new build of Flat Is Fine 1.1.0",
      "why": "Build 12 lacks “Counts read right in Polish and the ledger, and hints fit on small iPhones” (#91), merged after it was uploaded. Test and submit the new build instead. Build 12 is still the one selected for the version, so select the new build before you submit."
+    },
+    {
+     "priority": 5,
+     "title": "Review “Hints fit in every language, Polish Today counts right, and the widget keeps its red line” in Flat Is Fine",
+     "why": "#92 has been open since 2026-12-10."
     }
    ],
    "numbers": {
