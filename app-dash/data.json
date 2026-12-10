@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T06:31:05+00:00",
+ "generatedAt": "2026-12-10T21:33:21+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -115,7 +115,7 @@
     "local": {
      "branch": "store-shots/more-frames",
      "uncommitted": 251,
-     "uncommittedHours": 624,
+     "uncommittedHours": 648,
      "behind": 0,
      "ahead": 0,
      "unpushed": null,
@@ -276,7 +276,7 @@
      "group": "Git",
      "title": "Nothing sits uncommitted for more than a day",
      "state": "fail",
-     "detail": "251 files uncommitted on store-shots/more-frames, the oldest for 26 days."
+     "detail": "251 files uncommitted on store-shots/more-frames, the oldest for 27 days."
     },
     {
      "key": "pr-base",
@@ -333,7 +333,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-08",
+    "asOf": "2026-12-09",
     "week": {
      "downloads": 5,
      "redownloads": 1,
@@ -446,16 +446,16 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-09T11:35:56Z",
+    "asOf": "2026-12-10T07:18:42Z",
     "onStore": true,
     "tracked": true,
     "keywords": 379,
-    "searched": 206,
+    "searched": 210,
     "stores": 20,
-    "ranked": 20,
+    "ranked": 24,
     "top10": 1,
     "top3": 0,
-    "visibility": 7.74,
+    "visibility": 9.11,
     "change7": null,
     "change30": null,
     "best": [
@@ -466,16 +466,16 @@
       "popularity": 26
      },
      {
-      "keyword": "lista regali",
-      "store": "it",
-      "rank": 37,
-      "popularity": 31
+      "keyword": "기프트",
+      "store": "kr",
+      "rank": 34,
+      "popularity": 33
      },
      {
-      "keyword": "verjaardagskalender",
-      "store": "nl",
+      "keyword": "lista regali",
+      "store": "it",
       "rank": 55,
-      "popularity": 34
+      "popularity": 32
      }
     ],
     "up": [],
@@ -517,9 +517,9 @@
     "appLanguages": 18,
     "next": {
      "priority": 3,
-     "title": "Push “lista regali” into the top 10 in Italy",
-     "why": "Presang is #37 for it (popularity 31), in the title. More ratings in that store is the next lever.",
-     "store": "it"
+     "title": "Push “기프트” into the top 10 in South Korea",
+     "why": "Presang is #34 for it (popularity 33), only in the keyword field. Moving its words into the subtitle or title usually helps most.",
+     "store": "kr"
     }
    }
   },
@@ -668,9 +668,9 @@
     ]
    },
    "ratings": {
-    "average": 4.59,
-    "count": 17,
-    "countries": 7
+    "average": 4.56,
+    "count": 16,
+    "countries": 6
    },
    "reviews": {
     "latest": [
@@ -944,25 +944,25 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-08",
+    "asOf": "2026-12-09",
     "week": {
      "downloads": 6,
-     "redownloads": 16,
-     "updates": 7,
+     "redownloads": 17,
+     "updates": 8,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 33,
-     "redownloads": 103,
-     "updates": 25,
+     "redownloads": 104,
+     "updates": 26,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
      "downloads": 11575,
-     "redownloads": 12083,
-     "updates": 11566,
+     "redownloads": 12084,
+     "updates": 11567,
      "purchases": 75,
      "proceeds": 2445.51
     },
@@ -1073,16 +1073,16 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-09T11:47:04Z",
+    "asOf": "2026-12-10T07:31:16Z",
     "onStore": true,
     "tracked": true,
     "keywords": 823,
-    "searched": 333,
+    "searched": 338,
     "stores": 20,
-    "ranked": 61,
+    "ranked": 66,
     "top10": 1,
     "top3": 0,
-    "visibility": 31.56,
+    "visibility": 35.22,
     "change7": null,
     "change30": null,
     "best": [
@@ -1090,19 +1090,19 @@
       "keyword": "skatt",
       "store": "no",
       "rank": 6,
-      "popularity": 32
-     },
-     {
-      "keyword": "prozentrechner",
-      "store": "de",
-      "rank": 13,
-      "popularity": 36
+      "popularity": 31
      },
      {
       "keyword": "percentage calculator",
       "store": "us",
-      "rank": 18,
+      "rank": 13,
       "popularity": 40
+     },
+     {
+      "keyword": "porcentagem",
+      "store": "br",
+      "rank": 12,
+      "popularity": 33
      }
     ],
     "up": [],
@@ -1114,15 +1114,12 @@
      "alennus ja kate @fi",
      "calcolatrice percentuale @it",
      "dekningsbidrag @no",
-     "descuento y propinas @es",
      "dækningsbidrag @dk",
      "fortjeneste @no",
      "gratuidad @es",
      "juomaraha @fi",
      "kateprosentti @fi",
-     "percent calculator @cn",
      "percent calculator @us",
-     "procent calculator @nl",
      "procent räknare @se",
      "procent van @nl",
      "procenten @nl",
@@ -1144,7 +1141,6 @@
      "verhouding @nl",
      "winstmarge @nl",
      "利润率 @cn",
-     "利益率の電卓 @jp",
      "小费与利润率 @cn",
      "掛け率 @jp",
      "증가율 @kr"
@@ -1395,7 +1391,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 6
+     "worktrees": 7
     }
    },
    "readiness": {
@@ -1594,7 +1590,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-08",
+    "asOf": "2026-12-09",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -1643,11 +1639,11 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-09T11:50:43Z",
+    "asOf": "2026-12-10T07:35:14Z",
     "onStore": true,
     "tracked": true,
     "keywords": 572,
-    "searched": 259,
+    "searched": 261,
     "stores": 12,
     "ranked": 0,
     "top10": 0,
@@ -2750,7 +2746,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-08",
+    "asOf": "2026-12-09",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -2799,11 +2795,11 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-09T11:49:07Z",
+    "asOf": "2026-12-10T07:33:30Z",
     "onStore": true,
     "tracked": true,
     "keywords": 745,
-    "searched": 320,
+    "searched": 322,
     "stores": 11,
     "ranked": 4,
     "top10": 0,
@@ -2819,14 +2815,14 @@
       "store": "us",
       "rank": 0,
       "was": 24,
-      "popularity": 21
+      "popularity": 19
      },
      {
       "keyword": "baby app",
       "store": "us",
       "rank": 0,
       "was": 85,
-      "popularity": 35
+      "popularity": 34
      }
     ],
     "top10List": [],
@@ -2916,8 +2912,20 @@
     "url": "https://github.com/Thomasajcom/also-lift",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-09T16:51:38+00:00",
+    "lastCommitAt": "2026-12-10T21:32:25+00:00",
     "merged": [
+     {
+      "number": 25,
+      "title": "Ideas for later: yoga, way more stats and five more on the Settings card (your builds only)",
+      "mergedAt": "2026-12-10T21:32:25+00:00",
+      "base": "main"
+     },
+     {
+      "number": 24,
+      "title": "The rest on the card only while it counts down: no more \"Go when you are ready\"",
+      "mergedAt": "2026-12-10T21:32:12+00:00",
+      "base": "main"
+     },
      {
       "number": 23,
       "title": "Nothing changes in the app: the developer notes on logging back in order",
@@ -3057,24 +3065,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 25,
-      "title": "Ideas for later: yoga, way more stats and five more on the Settings card (your builds only)",
-      "draft": false,
-      "createdAt": "2026-12-09T19:30:31+00:00",
-      "branch": "more-pro-ideas",
-      "base": "main"
-     },
-     {
-      "number": 24,
-      "title": "The rest on the card only while it counts down: no more \"Go when you are ready\"",
-      "draft": false,
-      "createdAt": "2026-12-09T19:29:17+00:00",
-      "branch": "rest-line-only-while-resting",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -3087,7 +3078,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 2
+     "worktrees": 0
     }
    },
    "readiness": null,
@@ -3267,13 +3258,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Go through the 2 open pull requests in Extra Gear",
-     "why": "#24 has been open since 2026-12-09."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
