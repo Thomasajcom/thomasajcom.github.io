@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T22:04:24+00:00",
+ "generatedAt": "2026-12-11T08:31:40+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -11,8 +11,8 @@
   },
   {
    "priority": 2,
-   "title": "Upload a new build of Flat Is Fine 1.1.0",
-   "why": "Build 12 lacks “Counts read right in Polish and the ledger, and hints fit on small iPhones” (#91), merged after it was uploaded. Test and submit the new build instead. Build 12 is still the one selected for the version, so select the new build before you submit.",
+   "title": "Test build 14 of Flat Is Fine 1.1.0, then submit it for review",
+   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
    "apps": [
     "flatisfine"
    ]
@@ -336,13 +336,13 @@
     "asOf": "2026-12-09",
     "week": {
      "downloads": 5,
-     "redownloads": 1,
+     "redownloads": 0,
      "updates": 2,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 24,
+     "downloads": 23,
      "redownloads": 7,
      "updates": 61,
      "purchases": 0,
@@ -375,10 +375,6 @@
        2
       ],
       [
-       "SE",
-       2
-      ],
-      [
        "US",
        2
       ],
@@ -388,6 +384,10 @@
       ],
       [
        "CA",
+       1
+      ],
+      [
+       "SE",
        1
       ]
      ],
@@ -668,9 +668,9 @@
     ]
    },
    "ratings": {
-    "average": 4.56,
-    "count": 16,
-    "countries": 6
+    "average": 4.59,
+    "count": 17,
+    "countries": 7
    },
    "reviews": {
     "latest": [
@@ -948,13 +948,13 @@
     "week": {
      "downloads": 6,
      "redownloads": 17,
-     "updates": 8,
+     "updates": 7,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 33,
-     "redownloads": 104,
+     "downloads": 31,
+     "redownloads": 103,
      "updates": 26,
      "purchases": 0,
      "proceeds": 0.0
@@ -964,14 +964,14 @@
      "redownloads": 12084,
      "updates": 11567,
      "purchases": 75,
-     "proceeds": 2445.51
+     "proceeds": 2440.31
     },
     "since": 2016,
     "countries": {
      "month": [
       [
        "US",
-       11
+       9
       ],
       [
        "ES",
@@ -1198,38 +1198,98 @@
     ],
     "notesSource": "App Store Connect",
     "build": {
-     "id": "5dd5b520-8c2e-45a1-a215-e51c585d79ae",
-     "number": "12",
-     "uploadedAt": "2026-12-08T20:06:05+00:00",
+     "id": "7f2a3e9d-9059-401b-999b-c74515242a47",
+     "number": "14",
+     "uploadedAt": "2026-12-11T08:24:15+00:00",
      "processing": "VALID",
-     "testflight": "IN_BETA_TESTING",
-     "lacks": [
-      {
-       "number": 91,
-       "title": "Counts read right in Polish and the ledger, and hints fit on small iPhones"
-      }
-     ]
+     "testflight": null,
+     "lacks": []
     },
-    "selected": "12",
+    "selected": "14",
     "nextAction": "Prepare metadata and submit for review.",
     "blockers": []
    },
    "inDevelopment": null,
    "latestBuild": {
     "version": "1.1.0",
-    "number": "12",
-    "uploadedAt": "2026-12-08T20:06:05+00:00",
-    "testflight": "IN_BETA_TESTING"
+    "number": "14",
+    "uploadedAt": "2026-12-11T08:24:15+00:00",
+    "testflight": null
    },
    "test": {
     "version": "1.1.0",
-    "build": "12",
-    "uploadedAt": "2026-12-08T20:06:05+00:00",
-    "inTestFlight": true,
+    "build": "14",
+    "uploadedAt": "2026-12-11T08:24:15+00:00",
+    "inTestFlight": false,
     "link": "https://beta.itunes.apple.com/v1/app/6836066264",
     "source": "the TestFlight notes",
     "onTestFlight": true,
-    "items": []
+    "items": [
+     {
+      "title": "UPDATE OVER 1.0.3",
+      "detail": "Install this over the App Store version, not on a clean phone. Your mountains, the ledger, the plain and your theme should still be there, and Today should show the What's New card once."
+     },
+     {
+      "title": "ENGLISH IS UNCHANGED",
+      "detail": "With the phone in English, walk the four tabs, each tool and Settings. Nothing should read differently from 1.0.3, and no placeholder like %@ or a key should show instead of a sentence."
+     },
+     {
+      "title": "SWITCH LANGUAGE",
+      "detail": "Settings has a Language card. It should name the language the app is in and open the app's page in the iPhone's Settings. Choose Norwegian there and come back: the whole app should be in Norwegian."
+     },
+     {
+      "title": "NOTHING LEFT IN ENGLISH",
+      "detail": "In Norwegian, open every tool, the Library, the tour, the plans and Settings. Note any word still in English, and any sentence that reads as translated instead of written."
+     },
+     {
+      "title": "LONG WORDS FIT",
+      "detail": "Switch to German or Finnish. Look for text that is cut off or squeezed on the tour's buttons, the tab bar, the level slopes, the Flat Week's headings, the plans and the hints in empty fields. No button should split a word."
+     },
+     {
+      "title": "COUNTS, DATES AND PRICES",
+      "detail": "Counts should read right in each language, also under the numbers on Today, the plain and the Terrain (Polish: 0 stojących gór, 3 mieszkańcy). At a ledger multiplier of ×24, “one hour” should be 1 day, not 1 days. Dates, heights and prices follow the phone's region."
+     },
+     {
+      "title": "THE SHORTER HEADER",
+      "detail": "The top of Today is one row: the date, the greeting, Settings. The greeting stays on one line at the normal text size, and wraps to two at the largest sizes without running into anything."
+     },
+     {
+      "title": "YOUR ORDER",
+      "detail": "At the bottom of Today, tap \"Change the order of this page\" and drag the thought to the top. Today should follow at once and keep the order after the app is closed and opened again. Dragging everything back gives the original order."
+     },
+     {
+      "title": "WIDGETS",
+      "detail": "Add the thought widget and the plain widget. Both should be in the app's language, and the thought should be the one on Today. Tap one, go Home, tap the other, a few times over: each tap should open the page or the plain, also with a page already open. A struck-out thought keeps its red line."
+     },
+     {
+      "title": "SMALLEST IPHONE",
+      "detail": "On the smallest iPhone to hand, delete the app, set the phone to French or Finnish and install this build. On all three opening pages the Flat Is Fine row at the top and the whole button at the bottom should be on screen. On the third page, with the keyboard up, the button should sit just above it."
+     },
+     {
+      "title": "THE OWL KEEPS ITS WORD",
+      "detail": "Hand the owl something at night (Settings can move the night watch to the hour it is now). Leave it for two days, then answer \"One more night\". The day after, it should be back again, not let go. Leave it alone from there and the owl lets it go three days after that answer, and Today says so once."
+     },
+     {
+      "title": "THE OWL'S BUTTON",
+      "detail": "During the night watch, tap the field. With the keyboard up, the whole \"Hand it over\" button should be on screen above it, the cursor easy to see and the owl below the clock."
+     },
+     {
+      "title": "RESTORE ANSWERS",
+      "detail": "Without a plan, or in airplane mode, tap Restore purchases in Settings. A message should come up there. Then open the plans: the same message should not come up again."
+     },
+     {
+      "title": "HEADLINES IN ONE PIECE",
+      "detail": "In Polish, take a mountain through the Method to rule three. In Finnish, open the Terrain and finish a Lie Flat rest. In German, open Settings, tap \"I'm really confused about this app\" and go to the second question. No word in the large type should break in the middle."
+     },
+     {
+      "title": "LAST WEEK'S CARD",
+      "detail": "In German, open the Flat Week after a week where something waited. The two buttons sit one above the other, and neither label should split a word. With one thing waiting, the card says it, not them."
+     },
+     {
+      "title": "CLOSE, READ ALOUD",
+      "detail": "With VoiceOver on and the phone in any language but English, open a tool. The round button with the cross should be read as Close in that language."
+     }
+    ]
    },
    "ratings": {
     "average": 5.0,
@@ -1243,8 +1303,14 @@
     "url": "https://github.com/Thomasajcom/the-descartian-way",
     "base": "main",
     "version": "1.1.0",
-    "lastCommitAt": "2026-12-09T12:56:23+00:00",
+    "lastCommitAt": "2026-12-10T22:26:06+00:00",
     "merged": [
+     {
+      "number": 92,
+      "title": "Hints fit in every language, Polish Today counts right, and the widget keeps its red line",
+      "mergedAt": "2026-12-10T22:26:07+00:00",
+      "base": "main"
+     },
      {
       "number": 91,
       "title": "Counts read right in Polish and the ledger, and hints fit on small iPhones",
@@ -1380,11 +1446,11 @@
     ],
     "open": [
      {
-      "number": 92,
-      "title": "Hints fit in every language, Polish Today counts right, and the widget keeps its red line",
+      "number": 93,
+      "title": "Build 14 is the one to test and submit",
       "draft": false,
-      "createdAt": "2026-12-10T22:03:04+00:00",
-      "branch": "orchestrator/build-14",
+      "createdAt": "2026-12-11T08:30:06+00:00",
+      "branch": "orchestrator/record-build-14",
       "base": "main"
      }
     ],
@@ -1400,31 +1466,25 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 7
+     "worktrees": 8
     }
    },
    "readiness": {
     "version": "1.1.0",
-    "todo": [
-     {
-      "key": "build",
-      "title": "Upload a new build",
-      "detail": "Build 12 lacks “Counts read right in Polish and the ledger, and hints fit on small iPhones” (#91)."
-     }
-    ],
+    "todo": [],
     "attached": true
    },
    "status": {
     "level": "move",
-    "label": "New build needed",
-    "step": "Upload a new build, then test it and submit 1.1.0. Build 12 lacks “Counts read right in Polish and the ledger, and hints fit on small iPhones” (#91).",
+    "label": "Ready to test",
+    "step": "Test build 14 in TestFlight, then submit 1.1.0 for review.",
     "onStore": true
    },
    "attention": [
     {
      "level": "warn",
      "kind": "release",
-     "text": "1.1.0 needs a new build. Build 12 lacks “Counts read right in Polish and the ledger, and hints fit on small iPhones” (#91)."
+     "text": "1.1.0 has build 14 uploaded but is not submitted for review."
     }
    ],
    "errors": [],
@@ -1593,13 +1653,13 @@
    "recommendations": [
     {
      "priority": 2,
-     "title": "Upload a new build of Flat Is Fine 1.1.0",
-     "why": "Build 12 lacks “Counts read right in Polish and the ledger, and hints fit on small iPhones” (#91), merged after it was uploaded. Test and submit the new build instead. Build 12 is still the one selected for the version, so select the new build before you submit."
+     "title": "Test build 14 of Flat Is Fine 1.1.0, then submit it for review",
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     },
     {
      "priority": 5,
-     "title": "Review “Hints fit in every language, Polish Today counts right, and the widget keeps its red line” in Flat Is Fine",
-     "why": "#92 has been open since 2026-12-10."
+     "title": "Review “Build 14 is the one to test and submit” in Flat Is Fine",
+     "why": "#93 has been open since 2026-12-11."
     }
    ],
    "numbers": {
