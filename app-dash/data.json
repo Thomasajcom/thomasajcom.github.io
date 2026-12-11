@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T10:13:51+00:00",
+ "generatedAt": "2026-12-11T10:21:02+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1194,7 +1194,7 @@
      "• ELEVEN LANGUAGES. Flat Is Fine now also comes in Norwegian, Swedish, Danish, Finnish, German, Dutch, French, Spanish, Italian, Portuguese and Polish. It follows your iPhone. The jokes were rewritten for each language, not translated. If one fell flat where you live, and not in the good way, say so: Settings, then Send feedback.",
      "• A SHORTER HELLO. The top of Today used to be a logo, the date and a greeting in very large letters. It took a quarter of the screen to say good morning. It is one line now, and everything under it has moved up. The greeting is still there. It has stopped shouting.",
      "• YOUR ORDER. The cards on Today can go in whatever order you like. Put the thought first, the week last, the level where you will actually see it. Scroll to the bottom of Today, tap \"Change the order of this page\" and drag. News, like a page that just opened in the library, still turns up on top. It doesn't stay long.",
-     "• FOUR REPAIRS. Ask the owl for one more night and it now keeps what you handed it. It used to let it go the day after. And Restore purchases in Settings now answers. It used to do nothing, which for once was wrong. And the thought on the widget is now the one on Today. It could be a day behind, which was relaxed of it. Going from one widget to the other no longer closes the app. And the owl's button no longer hides behind the keyboard."
+     "• FOUR REPAIRS. Ask the owl for one more night and it now keeps what you handed it. It used to let it go the day after. And Restore purchases in Settings now answers. It used to do nothing, which for once was wrong. And the thought on the widget is now the one on Today. It could be a day behind, which was relaxed of it. Going from one widget to the other no longer closes the app. A saying the app crosses out now has its red line on the widget too. Without it, the widget seemed to agree. And the owl's button no longer hides behind the keyboard."
     ],
     "notesSource": "App Store Connect",
     "build": {
@@ -1400,8 +1400,20 @@
     "url": "https://github.com/Thomasajcom/the-descartian-way",
     "base": "main",
     "version": "1.1.0",
-    "lastCommitAt": "2026-12-10T22:26:06+00:00",
+    "lastCommitAt": "2026-12-11T10:19:26+00:00",
     "merged": [
+     {
+      "number": 94,
+      "title": "What's New: a crossed-out saying keeps its red line on the widget",
+      "mergedAt": "2026-12-11T10:19:26+00:00",
+      "base": "main"
+     },
+     {
+      "number": 93,
+      "title": "Build 14 is the one to test and submit",
+      "mergedAt": "2026-12-11T10:19:22+00:00",
+      "base": "main"
+     },
      {
       "number": 92,
       "title": "Hints fit in every language, Polish Today counts right, and the widget keeps its red line",
@@ -1543,19 +1555,11 @@
     ],
     "open": [
      {
-      "number": 94,
-      "title": "What's New: a crossed-out saying keeps its red line on the widget",
+      "number": 95,
+      "title": "Listing notes: What's New with the widget's red line is on App Store Connect",
       "draft": false,
-      "createdAt": "2026-12-11T10:13:10+00:00",
-      "branch": "orchestrator/whats-new-red-line",
-      "base": "main"
-     },
-     {
-      "number": 93,
-      "title": "Build 14 is the one to test and submit",
-      "draft": false,
-      "createdAt": "2026-12-11T08:30:06+00:00",
-      "branch": "orchestrator/record-build-14",
+      "createdAt": "2026-12-11T10:20:24+00:00",
+      "branch": "orchestrator/whats-new-on-asc",
       "base": "main"
      }
     ],
@@ -1571,7 +1575,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 8
+     "worktrees": 7
     }
    },
    "readiness": {
@@ -1763,8 +1767,8 @@
     },
     {
      "priority": 5,
-     "title": "Go through the 2 open pull requests in Flat Is Fine",
-     "why": "#93 has been open since 2026-12-11."
+     "title": "Review “Listing notes: What's New with the widget's red line is on App Store Connect” in Flat Is Fine",
+     "why": "#95 has been open since 2026-12-11."
     }
    ],
    "numbers": {
