@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T09:01:34+00:00",
+ "generatedAt": "2026-12-11T10:00:24+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1229,10 +1229,10 @@
       "title": "UPDATE OVER 1.0.3",
       "detail": "Install this over the App Store version, not on a clean phone. Your mountains, the ledger, the plain and your theme should still be there, and Today should show the What's New card once.",
       "agent": {
-       "ok": false,
+       "ok": true,
        "failed": false,
        "on": "2026-12-11",
-       "note": "1.0.3 content (two mountains and a flattened one, a ledger entry, a cow called Hamish, the Meadow theme) was copied in from build 13's run, not made on screen, then build 14 was installed over it. All of it is still there and What's New shows. Left: making the content on screen, and that the card goes once read."
+       "note": "In 1.0.3, made on screen: two mountains and a flattened one, a cow called Hamish, a ledger entry and the Meadow theme. Build 14 installed over it kept all of it. The What's New card came, was read and closed, and was gone after the app was opened again."
       }
      },
      {
@@ -1242,7 +1242,7 @@
        "ok": false,
        "failed": false,
        "on": "2026-12-11",
-       "note": "25 screens side by side with 1.0.3 on the same data, opened by flag. No placeholders. Today's caption reads as in 1.0.3 (Mountain standing at 1, Mountains at 0, 2 and 5). The differences are the known repairs, and the ledger now keeps \"2 h 55 min\" together. Left: walking the tabs and tools by tapping, and that those repairs are fine with you."
+       "note": "Walked every tab, tool and Settings to the bottom in 1.0.3 and build 14, by tapping. No placeholders, and no wording changed. What differs is new in 1.1.0 (the one-row header, the Language card, the order link) or a repair: lengths of time and flattened mountains' heights now wrap whole instead of breaking or ending in \"…\", and a count of one reads as one. Left for you: that those repairs are fine."
       }
      },
      {
@@ -1252,7 +1252,7 @@
        "ok": false,
        "failed": false,
        "on": "2026-12-11",
-       "note": "The card says English, and with the app's language set to Norwegian it says Norsk bokmål and the app is Norwegian. The language was set in the app's settings data, not chosen on screen. Left: the parts that need taps, run again once the simulators may be tapped. Where the button lands is for the phone."
+       "note": "The card names the language (English, then Norsk bokmål). Its button opened the top of the iPhone's Settings, not the app's page; through Apps › Flat Is Fine › Language, Norwegian was chosen, and the whole app came back in Norwegian. Left for the phone: that the button opens the app's own page."
       }
      },
      {
@@ -1262,7 +1262,7 @@
        "ok": false,
        "failed": false,
        "on": "2026-12-11",
-       "note": "About 40 screens in Norwegian, opened by flag: no English left. Build 14's changes read right: the Sea Level hint is whole, Today says \"Fjell står\", the ledger keeps \"2 t 55 min\" on one line. One tour line reads translated: \"Slettede oppgaver står oppført her…\". Left: the lion's page in nb, da and sv, which only a tap reaches, and the plan names, which are for the phone."
+       "note": "Every tool, the plain, the Range, the whole Library, all nine tour stops, the plans and Settings in Norwegian, by tapping: no English words. Build 14's changes read right: the Sea Level hint is whole, Today says \"Fjell står\", \"2 t 55 min\" stays on one line, and \"(5 engelske mil)\" stays together in Norwegian, Danish and Swedish. Left for you: whether it reads as written. One tour line reads translated: \"Slettede oppgaver står oppført her…\". The plan names come from the App Store, so see them on the phone."
       }
      },
      {
@@ -1272,7 +1272,7 @@
        "ok": false,
        "failed": false,
        "on": "2026-12-11",
-       "note": "German and Finnish, by flag: the tour, the tab bar, the slopes, the Flat Week, and the hints in the Flat Week, a new mountain, Sea Level, the ledger, the bench and the owl are whole, and no button splits a word. Sea Level's \"Let it lie\" hint is whole in all twelve languages. Left: the Method's first-step hint and the plans, below the screen."
+       "note": "German and Finnish: the tour's buttons, the tab bar, the slopes, the Flat Week's headings, the plans and every empty field's hint are whole, and no button splits a word. Sea Level's \"Let it lie\" hint is whole in all twelve languages. Left for the phone: the plans with their real German and Finnish names, which the simulator shows in English."
       }
      },
      {
@@ -1282,7 +1282,7 @@
        "ok": false,
        "failed": false,
        "on": "2026-12-11",
-       "note": "Polish Today: 0 stojących gór on a clean install; with data files, 1 stojąca góra, 2, 3 and 22 stojące góry, 5, 12 and 25 stojących gór. The ledger at ×24 says 1 day, 1 Tag, 1 dzień. The Polish plain's words agree with the number. Dates and heights follow the region. Left: adding mountains on screen, the Terrain's tiles (Finnish \"ylitettyä\"), and prices, which are for the phone."
+       "note": "Polish Today with mountains added on screen: 0 stojących gór, 1 stojąca góra, 3 stojące góry, 5 stojących gór. Finnish Terrain: 2 ylitettyä. The ledger at ×24, logged on screen: 1 day, 1 Tag. Polish plain and Terrain words agree with their numbers; dates and heights follow the region. Left for the phone: prices, which the simulator shows in dollars."
       }
      },
      {
@@ -1299,80 +1299,80 @@
       "title": "YOUR ORDER",
       "detail": "At the bottom of Today, tap \"Change the order of this page\" and drag the thought to the top. Today should follow at once and keep the order after the app is closed and opened again. Dragging everything back gives the original order.",
       "agent": {
-       "ok": false,
+       "ok": true,
        "failed": false,
        "on": "2026-12-11",
-       "note": "Not run: it needs a tap and a drag."
+       "note": "Dragged the thought to the top: Today followed at once, and kept the order after the app was closed and opened. Dragged back, the original order returned."
       }
      },
      {
       "title": "WIDGETS",
       "detail": "Add the thought widget and the plain widget. Both should be in the app's language, and the thought should be the one on Today. Tap one, go Home, tap the other, a few times over: each tap should open the page or the plain, also with a page already open. A struck-out thought keeps its red line.",
       "agent": {
-       "ok": false,
+       "ok": true,
        "failed": false,
        "on": "2026-12-11",
-       "note": "Not run: adding a widget needs the Home Screen editor. The red line was seen on build 14's code on the Home Screen of an SE before the pull request, but not in this run."
+       "note": "With one struck-out page pinned (Norwegian), both widgets were in Norwegian and showed Today's thought, with the red line through it on the Home Screen. Tapped one, then the other, eight times, also with a page or the plain already open: each opened the right screen."
       }
      },
      {
       "title": "SMALLEST IPHONE",
       "detail": "On the smallest iPhone to hand, delete the app, set the phone to French or Finnish and install this build. On all three opening pages the Flat Is Fine row at the top and the whole button at the bottom should be on screen. On the third page, with the keyboard up, the button should sit just above it.",
       "agent": {
-       "ok": false,
+       "ok": true,
        "failed": false,
        "on": "2026-12-11",
-       "note": "French and Finnish, clean installs on the SE: on all three opening pages the top row and the whole button are on screen. Pages 2 and 3 were opened by flag, not by tapping. Left: page 3 with the keyboard up."
+       "note": "On the SE, clean installs in French and Finnish, tapped through: on all three pages the top row and the whole button are on screen, and on the third, with the keyboard up, the button sits just above it."
       }
      },
      {
       "title": "THE OWL KEEPS ITS WORD",
       "detail": "Hand the owl something at night (Settings can move the night watch to the hour it is now). Leave it for two days, then answer \"One more night\". The day after, it should be back again, not let go. Leave it alone from there and the owl lets it go three days after that answer, and Today says so once.",
       "agent": {
-       "ok": false,
+       "ok": true,
        "failed": false,
        "on": "2026-12-11",
-       "note": "The hand-over and \"One more night\" were written into the app's data, not tapped; the days were passed by moving dates back. The thing came back the day after the answer and was let go 72 hours after it, and Today said so. Left: doing it on screen, and that the note goes once Fine is tapped. The sheet said \"three nights ago\" after two days and later \"4 nights ago\": a morning hand-over counts from the night before."
+       "note": "Handed over at night by tapping (the night watch moved in Settings); the days were passed by moving the saved dates back. After two days, \"One more night\"; the day after it was back, not let go; three days after the answer it was let go and Today said so; after Fine the note stayed gone. The sheet said \"three nights ago\" after two days and later \"4 nights ago\": a morning hand-over counts from the night before."
       }
      },
      {
       "title": "THE OWL'S BUTTON",
       "detail": "During the night watch, tap the field. With the keyboard up, the whole \"Hand it over\" button should be on screen above it, the cursor easy to see and the owl below the clock.",
       "agent": {
-       "ok": false,
+       "ok": true,
        "failed": false,
        "on": "2026-12-11",
-       "note": "Not run: it needs typing with the keyboard up. The owl below the clock was seen on build 14's code on an SE before the pull request, in English, but not in this run."
+       "note": "On the SE in English, German, Finnish and French, the night watch moved in Settings: with the keyboard up the whole button is above it, the cursor is easy to see, the owl is below the clock, and typing past the field's width then tapping the button hands it over. The field is one line, so there is no second line."
       }
      },
      {
       "title": "RESTORE ANSWERS",
       "detail": "Without a plan, or in airplane mode, tap Restore purchases in Settings. A message should come up there. Then open the plans: the same message should not come up again.",
       "agent": {
-       "ok": false,
+       "ok": true,
        "failed": false,
        "on": "2026-12-11",
-       "note": "Not run: it needs a tap."
+       "note": "Without a plan, Restore purchases (sign-in cancelled) said \"Couldn't reach the App Store\" in Settings. The plans then opened with no message."
       }
      },
      {
       "title": "HEADLINES IN ONE PIECE",
       "detail": "In Polish, take a mountain through the Method to rule three. In Finnish, open the Terrain and finish a Lie Flat rest. In German, open Settings, tap \"I'm really confused about this app\" and go to the second question. No word in the large type should break in the middle.",
       "agent": {
-       "ok": false,
+       "ok": true,
        "failed": false,
        "on": "2026-12-11",
-       "note": "By flag: Polish Method intro and rules one and four, the Finnish Terrain and Lie Flat, the German questions. No headline breaks inside a word. Left: Polish rules two and three, a finished rest, and tapping through Settings."
+       "note": "By tapping: the Polish Method to rule three, a finished Lie Flat rest in Finnish (the wait shortened), the German second question. No word in the large type breaks in the middle."
       }
      },
      {
       "title": "LAST WEEK'S CARD",
       "detail": "In German, open the Flat Week after a week where something waited. The two buttons sit one above the other, and neither label should split a word. With one thing waiting, the card says it, not them.",
       "agent": {
-       "ok": false,
+       "ok": true,
        "failed": false,
        "on": "2026-12-11",
-       "note": "Two things waiting, all twelve languages: the buttons sit one above the other and no label splits a word. One thing waiting, from a data file in English, German, Polish, French, Finnish and Norwegian: the text and both buttons speak of one thing. Left: writing the week on screen."
+       "note": "Two things waiting, all twelve languages: the buttons sit one above the other and no label splits a word. One thing waiting, the week written on screen and moved back seven days: in English, German, Polish and French the text and both buttons speak of one thing."
       }
      },
      {
@@ -1382,11 +1382,11 @@
        "ok": false,
        "failed": false,
        "on": "2026-12-11",
-       "note": "The round button's label read on screen in all twelve languages: Close, Lukk, Stäng, Luk, Sulje, Schließen, Sluit, Fermer, Cerrar, Chiudi, Fechar, Zamknij. Left: hearing VoiceOver say it, on the phone."
+       "note": "The round button's label, read on screen in all twelve languages: Close, Lukk, Stäng, Luk, Sulje, Schließen, Sluit, Fermer, Cerrar, Chiudi, Fechar, Zamknij. Left for the phone: hearing VoiceOver say it."
       }
      }
     ],
-    "agentHow": "Run in the iOS Simulator (iPhone SE, 17e and Air, iOS 27.2) on a debug build of the code build 14 was made from, not on the TestFlight build or a real phone. On 11 December the simulators could not yet be tapped, so most cases ran only in part."
+    "agentHow": "Run in the iOS Simulator (iPhone SE, 17e and Air, iOS 27.2) on a debug build of the code build 14 was made from, not on the TestFlight build or a real phone."
    },
    "ratings": {
     "average": 5.0,
