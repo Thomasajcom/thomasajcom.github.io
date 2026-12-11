@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T10:00:57+00:00",
+ "generatedAt": "2026-12-11T10:13:51+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1543,6 +1543,14 @@
     ],
     "open": [
      {
+      "number": 94,
+      "title": "What's New: a crossed-out saying keeps its red line on the widget",
+      "draft": false,
+      "createdAt": "2026-12-11T10:13:10+00:00",
+      "branch": "orchestrator/whats-new-red-line",
+      "base": "main"
+     },
+     {
       "number": 93,
       "title": "Build 14 is the one to test and submit",
       "draft": false,
@@ -1563,7 +1571,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 7
+     "worktrees": 8
     }
    },
    "readiness": {
@@ -1755,7 +1763,7 @@
     },
     {
      "priority": 5,
-     "title": "Review “Build 14 is the one to test and submit” in Flat Is Fine",
+     "title": "Go through the 2 open pull requests in Flat Is Fine",
      "why": "#93 has been open since 2026-12-11."
     }
    ],
