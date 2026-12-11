@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T12:49:54+00:00",
+ "generatedAt": "2026-12-11T22:05:02+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -115,7 +115,7 @@
     "local": {
      "branch": "store-shots/more-frames",
      "uncommitted": 251,
-     "uncommittedHours": 648,
+     "uncommittedHours": 672,
      "behind": 0,
      "ahead": 0,
      "unpushed": null,
@@ -276,7 +276,7 @@
      "group": "Git",
      "title": "Nothing sits uncommitted for more than a day",
      "state": "fail",
-     "detail": "251 files uncommitted on store-shots/more-frames, the oldest for 27 days."
+     "detail": "251 files uncommitted on store-shots/more-frames, the oldest for 28 days."
     },
     {
      "key": "pr-base",
@@ -333,25 +333,25 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-09",
+    "asOf": "2026-12-10",
     "week": {
-     "downloads": 5,
+     "downloads": 6,
      "redownloads": 0,
-     "updates": 2,
+     "updates": 4,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 23,
+     "downloads": 24,
      "redownloads": 7,
-     "updates": 61,
+     "updates": 63,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
-     "downloads": 500,
+     "downloads": 501,
      "redownloads": 110,
-     "updates": 116,
+     "updates": 118,
      "purchases": 1,
      "proceeds": 0.0
     },
@@ -384,6 +384,10 @@
       ],
       [
        "CA",
+       1
+      ],
+      [
+       "FR",
        1
       ],
       [
@@ -446,17 +450,17 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-10T07:18:42Z",
+    "asOf": "2026-12-11T08:28:34Z",
     "onStore": true,
     "tracked": true,
     "keywords": 379,
     "searched": 210,
     "stores": 20,
-    "ranked": 24,
+    "ranked": 22,
     "top10": 1,
     "top3": 0,
-    "visibility": 9.11,
-    "change7": null,
+    "visibility": 9.14,
+    "change7": 17,
     "change30": null,
     "best": [
      {
@@ -468,22 +472,53 @@
      {
       "keyword": "기프트",
       "store": "kr",
-      "rank": 34,
+      "rank": 39,
       "popularity": 33
      },
      {
       "keyword": "lista regali",
       "store": "it",
-      "rank": 55,
+      "rank": 45,
       "popularity": 32
      }
     ],
-    "up": [],
-    "down": [],
+    "up": [
+     {
+      "keyword": "プレゼント記録",
+      "store": "jp",
+      "rank": 5,
+      "was": 17,
+      "popularity": 26
+     },
+     {
+      "keyword": "lista de regalos",
+      "store": "es",
+      "rank": 100,
+      "was": 101,
+      "popularity": 26
+     }
+    ],
+    "down": [
+     {
+      "keyword": "gift list",
+      "store": "ca",
+      "rank": 0,
+      "was": 27,
+      "popularity": 50
+     },
+     {
+      "keyword": "lista regali",
+      "store": "it",
+      "rank": 45,
+      "was": 23,
+      "popularity": 32
+     }
+    ],
     "top10List": [
      "プレゼント記録 @jp"
     ],
     "top10Rare": [
+     "bryllupsdag @no",
      "bursdagsgave @no",
      "fødselsdagsgave @dk",
      "gaveideer @no",
@@ -518,7 +553,7 @@
     "next": {
      "priority": 3,
      "title": "Push “기프트” into the top 10 in South Korea",
-     "why": "Presang is #34 for it (popularity 33), only in the keyword field. Moving its words into the subtitle or title usually helps most.",
+     "why": "Presang is #39 for it (popularity 33), only in the keyword field. Moving its words into the subtitle or title usually helps most.",
      "store": "kr"
     }
    }
@@ -944,24 +979,24 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-09",
+    "asOf": "2026-12-10",
     "week": {
      "downloads": 6,
-     "redownloads": 17,
+     "redownloads": 23,
      "updates": 7,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 31,
-     "redownloads": 103,
+     "redownloads": 109,
      "updates": 26,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
      "downloads": 11575,
-     "redownloads": 12084,
+     "redownloads": 12090,
      "updates": 11567,
      "purchases": 75,
      "proceeds": 2440.31
@@ -1073,17 +1108,17 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-10T07:31:16Z",
+    "asOf": "2026-12-11T08:40:01Z",
     "onStore": true,
     "tracked": true,
     "keywords": 823,
     "searched": 338,
     "stores": 20,
-    "ranked": 66,
+    "ranked": 61,
     "top10": 1,
     "top3": 0,
-    "visibility": 35.22,
-    "change7": null,
+    "visibility": 34.56,
+    "change7": 9,
     "change30": null,
     "best": [
      {
@@ -1093,20 +1128,50 @@
       "popularity": 31
      },
      {
-      "keyword": "percentage calculator",
-      "store": "us",
-      "rank": 13,
-      "popularity": 40
+      "keyword": "calculadora porcentagem",
+      "store": "br",
+      "rank": 11,
+      "popularity": 31
      },
      {
-      "keyword": "porcentagem",
-      "store": "br",
-      "rank": 12,
-      "popularity": 33
+      "keyword": "prozentrechner",
+      "store": "de",
+      "rank": 15,
+      "popularity": 36
      }
     ],
-    "up": [],
-    "down": [],
+    "up": [
+     {
+      "keyword": "calculadora porcentagem",
+      "store": "br",
+      "rank": 11,
+      "was": 23,
+      "popularity": 31
+     },
+     {
+      "keyword": "kalkulator",
+      "store": "no",
+      "rank": 51,
+      "was": 105,
+      "popularity": 66
+     }
+    ],
+    "down": [
+     {
+      "keyword": "btw",
+      "store": "nl",
+      "rank": 28,
+      "was": 15,
+      "popularity": 25
+     },
+     {
+      "keyword": "免税",
+      "store": "cn",
+      "rank": 107,
+      "was": 78,
+      "popularity": 51
+     }
+    ],
     "top10List": [
      "skatt @no"
     ],
@@ -1115,10 +1180,10 @@
      "calcolatrice percentuale @it",
      "dekningsbidrag @no",
      "dækningsbidrag @dk",
-     "fortjeneste @no",
      "gratuidad @es",
      "juomaraha @fi",
      "kateprosentti @fi",
+     "percent calculator @cn",
      "percent calculator @us",
      "procent räknare @se",
      "procent van @nl",
@@ -1142,8 +1207,7 @@
      "winstmarge @nl",
      "利润率 @cn",
      "小费与利润率 @cn",
-     "掛け率 @jp",
-     "증가율 @kr"
+     "掛け率 @jp"
     ],
     "listingLanguages": 20,
     "comingLanguages": 0,
@@ -1765,7 +1829,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-09",
+    "asOf": "2026-12-10",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -1814,7 +1878,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-10T07:35:14Z",
+    "asOf": "2026-12-11T08:43:41Z",
     "onStore": true,
     "tracked": true,
     "keywords": 572,
@@ -2921,7 +2985,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-09",
+    "asOf": "2026-12-10",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -2970,36 +3034,36 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-10T07:33:30Z",
+    "asOf": "2026-12-11T08:42:02Z",
     "onStore": true,
     "tracked": true,
     "keywords": 745,
     "searched": 322,
     "stores": 11,
-    "ranked": 4,
+    "ranked": 5,
     "top10": 0,
     "top3": 0,
-    "visibility": 0,
-    "change7": -100,
+    "visibility": 0.73,
+    "change7": null,
     "change30": null,
-    "best": [],
-    "up": [],
-    "down": [
+    "best": [
      {
       "keyword": "memory book",
       "store": "us",
-      "rank": 0,
-      "was": 24,
+      "rank": 26,
       "popularity": 19
-     },
-     {
-      "keyword": "baby app",
-      "store": "us",
-      "rank": 0,
-      "was": 85,
-      "popularity": 34
      }
     ],
+    "up": [
+     {
+      "keyword": "memory book",
+      "store": "us",
+      "rank": 26,
+      "was": 0,
+      "popularity": 19
+     }
+    ],
+    "down": [],
     "top10List": [],
     "top10Rare": [
      "baby boek @nl",
@@ -3682,7 +3746,7 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-09",
+    "asOf": "2026-12-10",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -3758,7 +3822,47 @@
     "subscribers": null,
     "unconverted": []
    },
-   "aso": null
+   "aso": {
+    "asOf": "2026-12-11T22:03:57Z",
+    "onStore": true,
+    "tracked": true,
+    "keywords": 41,
+    "searched": 20,
+    "stores": 16,
+    "ranked": 2,
+    "top10": 0,
+    "top3": 0,
+    "visibility": 0.48,
+    "change7": null,
+    "change30": null,
+    "best": [
+     {
+      "keyword": "number puzzle",
+      "store": "us",
+      "rank": 82,
+      "popularity": 39
+     }
+    ],
+    "up": [],
+    "down": [],
+    "top10List": [],
+    "top10Rare": [
+     "abbina i numeri @it",
+     "combina números @es",
+     "matcha siffror @se",
+     "tal-match puslespil @dk"
+    ],
+    "listingLanguages": 16,
+    "comingLanguages": 0,
+    "nextVersion": null,
+    "appLanguages": 10,
+    "next": {
+     "priority": 3,
+     "title": "Put “games” in Tenfall's English (US) listing",
+     "why": "“offline games” has popularity 72 in the US and “games” is in no listing search reads there, so the app cannot rank well for it.",
+     "store": "us"
+    }
+   }
   }
  ]
 }
