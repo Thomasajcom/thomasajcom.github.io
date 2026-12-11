@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T12:48:31+00:00",
+ "generatedAt": "2026-12-11T12:49:54+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3596,7 +3596,7 @@
     {
      "key": "whatsNew",
      "label": "What's New",
-     "has": false
+     "has": true
     },
     {
      "key": "review",
