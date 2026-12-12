@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T20:43:32+00:00",
+ "generatedAt": "2026-12-12T20:50:15+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -35,8 +35,8 @@
   },
   {
    "priority": 2,
-   "title": "Finish setting up Little Knots 1.1.0 on App Store Connect",
-   "why": "It cannot be submitted until this is done: bring the listing on App Store Connect in line with the repository. Build 28 is still the one selected for the version, so select build 29 before you submit.",
+   "title": "Test build 29 of Little Knots 1.1.0, then submit it for review",
+   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
    "apps": [
     "knots"
    ]
@@ -2591,7 +2591,7 @@
      "• THE SCRAPBOOK. Quotes and the fridge door share the third tab now. Tap a tag on the thread, or pull it down, to switch.",
      "• QUOTES WITH GROWN-UPS IN THEM. Add the question that made the answer funny. Any line of a quote can be spoken by someone who isn't one of the kids.",
      "• PHOTOS, FULL SCREEN. Tap a photo on any keepsake to see it large. Pinch to zoom, double-tap to zoom in.",
-     "• LOOSE ENDS TIED. Editing a memory no longer shifts an approximate date, and screens catch up straight after a save.",
+     "• LOOSE ENDS TIED. Editing a memory no longer shifts an approximate date, and screens catch up straight after a save. Changing the theme or appearance no longer closes the app.",
      "• RATE LITTLE KNOTS. A new row in the app's settings takes you to the App Store to rate it or write a review."
     ],
     "notesSource": "App Store Connect",
@@ -2603,7 +2603,7 @@
      "testflight": "IN_BETA_TESTING",
      "lacks": []
     },
-    "selected": "28",
+    "selected": "29",
     "nextAction": "Prepare metadata and submit for review.",
     "blockers": []
    },
@@ -2713,8 +2713,14 @@
     "url": "https://github.com/Thomasajcom/milestones-app",
     "base": "main",
     "version": "1.1.0",
-    "lastCommitAt": "2026-12-12T20:36:49+00:00",
+    "lastCommitAt": "2026-12-12T20:48:34+00:00",
     "merged": [
+     {
+      "number": 36,
+      "title": "Build number: 29 is recorded as the last upload",
+      "mergedAt": "2026-12-12T20:48:34+00:00",
+      "base": "main"
+     },
      {
       "number": 35,
       "title": "Changing the theme or appearance no longer closes the app, and Settings follows at once",
@@ -2788,16 +2794,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 36,
-      "title": "Build number: 29 is recorded as the last upload",
-      "draft": false,
-      "createdAt": "2026-12-12T20:41:07+00:00",
-      "branch": "orchestrator/build-29",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2810,24 +2807,18 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "readiness": {
     "version": "1.1.0",
-    "todo": [
-     {
-      "key": "listing",
-      "title": "Bring the listing on App Store Connect in line with the repository",
-      "detail": "They differ: What's New in 11 languages."
-     }
-    ],
-    "attached": false
+    "todo": [],
+    "attached": true
    },
    "status": {
     "level": "move",
-    "label": "Not ready to submit",
-    "step": "1.1.0 cannot be submitted yet: 1 thing to set up on App Store Connect. Build 29 is in TestFlight, but build 28 is the one selected.",
+    "label": "Ready to test",
+    "step": "Test build 29 in TestFlight, then submit 1.1.0 for review.",
     "onStore": true
    },
    "attention": [
@@ -2835,11 +2826,6 @@
      "level": "warn",
      "kind": "release",
      "text": "1.1.0 has build 29 uploaded but is not submitted for review."
-    },
-    {
-     "level": "warn",
-     "kind": "release",
-     "text": "1.1.0 cannot be submitted yet: 1 thing to set up on App Store Connect."
     }
    ],
    "errors": [],
@@ -3008,18 +2994,8 @@
    "recommendations": [
     {
      "priority": 2,
-     "title": "Finish setting up Little Knots 1.1.0 on App Store Connect",
-     "why": "It cannot be submitted until this is done: bring the listing on App Store Connect in line with the repository. Build 28 is still the one selected for the version, so select build 29 before you submit."
-    },
-    {
-     "priority": 2,
-     "title": "Test build 29 of Little Knots 1.1.0",
-     "why": "The build is on TestFlight. Submitting waits for the setup."
-    },
-    {
-     "priority": 5,
-     "title": "Review “Build number: 29 is recorded as the last upload” in Little Knots",
-     "why": "#36 has been open since 2026-12-12."
+     "title": "Test build 29 of Little Knots 1.1.0, then submit it for review",
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     }
    ],
    "numbers": {
