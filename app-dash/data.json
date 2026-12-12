@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T15:49:20+00:00",
+ "generatedAt": "2026-12-12T20:43:32+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -35,8 +35,8 @@
   },
   {
    "priority": 2,
-   "title": "Test build 28 of Little Knots 1.1.0, then submit it for review",
-   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
+   "title": "Finish setting up Little Knots 1.1.0 on App Store Connect",
+   "why": "It cannot be submitted until this is done: bring the listing on App Store Connect in line with the repository. Build 28 is still the one selected for the version, so select build 29 before you submit.",
    "apps": [
     "knots"
    ]
@@ -115,7 +115,7 @@
     "local": {
      "branch": "store-shots/more-frames",
      "uncommitted": 251,
-     "uncommittedHours": 672,
+     "uncommittedHours": 696,
      "behind": 0,
      "ahead": 0,
      "unpushed": null,
@@ -276,7 +276,7 @@
      "group": "Git",
      "title": "Nothing sits uncommitted for more than a day",
      "state": "fail",
-     "detail": "251 files uncommitted on store-shots/more-frames, the oldest for 28 days."
+     "detail": "251 files uncommitted on store-shots/more-frames, the oldest for 29 days."
     },
     {
      "key": "pr-base",
@@ -333,7 +333,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-10",
+    "asOf": "2026-12-11",
     "week": {
      "downloads": 5,
      "redownloads": 0,
@@ -978,25 +978,25 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-10",
+    "asOf": "2026-12-11",
     "week": {
-     "downloads": 5,
-     "redownloads": 21,
-     "updates": 6,
+     "downloads": 8,
+     "redownloads": 24,
+     "updates": 7,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 31,
-     "redownloads": 105,
-     "updates": 26,
+     "downloads": 34,
+     "redownloads": 108,
+     "updates": 27,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
-     "downloads": 11575,
-     "redownloads": 12090,
-     "updates": 11567,
+     "downloads": 11578,
+     "redownloads": 12093,
+     "updates": 11568,
      "purchases": 75,
      "proceeds": 2450.24
     },
@@ -1005,7 +1005,7 @@
      "month": [
       [
        "US",
-       9
+       10
       ],
       [
        "ES",
@@ -1040,15 +1040,15 @@
        1
       ],
       [
+       "KR",
+       1
+      ],
+      [
        "NL",
        1
       ],
       [
        "RO",
-       1
-      ],
-      [
-       "TW",
        1
       ]
      ],
@@ -1071,7 +1071,7 @@
       ],
       [
        "US",
-       845
+       846
       ],
       [
        "BE",
@@ -1828,7 +1828,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-10",
+    "asOf": "2026-12-11",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -2596,9 +2596,9 @@
     ],
     "notesSource": "App Store Connect",
     "build": {
-     "id": "90d91098-35ce-44e3-8545-9242998bfc0a",
-     "number": "28",
-     "uploadedAt": "2026-12-08T09:20:48+00:00",
+     "id": "62f1db6e-98fd-4623-b2c7-c6f68a094ca2",
+     "number": "29",
+     "uploadedAt": "2026-12-12T20:41:34+00:00",
      "processing": "VALID",
      "testflight": "IN_BETA_TESTING",
      "lacks": []
@@ -2610,14 +2610,14 @@
    "inDevelopment": null,
    "latestBuild": {
     "version": "1.1.0",
-    "number": "28",
-    "uploadedAt": "2026-12-08T09:20:48+00:00",
+    "number": "29",
+    "uploadedAt": "2026-12-12T20:41:34+00:00",
     "testflight": "IN_BETA_TESTING"
    },
    "test": {
     "version": "1.1.0",
-    "build": "28",
-    "uploadedAt": "2026-12-08T09:20:48+00:00",
+    "build": "29",
+    "uploadedAt": "2026-12-12T20:41:34+00:00",
     "inTestFlight": true,
     "link": "https://beta.itunes.apple.com/v1/app/6779225089",
     "source": "the TestFlight notes",
@@ -2625,7 +2625,7 @@
     "items": [
      {
       "title": "UPDATING FROM 1.0.0",
-      "detail": "Install this build over 1.0.0 without deleting the app. Every child, memory, quote, photo and video should still be on the Timeline and in the Scrapbook, with nothing to set up again."
+      "detail": "Install this build over 1.0.0 without deleting it. Every child, memory, quote, photo and video should still be there, with nothing to set up again."
      },
      {
       "title": "THE GEAR'S BADGE",
@@ -2637,7 +2637,7 @@
      },
      {
       "title": "THE SCRAPBOOK SWITCH",
-      "detail": "On the third tab, now Scrapbook, tap the tag that hangs short, then pull the other down. Each should switch between Quotes and Fridge door and leave the chosen tag low and straight."
+      "detail": "On the Scrapbook tab, tap the tag that hangs short, then pull the other down. Each should switch between Quotes and Fridge door and leave the chosen tag low and straight."
      },
      {
       "title": "HANG ONE DRAWING",
@@ -2689,15 +2689,19 @@
      },
      {
       "title": "RATE LITTLE KNOTS",
-      "detail": "Tap \"Rate Little Knots\" under About in Settings. The App Store should open on Little Knots' page, ready to rate or review. Switch back. Settings should be as you left it."
+      "detail": "Tap \"Rate Little Knots\" under About in Settings. The App Store should open on its page, ready to rate or review. Switch back. Settings should be as you left it."
      },
      {
       "title": "THE RATING WINDOW",
-      "detail": "Save three milestones or quotes. Nothing should pop up. Apple shows no rating window in TestFlight."
+      "detail": "Save three milestones or quotes. Nothing should pop up: TestFlight shows no rating window."
+     },
+     {
+      "title": "THEMES",
+      "detail": "In Settings, tap Auto, Light and Dark, and with Pro each theme. Settings should follow each tap at once."
      },
      {
       "title": "WITH A PARTNER",
-      "detail": "Share the family with a second phone on this build. A piece hung on one should appear on the other's fridge door. Off the thread, its notification should name the fridge door, not a memory, and open it. A phone on 1.0.0 shows the piece as a milestone until it updates, as expected."
+      "detail": "Share the family with a second phone on this build. A piece hung on one should appear on the other's fridge door. Off the thread, its notification should name the fridge door, not a memory, and open it. A phone on 1.0.0 shows the piece as a milestone until it updates."
      }
     ]
    },
@@ -2709,8 +2713,14 @@
     "url": "https://github.com/Thomasajcom/milestones-app",
     "base": "main",
     "version": "1.1.0",
-    "lastCommitAt": "2026-12-08T09:38:08+00:00",
+    "lastCommitAt": "2026-12-12T20:36:49+00:00",
     "merged": [
+     {
+      "number": 35,
+      "title": "Changing the theme or appearance no longer closes the app, and Settings follows at once",
+      "mergedAt": "2026-12-12T20:36:49+00:00",
+      "base": "main"
+     },
      {
       "number": 34,
       "title": "Build number: 28 is recorded as the last upload",
@@ -2780,11 +2790,11 @@
     ],
     "open": [
      {
-      "number": 35,
-      "title": "Changing the theme or appearance no longer closes the app, and Settings follows at once",
+      "number": 36,
+      "title": "Build number: 29 is recorded as the last upload",
       "draft": false,
-      "createdAt": "2026-12-12T09:17:46+00:00",
-      "branch": "orchestrator/theme-crash",
+      "createdAt": "2026-12-12T20:41:07+00:00",
+      "branch": "orchestrator/build-29",
       "base": "main"
      }
     ],
@@ -2805,20 +2815,31 @@
    },
    "readiness": {
     "version": "1.1.0",
-    "todo": [],
-    "attached": true
+    "todo": [
+     {
+      "key": "listing",
+      "title": "Bring the listing on App Store Connect in line with the repository",
+      "detail": "They differ: What's New in 11 languages."
+     }
+    ],
+    "attached": false
    },
    "status": {
     "level": "move",
-    "label": "Ready to test",
-    "step": "Test build 28 in TestFlight, then submit 1.1.0 for review.",
+    "label": "Not ready to submit",
+    "step": "1.1.0 cannot be submitted yet: 1 thing to set up on App Store Connect. Build 29 is in TestFlight, but build 28 is the one selected.",
     "onStore": true
    },
    "attention": [
     {
      "level": "warn",
      "kind": "release",
-     "text": "1.1.0 has build 28 uploaded but is not submitted for review."
+     "text": "1.1.0 has build 29 uploaded but is not submitted for review."
+    },
+    {
+     "level": "warn",
+     "kind": "release",
+     "text": "1.1.0 cannot be submitted yet: 1 thing to set up on App Store Connect."
     }
    ],
    "errors": [],
@@ -2881,7 +2902,7 @@
     {
      "key": "darkMode",
      "label": "Dark mode",
-     "has": true
+     "has": false
     },
     {
      "key": "ipad",
@@ -2987,18 +3008,23 @@
    "recommendations": [
     {
      "priority": 2,
-     "title": "Test build 28 of Little Knots 1.1.0, then submit it for review",
-     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+     "title": "Finish setting up Little Knots 1.1.0 on App Store Connect",
+     "why": "It cannot be submitted until this is done: bring the listing on App Store Connect in line with the repository. Build 28 is still the one selected for the version, so select build 29 before you submit."
+    },
+    {
+     "priority": 2,
+     "title": "Test build 29 of Little Knots 1.1.0",
+     "why": "The build is on TestFlight. Submitting waits for the setup."
     },
     {
      "priority": 5,
-     "title": "Review “Changing the theme or appearance no longer closes the app, and Settings follows at once” in Little Knots",
-     "why": "#35 has been open since 2026-12-12."
+     "title": "Review “Build number: 29 is recorded as the last upload” in Little Knots",
+     "why": "#36 has been open since 2026-12-12."
     }
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-10",
+    "asOf": "2026-12-11",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -3759,23 +3785,23 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-10",
+    "asOf": "2026-12-11",
     "week": {
-     "downloads": 0,
-     "redownloads": 0,
-     "updates": 0,
-     "purchases": 0,
-     "proceeds": 0.0
-    },
-    "month": {
      "downloads": 1,
      "redownloads": 0,
      "updates": 0,
      "purchases": 0,
      "proceeds": 0.0
     },
+    "month": {
+     "downloads": 2,
+     "redownloads": 0,
+     "updates": 0,
+     "purchases": 0,
+     "proceeds": 0.0
+    },
     "allTime": {
-     "downloads": 23,
+     "downloads": 24,
      "redownloads": 6,
      "updates": 24,
      "purchases": 0,
@@ -3784,6 +3810,10 @@
     "since": 2016,
     "countries": {
      "month": [
+      [
+       "IN",
+       1
+      ],
       [
        "RU",
        1
@@ -3824,6 +3854,10 @@
       ],
       [
        "HK",
+       1
+      ],
+      [
+       "IN",
        1
       ],
       [
