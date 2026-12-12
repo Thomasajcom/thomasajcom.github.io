@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T14:02:30+00:00",
+ "generatedAt": "2026-12-12T15:49:20+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3836,13 +3836,13 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-12T09:10:30Z",
+    "asOf": "2026-12-12T15:47:37Z",
     "onStore": true,
     "tracked": true,
-    "keywords": 41,
-    "searched": 20,
+    "keywords": 246,
+    "searched": 154,
     "stores": 16,
-    "ranked": 1,
+    "ranked": 2,
     "top10": 0,
     "top3": 0,
     "visibility": 0,
@@ -3856,7 +3856,22 @@
      "abbina i numeri @it",
      "combina números @es",
      "matcha siffror @se",
-     "tal-match puslespil @dk"
+     "tal-match puslespil @dk",
+     "tallmatch-puslespill @no",
+     "tenfall @au",
+     "tenfall @br",
+     "tenfall @ca",
+     "tenfall @de",
+     "tenfall @dk",
+     "tenfall @es",
+     "tenfall @fr",
+     "tenfall @gb",
+     "tenfall @it",
+     "tenfall @jp",
+     "tenfall @kr",
+     "tenfall @mx",
+     "tenfall @no",
+     "tenfall @se"
     ],
     "listingLanguages": 16,
     "comingLanguages": 0,
