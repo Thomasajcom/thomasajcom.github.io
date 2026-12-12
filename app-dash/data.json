@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T09:21:36+00:00",
+ "generatedAt": "2026-12-12T14:02:30+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2781,7 +2781,7 @@
     "open": [
      {
       "number": 35,
-      "title": "Changing the theme or appearance no longer closes the app",
+      "title": "Changing the theme or appearance no longer closes the app, and Settings follows at once",
       "draft": false,
       "createdAt": "2026-12-12T09:17:46+00:00",
       "branch": "orchestrator/theme-crash",
@@ -2992,7 +2992,7 @@
     },
     {
      "priority": 5,
-     "title": "Review “Changing the theme or appearance no longer closes the app” in Little Knots",
+     "title": "Review “Changing the theme or appearance no longer closes the app, and Settings follows at once” in Little Knots",
      "why": "#35 has been open since 2026-12-12."
     }
    ],
