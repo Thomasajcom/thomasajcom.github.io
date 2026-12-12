@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T20:50:15+00:00",
+ "generatedAt": "2026-12-12T22:14:59+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -104,6 +104,14 @@
     ],
     "open": [
      {
+      "number": 161,
+      "title": "1.1.1: a person with no name reads “Someone” in your language, and What's new is plainer about reminders",
+      "draft": false,
+      "createdAt": "2026-12-12T22:04:24+00:00",
+      "branch": "fixes/1.1.1",
+      "base": "master"
+     },
+     {
       "number": 160,
       "title": "CI: lint, build and unit tests on pull requests (#154)",
       "draft": false,
@@ -124,14 +132,14 @@
      "aheadOfBase": 0,
      "comparedTo": "master",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 2
     }
    },
    "readiness": null,
    "status": {
     "level": "progress",
     "label": "Unreleased changes",
-    "step": "Since 1.1: 1 pull request merged, 1 open. No new version started.",
+    "step": "Since 1.1: 1 pull request merged, 2 open. No new version started.",
     "onStore": true
    },
    "attention": [
@@ -322,7 +330,7 @@
     },
     {
      "priority": 5,
-     "title": "Review “CI: lint, build and unit tests on pull requests (#154)” in Presang",
+     "title": "Go through the 2 open pull requests in Presang",
      "why": "#160 has been open since 2026-11-25."
     },
     {
