@@ -81,8 +81,9 @@
     .overview { border: 1px solid var(--line); border-radius: 16px; background: var(--ink-raised); overflow: hidden; }
     .overview .row, .overview .head {
       display: grid; align-items: center; gap: 0 16px; padding: 0 18px;
-      grid-template-columns: minmax(170px, 1.3fr) 82px 70px minmax(96px, 0.7fr) 74px minmax(170px, 1.15fr) minmax(0, 1.9fr);
+      grid-template-columns: minmax(160px, 1.3fr) 82px 70px minmax(96px, 0.7fr) 74px minmax(160px, 1.15fr) 92px 86px minmax(0, 1.9fr);
     }
+    .overview .eval-line { display: none; }
     .overview .head { min-height: 34px; padding-top: 8px; padding-bottom: 7px; align-items: end; border-bottom: 1px solid var(--line); }
     .overview .head .r, .overview .row .r { text-align: right; }
     .overview .row { min-height: 62px; padding-top: 9px; padding-bottom: 9px; border-top: 1px solid var(--line-soft); position: relative; }
@@ -131,6 +132,34 @@
     .app-head .links { display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: 13px; color: var(--bone-dim); }
     .app-head .links a { border-bottom: 1px solid var(--line); }
     .app-head .links a:hover { text-decoration: none; color: var(--bone); border-color: var(--bone-dim); }
+
+    /* changed, evaluated, scored: the judgement on an app's search, above its numbers */
+    .judgement { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); border-top: 1px solid var(--line-soft); }
+    .judgement > div { padding: 14px 24px 16px; min-width: 0; }
+    .judgement > div + div { border-left: 1px solid var(--line-soft); }
+    .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; }
+    .facts .label, .judgement .label { display: block; margin-bottom: 2px; }
+    .facts .n { font-size: 22px; font-weight: 400; line-height: 1.15; display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; }
+    .facts .n .of { font-size: 14px; color: var(--bone-faint); margin-left: -5px; }
+    .facts .s { font-size: 13px; color: var(--bone-dim); margin-top: 3px; }
+    .facts .s .delta { font-size: 13px; }
+    .flag { display: flex; align-items: baseline; gap: 6px; font-size: 13px; color: var(--bone); margin-top: 3px; }
+    .flag svg { width: 11px; height: 11px; flex: none; color: var(--warn); position: relative; top: 1px; }
+    .flag.quiet { color: var(--bone-dim); }
+    .flag.quiet svg { color: var(--bone-faint); }
+    .parts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 24px; margin-top: 16px; }
+    .part .label { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; letter-spacing: 0.1em; margin-bottom: 0; }
+    .part .label b { font-weight: 400; font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--bone); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .part .label b i { font-style: normal; color: var(--bone-faint); }
+    .part .why { font-size: 12px; color: var(--bone-faint); margin-top: 5px; }
+    .verdict { margin: 3px 0 9px; }
+    .pill.good { border-color: rgba(95, 203, 143, 0.5); }
+    .pill.good svg { color: var(--good); }
+    .pill.plain svg { color: var(--bone-dim); }
+    .note { font-size: 14px; color: var(--bone-dim); max-width: 64ch; overflow-wrap: anywhere; }
+    .then-what { font-size: 12.5px; color: var(--bone-faint); margin-top: 10px; max-width: 64ch; }
+    .then-what + .then-what { margin-top: 3px; }
+    .then-what b { font-weight: 400; color: var(--bone-dim); }
 
     .strip { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 12px 24px 14px; border-top: 1px solid var(--line-soft); }
     .strip div { min-width: 0; }
@@ -236,10 +265,15 @@
 
     @media (max-width: 1080px) {
       .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .overview .row, .overview .head { grid-template-columns: minmax(150px, 1.2fr) 76px 64px minmax(90px, 0.7fr) 70px minmax(150px, 1fr); }
+      .overview .row, .overview .head { grid-template-columns: minmax(150px, 1.2fr) 76px 64px minmax(90px, 0.7fr) 70px minmax(150px, 1fr) 92px 86px; }
       .overview .next, .overview .head .h-next { display: none; }
-      .body { grid-template-columns: 1fr; }
-      .body > div + div { border-left: 0; border-top: 1px solid var(--line-soft); }
+      .body, .judgement { grid-template-columns: 1fr; }
+      .body > div + div, .judgement > div + div { border-left: 0; border-top: 1px solid var(--line-soft); }
+    }
+    /* between a laptop and a phone the two newest columns stay, and the rating and the top 10 make room */
+    @media (max-width: 940px) {
+      .overview .row, .overview .head { grid-template-columns: minmax(0, 1.3fr) 76px minmax(90px, 0.7fr) minmax(64px, 0.6fr) 92px 86px; }
+      .overview .c-rating, .overview .c-top10, .overview .row .vis svg { display: none; }
     }
     @media (max-width: 680px) {
       body { padding: 0 14px 60px; }
@@ -253,9 +287,11 @@
       .overview .row .vis { justify-content: flex-end; }
       .overview .row .vis svg { display: none; }
       .overview .row .next { display: block; grid-column: 1 / -1; font-size: 13px; color: var(--bone-dim); }
+      .overview .row .eval-line { display: block; grid-column: 1 / -1; font-size: 12.5px; color: var(--bone-faint); }
       .reco { grid-template-columns: 1fr; }
       .reco > div + div { border-left: 0; border-top: 1px solid var(--line-soft); }
-      .app-head, .strip, .chart-wrap, .body > div { padding-left: 18px; padding-right: 18px; }
+      .app-head, .strip, .chart-wrap, .body > div, .judgement > div { padding-left: 18px; padding-right: 18px; }
+      .facts, .parts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; }
       table.kw .hide-s { display: none; }
       /* on a phone the listing column keeps its shapes (filled, half, ring) and says the word only to screen readers */
       table.kw th, table.kw td { padding-left: 5px; padding-right: 5px; }
@@ -299,6 +335,7 @@
         a plural matches its singular. A keyword whose words
         are not in the listing is very hard to rank for. Words that are already in the title or subtitle are wasted in the
         keyword field: search counts each word once.</p>
+      <p id="scoring-note"></p>
     </footer>
   </div>
 
@@ -329,9 +366,21 @@
     return `${Math.round(hours / 24)} days ago`;
   }
 
+  // Days, for the listing's last change and the last evaluation: dates without a time, read as local days.
+  const dayYearFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const parseDay = (iso) => { const [y, m, d] = String(iso).slice(0, 10).split("-").map(Number); return new Date(y, m - 1, d); };
+  const showDay = (date) => (date.getFullYear() === new Date().getFullYear() ? dayFmt : dayYearFmt).format(date);
+  const dayOf = (iso) => showDay(parseDay(iso));
+  const daysSince = (iso) => Math.round((new Date().setHours(0, 0, 0, 0) - parseDay(iso)) / 86400000);
+  const daysAgo = (iso) => { const n = daysSince(iso); return n <= 0 ? "today" : n === 1 ? "yesterday" : `${count.format(n)} days ago`; };
+
   const ARROW_UP = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5L9 8H1z" fill="currentColor"/></svg>';
   const ARROW_DOWN = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 8.5L9 2H1z" fill="currentColor"/></svg>';
   const WARN = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.2L11.2 10.6H0.8z" fill="currentColor"/><path d="M6 4.6v3" stroke="#0B0B10" stroke-width="1.3" stroke-linecap="round"/><circle cx="6" cy="9" r="0.7" fill="#0B0B10"/></svg>';
+  const CHECK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.4l2.7 2.7L10 3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const CLOCK = '<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6 3.4V6l1.8 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const SHIP = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2.4M2.6 5.6L6 2.2l3.4 3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const SCOPE = '<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="5.2" cy="5.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7.8 7.8l2.6 2.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
 
   // A change, with an arrow and words, never colour alone. `better` says whether up is good.
   function delta(change, unit, period, better = "up") {
@@ -538,16 +587,115 @@
       return `<a class="row" href="#aso-${esc(app.key)}" style="--accent:${accent}">
         <span class="who">${appIcon(d.name ? d : { name: app.name })}<span style="min-width:0"><div class="name">${esc(app.name)}</div><div class="sub">${sub}</div></span></span>
         <span class="cell-num r">${n ? `${count.format(n.month.downloads)}<small>${count.format(n.week.downloads)} in 7 days</small>` : `<span class="none">—</span>`}</span>
-        <span class="cell-num r">${rating}</span>
+        <span class="cell-num r c-rating">${rating}</span>
         <span class="cell-num r">${keywords}</span>
-        <span class="cell-num r">${s.keywords ? `${count.format(s.top10)}<small>${count.format(s.ranked)} ranked</small>` : `<span class="none">—</span>`}</span>
+        <span class="cell-num r c-top10">${s.keywords ? `${count.format(s.top10)}<small>${count.format(s.ranked)} ranked</small>` : `<span class="none">—</span>`}</span>
         <span class="vis">${s.keywords ? `${trendSpark(app)}<span class="v">${vis(s.visibility)}<small>${s.change7 != null ? delta(s.change7, "%", "7 days") : app.chart ? `<span class="faint">since ${esc(dayFmt.format(new Date(app.chart.days[0])))}</span>` : ""}</small></span>` : `<span class="none">No rankings</span>`}</span>
+        <span class="cell-num r">${changedCell(app)}</span>
+        <span class="cell-num r">${scoreCell(app)}</span>
         <span class="next">${next ? `${esc(next.title)}<small>${esc(next.why)}</small>` : `<span class="none">Nothing to do</span>`}</span>
+        ${evalLine(app)}
       </a>`;
     }).join("");
     return `<section class="overview" aria-label="Every app">
-      <div class="head"><span class="label">App</span><span class="label r">Downloads · 30 d</span><span class="label r">Rating</span><span class="label r">Keywords</span><span class="label r">Top 10</span><span class="label">Visibility · ${span} days</span><span class="label h-next">Next for search</span></div>
+      <div class="head"><span class="label">App</span><span class="label r">Downloads · 30 d</span><span class="label r c-rating">Rating</span><span class="label r">Keywords</span><span class="label r c-top10">Top 10</span><span class="label">Visibility · ${span} days</span><span class="label r">Last changed</span><span class="label r">Evaluated</span><span class="label h-next">Next for search</span></div>
       ${rows}</section>`;
+  }
+
+  // ---- changed, evaluated, scored ----
+  // The rules of the score come with the data (aso.scoring), so the page explains what aso.py did.
+  let scoring = { weights: { ranks: 50, words: 20, languages: 10, ratings: 20 }, fullVisibility: 100, days: 7, settleDays: 28 };
+  const settling = (changed) => changed && changed.at && daysSince(changed.at) < scoring.settleDays;
+  const settlesOn = (changed) => { const day = parseDay(changed.at); day.setDate(day.getDate() + scoring.settleDays); return showDay(day); };
+
+  // A score's move between two evaluations, in points: an arrow and a number, colour only repeating it.
+  function points(change, words = "") {
+    const n = Math.round(change);
+    if (!n) return `<span class="delta flat">no change${words}</span>`;
+    return `<span class="delta ${n > 0 ? "up" : "down"}">${n > 0 ? ARROW_UP : ARROW_DOWN}${n > 0 ? "+" : "−"}${Math.abs(n)}${words}</span>`;
+  }
+
+  function changedCell(app) {
+    const c = app.listing.changed;
+    if (!app.onStore || !c || !c.at) return `<span class="none">—</span>`;
+    return `${esc(dayOf(c.at))}<small>${settling(c) ? `settling · ${daysSince(c.at)} d` : esc(daysAgo(c.at))}</small>`;
+  }
+
+  function scoreCell(app) {
+    const e = app.evaluation;
+    if (!app.onStore) return `<span class="none">—</span>`;
+    if (!e) return `<span class="none">Never</span>`;
+    const under = e.stale ? "out of date" : `${e.change ? `${points(e.change.points)} ` : ""}${esc(dayOf(e.at))}`;
+    return `${Math.round(e.score)}<small>${under}</small>`;
+  }
+
+  // On a phone the overview has no columns for them: one line under the app instead.
+  function evalLine(app) {
+    const c = app.listing.changed, e = app.evaluation;
+    if (!app.onStore || !c || !c.at) return "";
+    return `<span class="eval-line">${e ? `Score ${Math.round(e.score)}, evaluated ${esc(dayOf(e.at))}` : "Never evaluated"} · listing changed ${esc(dayOf(c.at))}</span>`;
+  }
+
+  const VERDICTS = {
+    change: ["warn", WARN, "Change the listing"],
+    release: ["warn", SHIP, "Release what is written"],
+    wait: ["plain", CLOCK, "Too early to judge"],
+    measure: ["plain", SCOPE, "Measure it first"],
+    leave: ["good", CHECK, "Leave it as it is"],
+  };
+  const share = (part) => `${Math.round((part || 0) * 100)}%`;
+  const cap = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+
+  // What each part of the score rests on, from the figures kept with the evaluation.
+  function partWhy(name, f) {
+    if (name === "ranks") return `Visibility ${vis(f.visibility)} on a typical day${f.days < scoring.days ? `, from ${plural(f.days, "day")} of ranks` : ""}`;
+    if (name === "words") return `Names ${share(f.named)}, subtitles ${share(f.subtitled)}, keyword fields ${share(f.filled)}`;
+    if (name === "languages") return f.stores ? `${count.format(f.local)} of ${plural(f.stores, "store")} in their own language` : "Its listing against the languages the app speaks";
+    return f.ratings ? `${plural(f.ratings, "rating")}${f.average ? `, ${f.average.toFixed(1)} on average` : ""}` : "No ratings yet";
+  }
+  const PART_NAMES = { ranks: "Ranks", words: "Words", languages: "Languages", ratings: "Ratings" };
+
+  function judgement(app) {
+    if (!app.onStore) {
+      return `<section class="judgement" aria-label="Evaluation" style="grid-template-columns:1fr"><div><p class="empty">Nothing to evaluate before its first release: until then the listing can change freely.</p></div></section>`;
+    }
+    const c = app.listing.changed, p = app.listing.pending, e = app.evaluation;
+    const changed = c && c.at
+      ? `<div class="n">${esc(dayOf(c.at))}</div><div class="s">${esc(daysAgo(c.at))}${c.version ? `, with ${esc(c.version)}${c.sure === false ? " or earlier" : ""}` : ""}</div>
+         ${settling(c) ? `<div class="flag quiet">${CLOCK}<span>Settling until ${esc(settlesOn(c))}</span></div>` : ""}`
+      : `<div class="n none">Not known</div>`;
+    const early = e && e.listing && e.listing.days != null && e.listing.days < scoring.settleDays;
+    const when = e
+      ? `<div class="n">${esc(dayOf(e.at))}</div><div class="s">${esc(daysAgo(e.at))}</div>
+         ${e.stale ? `<div class="flag">${WARN}<span>The listing has changed since</span></div>`
+           : early ? `<div class="flag quiet">${CLOCK}<span>${plural(e.listing.days, "day")} after the change, before it settled</span></div>` : ""}`
+      : `<div class="n none">Never</div>`;
+    const history = e && e.scores && e.scores.length >= 3 ? visSpark(e.scores.map((x) => x[1]), 64, 22, `Score over ${e.scores.length} evaluations`) : "";
+    const marks = e
+      ? `<div class="n"><span>${Math.round(e.score)}</span><span class="of">of 100</span>${history}</div>
+         <div class="s">${e.change ? `${points(e.change.points, ` since ${esc(dayOf(e.previous.at))}`)}${e.change.sameKeywords ? " for the same keywords" : ""}` : "First evaluation"}</div>`
+      : `<div class="n none">—</div>`;
+    const parts = e ? `<div class="parts">${Object.keys(scoring.weights).map((name) => {
+      const got = (e.parts || {})[name] || 0, full = scoring.weights[name];
+      return `<div class="part"><span class="label"><span>${PART_NAMES[name] || esc(name)}</span><b>${one.format(got)}<i> / ${full}</i></b></span>
+        <div class="meter" aria-hidden="true"><span style="width:${Math.min(100, (got / full) * 100)}%"></span></div>
+        <div class="why">${esc(partWhy(name, e.figures || {}))}</div></div>`;
+    }).join("")}</div>` : "";
+    const [cls, icon, text] = (e && VERDICTS[e.verdict]) || ["plain", "", e ? "No verdict written" : "Not evaluated yet"];
+    const waiting = p ? [p.changed ? `changes in ${plural(p.changed, "language")}` : "", p.added ? plural(p.added, "new language") : ""].filter(Boolean).join(" and ") : "";
+    return `<section class="judgement" aria-label="Evaluation">
+      <div><div class="facts">
+          <div><span class="label">Last changed</span>${changed}</div>
+          <div><span class="label">Last evaluated</span>${when}</div>
+          <div><span class="label">Evaluated score</span>${marks}</div>
+        </div>${parts}</div>
+      <div><span class="label">Verdict</span>
+        <div class="verdict"><span class="pill ${cls}">${icon}${text}</span></div>
+        ${e && e.note ? `<p class="note">${esc(e.note)}</p>` : e ? "" : `<p class="note">Nobody has looked this listing over yet. On the Mac: <code>python3 orchestrator/aso.py --evaluate --record</code></p>`}
+        ${c && c.what ? `<p class="then-what"><b>Changed then:</b> ${esc(cap(c.what))}.</p>` : ""}
+        ${p ? `<p class="then-what"><b>Waiting in ${esc(p.version)}:</b> ${esc(cap(waiting))}.</p>` : ""}
+      </div>
+    </section>`;
   }
   const dl = (d) => (d && d.numbers ? d.numbers.month.downloads : -1);
   // A line needs two days; until then the row says since when instead.
@@ -754,6 +902,7 @@
       <div class="app-head">${d && d.icon ? `<img class="icon" src="${safeUrl(d.icon)}" alt="" loading="lazy">` : `<span class="icon" aria-hidden="true">${esc(app.name[0])}</span>`}
         <div class="grow"><h2>${esc(app.name)}</h2><div class="meta">${meta}</div></div>
         <div class="links">${links}</div></div>
+      ${judgement(app)}
       ${strip}
       ${visChart(app)}
       <div class="body">
@@ -767,6 +916,20 @@
   function render(aso, dash) {
     if (aso.minPopularity) minPop = aso.minPopularity;
     document.querySelectorAll("[data-min-pop]").forEach((el) => { el.textContent = minPop; });
+    if (aso.scoring) scoring = aso.scoring;
+    const w = scoring.weights;
+    document.getElementById("scoring-note").innerHTML = `<b>Last changed</b> is the day the words search reads (the title,
+      subtitle or keyword field, in any language) last changed on the store, which only a new version can do. Search takes
+      three to four weeks to settle after that, so a change is judged ${scoring.settleDays} days later at the earliest.
+      <b>Last evaluated</b> is the day somebody last looked the app's search over and wrote the verdict; nothing is
+      re-scored in between. <b>Evaluated score</b> is out of 100 and made by fixed rules on that day, so that one
+      evaluation compares with the next. Ranks give up to ${w.ranks}: the visibility of a typical day in the
+      ${scoring.days} days before, with full marks at ${scoring.fullVisibility}. Words give up to ${w.words}: a name that
+      carries more than the brand, a subtitle, and keyword fields that are full and repeat nothing, over every language of
+      the listing. Languages give up to ${w.languages}: the share of its stores that show a listing in their own language.
+      Ratings give up to ${w.ratings}: 1, 10 and 100 ratings are worth 3, 10 and 20. The change beside a score compares
+      the same keywords at both evaluations. The verdict is a judgement, not a rule: the score cannot tell whether the
+      words are the ones people search for the app.`;
     const byKey = Object.fromEntries(dash.apps.map((a) => [a.key, a]));
     const astroAt = aso.astro && aso.astro.updatedAt;
     const stale = astroAt && Date.now() - new Date(astroAt) > 48 * 3600 * 1000;
