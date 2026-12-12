@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T08:00:05+00:00",
+ "generatedAt": "2026-12-12T08:40:08+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1827,11 +1827,6 @@
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     }
    ],
-   "stale": {
-    "why": "it did not accept the key",
-    "since": "2026-12-11T22:04:41+00:00",
-    "all": false
-   },
    "numbers": {
     "currency": "NOK",
     "asOf": "2026-12-10",
@@ -2533,11 +2528,6 @@
      "why": "The build is on TestFlight. Submitting waits for the setup."
     }
    ],
-   "stale": {
-    "why": "it did not accept the key",
-    "since": "2026-12-11T22:04:41+00:00",
-    "all": false
-   },
    "numbers": null,
    "aso": {
     "asOf": null,
