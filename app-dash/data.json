@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T22:14:59+00:00",
+ "generatedAt": "2026-12-12T22:16:52+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -122,7 +122,7 @@
     ],
     "local": {
      "branch": "store-shots/more-frames",
-     "uncommitted": 251,
+     "uncommitted": 246,
      "uncommittedHours": 696,
      "behind": 0,
      "ahead": 0,
@@ -151,7 +151,7 @@
     {
      "level": "info",
      "kind": "repo",
-     "text": "251 uncommitted files on store-shots/more-frames."
+     "text": "246 uncommitted files on store-shots/more-frames."
     },
     {
      "level": "info",
@@ -284,7 +284,7 @@
      "group": "Git",
      "title": "Nothing sits uncommitted for more than a day",
      "state": "fail",
-     "detail": "251 files uncommitted on store-shots/more-frames, the oldest for 29 days."
+     "detail": "246 files uncommitted on store-shots/more-frames, the oldest for 29 days."
     },
     {
      "key": "pr-base",
@@ -326,7 +326,7 @@
     {
      "priority": 3,
      "title": "Commit and push store-shots/more-frames in Presang",
-     "why": "251 uncommitted files exist only on the Mac. Nothing backs them up until the branch is on GitHub."
+     "why": "246 uncommitted files exist only on the Mac. Nothing backs them up until the branch is on GitHub."
     },
     {
      "priority": 5,
