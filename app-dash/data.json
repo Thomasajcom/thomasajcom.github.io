@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T09:18:11+00:00",
+ "generatedAt": "2026-12-12T09:21:36+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -450,67 +450,67 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-11T08:28:34Z",
+    "asOf": "2026-12-12T08:53:15Z",
     "onStore": true,
     "tracked": true,
     "keywords": 379,
     "searched": 210,
     "stores": 20,
-    "ranked": 22,
+    "ranked": 24,
     "top10": 1,
     "top3": 0,
-    "visibility": 9.14,
-    "change7": 17,
+    "visibility": 7.48,
+    "change7": 12,
     "change30": null,
     "best": [
      {
       "keyword": "プレゼント記録",
       "store": "jp",
-      "rank": 5,
+      "rank": 6,
       "popularity": 26
-     },
-     {
-      "keyword": "기프트",
-      "store": "kr",
-      "rank": 39,
-      "popularity": 33
      },
      {
       "keyword": "lista regali",
       "store": "it",
-      "rank": 45,
+      "rank": 47,
       "popularity": 32
+     },
+     {
+      "keyword": "verjaardagskalender",
+      "store": "nl",
+      "rank": 52,
+      "popularity": 34
      }
     ],
     "up": [
      {
       "keyword": "プレゼント記録",
       "store": "jp",
-      "rank": 5,
-      "was": 17,
+      "rank": 6,
+      "was": 18,
       "popularity": 26
      },
      {
-      "keyword": "lista de regalos",
-      "store": "es",
-      "rank": 100,
-      "was": 101,
-      "popularity": 26
+      "keyword": "kringle",
+      "store": "au",
+      "rank": 55,
+      "was": 69,
+      "popularity": 24
      }
     ],
     "down": [
      {
       "keyword": "gift list",
-      "store": "ca",
-      "rank": 0,
-      "was": 27,
-      "popularity": 50
+      "store": "au",
+      "rank": 173,
+      "was": 29,
+      "popularity": 47
      },
      {
       "keyword": "lista regali",
       "store": "it",
-      "rank": 45,
-      "was": 23,
+      "rank": 47,
+      "was": 31,
       "popularity": 32
      }
     ],
@@ -543,18 +543,17 @@
      "禮物清單與送禮紀錄 @tw",
      "纪念日送礼规划 @cn",
      "聖誕節規劃小幫手 @tw",
-     "誕生日やクリスマスの贈り物リスト @jp",
-     "頂き物 @jp"
+     "誕生日やクリスマスの贈り物リスト @jp"
     ],
     "listingLanguages": 20,
     "comingLanguages": 0,
     "nextVersion": null,
     "appLanguages": 18,
     "next": {
-     "priority": 3,
-     "title": "Push “기프트” into the top 10 in South Korea",
-     "why": "Presang is #39 for it (popularity 33), only in the keyword field. Moving its words into the subtitle or title usually helps most.",
-     "store": "kr"
+     "priority": 5,
+     "title": "Free 8 characters in Presang's Norwegian keywords",
+     "why": "presang is already in the title or subtitle, and search counts a word once.",
+     "store": null
     }
    }
   },
@@ -1108,17 +1107,17 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-11T08:40:01Z",
+    "asOf": "2026-12-12T09:05:59Z",
     "onStore": true,
     "tracked": true,
     "keywords": 823,
     "searched": 338,
     "stores": 20,
-    "ranked": 61,
+    "ranked": 60,
     "top10": 1,
     "top3": 0,
-    "visibility": 34.56,
-    "change7": 9,
+    "visibility": 31.98,
+    "change7": -8,
     "change30": null,
     "best": [
      {
@@ -1128,48 +1127,48 @@
       "popularity": 31
      },
      {
-      "keyword": "calculadora porcentagem",
-      "store": "br",
-      "rank": 11,
-      "popularity": 31
-     },
-     {
       "keyword": "prozentrechner",
       "store": "de",
-      "rank": 15,
+      "rank": 13,
       "popularity": 36
+     },
+     {
+      "keyword": "porcentagem",
+      "store": "br",
+      "rank": 14,
+      "popularity": 33
      }
     ],
     "up": [
      {
-      "keyword": "calculadora porcentagem",
-      "store": "br",
-      "rank": 11,
-      "was": 23,
-      "popularity": 31
+      "keyword": "calcul tva",
+      "store": "fr",
+      "rank": 21,
+      "was": 52,
+      "popularity": 39
      },
      {
-      "keyword": "kalkulator",
-      "store": "no",
-      "rank": 51,
-      "was": 105,
-      "popularity": 66
+      "keyword": "prozentrechner",
+      "store": "de",
+      "rank": 13,
+      "was": 21,
+      "popularity": 36
      }
     ],
     "down": [
      {
-      "keyword": "btw",
-      "store": "nl",
-      "rank": 28,
-      "was": 15,
-      "popularity": 25
+      "keyword": "calculadora porcentagem",
+      "store": "br",
+      "rank": 155,
+      "was": 9,
+      "popularity": 31
      },
      {
-      "keyword": "免税",
-      "store": "cn",
-      "rank": 107,
-      "was": 78,
-      "popularity": 51
+      "keyword": "percentage calculator",
+      "store": "gb",
+      "rank": 77,
+      "was": 18,
+      "popularity": 32
      }
     ],
     "top10List": [
@@ -1183,8 +1182,6 @@
      "gratuidad @es",
      "juomaraha @fi",
      "kateprosentti @fi",
-     "percent calculator @cn",
-     "percent calculator @us",
      "procent räknare @se",
      "procent van @nl",
      "procenten @nl",
@@ -1207,17 +1204,19 @@
      "winstmarge @nl",
      "利润率 @cn",
      "小费与利润率 @cn",
-     "掛け率 @jp"
+     "掛け率 @jp",
+     "이익률 @kr",
+     "증가율 @kr"
     ],
     "listingLanguages": 20,
     "comingLanguages": 0,
     "nextVersion": "3.1.1",
     "appLanguages": 18,
     "next": {
-     "priority": 3,
-     "title": "Put “valutakalkulator” in 100%'s Norwegian listing",
-     "why": "“valutakalkulator” has popularity 58 in Norway and “valutakalkulator” is in no listing search reads there, so the app cannot rank well for it.",
-     "store": "no"
+     "priority": 2,
+     "title": "See why 100% fell for “calculadora porcentagem” in Brazil",
+     "why": "From #9 to #155 in a week (popularity 31).",
+     "store": "br"
     }
    }
   },
@@ -1878,7 +1877,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-11T08:43:41Z",
+    "asOf": "2026-12-12T09:09:59Z",
     "onStore": true,
     "tracked": true,
     "keywords": 572,
@@ -3048,7 +3047,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-11T08:42:02Z",
+    "asOf": "2026-12-12T09:08:11Z",
     "onStore": true,
     "tracked": true,
     "keywords": 745,
@@ -3057,14 +3056,14 @@
     "ranked": 5,
     "top10": 0,
     "top3": 0,
-    "visibility": 0.73,
+    "visibility": 0.79,
     "change7": null,
     "change30": null,
     "best": [
      {
       "keyword": "memory book",
       "store": "us",
-      "rank": 26,
+      "rank": 24,
       "popularity": 19
      }
     ],
@@ -3072,7 +3071,7 @@
      {
       "keyword": "memory book",
       "store": "us",
-      "rank": 26,
+      "rank": 24,
       "was": 0,
       "popularity": 19
      }
@@ -3837,26 +3836,19 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-11T22:03:57Z",
+    "asOf": "2026-12-12T09:10:30Z",
     "onStore": true,
     "tracked": true,
     "keywords": 41,
     "searched": 20,
     "stores": 16,
-    "ranked": 2,
+    "ranked": 1,
     "top10": 0,
     "top3": 0,
-    "visibility": 0.48,
+    "visibility": 0,
     "change7": null,
     "change30": null,
-    "best": [
-     {
-      "keyword": "number puzzle",
-      "store": "us",
-      "rank": 82,
-      "popularity": 39
-     }
-    ],
+    "best": [],
     "up": [],
     "down": [],
     "top10List": [],
