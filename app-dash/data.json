@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T06:45:11+00:00",
+ "generatedAt": "2026-12-13T21:28:17+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -73,7 +73,13 @@
     "releasedAt": "2026-11-11T19:24:28+00:00"
    },
    "pipeline": null,
-   "inDevelopment": null,
+   "inDevelopment": {
+    "version": "1.1.1",
+    "where": "master",
+    "notes": [
+     "• SMALL FIXES. A person without a name now shows as “Someone” in every language, not only in English. Small corrections to the app's wording."
+    ]
+   },
    "latestBuild": {
     "version": "1.1",
     "number": "5301",
@@ -92,9 +98,15 @@
     "workRef": "origin/master",
     "url": "https://github.com/Thomasajcom/Giftory",
     "base": "master",
-    "version": "1.1",
-    "lastCommitAt": "2026-11-13T10:13:44+00:00",
+    "version": "1.1.1",
+    "lastCommitAt": "2026-12-13T21:26:11+00:00",
     "merged": [
+     {
+      "number": 161,
+      "title": "1.1.1: a person with no name reads “Someone” in your language, and What's new is plainer about reminders",
+      "mergedAt": "2026-12-13T21:26:12+00:00",
+      "base": "master"
+     },
      {
       "number": 40,
       "title": "Records: the Plus product names on App Store Connect, and the script that set them",
@@ -103,14 +115,6 @@
      }
     ],
     "open": [
-     {
-      "number": 161,
-      "title": "1.1.1: a person with no name reads “Someone” in your language, and What's new is plainer about reminders",
-      "draft": false,
-      "createdAt": "2026-12-12T22:04:24+00:00",
-      "branch": "fixes/1.1.1",
-      "base": "master"
-     },
      {
       "number": 160,
       "title": "CI: lint, build and unit tests on pull requests (#154)",
@@ -123,7 +127,7 @@
     "local": {
      "branch": "store-shots/more-frames",
      "uncommitted": 246,
-     "uncommittedHours": 696,
+     "uncommittedHours": 720,
      "behind": 0,
      "ahead": 0,
      "unpushed": null,
@@ -132,21 +136,21 @@
      "aheadOfBase": 0,
      "comparedTo": "master",
      "commits": [],
-     "worktrees": 2
+     "worktrees": 1
     }
    },
    "readiness": null,
    "status": {
     "level": "progress",
-    "label": "Unreleased changes",
-    "step": "Since 1.1: 1 pull request merged, 2 open. No new version started.",
+    "label": "In development",
+    "step": "1.1.1 is being built on master.",
     "onStore": true
    },
    "attention": [
     {
      "level": "info",
      "kind": "release",
-     "text": "1 pull request merged since 1.1, with no new version started."
+     "text": "1.1.1 is in progress on master, not yet on App Store Connect."
     },
     {
      "level": "info",
@@ -284,7 +288,7 @@
      "group": "Git",
      "title": "Nothing sits uncommitted for more than a day",
      "state": "fail",
-     "detail": "246 files uncommitted on store-shots/more-frames, the oldest for 29 days."
+     "detail": "246 files uncommitted on store-shots/more-frames, the oldest for 30 days."
     },
     {
      "key": "pr-base",
@@ -297,21 +301,21 @@
      "key": "version-set",
      "group": "Release",
      "title": "The next version number is set once work has merged",
-     "state": "fail",
-     "detail": "1 pull request merged since 1.1, and the version is still 1.1."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "release-notes",
      "group": "Release",
      "title": "The next version has release notes in the repo",
-     "state": "na",
+     "state": "pass",
      "detail": ""
     },
     {
      "key": "test-notes",
      "group": "Release",
      "title": "The next version has test notes in the repo",
-     "state": "na",
+     "state": "pass",
      "detail": ""
     },
     {
@@ -330,34 +334,29 @@
     },
     {
      "priority": 5,
-     "title": "Go through the 2 open pull requests in Presang",
+     "title": "Review “CI: lint, build and unit tests on pull requests (#154)” in Presang",
      "why": "#160 has been open since 2026-11-25."
-    },
-    {
-     "priority": 6,
-     "title": "Set the next version number in Presang",
-     "why": "1 pull request merged since 1.1, and the version is still 1.1."
     }
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-11",
+    "asOf": "2026-12-12",
     "week": {
-     "downloads": 3,
+     "downloads": 4,
      "redownloads": 0,
      "updates": 4,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 24,
+     "downloads": 25,
      "redownloads": 6,
      "updates": 22,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
-     "downloads": 501,
+     "downloads": 502,
      "redownloads": 110,
      "updates": 118,
      "purchases": 1,
@@ -371,11 +370,11 @@
        10
       ],
       [
-       "DE",
-       3
+       "JP",
+       4
       ],
       [
-       "JP",
+       "DE",
        3
       ],
       [
@@ -445,11 +444,11 @@
        6
       ],
       [
-       "CA",
-       4
+       "JP",
+       5
       ],
       [
-       "JP",
+       "CA",
        4
       ]
      ]
@@ -458,35 +457,35 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-12T08:53:15Z",
+    "asOf": "2026-12-13T07:18:18Z",
     "onStore": true,
     "tracked": true,
     "keywords": 379,
     "searched": 210,
     "stores": 20,
-    "ranked": 24,
+    "ranked": 21,
     "top10": 1,
     "top3": 0,
-    "visibility": 7.48,
-    "change7": 96,
+    "visibility": 7.99,
+    "change7": 109,
     "change30": null,
     "best": [
      {
       "keyword": "プレゼント記録",
       "store": "jp",
-      "rank": 6,
+      "rank": 5,
       "popularity": 26
      },
      {
       "keyword": "lista regali",
       "store": "it",
-      "rank": 47,
+      "rank": 51,
       "popularity": 32
      },
      {
       "keyword": "verjaardagskalender",
       "store": "nl",
-      "rank": 52,
+      "rank": 58,
       "popularity": 34
      }
     ],
@@ -494,23 +493,23 @@
      {
       "keyword": "プレゼント記録",
       "store": "jp",
-      "rank": 6,
+      "rank": 5,
       "was": 18,
       "popularity": 26
      },
      {
-      "keyword": "lista de regalos",
-      "store": "es",
-      "rank": 99,
-      "was": 130,
-      "popularity": 26
+      "keyword": "往来",
+      "store": "cn",
+      "rank": 91,
+      "was": 108,
+      "popularity": 25
      }
     ],
     "down": [
      {
       "keyword": "verjaardagskalender",
       "store": "nl",
-      "rank": 52,
+      "rank": 58,
       "was": 49,
       "popularity": 34
      }
@@ -544,7 +543,8 @@
      "禮物清單與送禮紀錄 @tw",
      "纪念日送礼规划 @cn",
      "聖誕節規劃小幫手 @tw",
-     "誕生日やクリスマスの贈り物リスト @jp"
+     "誕生日やクリスマスの贈り物リスト @jp",
+     "頂き物 @jp"
     ],
     "listingLanguages": 20,
     "comingLanguages": 0,
@@ -979,24 +979,24 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-11",
+    "asOf": "2026-12-12",
     "week": {
      "downloads": 5,
-     "redownloads": 19,
+     "redownloads": 22,
      "updates": 7,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 32,
-     "redownloads": 104,
+     "redownloads": 107,
      "updates": 27,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
      "downloads": 11578,
-     "redownloads": 12093,
+     "redownloads": 12096,
      "updates": 11568,
      "purchases": 75,
      "proceeds": 2450.24
@@ -1108,17 +1108,17 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-12T09:05:59Z",
+    "asOf": "2026-12-13T07:30:55Z",
     "onStore": true,
     "tracked": true,
     "keywords": 823,
     "searched": 338,
     "stores": 20,
     "ranked": 60,
-    "top10": 1,
+    "top10": 2,
     "top3": 0,
-    "visibility": 31.98,
-    "change7": -7,
+    "visibility": 35.88,
+    "change7": 4,
     "change30": null,
     "best": [
      {
@@ -1128,51 +1128,52 @@
       "popularity": 31
      },
      {
+      "keyword": "calculadora porcentagem",
+      "store": "br",
+      "rank": 8,
+      "popularity": 31
+     },
+     {
       "keyword": "prozentrechner",
       "store": "de",
       "rank": 13,
       "popularity": 36
-     },
-     {
-      "keyword": "porcentagem",
-      "store": "br",
-      "rank": 14,
-      "popularity": 33
      }
     ],
     "up": [
      {
-      "keyword": "calcolo percentuale",
-      "store": "it",
-      "rank": 22,
-      "was": 128,
+      "keyword": "calculadora porcentagem",
+      "store": "br",
+      "rank": 8,
+      "was": 120,
       "popularity": 31
      },
      {
-      "keyword": "calcul tva",
-      "store": "fr",
-      "rank": 21,
-      "was": 62,
-      "popularity": 39
+      "keyword": "calcolo percentuale",
+      "store": "it",
+      "rank": 23,
+      "was": 128,
+      "popularity": 31
      }
     ],
     "down": [
      {
       "keyword": "percentage calculator",
       "store": "gb",
-      "rank": 77,
+      "rank": 48,
       "was": 23,
       "popularity": 32
      },
      {
-      "keyword": "免税",
-      "store": "cn",
-      "rank": 104,
-      "was": 67,
-      "popularity": 51
+      "keyword": "porcentagem",
+      "store": "br",
+      "rank": 14,
+      "was": 11,
+      "popularity": 33
      }
     ],
     "top10List": [
+     "calculadora porcentagem @br",
      "skatt @no"
     ],
     "top10Rare": [
@@ -1183,6 +1184,8 @@
      "gratuidad @es",
      "juomaraha @fi",
      "kateprosentti @fi",
+     "percent calculator @us",
+     "procent calculator @nl",
      "procent räknare @se",
      "procent van @nl",
      "procenten @nl",
@@ -1204,6 +1207,7 @@
      "verhouding @nl",
      "winstmarge @nl",
      "利润率 @cn",
+     "利益率の電卓 @jp",
      "小费与利润率 @cn",
      "掛け率 @jp",
      "이익률 @kr",
@@ -1827,9 +1831,14 @@
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     }
    ],
+   "stale": {
+    "why": "it answered only in part",
+    "since": "2026-12-13T06:44:49+00:00",
+    "all": false
+   },
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-11",
+    "asOf": "2026-12-12",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -1878,7 +1887,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-12T09:09:59Z",
+    "asOf": "2026-12-13T07:35:04Z",
     "onStore": true,
     "tracked": true,
     "keywords": 572,
@@ -2528,6 +2537,11 @@
      "why": "The build is on TestFlight. Submitting waits for the setup."
     }
    ],
+   "stale": {
+    "why": "it answered only in part",
+    "since": "2026-12-13T06:44:49+00:00",
+    "all": false
+   },
    "numbers": null,
    "aso": {
     "asOf": null,
@@ -3001,7 +3015,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-11",
+    "asOf": "2026-12-12",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -3050,7 +3064,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-12T09:08:11Z",
+    "asOf": "2026-12-13T07:33:14Z",
     "onStore": true,
     "tracked": true,
     "keywords": 745,
@@ -3059,31 +3073,43 @@
     "ranked": 5,
     "top10": 0,
     "top3": 0,
-    "visibility": 0.79,
+    "visibility": 1.09,
     "change7": null,
     "change30": null,
     "best": [
      {
       "keyword": "memory book",
       "store": "us",
-      "rank": 24,
+      "rank": 25,
       "popularity": 19
+     },
+     {
+      "keyword": "baby book",
+      "store": "us",
+      "rank": 87,
+      "popularity": 29
      }
     ],
     "up": [
      {
       "keyword": "memory book",
       "store": "us",
-      "rank": 24,
+      "rank": 25,
       "was": 0,
       "popularity": 19
+     },
+     {
+      "keyword": "baby book",
+      "store": "us",
+      "rank": 87,
+      "was": 128,
+      "popularity": 29
      }
     ],
     "down": [],
     "top10List": [],
     "top10Rare": [
      "baby boek @nl",
-     "baby dagbok @no",
      "eerste keer @nl",
      "little knots @br",
      "little knots @de",
@@ -3762,7 +3788,7 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-11",
+    "asOf": "2026-12-12",
     "week": {
      "downloads": 1,
      "redownloads": 0,
@@ -3847,7 +3873,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-12T15:47:37Z",
+    "asOf": "2026-12-13T07:38:13Z",
     "onStore": true,
     "tracked": true,
     "keywords": 246,
