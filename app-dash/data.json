@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-13T22:00:22+00:00",
+ "generatedAt": "2026-12-13T22:23:48+00:00",
  "recommendations": [
   {
    "priority": 2,
-   "title": "Test build 5302 of Presang 1.1.1",
-   "why": "The build is on TestFlight. 1.1.1 is not on App Store Connect yet, so the version has to be created there before it can be submitted.",
+   "title": "Test build 5302 of Presang 1.1.1, then submit it for review",
+   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 5302 still has to be selected for the version when you submit.",
    "apps": [
     "presang"
    ]
@@ -74,15 +74,15 @@
    },
    "pipeline": {
     "version": "1.1.1",
-    "state": "NO_VERSION_YET",
-    "stateLabel": "Not on App Store Connect yet",
+    "state": "PREPARE_FOR_SUBMISSION",
+    "stateLabel": "Preparing for submission",
     "stage": 3,
     "rejected": false,
-    "createdAt": null,
+    "createdAt": "2026-12-13T22:22:39+00:00",
     "notes": [
      "• SMALL FIXES. A person without a name now shows as “Someone” in every language, not only in English. Small corrections to the app's wording."
     ],
-    "notesSource": "the repository",
+    "notesSource": "App Store Connect",
     "build": {
      "id": "dffed6f3-fc27-422b-8308-2a4042a3ab3f",
      "number": "5302",
@@ -92,7 +92,7 @@
      "lacks": []
     },
     "selected": null,
-    "nextAction": "No action needed.",
+    "nextAction": "Prepare metadata and submit for review.",
     "blockers": []
    },
    "inDevelopment": null,
@@ -172,31 +172,20 @@
    },
    "readiness": {
     "version": "1.1.1",
-    "todo": [
-     {
-      "key": "version",
-      "title": "Create version 1.1.1 on App Store Connect",
-      "detail": "Build 5302 is on TestFlight, but there is no version to submit it under."
-     }
-    ],
+    "todo": [],
     "attached": false
    },
    "status": {
     "level": "move",
     "label": "Ready to test",
-    "step": "Test build 5302 in TestFlight. 1.1.1 is not on App Store Connect yet, so create the version there before you submit.",
+    "step": "Test build 5302 in TestFlight, then submit 1.1.1 for review.",
     "onStore": true
    },
    "attention": [
     {
      "level": "warn",
      "kind": "release",
-     "text": "1.1.1 has build 5302 on TestFlight, waiting to be tested."
-    },
-    {
-     "level": "info",
-     "kind": "release",
-     "text": "1.1.1 is not on App Store Connect yet: the version has to be created before it can be submitted."
+     "text": "1.1.1 has build 5302 uploaded but is not submitted for review."
     },
     {
      "level": "info",
@@ -375,8 +364,8 @@
    "recommendations": [
     {
      "priority": 2,
-     "title": "Test build 5302 of Presang 1.1.1",
-     "why": "The build is on TestFlight. 1.1.1 is not on App Store Connect yet, so the version has to be created there before it can be submitted."
+     "title": "Test build 5302 of Presang 1.1.1, then submit it for review",
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 5302 still has to be selected for the version when you submit."
     },
     {
      "priority": 3,
