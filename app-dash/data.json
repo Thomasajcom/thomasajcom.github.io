@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T21:29:47+00:00",
+ "generatedAt": "2026-12-13T21:32:13+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -99,8 +99,14 @@
     "url": "https://github.com/Thomasajcom/Giftory",
     "base": "master",
     "version": "1.1.1",
-    "lastCommitAt": "2026-12-13T21:26:11+00:00",
+    "lastCommitAt": "2026-12-13T21:31:40+00:00",
     "merged": [
+     {
+      "number": 160,
+      "title": "CI: lint, build and unit tests on pull requests (#154)",
+      "mergedAt": "2026-12-13T21:31:41+00:00",
+      "base": "master"
+     },
      {
       "number": 161,
       "title": "1.1.1: a person with no name reads “Someone” in your language, and What's new is plainer about reminders",
@@ -114,16 +120,7 @@
       "base": "master"
      }
     ],
-    "open": [
-     {
-      "number": 160,
-      "title": "CI: lint, build and unit tests on pull requests (#154)",
-      "draft": false,
-      "createdAt": "2026-11-25T13:20:31+00:00",
-      "branch": "ci/github-actions",
-      "base": "master"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "store-shots/more-frames",
      "uncommitted": 246,
@@ -136,7 +133,7 @@
      "aheadOfBase": 0,
      "comparedTo": "master",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "readiness": null,
@@ -331,11 +328,6 @@
      "priority": 3,
      "title": "Commit and push store-shots/more-frames in Presang",
      "why": "246 uncommitted files exist only on the Mac. Nothing backs them up until the branch is on GitHub."
-    },
-    {
-     "priority": 5,
-     "title": "Review “CI: lint, build and unit tests on pull requests (#154)” in Presang",
-     "why": "#160 has been open since 2026-11-25."
     }
    ],
    "numbers": {
