@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T21:32:13+00:00",
+ "generatedAt": "2026-12-13T21:44:25+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -81,9 +81,9 @@
     ]
    },
    "latestBuild": {
-    "version": "1.1",
-    "number": "5301",
-    "uploadedAt": "2026-11-05T08:32:07+00:00",
+    "version": "1.1.1",
+    "number": "5302",
+    "uploadedAt": "2026-12-13T21:41:50+00:00",
     "testflight": "IN_BETA_TESTING"
    },
    "test": null,
