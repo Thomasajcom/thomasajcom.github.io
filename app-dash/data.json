@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T22:16:52+00:00",
+ "generatedAt": "2026-12-13T06:45:11+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -343,7 +343,7 @@
     "currency": "NOK",
     "asOf": "2026-12-11",
     "week": {
-     "downloads": 5,
+     "downloads": 3,
      "redownloads": 0,
      "updates": 4,
      "purchases": 0,
@@ -351,8 +351,8 @@
     },
     "month": {
      "downloads": 24,
-     "redownloads": 7,
-     "updates": 52,
+     "redownloads": 6,
+     "updates": 22,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -468,7 +468,7 @@
     "top10": 1,
     "top3": 0,
     "visibility": 7.48,
-    "change7": 12,
+    "change7": 96,
     "change30": null,
     "best": [
      {
@@ -499,27 +499,20 @@
       "popularity": 26
      },
      {
-      "keyword": "kringle",
-      "store": "au",
-      "rank": 55,
-      "was": 69,
-      "popularity": 24
+      "keyword": "lista de regalos",
+      "store": "es",
+      "rank": 99,
+      "was": 130,
+      "popularity": 26
      }
     ],
     "down": [
      {
-      "keyword": "gift list",
-      "store": "au",
-      "rank": 173,
-      "was": 29,
-      "popularity": 47
-     },
-     {
-      "keyword": "lista regali",
-      "store": "it",
-      "rank": 47,
-      "was": 31,
-      "popularity": 32
+      "keyword": "verjaardagskalender",
+      "store": "nl",
+      "rank": 52,
+      "was": 49,
+      "popularity": 34
      }
     ],
     "top10List": [
@@ -988,15 +981,15 @@
     "currency": "NOK",
     "asOf": "2026-12-11",
     "week": {
-     "downloads": 8,
-     "redownloads": 24,
+     "downloads": 5,
+     "redownloads": 19,
      "updates": 7,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 34,
-     "redownloads": 108,
+     "downloads": 32,
+     "redownloads": 104,
      "updates": 27,
      "purchases": 0,
      "proceeds": 0.0
@@ -1016,16 +1009,16 @@
        10
       ],
       [
-       "ES",
-       4
-      ],
-      [
        "FR",
        4
       ],
       [
+       "ES",
+       3
+      ],
+      [
        "SE",
-       4
+       3
       ],
       [
        "GB",
@@ -1125,7 +1118,7 @@
     "top10": 1,
     "top3": 0,
     "visibility": 31.98,
-    "change7": -8,
+    "change7": -7,
     "change30": null,
     "best": [
      {
@@ -1149,34 +1142,34 @@
     ],
     "up": [
      {
+      "keyword": "calcolo percentuale",
+      "store": "it",
+      "rank": 22,
+      "was": 128,
+      "popularity": 31
+     },
+     {
       "keyword": "calcul tva",
       "store": "fr",
       "rank": 21,
-      "was": 52,
+      "was": 62,
       "popularity": 39
-     },
-     {
-      "keyword": "prozentrechner",
-      "store": "de",
-      "rank": 13,
-      "was": 21,
-      "popularity": 36
      }
     ],
     "down": [
      {
-      "keyword": "calculadora porcentagem",
-      "store": "br",
-      "rank": 155,
-      "was": 9,
-      "popularity": 31
-     },
-     {
       "keyword": "percentage calculator",
       "store": "gb",
       "rank": 77,
-      "was": 18,
+      "was": 23,
       "popularity": 32
+     },
+     {
+      "keyword": "免税",
+      "store": "cn",
+      "rank": 104,
+      "was": 67,
+      "popularity": 51
      }
     ],
     "top10List": [
@@ -1221,10 +1214,10 @@
     "nextVersion": "3.1.1",
     "appLanguages": 18,
     "next": {
-     "priority": 2,
-     "title": "See why 100% fell for “calculadora porcentagem” in Brazil",
-     "why": "From #9 to #155 in a week (popularity 31).",
-     "store": "br"
+     "priority": 3,
+     "title": "Put “valutakalkulator” in 100%'s Norwegian listing",
+     "why": "“valutakalkulator” has popularity 58 in Norway and “valutakalkulator” is in no listing search reads there, so the app cannot rank well for it.",
+     "store": "no"
     }
    }
   },
