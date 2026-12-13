@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-13T22:23:48+00:00",
+ "generatedAt": "2026-12-13T22:32:35+00:00",
  "recommendations": [
   {
    "priority": 2,
    "title": "Test build 5302 of Presang 1.1.1, then submit it for review",
-   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 5302 still has to be selected for the version when you submit.",
+   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
    "apps": [
     "presang"
    ]
@@ -91,7 +91,7 @@
      "testflight": "IN_BETA_TESTING",
      "lacks": []
     },
-    "selected": null,
+    "selected": "5302",
     "nextAction": "Prepare metadata and submit for review.",
     "blockers": []
    },
@@ -173,7 +173,7 @@
    "readiness": {
     "version": "1.1.1",
     "todo": [],
-    "attached": false
+    "attached": true
    },
    "status": {
     "level": "move",
@@ -365,7 +365,7 @@
     {
      "priority": 2,
      "title": "Test build 5302 of Presang 1.1.1, then submit it for review",
-     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written. Build 5302 still has to be selected for the version when you submit."
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     },
     {
      "priority": 3,
