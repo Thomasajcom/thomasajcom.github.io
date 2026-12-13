@@ -141,6 +141,7 @@
     .ticks i { width: 15px; height: 4px; border-radius: 2px; background: var(--line); }
     .ticks i.done { background: var(--bone-dim); }
     .ticks i.now { background: var(--bone); }
+    .ticks i.missing { background: repeating-linear-gradient(90deg, var(--warn) 0 3px, transparent 3px 5px); }
     .board .step { font-size: 14px; color: var(--bone); min-width: 0; }
     .board .step .also {
       display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--bone-dim);
@@ -373,6 +374,9 @@
     .steps li.now { color: var(--bone); font-weight: 400; }
     .steps li.now.warn::before { background: var(--warn); }
     .steps li.now.bad::before { background: var(--bad); }
+    /* a step that was passed by and is still to do: a build on TestFlight with no version on App Store Connect */
+    .steps li.missing::before { background: repeating-linear-gradient(90deg, var(--warn) 0 6px, transparent 6px 10px); }
+    .steps li.missing { color: var(--bone-dim); }
 
     .facts { font-size: 14px; color: var(--bone-dim); margin-top: 12px; }
     .facts div + div { margin-top: 2px; }
@@ -614,6 +618,9 @@
     ["settled", "Settled", "on the store, nothing going on"],
   ];
   const STEPS = ["In development", "Version created", "Build uploaded", "In review", "Approved"];
+  // dashboard.py's own state: a build of the next version is on TestFlight, and App Store Connect has no version for it yet.
+  const NO_VERSION = "NO_VERSION_YET";
+  const unmade = (app) => (app.pipeline && app.pipeline.state === NO_VERSION ? 2 : 0);   // the step that is still to do
 
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const safeUrl = (url) => (/^(https:\/\/|\/)/.test(url || "") ? esc(url) : "#");
@@ -824,7 +831,7 @@
   function compact(app, saidAbove) {
     const next = app.pipeline || app.inDevelopment;
     const at = app.pipeline ? app.pipeline.stage : app.inDevelopment ? 1 : 0;
-    const ticks = next ? `<span class="ticks">${STEPS.map((_, i) => `<i class="${i + 1 < at ? "done" : i + 1 === at ? "now" : ""}"></i>`).join("")}</span>` : "";
+    const ticks = next ? `<span class="ticks">${STEPS.map((_, i) => `<i class="${i + 1 === unmade(app) ? "missing" : i + 1 < at ? "done" : i + 1 === at ? "now" : ""}"></i>`).join("")}</span>` : "";
     const reco = app.recommendations[0];
     const test = app.test && app.test.items.length ? app.test : null;
     return `<button class="compact" type="button" aria-expanded="false" aria-controls="full-${esc(app.key)}">
@@ -969,11 +976,11 @@
     </section>`;
   }
 
-  function stepper(stage, kind) {
+  function stepper(stage, kind, missing = 0) {
     return `<ol class="steps" aria-label="Progress towards the App Store">${STEPS.map((name, index) => {
       const n = index + 1;
-      const cls = n < stage ? "done" : n === stage ? `now ${kind}` : "";
-      return `<li class="${cls}"${n === stage ? ' aria-current="step"' : ""}>${name}</li>`;
+      const cls = n === missing ? "missing" : n < stage ? "done" : n === stage ? `now ${kind}` : "";
+      return `<li class="${cls}"${n === stage ? ' aria-current="step"' : ""}>${n === missing ? "No version yet" : name}</li>`;
     }).join("")}</ol>`;
   }
 
@@ -981,7 +988,7 @@
     const p = app.pipeline, d = app.inDevelopment, repo = app.repo;
     let body;
     if (p) {
-      const waitingOnYou = ["PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "PENDING_DEVELOPER_RELEASE"].includes(p.state) && (p.build || p.state === "PENDING_DEVELOPER_RELEASE");
+      const waitingOnYou = ["PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "PENDING_DEVELOPER_RELEASE", NO_VERSION].includes(p.state) && (p.build || p.state === "PENDING_DEVELOPER_RELEASE");
       const kind = p.rejected ? "blocked" : waitingOnYou ? "move" : "work";
       const label = kind === "move" ? app.status.label : p.stateLabel;
       const facts = [
@@ -989,6 +996,7 @@
           ? `Build ${esc(p.build.number)} uploaded ${date(p.build.uploadedAt)}${p.build.testflight === "IN_BETA_TESTING" ? " · in TestFlight" : ""}`
           : "No build uploaded for this version",
         p.createdAt && `Version created ${date(p.createdAt)} · ${ago(p.createdAt)}`,
+        p.state === NO_VERSION && "Version not created on App Store Connect yet",
       ].filter(Boolean).map((f) => `<div>${f}</div>`).join("");
       const what = p.notes && p.notes.length
         ? `<div class="block"><span class="label">What is in it · from ${esc(p.notesSource)}</span>${notes(p.notes, `notes-${app.key}`)}</div>`
@@ -1003,7 +1011,7 @@
         ? `<div>Nothing found missing for submission${p.build && !ready.attached ? ` · build ${esc(p.build.number)} not selected for the version yet` : ""}</div>`
         : "";
       body = `<div class="next-head"><span class="version num">${esc(p.version)}</span>${pill(kind, label)}</div>
-        ${stepper(p.stage, kind === "blocked" ? "bad" : kind === "move" ? "warn" : "")}
+        ${stepper(p.stage, kind === "blocked" ? "bad" : kind === "move" ? "warn" : "", unmade(app))}
         <div class="facts">${facts}${readyFact}</div>${setup}${what}`;
     } else if (d) {
       const commits = repo.local.commits || [];
