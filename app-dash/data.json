@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T22:32:35+00:00",
+ "generatedAt": "2026-12-13T22:37:13+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -157,16 +157,19 @@
     "open": [],
     "local": {
      "branch": "store-shots/more-frames",
-     "uncommitted": 246,
-     "uncommittedHours": 720,
+     "uncommitted": 0,
+     "uncommittedHours": null,
      "behind": 0,
      "ahead": 0,
-     "unpushed": null,
-     "onGitHub": false,
+     "unpushed": 0,
+     "onGitHub": true,
      "version": "1.1",
-     "aheadOfBase": 0,
+     "aheadOfBase": 2,
      "comparedTo": "master",
-     "commits": [],
+     "commits": [
+      "Store screenshots: the second pass, six frames in twenty languages and both sizes",
+      "Store screenshots, second pass: a colour behind every device, and two frames for 1.1"
+     ],
      "worktrees": 0
     }
    },
@@ -186,16 +189,6 @@
      "level": "warn",
      "kind": "release",
      "text": "1.1.1 has build 5302 uploaded but is not submitted for review."
-    },
-    {
-     "level": "info",
-     "kind": "repo",
-     "text": "246 uncommitted files on store-shots/more-frames."
-    },
-    {
-     "level": "info",
-     "kind": "repo",
-     "text": "Branch store-shots/more-frames exists only on the Mac."
     }
    ],
    "errors": [],
@@ -315,15 +308,15 @@
      "key": "pushed",
      "group": "Git",
      "title": "The branch being worked on is on GitHub",
-     "state": "fail",
-     "detail": "store-shots/more-frames is not on GitHub."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "committed",
      "group": "Git",
      "title": "Nothing sits uncommitted for more than a day",
-     "state": "fail",
-     "detail": "246 files uncommitted on store-shots/more-frames, the oldest for 30 days."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "pr-base",
@@ -366,11 +359,6 @@
      "priority": 2,
      "title": "Test build 5302 of Presang 1.1.1, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
-    },
-    {
-     "priority": 3,
-     "title": "Commit and push store-shots/more-frames in Presang",
-     "why": "246 uncommitted files exist only on the Mac. Nothing backs them up until the branch is on GitHub."
     }
    ],
    "numbers": {
