@@ -1,6 +1,14 @@
 {
- "generatedAt": "2026-12-13T21:44:25+00:00",
+ "generatedAt": "2026-12-13T22:00:22+00:00",
  "recommendations": [
+  {
+   "priority": 2,
+   "title": "Test build 5302 of Presang 1.1.1",
+   "why": "The build is on TestFlight. 1.1.1 is not on App Store Connect yet, so the version has to be created there before it can be submitted.",
+   "apps": [
+    "presang"
+   ]
+  },
   {
    "priority": 2,
    "title": "Test build 6 of 100% 3.1.1, then submit it for review",
@@ -31,14 +39,6 @@
    "why": "The build is on TestFlight. Submitting waits for the setup.",
    "apps": [
     "regrocer"
-   ]
-  },
-  {
-   "priority": 2,
-   "title": "Test build 29 of Little Knots 1.1.0, then submit it for review",
-   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
-   "apps": [
-    "knots"
    ]
   }
  ],
@@ -72,21 +72,55 @@
     ],
     "releasedAt": "2026-11-11T19:24:28+00:00"
    },
-   "pipeline": null,
-   "inDevelopment": {
+   "pipeline": {
     "version": "1.1.1",
-    "where": "master",
+    "state": "NO_VERSION_YET",
+    "stateLabel": "Not on App Store Connect yet",
+    "stage": 3,
+    "rejected": false,
+    "createdAt": null,
     "notes": [
      "• SMALL FIXES. A person without a name now shows as “Someone” in every language, not only in English. Small corrections to the app's wording."
-    ]
+    ],
+    "notesSource": "the repository",
+    "build": {
+     "id": "dffed6f3-fc27-422b-8308-2a4042a3ab3f",
+     "number": "5302",
+     "uploadedAt": "2026-12-13T21:41:50+00:00",
+     "processing": "VALID",
+     "testflight": "IN_BETA_TESTING",
+     "lacks": []
+    },
+    "selected": null,
+    "nextAction": "No action needed.",
+    "blockers": []
    },
+   "inDevelopment": null,
    "latestBuild": {
     "version": "1.1.1",
     "number": "5302",
     "uploadedAt": "2026-12-13T21:41:50+00:00",
     "testflight": "IN_BETA_TESTING"
    },
-   "test": null,
+   "test": {
+    "version": "1.1.1",
+    "build": "5302",
+    "uploadedAt": "2026-12-13T21:41:50+00:00",
+    "inTestFlight": true,
+    "link": "https://beta.itunes.apple.com/v1/app/1524157033",
+    "source": "the TestFlight notes",
+    "onTestFlight": true,
+    "items": [
+     {
+      "title": "SOMEONE",
+      "detail": "Set the phone to a language other than English and open People. A person saved without a name (only lists from 2020 have them) should read “Someone” in that language, such as “Noen” in Norwegian."
+     },
+     {
+      "title": "WHAT'S NEW",
+      "detail": "Open Settings and tap What's new. The line about reminders should end “at 9 in the morning.” with no “by default”."
+     }
+    ]
+   },
    "ratings": {
     "average": 5.0,
     "count": 1,
@@ -136,18 +170,33 @@
      "worktrees": 0
     }
    },
-   "readiness": null,
+   "readiness": {
+    "version": "1.1.1",
+    "todo": [
+     {
+      "key": "version",
+      "title": "Create version 1.1.1 on App Store Connect",
+      "detail": "Build 5302 is on TestFlight, but there is no version to submit it under."
+     }
+    ],
+    "attached": false
+   },
    "status": {
-    "level": "progress",
-    "label": "In development",
-    "step": "1.1.1 is being built on master.",
+    "level": "move",
+    "label": "Ready to test",
+    "step": "Test build 5302 in TestFlight. 1.1.1 is not on App Store Connect yet, so create the version there before you submit.",
     "onStore": true
    },
    "attention": [
     {
+     "level": "warn",
+     "kind": "release",
+     "text": "1.1.1 has build 5302 on TestFlight, waiting to be tested."
+    },
+    {
      "level": "info",
      "kind": "release",
-     "text": "1.1.1 is in progress on master, not yet on App Store Connect."
+     "text": "1.1.1 is not on App Store Connect yet: the version has to be created before it can be submitted."
     },
     {
      "level": "info",
@@ -319,11 +368,16 @@
      "key": "testflight-notes",
      "group": "Release",
      "title": "The build on TestFlight says what to test",
-     "state": "na",
+     "state": "pass",
      "detail": ""
     }
    ],
    "recommendations": [
+    {
+     "priority": 2,
+     "title": "Test build 5302 of Presang 1.1.1",
+     "why": "The build is on TestFlight. 1.1.1 is not on App Store Connect yet, so the version has to be created there before it can be submitted."
+    },
     {
      "priority": 3,
      "title": "Commit and push store-shots/more-frames in Presang",
