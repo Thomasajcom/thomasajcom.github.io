@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T22:37:13+00:00",
+ "generatedAt": "2026-12-13T22:38:19+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -154,7 +154,16 @@
       "base": "master"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 162,
+      "title": "App Store screenshots: a colour behind every device, and two new frames for reminders and a person's page",
+      "draft": false,
+      "createdAt": "2026-12-13T22:37:40+00:00",
+      "branch": "store-shots/more-frames",
+      "base": "master"
+     }
+    ],
     "local": {
      "branch": "store-shots/more-frames",
      "uncommitted": 0,
@@ -359,6 +368,11 @@
      "priority": 2,
      "title": "Test build 5302 of Presang 1.1.1, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+    },
+    {
+     "priority": 5,
+     "title": "Review “App Store screenshots: a colour behind every device, and two new frames for reminders and a person's page” in Presang",
+     "why": "#162 has been open since 2026-12-13."
     }
    ],
    "numbers": {
