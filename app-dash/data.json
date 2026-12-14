@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T22:38:19+00:00",
+ "generatedAt": "2026-12-14T06:55:10+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -381,14 +381,14 @@
     "week": {
      "downloads": 4,
      "redownloads": 0,
-     "updates": 4,
+     "updates": 2,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 25,
      "redownloads": 6,
-     "updates": 22,
+     "updates": 20,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -1019,15 +1019,15 @@
     "asOf": "2026-12-12",
     "week": {
      "downloads": 5,
-     "redownloads": 22,
-     "updates": 7,
+     "redownloads": 18,
+     "updates": 6,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 32,
-     "redownloads": 107,
-     "updates": 27,
+     "downloads": 31,
+     "redownloads": 105,
+     "updates": 25,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -1043,7 +1043,7 @@
      "month": [
       [
        "US",
-       10
+       9
       ],
       [
        "FR",
