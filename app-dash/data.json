@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-14T06:55:10+00:00",
+ "generatedAt": "2026-12-14T06:59:54+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -133,8 +133,14 @@
     "url": "https://github.com/Thomasajcom/Giftory",
     "base": "master",
     "version": "1.1.1",
-    "lastCommitAt": "2026-12-13T21:31:40+00:00",
+    "lastCommitAt": "2026-12-14T06:58:54+00:00",
     "merged": [
+     {
+      "number": 162,
+      "title": "App Store screenshots: a colour behind every device, and two new frames for reminders and a person's page",
+      "mergedAt": "2026-12-14T06:58:54+00:00",
+      "base": "master"
+     },
      {
       "number": 160,
       "title": "CI: lint, build and unit tests on pull requests (#154)",
@@ -154,31 +160,19 @@
       "base": "master"
      }
     ],
-    "open": [
-     {
-      "number": 162,
-      "title": "App Store screenshots: a colour behind every device, and two new frames for reminders and a person's page",
-      "draft": false,
-      "createdAt": "2026-12-13T22:37:40+00:00",
-      "branch": "store-shots/more-frames",
-      "base": "master"
-     }
-    ],
+    "open": [],
     "local": {
-     "branch": "store-shots/more-frames",
+     "branch": "master",
      "uncommitted": 0,
      "uncommittedHours": null,
      "behind": 0,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
-     "version": "1.1",
-     "aheadOfBase": 2,
+     "version": "1.1.1",
+     "aheadOfBase": 0,
      "comparedTo": "master",
-     "commits": [
-      "Store screenshots: the second pass, six frames in twenty languages and both sizes",
-      "Store screenshots, second pass: a colour behind every device, and two frames for 1.1"
-     ],
+     "commits": [],
      "worktrees": 0
     }
    },
@@ -368,11 +362,6 @@
      "priority": 2,
      "title": "Test build 5302 of Presang 1.1.1, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
-    },
-    {
-     "priority": 5,
-     "title": "Review “App Store screenshots: a colour behind every device, and two new frames for reminders and a person's page” in Presang",
-     "why": "#162 has been open since 2026-12-13."
     }
    ],
    "numbers": {
