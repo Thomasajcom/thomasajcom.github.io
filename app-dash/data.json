@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-14T22:39:19+00:00",
+ "generatedAt": "2026-12-14T23:04:51+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -364,6 +364,11 @@
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     }
    ],
+   "stale": {
+    "why": "it did not accept the key",
+    "since": "2026-12-14T22:39:27+00:00",
+    "all": true
+   },
    "numbers": {
     "currency": "NOK",
     "asOf": "2026-12-13",
@@ -1004,6 +1009,11 @@
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     }
    ],
+   "stale": {
+    "why": "it did not accept the key",
+    "since": "2026-12-14T22:39:27+00:00",
+    "all": true
+   },
    "numbers": {
     "currency": "NOK",
     "asOf": "2026-12-13",
@@ -2558,6 +2568,11 @@
      "why": "The build is on TestFlight. Submitting waits for the setup."
     }
    ],
+   "stale": {
+    "why": "it did not accept the key",
+    "since": "2026-12-14T22:39:27+00:00",
+    "all": true
+   },
    "numbers": null,
    "aso": {
     "asOf": null,
@@ -3029,6 +3044,11 @@
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     }
    ],
+   "stale": {
+    "why": "it did not accept the key",
+    "since": "2026-12-14T22:39:27+00:00",
+    "all": true
+   },
    "numbers": {
     "currency": "NOK",
     "asOf": "2026-12-13",
@@ -3796,6 +3816,11 @@
     }
    ],
    "recommendations": [],
+   "stale": {
+    "why": "it did not accept the key",
+    "since": "2026-12-14T22:39:27+00:00",
+    "all": true
+   },
    "numbers": {
     "currency": "NOK",
     "asOf": "2026-12-13",
