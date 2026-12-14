@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-14T06:59:54+00:00",
+ "generatedAt": "2026-12-14T22:39:19+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -366,7 +366,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-12",
+    "asOf": "2026-12-13",
     "week": {
      "downloads": 4,
      "redownloads": 0,
@@ -483,61 +483,61 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-13T07:18:18Z",
+    "asOf": "2026-12-14T07:18:07Z",
     "onStore": true,
     "tracked": true,
     "keywords": 379,
     "searched": 210,
     "stores": 20,
-    "ranked": 21,
+    "ranked": 20,
     "top10": 1,
-    "top3": 0,
-    "visibility": 7.99,
-    "change7": 109,
+    "top3": 1,
+    "visibility": 11.36,
+    "change7": 38,
     "change30": null,
     "best": [
      {
       "keyword": "プレゼント記録",
       "store": "jp",
-      "rank": 5,
+      "rank": 3,
       "popularity": 26
-     },
-     {
-      "keyword": "lista regali",
-      "store": "it",
-      "rank": 51,
-      "popularity": 32
      },
      {
       "keyword": "verjaardagskalender",
       "store": "nl",
-      "rank": 58,
+      "rank": 54,
       "popularity": 34
+     },
+     {
+      "keyword": "lista regali",
+      "store": "it",
+      "rank": 60,
+      "popularity": 32
      }
     ],
     "up": [
      {
       "keyword": "プレゼント記録",
       "store": "jp",
-      "rank": 5,
-      "was": 18,
+      "rank": 3,
+      "was": 5,
       "popularity": 26
      },
      {
       "keyword": "往来",
       "store": "cn",
-      "rank": 91,
-      "was": 108,
+      "rank": 89,
+      "was": 102,
       "popularity": 25
      }
     ],
     "down": [
      {
-      "keyword": "verjaardagskalender",
-      "store": "nl",
-      "rank": 58,
-      "was": 49,
-      "popularity": 34
+      "keyword": "기프트",
+      "store": "kr",
+      "rank": 127,
+      "was": 40,
+      "popularity": 33
      }
     ],
     "top10List": [
@@ -548,6 +548,7 @@
      "bursdagsgave @no",
      "fødselsdagsgave @dk",
      "gaveideer @no",
+     "gavetips @no",
      "presang @au",
      "presang @ca",
      "presang @cn",
@@ -574,7 +575,7 @@
     ],
     "listingLanguages": 20,
     "comingLanguages": 0,
-    "nextVersion": null,
+    "nextVersion": "1.1.1",
     "appLanguages": 18,
     "next": {
      "priority": 5,
@@ -1005,25 +1006,25 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-12",
+    "asOf": "2026-12-13",
     "week": {
-     "downloads": 5,
-     "redownloads": 18,
-     "updates": 6,
+     "downloads": 8,
+     "redownloads": 23,
+     "updates": 7,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 31,
-     "redownloads": 105,
-     "updates": 25,
+     "downloads": 34,
+     "redownloads": 110,
+     "updates": 26,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
-     "downloads": 11578,
-     "redownloads": 12096,
-     "updates": 11568,
+     "downloads": 11581,
+     "redownloads": 12101,
+     "updates": 11569,
      "purchases": 75,
      "proceeds": 2450.24
     },
@@ -1032,7 +1033,7 @@
      "month": [
       [
        "US",
-       9
+       10
       ],
       [
        "FR",
@@ -1047,16 +1048,16 @@
        3
       ],
       [
+       "BR",
+       2
+      ],
+      [
        "GB",
        2
       ],
       [
        "IT",
        2
-      ],
-      [
-       "BR",
-       1
       ],
       [
        "DE",
@@ -1075,14 +1076,14 @@
        1
       ],
       [
-       "RO",
+       "NO",
        1
       ]
      ],
      "allTime": [
       [
        "NO",
-       2773
+       2774
       ],
       [
        "NL",
@@ -1098,7 +1099,7 @@
       ],
       [
        "US",
-       846
+       847
       ],
       [
        "BE",
@@ -1134,17 +1135,17 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-13T07:30:55Z",
+    "asOf": "2026-12-14T07:30:49Z",
     "onStore": true,
     "tracked": true,
     "keywords": 823,
     "searched": 338,
     "stores": 20,
-    "ranked": 60,
+    "ranked": 61,
     "top10": 2,
     "top3": 0,
-    "visibility": 35.88,
-    "change7": 4,
+    "visibility": 36.22,
+    "change7": 13,
     "change30": null,
     "best": [
      {
@@ -1160,10 +1161,10 @@
       "popularity": 31
      },
      {
-      "keyword": "prozentrechner",
-      "store": "de",
-      "rank": 13,
-      "popularity": 36
+      "keyword": "porcentagem",
+      "store": "br",
+      "rank": 11,
+      "popularity": 33
      }
     ],
     "up": [
@@ -1171,31 +1172,31 @@
       "keyword": "calculadora porcentagem",
       "store": "br",
       "rank": 8,
-      "was": 120,
+      "was": 141,
       "popularity": 31
      },
      {
       "keyword": "calcolo percentuale",
       "store": "it",
-      "rank": 23,
-      "was": 128,
+      "rank": 20,
+      "was": 161,
       "popularity": 31
      }
     ],
     "down": [
      {
-      "keyword": "percentage calculator",
-      "store": "gb",
-      "rank": 48,
-      "was": 23,
-      "popularity": 32
+      "keyword": "mwst rechner",
+      "store": "de",
+      "rank": 72,
+      "was": 21,
+      "popularity": 28
      },
      {
-      "keyword": "porcentagem",
-      "store": "br",
-      "rank": 14,
-      "was": 11,
-      "popularity": 33
+      "keyword": "prozentrechner",
+      "store": "de",
+      "rank": 16,
+      "was": 12,
+      "popularity": 36
      }
     ],
     "top10List": [
@@ -1210,7 +1211,6 @@
      "gratuidad @es",
      "juomaraha @fi",
      "kateprosentti @fi",
-     "percent calculator @us",
      "procent calculator @nl",
      "procent räknare @se",
      "procent van @nl",
@@ -1859,7 +1859,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-12",
+    "asOf": "2026-12-13",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -1908,7 +1908,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-13T07:35:04Z",
+    "asOf": "2026-12-14T07:34:50Z",
     "onStore": true,
     "tracked": true,
     "keywords": 572,
@@ -3031,7 +3031,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-12",
+    "asOf": "2026-12-13",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -3080,48 +3080,20 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-13T07:33:14Z",
+    "asOf": "2026-12-14T07:33:04Z",
     "onStore": true,
     "tracked": true,
     "keywords": 745,
     "searched": 322,
     "stores": 11,
-    "ranked": 5,
+    "ranked": 3,
     "top10": 0,
     "top3": 0,
-    "visibility": 1.09,
+    "visibility": 0,
     "change7": null,
-    "change30": null,
-    "best": [
-     {
-      "keyword": "memory book",
-      "store": "us",
-      "rank": 25,
-      "popularity": 19
-     },
-     {
-      "keyword": "baby book",
-      "store": "us",
-      "rank": 87,
-      "popularity": 29
-     }
-    ],
-    "up": [
-     {
-      "keyword": "memory book",
-      "store": "us",
-      "rank": 25,
-      "was": 0,
-      "popularity": 19
-     },
-     {
-      "keyword": "baby book",
-      "store": "us",
-      "rank": 87,
-      "was": 128,
-      "popularity": 29
-     }
-    ],
+    "change30": -100,
+    "best": [],
+    "up": [],
     "down": [],
     "top10List": [],
     "top10Rare": [
@@ -3137,8 +3109,7 @@
      "little knots @nl",
      "little knots @no",
      "little knots @se",
-     "little knots @us",
-     "memory book @no"
+     "little knots @us"
     ],
     "listingLanguages": 10,
     "comingLanguages": 1,
@@ -3362,7 +3333,24 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 27,
+      "title": "Today: coming up, your last workout and your load, each on the body",
+      "draft": false,
+      "createdAt": "2026-12-14T22:38:39+00:00",
+      "branch": "today-on-the-body",
+      "base": "main"
+     },
+     {
+      "number": 26,
+      "title": "Workout: finish from the last rest, type the next weight, a note on any exercise, and put back what you left out",
+      "draft": false,
+      "createdAt": "2026-12-14T22:32:33+00:00",
+      "branch": "workout-finish-type-note-put-back",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -3375,7 +3363,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 2
     }
    },
    "readiness": null,
@@ -3555,7 +3543,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Go through the 2 open pull requests in Extra Gear",
+     "why": "#26 has been open since 2026-12-14."
+    }
+   ],
    "numbers": null,
    "aso": null
   },
@@ -3804,23 +3798,23 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-12",
+    "asOf": "2026-12-13",
     "week": {
-     "downloads": 1,
-     "redownloads": 0,
-     "updates": 0,
-     "purchases": 0,
-     "proceeds": 0.0
-    },
-    "month": {
      "downloads": 2,
      "redownloads": 0,
      "updates": 0,
      "purchases": 0,
      "proceeds": 0.0
     },
+    "month": {
+     "downloads": 3,
+     "redownloads": 0,
+     "updates": 0,
+     "purchases": 0,
+     "proceeds": 0.0
+    },
     "allTime": {
-     "downloads": 24,
+     "downloads": 25,
      "redownloads": 6,
      "updates": 24,
      "purchases": 0,
@@ -3836,6 +3830,10 @@
       [
        "RU",
        1
+      ],
+      [
+       "US",
+       1
       ]
      ],
      "allTime": [
@@ -3845,7 +3843,7 @@
       ],
       [
        "US",
-       3
+       4
       ],
       [
        "CA",
@@ -3889,7 +3887,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-13T07:38:13Z",
+    "asOf": "2026-12-14T07:38:02Z",
     "onStore": true,
     "tracked": true,
     "keywords": 246,
