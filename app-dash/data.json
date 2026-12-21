@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T07:09:16+00:00",
+ "generatedAt": "2026-12-21T07:26:44+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -364,27 +364,32 @@
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     }
    ],
+   "stale": {
+    "why": "it did not accept the key",
+    "since": "2026-12-20T07:08:33+00:00",
+    "all": true
+   },
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-16",
+    "asOf": "2026-12-19",
     "week": {
-     "downloads": 0,
-     "redownloads": 0,
-     "updates": 1,
+     "downloads": 4,
+     "redownloads": 3,
+     "updates": 3,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 12,
-     "redownloads": 4,
-     "updates": 16,
+     "downloads": 16,
+     "redownloads": 7,
+     "updates": 17,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
-     "downloads": 502,
-     "redownloads": 110,
-     "updates": 119,
+     "downloads": 506,
+     "redownloads": 113,
+     "updates": 121,
      "purchases": 1,
      "proceeds": 0.0
     },
@@ -392,11 +397,11 @@
     "countries": {
      "month": [
       [
-       "DE",
-       3
+       "JP",
+       6
       ],
       [
-       "JP",
+       "DE",
        3
       ],
       [
@@ -416,6 +421,10 @@
        1
       ],
       [
+       "GB",
+       1
+      ],
+      [
        "US",
        1
       ]
@@ -431,7 +440,7 @@
       ],
       [
        "GB",
-       17
+       18
       ],
       [
        "VN",
@@ -450,6 +459,10 @@
        8
       ],
       [
+       "JP",
+       8
+      ],
+      [
        "AU",
        7
       ],
@@ -462,10 +475,6 @@
        6
       ],
       [
-       "JP",
-       5
-      ],
-      [
        "CA",
        4
       ]
@@ -475,68 +484,68 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-19T20:13:11Z",
+    "asOf": "2026-12-20T20:33:21Z",
     "onStore": true,
     "tracked": true,
     "keywords": 379,
     "searched": 214,
     "stores": 20,
-    "ranked": 23,
+    "ranked": 25,
     "top10": 1,
-    "top3": 0,
-    "visibility": 10.17,
-    "change7": 13,
+    "top3": 1,
+    "visibility": 18.35,
+    "change7": 51,
     "change30": null,
     "best": [
      {
       "keyword": "プレゼント記録",
       "store": "jp",
-      "rank": 4,
+      "rank": 2,
       "popularity": 24
      },
      {
       "keyword": "gaveliste",
       "store": "no",
-      "rank": 19,
+      "rank": 20,
       "popularity": 32
      },
      {
-      "keyword": "verjaardagskalender",
-      "store": "nl",
-      "rank": 56,
-      "popularity": 35
+      "keyword": "ギフト",
+      "store": "jp",
+      "rank": 61,
+      "popularity": 47
      }
     ],
     "up": [
      {
       "keyword": "プレゼント記録",
       "store": "jp",
-      "rank": 4,
-      "was": 5,
+      "rank": 2,
+      "was": 3,
       "popularity": 24
      },
      {
-      "keyword": "gaveliste",
-      "store": "no",
-      "rank": 19,
-      "was": 21,
-      "popularity": 32
+      "keyword": "ギフト",
+      "store": "jp",
+      "rank": 61,
+      "was": 193,
+      "popularity": 47
      }
     ],
     "down": [
      {
       "keyword": "lista regali",
       "store": "it",
-      "rank": 76,
-      "was": 51,
+      "rank": 64,
+      "was": 60,
       "popularity": 30
      },
      {
-      "keyword": "kringle",
-      "store": "au",
-      "rank": 58,
-      "was": 55,
-      "popularity": 24
+      "keyword": "往来",
+      "store": "cn",
+      "rank": 100,
+      "was": 89,
+      "popularity": 25
      }
     ],
     "top10List": [
@@ -547,10 +556,12 @@
      "cadeaulijst @nl",
      "fødselsdagsgave @dk",
      "gaveideer @no",
+     "gaveliste @dk",
      "presang @au",
      "presang @ca",
      "presang @cn",
      "presang @de",
+     "presang @dk",
      "presang @es",
      "presang @fr",
      "presang @it",
@@ -567,7 +578,8 @@
      "禮物清單與送禮紀錄 @tw",
      "纪念日送礼规划 @cn",
      "聖誕節規劃小幫手 @tw",
-     "誕生日やクリスマスの贈り物リスト @jp"
+     "誕生日やクリスマスの贈り物リスト @jp",
+     "頂き物 @jp"
     ],
     "listingLanguages": 20,
     "comingLanguages": 0,
@@ -576,7 +588,7 @@
     "next": {
      "priority": 3,
      "title": "Push “gaveliste” into the top 10 in Norway",
-     "why": "Presang is #19 for it (popularity 32), in the title. More ratings in that store is the next lever.",
+     "why": "Presang is #20 for it (popularity 32), in the title. More ratings in that store is the next lever.",
      "store": "no"
     }
    }
@@ -1000,11 +1012,16 @@
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     }
    ],
+   "stale": {
+    "why": "it did not accept the key",
+    "since": "2026-12-20T07:08:33+00:00",
+    "all": true
+   },
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-16",
+    "asOf": "2026-12-19",
     "week": {
-     "downloads": 5,
+     "downloads": 4,
      "redownloads": 15,
      "updates": 2,
      "purchases": 0,
@@ -1012,15 +1029,15 @@
     },
     "month": {
      "downloads": 30,
-     "redownloads": 104,
+     "redownloads": 103,
      "updates": 20,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
-     "downloads": 11583,
-     "redownloads": 12111,
-     "updates": 11570,
+     "downloads": 11585,
+     "redownloads": 12116,
+     "updates": 11571,
      "purchases": 75,
      "proceeds": 2452.24
     },
@@ -1029,7 +1046,7 @@
      "month": [
       [
        "US",
-       8
+       7
       ],
       [
        "SE",
@@ -1048,15 +1065,19 @@
        2
       ],
       [
+       "DE",
+       2
+      ],
+      [
        "NO",
        2
       ],
       [
-       "DE",
+       "GB",
        1
       ],
       [
-       "GB",
+       "IN",
        1
       ],
       [
@@ -1069,10 +1090,6 @@
       ],
       [
        "KR",
-       1
-      ],
-      [
-       "NL",
        1
       ]
      ],
@@ -1091,7 +1108,7 @@
       ],
       [
        "DE",
-       916
+       917
       ],
       [
        "US",
@@ -1123,7 +1140,7 @@
       ],
       [
        "IN",
-       42
+       43
       ]
      ]
     },
@@ -1131,68 +1148,68 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-20T07:05:45Z",
+    "asOf": "2026-12-20T20:36:14Z",
     "onStore": true,
     "tracked": true,
     "keywords": 823,
     "searched": 342,
     "stores": 20,
-    "ranked": 60,
+    "ranked": 61,
     "top10": 1,
     "top3": 0,
-    "visibility": 27.41,
-    "change7": -23,
+    "visibility": 26.42,
+    "change7": -26,
     "change30": null,
     "best": [
      {
       "keyword": "skatt",
       "store": "no",
-      "rank": 6,
+      "rank": 5,
       "popularity": 28
+     },
+     {
+      "keyword": "percentage calculator",
+      "store": "us",
+      "rank": 16,
+      "popularity": 40
      },
      {
       "keyword": "prozentrechner",
       "store": "de",
-      "rank": 13,
+      "rank": 16,
       "popularity": 35
-     },
-     {
-      "keyword": "porcentagem",
-      "store": "br",
-      "rank": 12,
-      "popularity": 32
      }
     ],
     "up": [
      {
-      "keyword": "mwst rechner",
-      "store": "de",
-      "rank": 23,
-      "was": 57,
-      "popularity": 30
+      "keyword": "skatt",
+      "store": "no",
+      "rank": 5,
+      "was": 6,
+      "popularity": 28
      },
      {
-      "keyword": "打折",
-      "store": "cn",
-      "rank": 31,
-      "was": 0,
-      "popularity": 21
+      "keyword": "mwst rechner",
+      "store": "de",
+      "rank": 33,
+      "was": 72,
+      "popularity": 30
      }
     ],
     "down": [
      {
       "keyword": "calculadora porcentagem",
       "store": "br",
-      "rank": 55,
+      "rank": 130,
       "was": 8,
       "popularity": 31
      },
      {
-      "keyword": "calcul tva",
-      "store": "fr",
-      "rank": 153,
-      "was": 31,
-      "popularity": 39
+      "keyword": "porcentagem",
+      "store": "br",
+      "rank": 23,
+      "was": 11,
+      "popularity": 32
      }
     ],
     "top10List": [
@@ -1200,12 +1217,14 @@
     ],
     "top10Rare": [
      "alennus ja kate @fi",
+     "calcolatrice percentuale @it",
      "dekningsbidrag @no",
      "dækningsbidrag @dk",
      "gratuidad @es",
      "juomaraha @fi",
      "kateprosentti @fi",
      "percent calculator @cn",
+     "procent calculator @nl",
      "procent räknare @se",
      "procent van @nl",
      "procenten @nl",
@@ -1229,8 +1248,7 @@
      "利润率 @cn",
      "利益率の電卓 @jp",
      "小费与利润率 @cn",
-     "掛け率 @jp",
-     "증가율 @kr"
+     "掛け率 @jp"
     ],
     "listingLanguages": 20,
     "comingLanguages": 0,
@@ -1239,7 +1257,7 @@
     "next": {
      "priority": 2,
      "title": "See why 100% fell for “calculadora porcentagem” in Brazil",
-     "why": "From #8 to #55 in a week (popularity 31).",
+     "why": "From #8 to #130 in a week (popularity 31).",
      "store": "br"
     }
    }
@@ -1850,9 +1868,14 @@
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     }
    ],
+   "stale": {
+    "why": "it did not accept the key",
+    "since": "2026-12-20T07:08:33+00:00",
+    "all": true
+   },
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-16",
+    "asOf": "2026-12-19",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -1861,7 +1884,7 @@
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 3,
+     "downloads": 2,
      "redownloads": 1,
      "updates": 3,
      "purchases": 0,
@@ -1879,7 +1902,7 @@
      "month": [
       [
        "NO",
-       2
+       1
       ],
       [
        "US",
@@ -1901,7 +1924,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-20T06:49:18Z",
+    "asOf": "2026-12-20T20:34:27Z",
     "onStore": true,
     "tracked": true,
     "keywords": 572,
@@ -2551,6 +2574,11 @@
      "why": "The build is on TestFlight. Submitting waits for the setup."
     }
    ],
+   "stale": {
+    "why": "it did not accept the key",
+    "since": "2026-12-20T07:08:33+00:00",
+    "all": true
+   },
    "numbers": null,
    "aso": {
     "asOf": null,
@@ -3022,9 +3050,14 @@
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     }
    ],
+   "stale": {
+    "why": "it did not accept the key",
+    "since": "2026-12-20T07:08:33+00:00",
+    "all": true
+   },
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-16",
+    "asOf": "2026-12-19",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -3073,36 +3106,36 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-20T06:49:10Z",
+    "asOf": "2026-12-20T20:34:57Z",
     "onStore": true,
     "tracked": true,
     "keywords": 745,
     "searched": 326,
     "stores": 11,
-    "ranked": 3,
+    "ranked": 4,
     "top10": 0,
     "top3": 0,
-    "visibility": 0,
-    "change7": -100,
-    "change30": -100,
-    "best": [],
-    "up": [],
-    "down": [
+    "visibility": 0.51,
+    "change7": null,
+    "change30": -77,
+    "best": [
      {
       "keyword": "memory book",
       "store": "us",
-      "rank": 0,
-      "was": 25,
+      "rank": 37,
       "popularity": 19
-     },
-     {
-      "keyword": "baby book",
-      "store": "us",
-      "rank": 201,
-      "was": 87,
-      "popularity": 29
      }
     ],
+    "up": [
+     {
+      "keyword": "memory book",
+      "store": "us",
+      "rank": 37,
+      "was": 0,
+      "popularity": 19
+     }
+    ],
+    "down": [],
     "top10List": [],
     "top10Rare": [
      "eerste keer @nl",
@@ -3792,11 +3825,16 @@
     }
    ],
    "recommendations": [],
+   "stale": {
+    "why": "it did not accept the key",
+    "since": "2026-12-20T07:08:33+00:00",
+    "all": true
+   },
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-16",
+    "asOf": "2026-12-19",
     "week": {
-     "downloads": 1,
+     "downloads": 0,
      "redownloads": 0,
      "updates": 0,
      "purchases": 0,
@@ -3883,7 +3921,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-18T08:24:18Z",
+    "asOf": "2026-12-20T20:37:10Z",
     "onStore": true,
     "tracked": true,
     "keywords": 246,
