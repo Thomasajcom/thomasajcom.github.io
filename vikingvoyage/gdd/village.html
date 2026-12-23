@@ -223,7 +223,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   </dl>
   <ul class="points">
     <li class="set">These five ways bring people.</li>
-    <li class="set">Not every homecoming brings somebody new.</li>
+    <li class="set">Nobody comes after a quiet tale about a voyage without exploits. It is never random.</li>
     <li class="set">When several arrive, the player chooses who stays.</li>
     <li class="set">A specialist who settles counts as that choice. You keep them or a newcomer, not both.</li>
     <li>Every building has an owner with a name and a face. You never give anyone a job.</li>
@@ -272,9 +272,8 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   <ul class="points">
     <li class="set">Buildings and defences both cost timber.</li>
     <li class="set">Defences work by themselves. You never fight here.</li>
-    <li>All your defences together decide whether the raiders are stopped.</li>
-    <li>If they are not, each defence still protects the people beside it. That is the shaded ground in the drawing.</li>
-    <li>Buildings beside each other help each other. The green link shows it.</li>
+    <li class="set">All your defences together decide whether the raiders are stopped.</li>
+    <li class="set">If they are not, each defence still protects the people beside it. That is the shaded ground in the drawing.</li>
     <li>Moving a building is free. A burnt one leaves its frame, and timber mends it.</li>
   </ul>
 </section>
@@ -304,7 +303,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     </div>
   </div>
   <ul class="points">
-    <li>The beacons light early in Act I or not at all. Losing most of a voyage would make the choice for you.</li>
+    <li class="set">The beacons can light at any point in Act I, before the raid.</li>
     <li>You told the tale that brought this foe, so you sailed knowing it could happen.</li>
   </ul>
 </section>
@@ -321,6 +320,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
         <div><dt>Smithy</dt><dd>Fire pots, for a burst of damage.</dd></div>
         <div><dt>Rune-carver</dt><dd>A charm that lifts a curse.</dd></div>
         <div><dt>Bathhouse</dt><dd>A clear head: something that clears junk cards.</dd></div>
+        <div><dt>Beehives</dt><dd>Honey, for a small heal.</dd></div>
         <div><dt>Lighthouse</dt><dd>Marks wanted things and taken people on the route map.</dd></div>
       </dl>
     </div>
@@ -330,16 +330,15 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
         <div><dt>Palisade</dt><dd>Cheap. Stops a few raiders.</dd></div>
         <div><dt>Watchtower</dt><dd>Costs more, stops more.</dd></div>
         <div><dt>Goose pen</dt><dd>Wakes everybody in time. A small band turns back.</dd></div>
-        <div><dt>Beehives</dt><dd>Helps every building beside it.</dd></div>
         <div><dt>Harbour chain</dt><dd>In the fjord, you choose the range the fight starts at.</dd></div>
-        <div><dt>Prize hall</dt><dd>Holds a prize, which bends one rule for the buildings around it.</dd></div>
+        <div><dt>Prize hall</dt><dd>Holds the prizes you store. Pilgrims come to see them, and raiders come to take them.</dd></div>
       </dl>
     </div>
   </div>
   <h3 class="group">Three kinds of raider</h3>
   <dl class="ways">
     <div><dt>Thieves</dt><dd>Come for the prize.</dd></div>
-    <div><dt>Torch-bearers</dt><dd>Come to burn. Fire jumps between buildings that touch.</dd></div>
+    <div><dt>Torch-bearers</dt><dd>Come to burn your buildings.</dd></div>
     <div><dt>Kidnappers</dt><dd>Come for your people.</dd></div>
   </dl>
 </section>
@@ -448,7 +447,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     '<path d="M0 0H640V304Q590 296 540 306T400 302Q330 292 260 306T110 308Q50 298 0 306Z" fill="var(--land)"/>' +
     '<g fill="none" stroke="var(--land2)" stroke-width="2"><path d="M0 60Q90 30 180 34T380 20Q520 20 640 60M0 26Q120 4 240 8T470 2M0 200Q40 170 30 120T90 60M640 250Q590 220 600 150T640 100"/></g>' +
     '<g fill="none" stroke="var(--sea)" stroke-width="1.5" opacity=".45"><path d="M20 376q10-6 20 0t20 0M250 392q10-6 20 0t20 0M560 384q10-6 20 0t20 0"/></g>' +
-    '<g id="guards"></g><g id="helps"></g><g id="ship"></g><g id="ps"></g>';
+    '<g id="guards"></g><g id="ship"></g><g id="ps"></g>';
 
   var node = function (id) { return $('#ps [data-id="' + id + '"]'); };
   var place = function (p, x, y) { node(p.id).firstChild.style.transform = "translate(" + x + "px," + y + "px)"; };
@@ -462,11 +461,6 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     pieces.forEach(function (p) { if (p !== dragging) place(p, mid(p.x), mid(p.y)); node(p.id).classList.toggle("sel", sel === p.id); });
     var guards = pieces.filter(isGuard), roofs = pieces.filter(isRoof), foe = TALES[tale], left = PLANKS - spent();
     $("#guards").innerHTML = guards.map(function (g) { return '<rect class="guard" x="' + (g.x - 1) * C + '" y="' + (g.y - 1) * C + '" width="' + 3 * C + '" height="' + 3 * C + '" rx="18"/>'; }).join("");
-    var helped = {}, h = "";
-    roofs.forEach(function (a, i) { roofs.slice(i + 1).forEach(function (b) {
-      if (Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1) { helped[a.id] = helped[b.id] = 1; h += '<path d="M' + mid(a.x) + " " + mid(a.y) + "L" + mid(b.x) + " " + mid(b.y) + '" stroke="var(--played)" stroke-width="16" stroke-linecap="round" opacity=".55"/>'; }
-    }); });
-    $("#helps").innerHTML = h;
     $("#ship").innerHTML = '<g transform="translate(440 376)"><path d="M-54 0C-28-22 28-22 54 0 28 22-28 22-54 0Z" fill="var(--risk)" stroke="var(--bg)" stroke-width="2"/><path d="M-54 0H54M-22-13V13M22-13V13" stroke="var(--bg)" stroke-width="1.5"/><circle r="14" fill="var(--bg)"/><text y="5.5" text-anchor="middle" style="font:700 16px var(--body);fill:var(--risk)">' + foe.n + "</text></g>";
     $("#pile").innerHTML = Array.apply(0, Array(PLANKS)).map(function (_, i) { return '<g transform="translate(' + (i * 40 + 2) + ' 3)" opacity="' + (i < left ? 1 : .16) + '"><rect width="35" height="11" rx="2" fill="var(--timber)" stroke="var(--timber2)" stroke-width="1.5"/><path d="M6 4h14M12 7.5h17" stroke="var(--timber2)" stroke-width="1"/></g>'; }).join("");
     $("#pileT").innerHTML = "<b>" + left + " of " + PLANKS + " planks</b> sail with you to mend the ship.";
@@ -549,18 +543,17 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   /* ═════════════ IDEAS TO PICK FROM ═════════════ */
   var IDEAS = [
     ["Suggested for the village", [
-      ["Close together burns", "Neighbours help each other, and fire jumps between them.", "One rule gives placement its hard choice.", "Cheap."],
       ["The beacons", "A strong foe lights fires you can see at sea.", "It turns a rule into a moment players will talk about.", "Cheap. The fight uses the normal rules."],
-      ["Prizes bend the rules", "Each stored prize changes one rule for the buildings around it.", "Every saga changes how the village plays.", "Medium. One rule per prize."],
       ["A village that answers", "Click the geese and they scatter. Click a roof and somebody shouts.", "Charm, for the price of a few small animations.", "Cheap."]
     ]],
     ["Good, but later", [
       ["The oath cup", "At the feast you swear to do one thing on the next voyage. Keep the oath and it is carved into the hall. Break it and nothing happens.", "It makes you play a voyage differently.", "Medium. It needs a list of good oaths."],
-      ["Three make a great one", "Three of the same building, touching, become one bigger building.", "It frees space when the village is full.", "Medium. It adds a second placement puzzle."],
       ["The insult match", "Before a strong foe comes, their envoy insults you at your own table. You answer with things that happened on your voyages.", "It is funny, very Norse, and it suits the Skald.", "Expensive. It is all writing."],
       ["Two wants, one gift", "Two owners want the same thing and you have only one.", "A small, funny, painful choice.", "Cheap, once wants exist."]
     ]],
     ["Suggested to leave out", [
+      ["Three make a great one", "Three of the same building, touching, become one bigger building.", "It would free up space, but it brings neighbours back in.", "Medium."],
+      ["Prizes bend the rules", "Each stored prize changes one rule for the buildings around it.", "It would make every saga matter at home, but it is another neighbour rule to learn.", "Medium."],
       ["Packing the hold", "Fit supplies into the ship like puzzle pieces.", "Fun, but it is a second placement game right after the first.", "Medium."],
       ["Workers to assign", "Send villagers to jobs.", "It turns the breath between voyages into work.", "Medium."],
       ["A harvest mini-game", "Fishing, chopping or bouncing workers around.", "You solve it once and repeat it forever.", "Medium."],
