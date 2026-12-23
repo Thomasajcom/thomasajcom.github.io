@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Village — Viking Voyage</title>
+<meta name="description" content="Ideas for the village in Viking Voyage: build with the ships you beat, bend the raiders' path, and choose how loudly to tell the tale.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="theme.css">
+<style>
+/* This page holds IDEAS for the village. Decisions live in gdd-data.js, and the
+   last two sections are drawn from it. When an idea is chosen, write it there.
+   Layout: the shore side of the GDD's sea chart. One wide sketch to play with,
+   then one reading column. */
+:root{--land:#DDE3D3;--land2:#CBD4BE;--sand:#EADFC2;--water:#C6DADC;--timber:#8B6A45;--timber2:#6D5133;--stone:#7D8A8A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--land:#1B2A24;--land2:#26392F;--sand:#3A3525;--water:#0E2630;--timber:#B08A5E;--timber2:#7C6040;--stone:#8C9C9C}}
+:root[data-theme="dark"]{--land:#1B2A24;--land2:#26392F;--sand:#3A3525;--water:#0E2630;--timber:#B08A5E;--timber2:#7C6040;--stone:#8C9C9C}
+
+.top{padding-block:32px 8px}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:16px}
+h1{font:800 clamp(2.6rem,7vw,4.6rem)/.95 var(--display);letter-spacing:-.02em;margin:26px 0 14px}
+.pitch{font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.45;max-width:36em;margin:0}
+.aside{max-width:44em;margin:14px 0 0;color:var(--ink2);font-size:15px}
+
+/* one visit, as a path */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:34px 0 0;padding:0;position:relative}
+.steps::before{content:"";position:absolute;left:12.5%;right:12.5%;top:11px;border-top:2px solid var(--ink)}
+.steps a{display:block;text-align:center;text-decoration:none;color:inherit;padding:0 10px 8px;border-radius:6px}
+.steps a:hover{background:var(--hover)}
+.steps i{display:block;width:16px;height:16px;margin:4px auto 10px;border:2px solid var(--ink);border-radius:50%;background:var(--bg);position:relative}
+.steps .far i{background:var(--risk);border-color:var(--risk);border-radius:0;transform:rotate(45deg);box-shadow:0 0 0 4px var(--bg)}
+.steps b{display:block;font:650 16px/1.25 var(--display)}
+.steps small{display:block;font-size:14px;line-height:1.4;color:var(--ink2);margin-top:3px}
+
+section{padding-top:64px;scroll-margin-top:0}
+h2{font:750 clamp(1.6rem,3.6vw,2.2rem)/1.1 var(--display);letter-spacing:-.01em;margin:0;text-wrap:balance}
+h3{font:700 1.1rem/1.25 var(--display);margin:0}
+.lead,.pitch,.aside,.points li,.idea p{text-wrap:pretty}
+.lead{margin:8px 0 0;font-size:17px;line-height:1.5;color:var(--ink2);max-width:40em}
+.points{margin:22px 0 0;padding:0;list-style:none;max-width:44em}
+.points li{padding:9px 0;border-bottom:1px solid var(--line2)}
+.points li:last-child{border-bottom:0}
+
+/* the sketch */
+.sketch{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:24px;margin-top:24px;align-items:start}
+.board{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--water)}
+.board svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.piece{cursor:grab;touch-action:none;outline:none}
+.piece .body{transition:transform .16s ease-out}
+.piece.drag{cursor:grabbing}
+.piece.drag .body{transition:none}
+.piece .ring{fill:none;stroke:none}
+.piece:hover .ring{stroke:var(--ink3);stroke-width:1.5}
+.piece.sel .ring,.piece:focus-visible .ring{stroke:var(--sea);stroke-width:3}
+.piece text{font:600 12px var(--body);fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
+.flame{opacity:0}
+.burning .flame{opacity:1}
+.burning .roofc{fill:var(--risk-bg);stroke:var(--risk)}
+.cut .wallc{opacity:.35}
+.line{fill:none;stroke:var(--risk);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.1 11}
+.line.ghost{opacity:.28}
+.kills circle{fill:var(--bg);stroke:var(--risk);stroke-width:2}
+.kills text{font:600 13px var(--body);fill:var(--risk);text-anchor:middle}
+.raiders circle{fill:var(--risk);stroke:var(--bg);stroke-width:1.5}
+.panel{display:grid;gap:18px}
+.foes{display:grid;gap:6px;border:0;margin:0;padding:0}
+.foes legend{padding:0 0 8px}
+.foes label{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.foes label:hover{background:var(--hover)}
+.foes label:has(input:checked){border-color:var(--risk);background:var(--panel)}
+.foes input{accent-color:var(--risk);margin:0;width:15px;height:15px}
+.foes b{font-weight:600;font-size:15px}
+.foes small{grid-column:2;font-size:13.5px;line-height:1.35;color:var(--ink2)}
+.verdict{border-left:3px solid var(--risk);padding:2px 0 2px 14px;min-height:7.4em}
+.verdict.held{border-color:var(--played)}
+.verdict b{display:block;font:700 1.15rem/1.25 var(--display);margin-bottom:4px}
+.verdict p{margin:0 0 4px;font-size:15px;line-height:1.45}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--line);background:transparent;border-radius:8px;padding:9px 14px;font-weight:600;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--hover)}
+.btn.main{background:var(--sea);border-color:var(--sea);color:var(--bg)}
+.btn.main:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.5;cursor:default}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--ink2)}
+.key b{color:var(--ink);font-weight:600}
+
+/* three ways to win */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:26px;border-block:1px solid var(--line)}
+.three>div{padding:20px 22px 22px;border-left:1px solid var(--line)}
+.three>div:first-child{border-left:0;padding-left:0}
+.three svg{display:block;width:100%;max-width:190px;height:78px;margin-bottom:12px}
+.three p{margin:6px 0 0;font-size:15px;color:var(--ink2)}
+
+/* the feast */
+.feast{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;max-width:760px}
+.loud{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line2);border-radius:8px;padding:4px;margin:0;border:0}
+.loud label{position:relative;text-align:center;padding:9px 6px;border-radius:6px;cursor:pointer;font-weight:600;font-size:15px;color:var(--ink2)}
+.loud input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.loud label:has(input:checked){background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.loud label:has(input:focus-visible){outline:2px solid var(--sea);outline-offset:2px}
+.hear{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
+.hear svg{display:block;width:100%;height:64px}
+.hear p{margin:6px 0 0;font-size:15px;min-height:3em}
+.hear g>*{transition:opacity .25s}
+
+/* the beacons */
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:26px;max-width:860px}
+.fork>div{border-top:3px solid var(--sea);padding-top:14px}
+.fork>div+div{border-color:var(--risk)}
+.fork ul{margin:10px 0 0;padding-left:18px}
+.fork li{padding:3px 0}
+.fork li::marker{color:var(--ink3)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px 48px;margin-top:26px;max-width:960px}
+.two dl{margin:10px 0 0}
+.two dl div{padding:8px 0;border-bottom:1px solid var(--line2)}
+.two dl div:last-child{border:0}
+.two dt{font-weight:600}
+.two dd{margin:0;color:var(--ink2);font-size:15px;line-height:1.45}
+
+/* ideas and questions */
+.idea{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:16px 0;border-bottom:1px solid var(--line2);max-width:860px}
+.idea p{margin:4px 0 0;line-height:1.5}
+.idea .meta{color:var(--ink2);font-size:15px}
+.idea .meta b{color:var(--ink);font-weight:600}
+.pick{display:flex;gap:2px;align-self:start;background:var(--line2);border-radius:8px;padding:3px;margin:0;border:0}
+.pick label{position:relative;padding:5px 11px;border-radius:6px;font-size:14px;font-weight:500;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick label:has(input:checked){background:var(--sea);color:var(--bg)}
+.pick label:has(input:focus-visible){outline:2px solid var(--sea);outline-offset:2px}
+.group{margin:30px 0 0;padding-bottom:6px;border-bottom:1px solid var(--line);max-width:860px}
+.settled{margin:20px 0 0;padding:0;list-style:none;max-width:760px}
+.settled li{display:grid;grid-template-columns:12px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line2)}
+.settled .mk{margin-top:6px}
+.copybar{position:sticky;bottom:0;margin-block:32px 40px;background:var(--bg);border-top:1px solid var(--line);padding-block:12px;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.copybar p{margin:0;font-size:15px;color:var(--ink2);flex:1 1 200px}
+.copybar textarea{width:100%;height:120px;font:400 13px/1.45 var(--mono);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}
+
+@media (max-width:900px){.sketch{grid-template-columns:minmax(0,1fr)}.verdict{min-height:0}.board{max-width:640px}}
+@media (max-width:680px){
+  section{padding-top:52px}
+  .piece text{display:none}
+  .steps{grid-template-columns:minmax(0,1fr);gap:4px}
+  .steps::before{left:11px;right:auto;top:14px;bottom:40px;border-top:0;border-left:2px solid var(--ink)}
+  .steps a{display:grid;grid-template-columns:24px 1fr;column-gap:14px;text-align:left;padding:6px 0}
+  .steps i{grid-row:1/span 2;margin:3px auto 0}
+  .three,.fork,.two{grid-template-columns:minmax(0,1fr)}
+  .three>div,.three>div:first-child{border-left:0;padding:18px 0;border-top:1px solid var(--line)}
+  .three>div:first-child{border-top:0}
+  .fork>div+div,.two>div+div{margin-top:24px}
+  .idea{grid-template-columns:minmax(0,1fr)}
+  .pick{justify-self:start}
+  .feast{padding:16px}
+  .hear{gap:16px}
+}
+@media (prefers-reduced-motion:reduce){.piece .body,.hear g>*{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <div class="top-row">
+    <a href="index.html#village">← The design document</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">Dark</button>
+  </div>
+  <h1>The village</h1>
+  <p class="pitch">Every building is a ship you beat, a friend you lost, or a prize you stole. You choose where it stands. Then raiders come to take it.</p>
+  <p class="aside">These are ideas to argue about, not decisions. What is already <a href="#settled">settled</a> and what still <a href="#questions">needs an answer</a> is at the bottom.</p>
+
+  <ol class="steps" aria-label="One visit">
+    <li><a href="#beach"><i></i><b>The beach</b><small>Choose which beaten ships to haul ashore</small></a></li>
+    <li><a href="#board"><i></i><b>The board</b><small>Place them, and bend the raiders’ path</small></a></li>
+    <li><a href="#feast"><i></i><b>The feast</b><small>Tell the tale, quietly or loudly</small></a></li>
+    <li class="far"><a href="#beacons"><i></i><b>The beacons</b><small>At sea: a strong foe calls you home</small></a></li>
+  </ol>
+</header>
+
+<main class="wrap">
+
+<section id="beach">
+  <h2>The beach: the ships you beat become the village</h2>
+  <p class="lead">There is no building shop. How you win at sea decides what you can build at home.</p>
+  <div class="three">
+    <div>
+      <svg viewBox="0 0 190 78" aria-hidden="true"><g fill="none" stroke="var(--timber)" stroke-width="7" stroke-linecap="round"><path d="M14 58 58 44M34 30l40 16M80 62l46-8M92 26l34 14M140 60l36-18M142 24l26 6"/></g><path d="M4 70q12-7 24 0t24 0 24 0 24 0 24 0 24 0 24 0" fill="none" stroke="var(--sea)" stroke-width="2"/></svg>
+      <h3>Sink them: you get walls</h3>
+      <p>Only broken planks float ashore. They make palisades and towers.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 190 78" aria-hidden="true"><path d="M8 66Q24 18 95 14q71 4 87 52Z" fill="var(--timber)" stroke="var(--timber2)" stroke-width="2"/><path d="M95 14v52M22 44q73-26 146 0M14 56q81-22 162 0M42 28q53-14 106 0" fill="none" stroke="var(--timber2)" stroke-width="2"/><path d="M84 66V48h22v18" fill="var(--bg)" stroke="var(--timber2)" stroke-width="2"/></svg>
+      <h3>Strip them: you get roofs</h3>
+      <p>The hull is whole. Turn it upside down and it is a house.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 190 78" aria-hidden="true"><g fill="var(--timber)" stroke="var(--timber2)" stroke-width="2"><g id="folk"><circle cx="24" cy="26" r="9"/><path d="M10 68V52q0-12 14-12t14 12v16Z"/></g><use href="#folk" x="36"/><use href="#folk" x="72"/><use href="#folk" x="108"/><use href="#folk" x="144"/></g></svg>
+      <h3>Make them yield: you get people</h3>
+      <p>The crew comes too. New hands clear new ground to build on.</p>
+    </div>
+  </div>
+  <ul class="points">
+    <li>The enemy’s type decides what its hull can become. A merchant makes a storehouse, a raider makes a smithy.</li>
+    <li>The map already shows enemy types. A player can now pick a fight because they want that roof.</li>
+    <li>All captains share one village. A village full of walls is a reason to sail with the Sailmaker or the Skald.</li>
+    <li>When you are defeated, your own wreck washes ashore with you. It is the finest hull on the beach.</li>
+  </ul>
+</section>
+
+<section id="board">
+  <h2>The board: bend the line</h2>
+  <p class="lead">Raiders show you their way in before they come, just as an enemy ship shows its next action. Move anything and the line changes. Drag a piece, or pick one and use the arrow keys.</p>
+
+  <div class="sketch">
+    <div>
+      <div class="board"><svg id="svg" viewBox="0 0 640 536" role="group" aria-label="The village, seen from above"></svg></div>
+      <ul class="key">
+        <li><b>Watchtower</b> each step beside it costs them one raider</li>
+        <li><b>Palisade</b> they walk around it, or cut through if every way is shut</li>
+        <li><b>Runestone</b> they will not go near it</li>
+        <li><b>Prize hall</b> what they came for</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <fieldset class="foes" id="foes"><legend class="mono">Who is coming</legend></fieldset>
+      <div class="verdict" id="verdict" aria-live="polite"></div>
+      <div class="btns">
+        <button class="btn main" id="go" type="button">Let them come</button>
+        <button class="btn" id="reset" type="button">Put it all back</button>
+      </div>
+    </div>
+  </div>
+  <p class="aside">This is a drawing that moves, not a test of the game. The counts in it are placeholders.</p>
+
+  <ul class="points">
+    <li>Neighbours help each other. A smithy beside the lumber yard sends you to sea with something better.</li>
+    <li>Fire jumps between neighbours. Close together is strong, and close together burns.</li>
+    <li>Each foe has one habit and its own landing place, so last visit’s perfect layout is never perfect twice.</li>
+    <li>Moving a building is free. A burnt one leaves its frame, and timber mends it.</li>
+    <li>You never fight here. You set the board, sail away, and see how it went when you come home.</li>
+  </ul>
+</section>
+
+<section id="feast">
+  <h2>The feast: how loudly do you tell it?</h2>
+  <p class="lead">After building, you tell one tale from the voyage. Good news brings people. It also tells raiders where the prize is.</p>
+  <div class="feast">
+    <fieldset class="loud" aria-label="How loudly to tell the tale" id="loud">
+      <label><input type="radio" name="loud" value="0"> By the fire</label>
+      <label><input type="radio" name="loud" value="1" checked> In the hall</label>
+      <label><input type="radio" name="loud" value="2"> In every harbour</label>
+    </fieldset>
+    <div class="hear">
+      <div><svg viewBox="0 0 280 64" id="come" aria-hidden="true"></svg><p id="comeT"></p></div>
+      <div><svg viewBox="0 0 280 64" id="foe" aria-hidden="true"></svg><p id="foeT"></p></div>
+    </div>
+  </div>
+  <ul class="points">
+    <li>The player picks the danger. An attack never feels like bad luck.</li>
+    <li>A prize at home always draws somebody, so storing one is never free. No prize, no attack.</li>
+    <li>Only a tale about a prize in the village can be told loudly.</li>
+    <li>Skip the visit and the tale is told by the fire. That is the smallest attack there is.</li>
+    <li>There is no fame bar to fill. Each tale is one choice, and then it is spent.</li>
+  </ul>
+</section>
+
+<section id="beacons">
+  <h2>The beacons: a strong foe calls you home</h2>
+  <p class="lead">Nobody attacks a harbour with a longship in it, so raiders wait until you have sailed. Ordinary ones are left to your defences. A strong one lights the beacons, and you see the fire on the horizon between two nodes.</p>
+  <div class="fork">
+    <div>
+      <h3>Turn back</h3>
+      <ul>
+        <li>The voyage is cancelled. Its saga can be tried again.</li>
+        <li>You keep your ship, crew, deck and cargo.</li>
+        <li>You fight in the fjord, by the normal combat rules. Your towers have already hurt them.</li>
+        <li>Win, and their ship is yours. No other hull makes a building this good.</li>
+        <li>Lose, and the prize and the buildings on their path are gone. The expedition goes on.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Sail on</h3>
+      <ul>
+        <li>The voyage continues as if nothing happened.</li>
+        <li>Your defences fight alone.</li>
+        <li>The foe takes what they cannot hold.</li>
+        <li>A foe who gets away with a prize becomes a rival, and you can hunt them for it.</li>
+      </ul>
+    </div>
+  </div>
+  <ul class="points">
+    <li>The beacons light early in Act I or not at all. Losing most of a voyage would make the choice for you.</li>
+    <li>You told the tale that brought this foe, so you sailed knowing it could happen.</li>
+  </ul>
+</section>
+
+<section id="buildings">
+  <h2>What you can build</h2>
+  <p class="lead">Each building does one thing you can say in one sentence. These are examples to react to.</p>
+  <div class="two">
+    <div>
+      <h3>For the voyage</h3>
+      <dl>
+        <div><dt>Lumber yard</dt><dd>Timber for repairs at sea.</dd></div>
+        <div><dt>Healer’s hut</dt><dd>A healing draught.</dd></div>
+        <div><dt>Smithy</dt><dd>Fire pots, for a burst of damage.</dd></div>
+        <div><dt>Rune-carver</dt><dd>A charm that lifts a curse.</dd></div>
+        <div><dt>Bathhouse</dt><dd>A clear head: something that clears junk cards.</dd></div>
+        <div><dt>Storehouse</dt><dd>Room to equip one more consumable.</dd></div>
+        <div><dt>Boathouse</dt><dd>Unlocks another class of ship.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3>For the village</h3>
+      <dl>
+        <div><dt>Palisade</dt><dd>Raiders walk around it.</dd></div>
+        <div><dt>Watchtower</dt><dd>Every step beside it costs them a raider.</dd></div>
+        <div><dt>Goose pen</dt><dd>The first raider past it is chased back to the beach.</dd></div>
+        <div><dt>Beehives</dt><dd>Helps every neighbour, and stings whoever walks past.</dd></div>
+        <div><dt>Runestone</dt><dd>Raised for a specialist you lost. Raiders will not go near it. It cannot be built any other way.</dd></div>
+        <div><dt>Harbour chain</dt><dd>In the fjord, you choose the range the fight starts at.</dd></div>
+        <div><dt>Prize hall</dt><dd>Holds a prize, which bends one rule for the buildings around it.</dd></div>
+      </dl>
+    </div>
+  </div>
+  <h3 class="group">Four foes, one habit each</h3>
+  <div class="two" style="margin-top:0">
+    <dl>
+      <div><dt>Thieves</dt><dd>Take the shortest way to the prize and burn nothing.</dd></div>
+      <div><dt>Torch-bearers</dt><dd>Burn every roof they pass.</dd></div>
+    </dl>
+    <dl>
+      <div><dt>Berserkers</dt><dd>Walk straight through palisades.</dd></div>
+      <div><dt>The dead</dt><dd>Ignore walls and towers. Only a runestone turns them.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="tests">
+  <h2>Why not a harvest mini-game?</h2>
+  <p class="lead">Ball X Pit lets you aim your workers once, then you watch them bounce. That wears out because the watching is the game. Anything we add should pass five tests.</p>
+  <ul class="points">
+    <li>You decide something. You never only watch.</li>
+    <li>It differs each time because the voyage was different, not because dice were rolled.</li>
+    <li>It changes the next voyage.</li>
+    <li>One sentence explains it.</li>
+    <li>Skipping it is never punished.</li>
+  </ul>
+</section>
+
+<div class="picking">
+<section id="ideas">
+  <h2>Pick what you like</h2>
+  <p class="lead">Every idea on one list, grouped by what is suggested. Mark them, then copy your picks and send them on.</p>
+  <div id="ideaList"></div>
+</section>
+
+<section id="worries">
+  <h2>What could go wrong</h2>
+  <ul class="points">
+    <li>The village steals the show. A visit that takes longer than a few fights has grown too big.</li>
+    <li>A player who loves one captain never has enough roofs. Every win should give a little of everything.</li>
+    <li>Players tow home every ship and stop choosing. The beach must hold fewer hulls than you beat.</li>
+    <li>The line gets solved with a maze of walls. Berserkers and the dead exist to break mazes.</li>
+    <li>Loud tales become automatic for a strong village. A louder tale has to stay frightening.</li>
+    <li>Raiders cutting down people reads grim beside geese and beehives. The tone needs care.</li>
+  </ul>
+</section>
+
+<section id="settled">
+  <h2>Already settled</h2>
+  <p class="lead">Taken directly from the <a href="index.html#village">design document</a>.</p>
+  <ul class="settled" id="settledList"></ul>
+</section>
+
+<section id="questions">
+  <h2>Needs an answer</h2>
+  <p class="lead">Also from the design document. Each has a suggestion to agree with or talk about.</p>
+  <div id="qList"></div>
+</section>
+<div class="copybar">
+  <p id="count"></p>
+  <button class="btn main" id="copy" type="button">Copy my picks</button>
+  <textarea id="out" hidden readonly aria-label="Your picks"></textarea>
+</div>
+</div>
+</main>
+
+<script src="gdd-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+  /* ── theme, shared with the design document ── */
+  var root = document.documentElement, themeBtn = $("#theme");
+  var isDark = function () { var t = root.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+  var paint = function () { themeBtn.textContent = isDark() ? "Light" : "Dark"; };
+  if (store.get("vv-gdd-theme")) root.setAttribute("data-theme", store.get("vv-gdd-theme"));
+  paint();
+  themeBtn.addEventListener("click", function () { var n = isDark() ? "light" : "dark"; root.setAttribute("data-theme", n); store.set("vv-gdd-theme", n); paint(); });
+
+  /* ═════════════ THE SKETCH ═════════════ */
+  var W = 10, H = 7, C = 64;
+  var FOES = {
+    thieves: { name: "Thieves", habit: "Straight to the prize, burning nothing", n: 8, from: [1, 6] },
+    torches: { name: "Torch-bearers", habit: "Burn every roof they pass", n: 8, from: [8, 6], burns: true },
+    bears: { name: "Berserkers", habit: "Walk straight through palisades", n: 7, from: [4, 6], walls: true },
+    strong: { name: "A strong foe", habit: "More than this village can hold", n: 18, from: [8, 6], burns: true }
+  };
+  var START = [
+    { id: "hall", k: "hall", name: "Prize hall", x: 5, y: 1 },
+    { id: "lumber", k: "roof", name: "Lumber yard", x: 7, y: 3 },
+    { id: "smithy", k: "roof", name: "Smithy", x: 7, y: 2 },
+    { id: "healer", k: "roof", name: "Healer’s hut", x: 2, y: 2 },
+    { id: "t1", k: "tower", name: "Watchtower", x: 3, y: 3 },
+    { id: "t2", k: "tower", name: "Watchtower", x: 6, y: 5 },
+    { id: "w1", k: "wall", name: "Palisade", x: 4, y: 4 },
+    { id: "w2", k: "wall", name: "Palisade", x: 5, y: 3 },
+    { id: "w3", k: "wall", name: "Palisade", x: 6, y: 3 },
+    { id: "w4", k: "wall", name: "Palisade", x: 1, y: 4 },
+    { id: "w5", k: "wall", name: "Palisade", x: 0, y: 4 },
+    { id: "stone", k: "stone", name: "Runestone", x: 9, y: 1 }
+  ];
+
+  /* Cheapest way in. Everything has a price, so there is always a way. */
+  function solve(pieces, foe) {
+    var at = {}, stones = [], towers = [], hall;
+    pieces.forEach(function (p) {
+      at[p.x + "," + p.y] = p;
+      if (p.k === "stone") stones.push(p);
+      if (p.k === "tower") towers.push(p);
+      if (p.k === "hall") hall = p;
+    });
+    var near = function (a, x, y) { return Math.max(Math.abs(a.x - x), Math.abs(a.y - y)) <= 1; };
+    var beside = function (a, x, y) { return Math.abs(a.x - x) + Math.abs(a.y - y) === 1; };
+    var cost = function (x, y) {
+      var c = 1, p = at[x + "," + y];
+      if (p) c += { wall: foe.walls ? 0 : 12, roof: 14, tower: 30, stone: 90, hall: 0 }[p.k];
+      if (stones.some(function (s) { return near(s, x, y); })) c += 40;
+      return c;
+    };
+    var D = [[0, -1], [-1, 0], [1, 0], [0, 1]], best = {}, prev = {}, todo = [], end = null;
+    var push = function (c, x, y, d, from) {
+      var k = x + "," + y + "," + d;
+      if (best[k] === undefined || c < best[k] - 1e-9) { best[k] = c; prev[k] = from; todo.push([c, x, y, d]); }
+    };
+    push(0, foe.from[0], foe.from[1], 0, null);
+    while (todo.length) {
+      var bi = 0;
+      for (var i = 1; i < todo.length; i++) if (todo[i][0] < todo[bi][0]) bi = i;
+      var s = todo.splice(bi, 1)[0], key = s[1] + "," + s[2] + "," + s[3];
+      if (s[0] > best[key] + 1e-9) continue;
+      if (s[1] === hall.x && s[2] === hall.y) { end = key; break; }
+      for (var d = 0; d < 4; d++) {
+        var x = s[1] + D[d][0], y = s[2] + D[d][1];
+        if (x >= 0 && y >= 0 && x < W && y < H) push(s[0] + cost(x, y) + (d === s[3] ? 0 : .01), x, y, d, key);
+      }
+    }
+    var path = [];
+    for (var k = end; k; k = prev[k]) { var q = k.split(","); path.unshift([+q[0], +q[1]]); }
+
+    var left = foe.n, falls = [], burnt = [], cut = [], stop = path.length - 1;
+    var isBurnt = function (p) { return burnt.some(function (b) { return b.p === p; }); };
+    for (var j = 0; j < path.length - 1; j++) {
+      var px = path[j][0], py = path[j][1], here = at[px + "," + py];
+      if (here) cut.push({ p: here, step: j });
+      if (foe.burns) pieces.forEach(function (p) { if (p.k === "roof" && !isBurnt(p) && (p === here || beside(p, px, py))) burnt.push({ p: p, step: j }); });
+      var hit = Math.min(left, towers.filter(function (t) { return t !== here && near(t, px, py); }).length);
+      if (hit) { left -= hit; falls.push({ step: j, n: hit }); }
+      if (!left) { stop = j; break; }
+    }
+    burnt.slice().forEach(function (b) {
+      pieces.forEach(function (p) { if (p.k === "roof" && !isBurnt(p) && beside(p, b.p.x, b.p.y)) burnt.push({ p: p, step: b.step + 1, from: b.p }); });
+    });
+    return { path: path, left: left, falls: falls, burnt: burnt, cut: cut, stop: stop, held: !left };
+  }
+
+  var svg = $("#svg"), pieces, foeKey = "thieves", sel = null, busy = false;
+  var mid = function (n) { return n * C + C / 2; };
+
+  var hull = function (a, b, cls) { return '<path class="' + cls + '" d="M' + -a + " 0C" + -a * .55 + " " + -b + " " + a * .55 + " " + -b + " " + a + " 0C" + a * .55 + " " + b + " " + -a * .55 + " " + b + " " + -a + ' 0Z" fill="var(--timber)" stroke="var(--timber2)" stroke-width="2"/>'; };
+  var ribs = function (a, b) { return '<path d="M' + -a + " 0H" + a + "M" + -a * .45 + " " + -b * .6 + "V" + b * .6 + "M" + a * .45 + " " + -b * .6 + "V" + b * .6 + '" stroke="var(--timber2)" stroke-width="1.5" fill="none"/>'; };
+  var flame = '<path class="flame" d="M0-24C9-13 13-8 13 0A13 13 0 0 1-13 0C-13-6-7-8-6-14-2-12-1-17 0-24Z" fill="var(--risk)" stroke="var(--bg)" stroke-width="1.5"/>';
+  var ART = {
+    hall: hull(31, 25, "roofc") + ribs(31, 25) + '<path d="M0-12 12 0 0 12-12 0Z" fill="var(--risk)" stroke="var(--bg)" stroke-width="2"/>',
+    roof: hull(28, 20, "roofc") + ribs(28, 20) + flame,
+    tower: '<rect x="-15" y="-15" width="30" height="30" fill="var(--ink2)"/><path d="M-20-20h10v10h-10zM10-20h10v10H10zM-20 10h10v10h-10zM10 10h10v10H10z" fill="var(--ink)"/><circle r="5" fill="var(--bg)"/>',
+    wall: '<g class="wallc"><path d="M-30 14v-22l6-8 6 8v22zM-18 14v-22l6-8 6 8v22zM-6 14v-22l6-8 6 8v22zM6 14v-22l6-8 6 8v22zM18 14v-22l6-8 6 8v22z" fill="var(--timber)" stroke="var(--timber2)" stroke-width="1.5"/></g>',
+    stone: '<path d="M-15 22V-8Q-15-25 0-25T15-8V22Z" fill="var(--stone)" stroke="var(--ink2)" stroke-width="2"/><path d="M-5-12V12M-5-10 4-3M-5-2 4 5M8-10V10" stroke="var(--bg)" stroke-width="2.5" fill="none"/>'
+  };
+  var GLYPH = { lumber: "Lumber yard", smithy: "Smithy", healer: "Healer", hall: "Prize hall" };
+
+  svg.innerHTML =
+    '<rect width="640" height="536" fill="var(--water)"/>' +
+    '<path d="M0 0H640V452Q600 446 568 462T496 456Q440 442 392 462T304 466Q256 450 208 460T96 470Q44 456 0 462Z" fill="var(--sand)"/>' +
+    '<path d="M0 0H640V420Q590 412 540 422T400 418Q330 408 260 422T110 424Q50 414 0 422Z" fill="var(--land)"/>' +
+    '<g fill="none" stroke="var(--land2)" stroke-width="2"><path d="M0 60Q90 30 180 34T380 20Q520 20 640 60M0 26Q120 4 240 8T470 2M0 200Q40 170 30 120T90 60M640 250Q590 220 600 150T640 100"/></g>' +
+    '<g fill="var(--ink3)" opacity=".28">' + (function () { var s = ""; for (var y = 0; y <= H; y++) for (var x = 0; x <= W; x++) s += '<circle cx="' + x * C + '" cy="' + y * C + '" r="1.6"/>'; return s; })() + "</g>" +
+    '<g fill="none" stroke="var(--sea)" stroke-width="1.5" opacity=".45"><path d="M20 502q10-6 20 0t20 0M250 516q10-6 20 0t20 0M390 498q10-6 20 0t20 0M596 516q10-6 20 0t20 0"/></g>' +
+    '<g id="helps"></g><path id="ghost" class="line ghost"/><path id="way" class="line"/><g id="ship"></g><g id="ps"></g><g id="kills" class="kills"></g><g id="men" class="raiders"></g>';
+
+  function drawPieces() {
+    $("#ps").innerHTML = pieces.map(function (p) {
+      return '<g class="piece" data-id="' + p.id + '" tabindex="0" role="button" aria-label="' + esc(p.name) + '"><g class="body"><rect x="-32" y="-32" width="64" height="64" fill="transparent"/><rect class="ring" x="-31" y="-31" width="62" height="62" rx="8"/>' + ART[p.k] +
+        (GLYPH[p.id] ? '<text y="31">' + GLYPH[p.id] + "</text>" : "") + "</g></g>";
+    }).join("");
+  }
+  var node = function (id) { return $('#ps [data-id="' + id + '"]'); };
+  var place = function (p, x, y) { node(p.id).firstChild.style.transform = "translate(" + x + "px," + y + "px)"; };
+  var toPath = function (cells) { return cells.map(function (c, i) { return (i ? "L" : "M") + mid(c[0]) + " " + mid(c[1]); }).join(""); };
+
+  /* Draw everything the raid would do, up to a given step. */
+  function draw(upto) {
+    var foe = FOES[foeKey], r = solve(pieces, foe), full = upto === undefined, lim = full ? 1e9 : upto;
+    pieces.forEach(function (p) {
+      if (p !== dragging) place(p, mid(p.x), mid(p.y));
+      var n = node(p.id);
+      n.classList.toggle("sel", sel === p.id);
+      n.classList.toggle("burning", r.burnt.some(function (b) { return b.p === p && b.step <= lim; }));
+      n.classList.toggle("cut", r.cut.some(function (b) { return b.p === p && b.step <= lim; }));
+    });
+    var beach = [[foe.from[0], foe.from[1] + .75]];
+    $("#way").setAttribute("d", toPath(beach.concat(r.path.slice(0, r.stop + 1))));
+    $("#ghost").setAttribute("d", r.held ? toPath(r.path.slice(r.stop)) : "");
+    $("#kills").innerHTML = r.falls.filter(function (f) { return f.step <= lim; }).map(function (f) {
+      var c = r.path[f.step]; return '<circle cx="' + mid(c[0]) + '" cy="' + mid(c[1]) + '" r="13"/><text x="' + mid(c[0]) + '" y="' + (mid(c[1]) + 4.5) + '">−' + f.n + "</text>";
+    }).join("");
+    $("#ship").innerHTML = '<g transform="translate(' + mid(foe.from[0]) + ' 500)"><path d="M-46 0C-24-20 24-20 46 0 24 20-24 20-46 0Z" fill="var(--risk)" stroke="var(--bg)" stroke-width="2"/><path d="M-46 0H46M-16-12V12M16-12V12" stroke="var(--bg)" stroke-width="1.5"/><circle r="13" fill="var(--bg)"/><text y="5" text-anchor="middle" style="font:700 15px var(--body);fill:var(--risk)">' + foe.n + "</text></g>";
+    var roofs = pieces.filter(function (p) { return p.k === "roof"; }), helped = {}, h = "";
+    roofs.forEach(function (a) { roofs.forEach(function (b) {
+      if (a.id < b.id && Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1) { helped[a.id] = helped[b.id] = 1; h += '<path d="M' + mid(a.x) + " " + mid(a.y) + "L" + mid(b.x) + " " + mid(b.y) + '" stroke="var(--played)" stroke-width="16" stroke-linecap="round" opacity=".55"/>'; }
+    }); });
+    $("#helps").innerHTML = h;
+    if (full) say(r, foe, Object.keys(helped).length);
+    return r;
+  }
+
+  var names = function (list) { var n = list.map(function (b) { return "the " + b.p.name.toLowerCase(); }); return n.length > 1 ? n.slice(0, -1).join(", ") + " and " + n[n.length - 1] : n[0]; };
+  var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+  function say(r, foe, helped) {
+    var direct = r.burnt.filter(function (b) { return !b.from; }), jumped = r.burnt.filter(function (b) { return b.from; }), p = [];
+    if (r.held) p.push(r.burnt.length ? "The prize is safe, but not everything is." : "The prize is safe and every roof stands.");
+    else p.push(r.left + " of " + foe.n + " reach the hall and take the prize.");
+    if (direct.length) p.push(cap(names(direct)) + (direct.length > 1 ? " burn." : " burns."));
+    if (jumped.length) p.push("Fire jumps to " + names(jumped) + ".");
+    if (r.cut.some(function (c) { return c.p.k === "wall"; })) p.push(foe.walls ? "They walk through your palisade." : "They cut through a palisade.");
+    p.push(helped ? helped + " roofs help each other." : "No roof has a neighbour to help it.");
+    if (foeKey === "strong" && !r.held) p.push("This is when the beacons light. Do you turn back?");
+    var v = $("#verdict");
+    v.className = "verdict" + (r.held ? " held" : "");
+    v.innerHTML = "<b>" + (r.held ? "Your defences hold" : "Your defences fall short") + "</b>" + p.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("");
+  }
+
+  /* ── moving pieces ── */
+  var dragging = null;
+  var freeAt = function (x, y, p) {
+    var f = FOES[foeKey].from;
+    return x >= 0 && y >= 0 && x < W && y < H && !(x === f[0] && y === f[1]) && !pieces.some(function (q) { return q !== p && q.x === x && q.y === y; });
+  };
+  var byId = function (id) { return pieces.filter(function (p) { return p.id === id; })[0]; };
+  function spot(e) {
+    var m = svg.getScreenCTM().inverse(), pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m);
+    return { px: pt.x, py: pt.y, x: Math.floor(pt.x / C), y: Math.floor(pt.y / C) };
+  }
+  svg.addEventListener("pointerdown", function (e) {
+    if (busy) return;
+    var g = e.target.closest(".piece"), s = spot(e);
+    if (g) {
+      dragging = byId(g.dataset.id); sel = dragging.id;
+      svg.setPointerCapture(e.pointerId); g.classList.add("drag"); draw();
+    } else if (sel && freeAt(s.x, s.y, byId(sel))) { var p = byId(sel); p.x = s.x; p.y = s.y; draw(); }
+  });
+  svg.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    var s = spot(e);
+    place(dragging, Math.max(20, Math.min(620, s.px)), Math.max(20, Math.min(440, s.py)));
+    if ((s.x !== dragging.x || s.y !== dragging.y) && freeAt(s.x, s.y, dragging)) { dragging.x = s.x; dragging.y = s.y; draw(); }
+  });
+  var drop = function () { if (!dragging) return; node(dragging.id).classList.remove("drag"); dragging = null; draw(); };
+  svg.addEventListener("pointerup", drop);
+  svg.addEventListener("pointercancel", drop);
+  svg.addEventListener("keydown", function (e) {
+    var g = e.target.closest(".piece"), d = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
+    if (!g || busy || !d) return;
+    e.preventDefault();
+    var p = byId(g.dataset.id), x = p.x + d[0], y = p.y + d[1];
+    while (x >= 0 && y >= 0 && x < W && y < H && !freeAt(x, y, p)) { x += d[0]; y += d[1]; }
+    if (freeAt(x, y, p)) { p.x = x; p.y = y; sel = p.id; draw(); }
+  });
+
+  /* ── watch the attack ── */
+  function play() {
+    var r = solve(pieces, FOES[foeKey]), step = -1, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still) { draw(); return; }
+    busy = true; $("#go").disabled = $("#reset").disabled = true; $("#foes").disabled = true;
+    var left = FOES[foeKey].n, last = null, STEP = 170;
+    var tick = function (t) {
+      if (last === null) last = t;
+      var at = (t - last) / STEP - 1, now = Math.floor(at);
+      if (now > step) {
+        for (var i = step + 1; i <= Math.min(now, r.stop); i++) r.falls.forEach(function (f) { if (f.step === i) left -= f.n; });
+        step = now; draw(Math.max(-1, step));
+      }
+      var cells = [[FOES[foeKey].from[0], FOES[foeKey].from[1] + .75]].concat(r.path), men = "";
+      for (var m = 0; m < left; m++) {
+        var a = Math.max(0, Math.min(cells.length - 1, at + 1 - Math.floor(m / 2) * .32)), lo = Math.floor(a), hi = Math.min(cells.length - 1, lo + 1), f = a - lo;
+        var x = mid(cells[lo][0]) + (mid(cells[hi][0]) - mid(cells[lo][0])) * f, y = mid(cells[lo][1]) + (mid(cells[hi][1]) - mid(cells[lo][1])) * f;
+        men += '<circle r="6" cx="' + (x + (m % 2 ? 7 : -7)) + '" cy="' + (y + (m % 2 ? 5 : -5)) + '"/>';
+      }
+      $("#men").innerHTML = men;
+      if (at < r.stop + 2.5) requestAnimationFrame(tick);
+      else { busy = false; $("#men").innerHTML = ""; $("#go").disabled = $("#reset").disabled = false; $("#foes").disabled = false; draw(); }
+    };
+    requestAnimationFrame(tick);
+  }
+
+  var fresh = function () { pieces = START.map(function (p) { return Object.assign({}, p); }); sel = null; };
+  $("#foes").insertAdjacentHTML("beforeend", Object.keys(FOES).map(function (k) {
+    return '<label><input type="radio" name="foe" value="' + k + '"' + (k === foeKey ? " checked" : "") + "><b>" + FOES[k].name + "</b><small>" + FOES[k].habit + "</small></label>";
+  }).join(""));
+  $("#foes").addEventListener("change", function (e) {
+    foeKey = e.target.value;
+    /* a piece standing on the new landing place steps aside */
+    var f = FOES[foeKey].from;
+    pieces.forEach(function (p) { if (p.x === f[0] && p.y === f[1]) for (var i = 0; i < W * H; i++) { var x = (p.x + i) % W, y = (p.y + W * H - Math.floor((p.x + i) / W)) % H; if (freeAt(x, y, p)) { p.x = x; p.y = y; return; } } });
+    draw();
+  });
+  $("#go").addEventListener("click", play);
+  $("#reset").addEventListener("click", function () { fresh(); draw(); });
+  fresh(); drawPieces(); draw();
+
+  /* ═════════════ THE FEAST ═════════════ */
+  var folk = function (n) { var s = "<g>"; for (var i = 0; i < 9; i++) s += '<path opacity="' + (i < n ? 1 : .13) + '" transform="translate(' + (16 + i * 30) + ' 0)" d="M0 14a7 7 0 1 1 .01 0ZM-10 58V32q0-13 10-13t10 13v26Z" fill="var(--sea)"/>'; return s + "</g>"; };
+  var ships = function (n) { return "<g>" + [[44, .7], [126, 1], [224, 1.5]].map(function (q, i) { return '<g opacity="' + (i < n ? 1 : .13) + '" transform="translate(' + q[0] + " 58) scale(" + q[1] + ')"><path d="M-28-10Q-22 0-14 0H14Q22 0 28-10 20-6 14-6H-14Q-20-6-28-10Z" fill="var(--risk)"/><path d="M0-6V-34M-13-32H13V-13H-13Z" fill="var(--risk)" stroke="var(--risk)" stroke-width="2"/></g>'; }).join("") + "</g>"; };
+  var TALE = [
+    [2, "A few people come.", 1, "Somebody always hears about a prize. A small band comes."],
+    [5, "More people come, and new ground is cleared.", 2, "Proper raiders hear too. Good defences can settle it."],
+    [9, "A crowd comes, and brings a kind of building you have never had.", 3, "A strong foe hears. You may have to come home."]
+  ];
+  var feast = function (i) { var t = TALE[i]; $("#come").innerHTML = folk(t[0]); $("#comeT").textContent = t[1]; $("#foe").innerHTML = ships(t[2]); $("#foeT").textContent = t[3]; };
+  $("#loud").addEventListener("change", function (e) { feast(+e.target.value); });
+  feast(1);
+
+  /* ═════════════ IDEAS TO PICK FROM ═════════════ */
+  var IDEAS = [
+    ["Suggested for the village", [
+      ["Ships become buildings", "You build with the ships you beat. How you won decides what you get.", "The voyage and the village feed each other, and it needs no shop.", "Cheap. The enemy types already exist."],
+      ["Bend the line", "Raiders show their path. You move buildings to change it.", "It is a small puzzle with a new answer every visit.", "Medium. One board, one path, a few foes."],
+      ["Close together burns", "Neighbours help each other, and fire jumps between them.", "One rule gives placement its hard choice.", "Cheap."],
+      ["The loud tale", "You choose how loudly to tell the tale. Louder brings more people and a stronger foe.", "The player sets the difficulty by boasting.", "Cheap. One choice per visit."],
+      ["The beacons", "A strong foe lights fires you can see at sea.", "It turns a rule into a moment players will talk about.", "Cheap. The fight uses the normal rules."],
+      ["Your wreck washes ashore", "After a defeat, your own ship becomes the best hull on the beach.", "Losing leaves something you can see and use.", "Nearly free."],
+      ["Runestones for the lost", "A lost specialist gets a stone that raiders will not go near.", "Grief becomes a piece on the board.", "Nearly free."],
+      ["Prizes bend the rules", "Each stored prize changes one rule for the buildings around it.", "Every saga changes how the village plays.", "Medium. One rule per prize."],
+      ["A village that answers", "Click the geese and they scatter. Click a roof and somebody shouts.", "Charm, for the price of a few small animations.", "Cheap."]
+    ]],
+    ["Good, but later", [
+      ["The oath cup", "At the feast you swear to do one thing on the next voyage. Keep the oath and it is carved into the hall. Break it and nothing happens.", "It makes you play a voyage differently.", "Medium. It needs a list of good oaths."],
+      ["Three make a great one", "Three of the same building, touching, become one bigger building.", "It frees space when the village is full.", "Medium. It adds a second placement puzzle."],
+      ["The insult match", "Before a strong foe comes, their envoy insults you at your own table. You answer with things that happened on your voyages.", "It is funny, very Norse, and it suits the Skald.", "Expensive. It is all writing."],
+      ["The quarrel", "Two villagers want different things from the same building. You rule, and it changes for good.", "It gives the people a voice without managing them.", "Medium. It reuses story events."]
+    ]],
+    ["Suggested to leave out", [
+      ["Board-game captures", "A raider who steps between two of your pieces is caught, as in the Viking game hnefatafl.", "Clever and authentic, but harder to read than a line and some towers.", "Medium."],
+      ["Packing the hold", "Fit supplies into the ship like puzzle pieces.", "Fun, but it is a second placement game right after the first.", "Medium."],
+      ["Workers to assign", "Send villagers to jobs.", "It turns the breath between voyages into work.", "Medium."],
+      ["A harvest mini-game", "Fishing, chopping or bouncing workers around.", "You solve it once and repeat it forever.", "Medium."],
+      ["Dice at the feast", "Gamble silver against your crew.", "The first night is fun. After that it is a chore with a best answer.", "Cheap."]
+    ]]
+  ];
+  var picks = {}; try { picks = JSON.parse(store.get("vv-village-picks")) || {}; } catch (e) {}
+  var pickHTML = function (key, opts) { return '<fieldset class="pick" aria-label="' + esc(key) + '">' + opts.map(function (o) { return '<label><input type="radio" name="' + esc(key) + '" value="' + o + '"' + (picks[key] === o ? " checked" : "") + ">" + o + "</label>"; }).join("") + "</fieldset>"; };
+  $("#ideaList").innerHTML = IDEAS.map(function (g) {
+    return '<h3 class="group">' + g[0] + "</h3>" + g[1].map(function (i) {
+      return '<div class="idea"><div><h3>' + esc(i[0]) + "</h3><p>" + esc(i[1]) + '</p><p class="meta">' + esc(i[2]) + '</p><p class="meta"><b>To build:</b> ' + esc(i[3].charAt(0).toLowerCase() + i[3].slice(1)) + "</p></div>" + pickHTML(i[0], ["Keep", "Maybe", "Cut"]) + "</div>";
+    }).join("");
+  }).join("");
+
+  /* ═════════════ FROM THE DESIGN DOCUMENT ═════════════ */
+  var V = window.GDD.modules.filter(function (m) { return m.id === "village"; })[0];
+  var of = function (s) { return V.items.filter(function (i) { return i.s === s; }); };
+  $("#settledList").innerHTML = of("decided").map(function (i) { return '<li><svg class="mk c-decided" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="currentColor"/></svg><span>' + esc(i.t) + "</span></li>"; }).join("");
+  $("#qList").innerHTML = of("open").map(function (i) {
+    return '<div class="idea"><div><h3>' + esc(i.t) + "</h3>" + (i.rec ? '<p class="meta">Suggested: ' + esc(i.rec) + "</p>" : "") + "</div>" + pickHTML(i.t, ["Agree", "Talk"]) + "</div>";
+  }).join("") + '<p class="aside">Numbers to set, once the rules are chosen: ' + esc(V.numbers.join(". ") + ".") + "</p>";
+
+  /* ── copy the picks ── */
+  var order = IDEAS.reduce(function (a, g) { return a.concat(g[1].map(function (i) { return i[0]; })); }, []).concat(of("open").map(function (i) { return i.t; }));
+  var count = function () { var n = order.filter(function (k) { return picks[k]; }).length; $("#count").textContent = n ? n + " of " + order.length + " marked. They are saved in this browser." : "Mark ideas and questions above, then copy your picks and send them on."; $("#copy").disabled = !n; };
+  document.addEventListener("change", function (e) {
+    if (!e.target.closest(".pick")) return;
+    picks[e.target.name] = e.target.value; store.set("vv-village-picks", JSON.stringify(picks)); count();
+    if (!$("#out").hidden) $("#out").value = asText();
+  });
+  var asText = function () {
+    return "Village picks\n" + ["Keep", "Maybe", "Cut", "Agree", "Talk"].map(function (v) {
+      var l = order.filter(function (k) { return picks[k] === v; });
+      return l.length ? "\n" + v + ":\n" + l.map(function (k) { return "- " + k; }).join("\n") + "\n" : "";
+    }).join("");
+  };
+  $("#copy").addEventListener("click", function () {
+    var t = asText(), b = $("#copy"), done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy my picks"; }, 1600); };
+    var show = function () { var o = $("#out"); o.hidden = false; o.value = t; o.focus(); o.select(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, show); else show();
+  });
+  count();
+})();
+</script>
+</body>
+</html>

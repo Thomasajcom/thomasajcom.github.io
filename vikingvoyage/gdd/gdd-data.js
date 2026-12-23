@@ -13,6 +13,7 @@
  *               see  ids of related modules
  *               tag  a small label, e.g. "Deferred"
  *   numbers — quantities that still need a value. Never invent one here.
+ *   page     — optional page of its own for ideas not yet decided: { href, label, note }
  *   profiles — optional side-by-side panels, e.g. captains: { name, role, fields: [[label, text]] }
  *
  * Decided = chosen, not yet played.   Played = proven in a running game.
@@ -103,6 +104,7 @@ window.GDD = {
         { s: "decided", t: "Winning the raid does not complete a saga. Only bringing the prize home does." },
         { s: "decided", t: "A saga ends in its own final naval battle, not at a map exit." },
         { s: "decided", t: "The voyage ends at a homecoming, which is a junction, not an ending.", see: ["expedition"] },
+        { s: "decided", t: "A voyage can be cancelled to defend the village from a strong foe.", see: ["village"] },
         { s: "risk", t: "Act II must not be 'Act I but harder with a debuff'. Its novelty has to come from the drawback and the pursuit, with new node content." },
         { s: "risk", t: "The two-act heist has no genre precedent. Expect it to need more rework than anything else here." },
         { s: "risk", t: "The time budget barely closes. Fighting alone takes 30–44 of the 45–60 minutes.", see: ["combat"] },
@@ -194,34 +196,48 @@ window.GDD = {
     {
       id: "village", part: "game", title: "The village",
       sum: "The home your voyages build, and the place your prizes have to be defended.",
+      page: { href: "village.html", label: "Open the village page", note: "ideas, with a sketch to play with" },
       items: [
         { s: "decided", t: "Your home settlement is a village that grows between voyages.", why: "It turns what you bring home into something you can see.", see: ["roster"] },
         { s: "decided", t: "The voyage stays the main game. A visit to the village takes 10–15 minutes at most, and often no time at all.", why: "It is the breath between voyages, not a second game to manage." },
         { s: "decided", t: "The village grows with people. They come because tales of your voyages have spread." },
+        { s: "decided", t: "You place each building yourself." },
+        { s: "decided", t: "Some buildings help your voyages. Others help the village." },
         { s: "decided", t: "Buildings supply your voyages. The lumber yard gives timber, and others give their own kinds of consumable.", see: ["resources", "turn"] },
         { s: "decided", t: "Prizes can be stored in the village.", see: ["expedition", "prize"] },
         { s: "decided", t: "A village that holds a prize can be attacked.", why: "A prize always costs you something: its drawback at sea, or danger at home." },
         { s: "decided", t: "You can build defences. If they are strong enough, they settle an attack by themselves.", why: "Building well is rewarded, and a skipped visit stays safe." },
-        { s: "decided", t: "If they fall short, you fight in the fjord with your own ship, by the normal combat rules.", why: "The village needs no second battle system.", see: ["combat"] },
+        { s: "decided", t: "You never control the defence. Building it is your part.", why: "The village needs no second battle system." },
+        { s: "decided", t: "When a particularly strong foe attacks, you can cancel your voyage and come home to fight it.", see: ["voyage"] },
+        { s: "decided", t: "That fight is a naval battle in the fjord, with your own ship and the normal combat rules.", see: ["combat"] },
         { s: "decided", t: "Losing the fight in the fjord costs the prize and some buildings. It never ends the expedition.", why: "Storing a prize is the careful choice. It must not be able to cost you everything.", see: ["defeat"] },
         { s: "risk", t: "If skipping a visit is ever punished, visits stop being optional." },
         { s: "risk", t: "A village that hands out more every voyage makes the voyages easier each time.", see: ["progression"] },
         { s: "risk", t: "People arriving with tales must not turn into a renown bar, and feeding them must not turn into hunger. Both were cut.", see: ["rejected"] },
         { s: "risk", t: "Losing a village building at home can sting more than losing a ship. Attacks must be seen coming." },
         { s: "risk", t: "A rival who steals a prize has to outlast the expedition, or the prize is gone. Every other rival lasts for one expedition only.", see: ["events"] },
-        { s: "open", t: "Is a visit only about where buildings go, with no people to manage?", rec: "Yes. Put one building on a small map by the fjord, where its neighbours matter. Buildings can be moved later. Then load the ship." },
-        { s: "open", t: "How do people arrive?", rec: "By themselves. The best deed of each voyage becomes a named tale, and newcomers follow it.", see: ["save"] },
+        { s: "risk", t: "Being called home has to be a real choice. If cancelling costs too much nobody comes home, and if it costs nothing everybody does." },
+        { s: "open", t: "What is there to do in a visit besides placing buildings?", rec: "Haul beaten ships ashore to build with, then tell the tale of the voyage. A louder tale brings more people and a stronger foe." },
+        { s: "open", t: "Does a visit still take 10–15 minutes at most, now that the village is nearly a game of its own?", rec: "Yes. The limit is what keeps it simple.", see: ["voyage"] },
+        { s: "open", t: "Is the village free of people to manage?", rec: "Yes. The player sees it fill up, and never assigns anyone." },
+        { s: "open", t: "What makes one spot better than another?", rec: "Neighbours help each other, and fire jumps between them. Close together is strong, and close together burns." },
+        { s: "open", t: "How do people arrive?", rec: "They follow the tale you tell after each voyage. A ship that surrendered brings its own crew too.", see: ["save"] },
         { s: "open", t: "What does a growing population change?", rec: "It opens new plots and new kinds of building. The player sees the village fill up, and never assigns anyone." },
-        { s: "open", t: "What do buildings cost?", rec: "Timber and silver. Every plank spent on repairs at sea is one you cannot build with at home.", see: ["resources"] },
+        { s: "open", t: "What do buildings cost?", rec: "A ship you beat. One hull makes one building, and its type decides which. Timber mends them.", see: ["enemies", "resources"] },
         { s: "open", t: "When do buildings produce?", rec: "Once per voyage sailed. Never by the clock." },
         { s: "open", t: "What stops a big village from making the voyages easy?", rec: "The ship is the limit. A bigger village gives more to choose from, but the hold and the equip slots stay the same size.", see: ["ship"] },
-        { s: "open", t: "When does an attack come?", rec: "As you set sail, after repairs, and warned one visit earlier. The warning shows whether your defences are enough. Only a stored prize can cause one." },
+        { s: "open", t: "When does an attack come?", rec: "While you are at sea, because nobody attacks a harbour with your longship in it. You see the foe's path in before you sail. Only a stored prize can cause one." },
+        { s: "open", t: "Do defences always settle an ordinary attack, even when they fall short?", rec: "Yes. You see how it went when you come home. Only a strong foe calls you back." },
+        { s: "open", t: "When in a voyage can a strong foe call you home?", rec: "Early in Act I, between two nodes. After the raid you are already on your way home.", see: ["voyage"] },
+        { s: "open", t: "What does cancelling a voyage cost?", rec: "Only the voyage. You keep the ship, crew, deck and cargo, and the saga can be tried again in the same expedition.", see: ["expedition"] },
+        { s: "open", t: "Does a cancelled voyage count as a homecoming, so your silver is safe?", rec: "Yes, if you win in the fjord. If you lose, the silver stays at risk.", see: ["defeat"] },
+        { s: "open", t: "What happens if you sail on instead?", rec: "The defences fight alone. The foe takes what they cannot hold, and becomes a rival you can hunt.", see: ["events"] },
         { s: "open", t: "If several prizes are stored, how many can one attack take?", rec: "One. The others still draw attacks, so storing them all is never free." },
         { s: "open", t: "What shape is your ship in after losing in the fjord?", rec: "Badly damaged, but nobody is lost. You mend it with timber or silver before you sail.", see: ["areas"] },
-        { s: "open", t: "What does a stored prize do for the village?", rec: "It stands as a landmark and helps the buildings around it.", see: ["prize"] },
+        { s: "open", t: "What does a stored prize do for the village?", rec: "It bends one rule of the village around it, for good and for ill.", see: ["prize"] },
         { s: "open", t: "What happens when the village is full?", rec: "The plots are limited, so it becomes a finished place. Buildings can still be swapped." }
       ],
-      numbers: ["Plots in the village", "What each building supplies per voyage", "Building and mending costs", "How strong an attack is, and how that grows with stored prizes", "How much each defence is worth", "How many buildings a lost attack wrecks"]
+      numbers: ["Plots in the village", "What each building supplies per voyage", "Building and mending costs", "How strong an attack is, and how that grows with stored prizes", "How strong a foe must be to call you home", "How far into Act I you can be called home", "How much each defence is worth", "How many buildings a lost attack wrecks"]
     },
 
     /* ─────────────────────── CAPTAINS AND PROGRESSION ─────────────────────── */

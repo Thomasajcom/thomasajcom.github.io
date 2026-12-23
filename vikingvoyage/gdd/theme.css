@@ -1,0 +1,51 @@
+/* Colours, type and base rules shared by index.html and village.html. */
+:root{
+  --bg:#EEF1EF; --panel:#F8FAF9; --hover:#E3E9E7;
+  --ink:#11262B; --ink2:#4B6065; --ink3:#66787C;
+  --line:#CDD7D5; --line2:#DEE5E3;
+  --sea:#155E69;                 /* accent, links, Decided */
+  --open:#8A5A00; --open-bg:#F5EBD0;
+  --risk:#A93828; --risk-bg:#F5E2DD;
+  --rej:#66787C;  --played:#27734A;
+  --display:"Bricolage Grotesque","Avenir Next Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --bar:56px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B171B; --panel:#101F24; --hover:#16292F;
+    --ink:#E3EBE9; --ink2:#A3B4B6; --ink3:#7E9195;
+    --line:#243A40; --line2:#192B31;
+    --sea:#66BEC8; --open:#E2B04E; --open-bg:#2A2414;
+    --risk:#EC8572; --risk-bg:#2D1B18; --rej:#8A999C; --played:#6FC795;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B171B; --panel:#101F24; --hover:#16292F;
+  --ink:#E3EBE9; --ink2:#A3B4B6; --ink3:#7E9195;
+  --line:#243A40; --line2:#192B31;
+  --sea:#66BEC8; --open:#E2B04E; --open-bg:#2A2414;
+  --risk:#EC8572; --risk-bg:#2D1B18; --rej:#8A999C; --played:#6FC795;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body)}
+[hidden]{display:none!important}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sea);outline-offset:2px;border-radius:3px}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.mono{font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+svg.mk{width:12px;height:12px;flex:none;display:block}
+
+/* status colours */
+.c-decided{color:var(--sea)} .c-open,.c-num{color:var(--open)} .c-risk{color:var(--risk)} .c-rejected{color:var(--rej)} .c-played{color:var(--played)}
+
+/* light and dark switch */
+.theme{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;cursor:pointer;font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.theme:hover{background:var(--hover)}

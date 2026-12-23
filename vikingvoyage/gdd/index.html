@@ -9,54 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="theme.css">
 <style>
 /* Layout: a sea-chart header (the voyage drawn as a route), then a sticky module
    list on the left and one reading column of short statements on the right.
    This page only draws the design. The design itself lives in gdd-data.js. */
-:root{
-  --bg:#EEF1EF; --panel:#F8FAF9; --hover:#E3E9E7;
-  --ink:#11262B; --ink2:#4B6065; --ink3:#66787C;
-  --line:#CDD7D5; --line2:#DEE5E3;
-  --sea:#155E69;                 /* accent, links, Decided */
-  --open:#8A5A00; --open-bg:#F5EBD0;
-  --risk:#A93828; --risk-bg:#F5E2DD;
-  --rej:#66787C;  --played:#27734A;
-  --display:"Bricolage Grotesque","Avenir Next Condensed","Arial Narrow",system-ui,sans-serif;
-  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --bar:56px;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0B171B; --panel:#101F24; --hover:#16292F;
-    --ink:#E3EBE9; --ink2:#A3B4B6; --ink3:#7E9195;
-    --line:#243A40; --line2:#192B31;
-    --sea:#66BEC8; --open:#E2B04E; --open-bg:#2A2414;
-    --risk:#EC8572; --risk-bg:#2D1B18; --rej:#8A999C; --played:#6FC795;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0B171B; --panel:#101F24; --hover:#16292F;
-  --ink:#E3EBE9; --ink2:#A3B4B6; --ink3:#7E9195;
-  --line:#243A40; --line2:#192B31;
-  --sea:#66BEC8; --open:#E2B04E; --open-bg:#2A2414;
-  --risk:#EC8572; --risk-bg:#2D1B18; --rej:#8A999C; --played:#6FC795;
-  color-scheme:dark;
-}
-
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body)}
-[hidden]{display:none!important}
-a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:3px}
-button,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--sea);outline-offset:2px;border-radius:3px}
-.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
-.mono{font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
-svg.mk{width:12px;height:12px;flex:none;display:block}
-
 /* ── header ─────────────────────────────────────────────────────────── */
 .top{padding-block:40px 28px}
 .top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
@@ -65,13 +22,6 @@ h1{font:800 clamp(2.6rem,7vw,4.6rem)/.95 var(--display);letter-spacing:-.02em;ma
 .facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:26px 0 0;padding:0;list-style:none}
 .facts li{display:flex;flex-direction:column;gap:2px}
 .facts b{font-weight:500;font-size:15px}
-.theme{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;cursor:pointer;font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
-.theme:hover{background:var(--hover)}
-.plays{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:26px}
-.play{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--sea);color:var(--bg);font-weight:600;text-decoration:none}
-.play:hover{background:var(--ink)}
-.play svg{width:11px;height:12px;flex:none}
-.plays p{margin:0;font-size:14px;color:var(--ink2)}
 
 /* ── the route ──────────────────────────────────────────────────────── */
 .route-scroll{overflow-x:auto;margin-top:34px;padding-bottom:6px}
@@ -102,7 +52,6 @@ h1{font:800 clamp(2.6rem,7vw,4.6rem)/.95 var(--display);letter-spacing:-.02em;ma
 .lock-nums{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;padding:0;list-style:none;font-size:15px}
 .lock-nums li{display:flex;align-items:center;gap:7px}
 .lock-nums b{font-weight:600;font-variant-numeric:tabular-nums}
-.c-decided{color:var(--sea)} .c-open,.c-num{color:var(--open)} .c-risk{color:var(--risk)} .c-rejected{color:var(--rej)} .c-played{color:var(--played)}
 
 /* ── toolbar ────────────────────────────────────────────────────────── */
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line);margin-top:28px}
@@ -137,6 +86,15 @@ main{min-width:0;max-width:720px}
 .mod h2 a{color:inherit;text-decoration:none}
 .mod h2 a:hover::after{content:" #";color:var(--ink3);font-weight:500}
 .sum{margin:6px 0 0;color:var(--ink2);font-size:17px;line-height:1.4}
+.plays{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:26px}
+.play{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--sea);color:var(--bg);font-weight:600;text-decoration:none}
+.play:hover{background:var(--ink)}
+.play svg{width:11px;height:12px;flex:none}
+.plays p{margin:0;font-size:14px;color:var(--ink2)}
+.own-page{display:inline-flex;align-items:center;gap:10px;margin:14px 0 2px;padding:9px 14px;border:1px solid var(--sea);border-radius:8px;font-weight:600;font-size:15px;text-decoration:none}
+.own-page:hover{background:var(--hover)}
+.own-page span{font-weight:400;color:var(--ink2)}
+.top .own-page{margin-top:24px}
 .mod-meter{display:flex;align-items:center;gap:12px;margin:14px 0 6px}
 .mod-meter .lock-bar{flex:1;height:4px;border-radius:2px}
 .mod-meter span{font:500 11px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);white-space:nowrap}
@@ -231,6 +189,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--ink3
     <a class="play" href="https://thomasaj.com/vikingvoyage/gdd/fableplaytest/"><svg viewBox="0 0 11 12" aria-hidden="true"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg>Play the Fable test fight</a>
     <p>One sea fight, in the browser. Best on a computer. Its numbers are placeholders.</p>
   </div>
+  <div id="pages"></div>
 
   <div class="route-scroll">
     <nav class="route" aria-label="One voyage, start to finish">
@@ -319,6 +278,10 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--ink3
     return '<li class="' + r.kind + '"><a href="#' + r.to + '"><span class="mark">' + marks + "</span><b>" + esc(r.label) + "</b><small>" + esc(r.sub) + "</small></a></li>";
   }).join("");
 
+  /* a module may have a page of its own */
+  var pageLink = function (m) { return m.page ? '<a class="own-page" href="' + esc(m.page.href) + '">' + esc(m.page.label) + " <span>" + esc(m.page.note) + "</span></a>" : ""; };
+  $("#pages").innerHTML = G.modules.map(pageLink).join("");
+
   /* ── counts ── */
   var total = { decided: 0, played: 0, open: 0, risk: 0, rejected: 0, num: 0 };
   G.modules.forEach(function (m) {
@@ -365,7 +328,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--ink3
       if (m.c.open) stats.push(m.c.open + " open");
       html += '<section class="mod" id="' + m.id + '" data-part="' + p.id + '">' +
         '<h2><a href="#' + m.id + '">' + esc(m.title) + "</a></h2>" +
-        '<p class="sum">' + esc(m.sum) + "</p>" +
+        '<p class="sum">' + esc(m.sum) + "</p>" + pageLink(m) +
         '<div class="mod-meter"><div class="lock-bar">' + (q ? '<i class="d" style="width:' + (100 * known / q) + '%"></i><i class="o" style="width:' + (100 * m.c.open / q) + '%"></i>' : "") + "</div><span>" + stats.join(" · ") + "</span></div>";
       if (m.profiles) {
         html += '<div class="profiles">' + m.profiles.map(function (pf) {
