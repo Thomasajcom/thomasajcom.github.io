@@ -1,14 +1,6 @@
 {
- "generatedAt": "2026-12-22T07:15:47+00:00",
+ "generatedAt": "2026-12-23T07:04:38+00:00",
  "recommendations": [
-  {
-   "priority": 0,
-   "title": "Check why App Store Connect could not be read for Regrocer",
-   "why": "App Store Connect could not be read: it did not accept the key. What it last said about this app is more than 36 hours old, too old to go by.",
-   "apps": [
-    "regrocer"
-   ]
-  },
   {
    "priority": 2,
    "title": "Test build 5302 of Presang 1.1.1, then submit it for review",
@@ -35,10 +27,18 @@
   },
   {
    "priority": 2,
-   "title": "Test build 29 of Little Knots 1.1.0, then submit it for review",
-   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
+   "title": "Finish setting up Regrocer 1.0 on App Store Connect",
+   "why": "It cannot be submitted until this is done: add screenshots, answer the age rating questions, add contact details for App Review, create the purchases the app sells.",
    "apps": [
-    "knots"
+    "regrocer"
+   ]
+  },
+  {
+   "priority": 2,
+   "title": "Test build 2 of Regrocer 1.0",
+   "why": "The build is on TestFlight. Submitting waits for the setup.",
+   "apps": [
+    "regrocer"
    ]
   }
  ],
@@ -364,14 +364,9 @@
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     }
    ],
-   "stale": {
-    "why": "there was no connection to it",
-    "since": "2026-12-20T07:08:33+00:00",
-    "all": false
-   },
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-20",
+    "asOf": "2026-12-21",
     "week": {
      "downloads": 5,
      "redownloads": 3,
@@ -382,7 +377,7 @@
     "month": {
      "downloads": 17,
      "redownloads": 7,
-     "updates": 17,
+     "updates": 16,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -484,17 +479,17 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-21T08:57:46Z",
+    "asOf": "2026-12-22T13:55:48Z",
     "onStore": true,
     "tracked": true,
     "keywords": 379,
     "searched": 214,
     "stores": 20,
-    "ranked": 24,
+    "ranked": 26,
     "top10": 1,
     "top3": 1,
-    "visibility": 14.48,
-    "change7": 49,
+    "visibility": 14.96,
+    "change7": 24,
     "change30": null,
     "best": [
      {
@@ -506,57 +501,57 @@
      {
       "keyword": "gaveliste",
       "store": "no",
-      "rank": 15,
+      "rank": 16,
       "popularity": 32
      },
      {
-      "keyword": "gift list",
-      "store": "gb",
-      "rank": 61,
-      "popularity": 51
+      "keyword": "ギフト",
+      "store": "jp",
+      "rank": 37,
+      "popularity": 47
      }
     ],
     "up": [
      {
-      "keyword": "プレゼント記録",
+      "keyword": "ギフト",
       "store": "jp",
-      "rank": 3,
-      "was": 4,
-      "popularity": 24
+      "rank": 37,
+      "was": 0,
+      "popularity": 47
      },
      {
       "keyword": "gift list",
       "store": "gb",
-      "rank": 61,
-      "was": 0,
+      "rank": 77,
+      "was": 175,
       "popularity": 51
      }
     ],
     "down": [
      {
-      "keyword": "lista regali",
-      "store": "it",
-      "rank": 62,
-      "was": 56,
-      "popularity": 30
+      "keyword": "kringle",
+      "store": "au",
+      "rank": 72,
+      "was": 59,
+      "popularity": 24
      },
      {
-      "keyword": "verjaardagskalender",
-      "store": "nl",
-      "rank": 63,
-      "was": 58,
-      "popularity": 35
+      "keyword": "lista regali",
+      "store": "it",
+      "rank": 60,
+      "was": 56,
+      "popularity": 30
      }
     ],
     "top10List": [
      "プレゼント記録 @jp"
     ],
     "top10Rare": [
+     "bryllupsdag @no",
      "bursdagsgave @no",
      "cadeaulijst @nl",
      "fødselsdagsgave @dk",
      "gaveideer @no",
-     "gaveliste @dk",
      "presang @au",
      "presang @ca",
      "presang @cn",
@@ -588,7 +583,7 @@
     "next": {
      "priority": 3,
      "title": "Push “gaveliste” into the top 10 in Norway",
-     "why": "Presang is #15 for it (popularity 32), in the title. More ratings in that store is the next lever.",
+     "why": "Presang is #16 for it (popularity 32), in the title. More ratings in that store is the next lever.",
      "store": "no"
     }
    }
@@ -1014,25 +1009,25 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-20",
+    "asOf": "2026-12-21",
     "week": {
      "downloads": 3,
-     "redownloads": 13,
-     "updates": 2,
+     "redownloads": 10,
+     "updates": 3,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 30,
-     "redownloads": 100,
+     "redownloads": 97,
      "updates": 20,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
      "downloads": 11585,
-     "redownloads": 12119,
-     "updates": 11571,
+     "redownloads": 12121,
+     "updates": 11572,
      "purchases": 75,
      "proceeds": 2447.27
     },
@@ -1143,52 +1138,52 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-21T09:07:43Z",
+    "asOf": "2026-12-22T19:10:19Z",
     "onStore": true,
     "tracked": true,
     "keywords": 823,
     "searched": 342,
     "stores": 20,
-    "ranked": 58,
+    "ranked": 59,
     "top10": 1,
     "top3": 0,
-    "visibility": 26.48,
-    "change7": -3,
+    "visibility": 30.11,
+    "change7": 6,
     "change30": null,
     "best": [
      {
       "keyword": "skatt",
       "store": "no",
-      "rank": 5,
+      "rank": 6,
       "popularity": 28
      },
      {
       "keyword": "porcentagem",
       "store": "br",
-      "rank": 12,
+      "rank": 11,
       "popularity": 32
      },
      {
       "keyword": "percentage calculator",
       "store": "us",
-      "rank": 17,
+      "rank": 18,
       "popularity": 40
      }
     ],
     "up": [
      {
-      "keyword": "skatt",
-      "store": "no",
-      "rank": 5,
-      "was": 6,
-      "popularity": 28
+      "keyword": "porcentagem",
+      "store": "br",
+      "rank": 11,
+      "was": 16,
+      "popularity": 32
      },
      {
-      "keyword": "calcolo percentuale",
-      "store": "it",
-      "rank": 24,
-      "was": 87,
-      "popularity": 30
+      "keyword": "percentage calculator",
+      "store": "gb",
+      "rank": 25,
+      "was": 54,
+      "popularity": 32
      }
     ],
     "down": [
@@ -1196,15 +1191,15 @@
       "keyword": "打折",
       "store": "cn",
       "rank": 0,
-      "was": 32,
+      "was": 30,
       "popularity": 21
      },
      {
-      "keyword": "퍼센트",
-      "store": "kr",
-      "rank": 110,
-      "was": 64,
-      "popularity": 39
+      "keyword": "退稅",
+      "store": "tw",
+      "rank": 101,
+      "was": 95,
+      "popularity": 44
      }
     ],
     "top10List": [
@@ -1219,7 +1214,7 @@
      "juomaraha @fi",
      "kateprosentti @fi",
      "percent calculator @cn",
-     "procent calculator @nl",
+     "percent calculator @us",
      "procent räknare @se",
      "procent van @nl",
      "procenten @nl",
@@ -1242,6 +1237,7 @@
      "verhouding @nl",
      "winstmarge @nl",
      "利润率 @cn",
+     "利益率の電卓 @jp",
      "小费与利润率 @cn",
      "掛け率 @jp"
     ],
@@ -1865,12 +1861,12 @@
    ],
    "stale": {
     "why": "it did not accept the key",
-    "since": "2026-12-20T07:08:33+00:00",
+    "since": "2026-12-22T06:39:16+00:00",
     "all": false
    },
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-20",
+    "asOf": "2026-12-21",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -1919,7 +1915,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-21T09:10:44Z",
+    "asOf": "2026-12-22T19:13:39Z",
     "onStore": true,
     "tracked": true,
     "keywords": 572,
@@ -1966,10 +1962,153 @@
     "site": "/Regrocer/"
    },
    "live": null,
-   "pipeline": null,
+   "pipeline": {
+    "version": "1.0",
+    "state": "PREPARE_FOR_SUBMISSION",
+    "stateLabel": "Preparing for submission",
+    "stage": 3,
+    "rejected": false,
+    "createdAt": "2026-03-03T11:41:51+00:00",
+    "notes": [
+     "• LISTS AND PANTRY TOGETHER. Check off an item and it's added to your pantry, so you can see what you have before you buy more. Undo puts it back.",
+     "• YOUR ORDER. Drag the items on a list into the order you shop, or into another category.",
+     "• SHARED LISTS. Share a list so the whole household shops from it.",
+     "• FRESHNESS AT A GLANCE. Give a pantry item an expiry date to see how soon it expires, and filter by freshness.",
+     "• EXPIRY REMINDERS. With Regrocer Pro, get a reminder before something in your pantry expires.",
+     "• REGROCER PRO. Lists, sharing and the Pantry are free. Pro adds expiry reminders and every theme, by the month, by the year or once for good, with a free trial and Family Sharing.",
+     "• WHAT'S NEW. Settings has a What's New page that lists what each version brings."
+    ],
+    "notesSource": "the repository",
+    "build": {
+     "id": "bb2d6f9f-42e5-4e9d-909d-94b7398a90ec",
+     "number": "2",
+     "uploadedAt": "2026-12-06T22:39:13+00:00",
+     "processing": "VALID",
+     "testflight": "IN_BETA_TESTING",
+     "lacks": []
+    },
+    "selected": null,
+    "nextAction": "Prepare metadata and submit for review.",
+    "blockers": []
+   },
    "inDevelopment": null,
-   "latestBuild": null,
-   "test": null,
+   "latestBuild": {
+    "version": "1.0",
+    "number": "2",
+    "uploadedAt": "2026-12-06T22:39:13+00:00",
+    "testflight": "IN_BETA_TESTING"
+   },
+   "test": {
+    "version": "1.0",
+    "build": "2",
+    "uploadedAt": "2026-12-06T22:39:13+00:00",
+    "inTestFlight": true,
+    "link": "https://beta.itunes.apple.com/v1/app/6759963638",
+    "source": "the TestFlight notes",
+    "onTestFlight": true,
+    "items": [
+     {
+      "title": "THE ICON",
+      "detail": "Look at Regrocer on the Home Screen, then in Dark, Clear and Tinted. The cream basket should stay clear in each, and at the smallest size in Settings."
+     },
+     {
+      "title": "WHAT'S NEW",
+      "detail": "Open Settings, then What's New. It should list four highlights, in the phone's language."
+     },
+     {
+      "title": "FIRST LAUNCH",
+      "detail": "Install on a second device with the same iCloud account. Lists should say Setting Up, then show your lists, with no category twice."
+     },
+     {
+      "title": "MOVE ITEMS",
+      "detail": "Touch and hold Milk, then drag it into another category. It should stay where you let go, also after reopening the app. Choose Reorder Items in the list's menu and do the same with the handles."
+     },
+     {
+      "title": "UNDO A CHECK-OFF",
+      "detail": "Check off Milk, wait for Added Milk to Pantry, then choose Undo. Milk should be back on the list and the Pantry as it was."
+     },
+     {
+      "title": "UNDO IN THE PANTRY",
+      "detail": "Use up an entry with −, then choose Undo. It should return to the same place with its expiry date and activity."
+     },
+     {
+      "title": "STEPS BY UNIT",
+      "detail": "In the Pantry, − on 1000 g of flour should give 900 g, and on 1 l of milk 0.5 l."
+     },
+     {
+      "title": "EXPIRED ITEMS",
+      "detail": "Turn Re-add to list when used up or expired off, then on. Things that expired before today should stay off the list, and so should anything you also have a fresh one of."
+     },
+     {
+      "title": "EXPIRY DAY",
+      "detail": "Set an expiry date, then change the phone's time zone. The date should stay the same."
+     },
+     {
+      "title": "ADD A PAST ITEM",
+      "detail": "Check off Milk, then open Add Item and type Milk. Add & Close should put Milk back under Dairy without asking for a category."
+     },
+     {
+      "title": "SUGGESTION KEEPS ITS CATEGORY",
+      "detail": "Add Bread under Bakery with Add Another, then choose the Milk suggestion. Milk should come back under Dairy, not as a second Milk under Bakery."
+     },
+     {
+      "title": "SAME BATCH ONLY",
+      "detail": "Add Rice to the Pantry with the unit g, then check off Rice on a list. The Pantry should show two Rice rows, not 751 g."
+     },
+     {
+      "title": "ADD TO PANTRY TWICE",
+      "detail": "Add Milk to the Pantry, then add Milk again with no expiry date. There should be one Milk row with both amounts."
+     },
+     {
+      "title": "ONE REMINDER PER DATE",
+      "detail": "With Pro, turn on Expiry notifications at 3 days and give something an expiry date two days away. One reminder should arrive at 09:00 the next morning, and none the morning after."
+     },
+     {
+      "title": "CATEGORY ORDER",
+      "detail": "In Settings, Categories, drag Dairy to the top. A list with Dairy items should show the Dairy card first, and the Pantry its Dairy section first."
+     },
+     {
+      "title": "REMINDERS IN THE TOUR",
+      "detail": "Without Pro, choose Show App Tour in Settings and go to the second page. Turn On Reminders should open Regrocer Pro; after the trial starts, the page should say Reminders are on."
+     },
+     {
+      "title": "SHARED LIST STAYS PUT",
+      "detail": "With two accounts, share a list that isn't the owner's default and check off Milk on it. When either person uses up the last Milk in the Pantry, Milk should go back on the shared list for both."
+     },
+     {
+      "title": "PUSH ON A DEVICE",
+      "detail": "On two phones with a shared list, add an item on one. The other should show it within a few seconds without reopening the app."
+     },
+     {
+      "title": "PRO SCREEN",
+      "detail": "Open Settings, then Regrocer Pro. It should list the yearly, monthly and lifetime plans with prices and the trial, and the terms line should change with the plan."
+     },
+     {
+      "title": "FREE TRIAL",
+      "detail": "Choose Yearly and Start Free Trial, then confirm with your sandbox account. The screen should close, and Settings should show Regrocer Pro as On."
+     },
+     {
+      "title": "THEMES NEED PRO",
+      "detail": "Without Pro, open Appearance. Every theme but Regrocer should show a lock, and choosing one should open Regrocer Pro. After buying, the theme you chose should apply."
+     },
+     {
+      "title": "REMINDERS NEED PRO",
+      "detail": "Without Pro, turn on Expiry notifications in Settings. Regrocer Pro should open instead, and after buying, the toggle should be on."
+     },
+     {
+      "title": "RESTORE",
+      "detail": "Delete the app, install it again and open Regrocer Pro. Restore Purchases should bring Pro back."
+     },
+     {
+      "title": "FAMILY SHARING",
+      "detail": "On a second Apple Account in the same family, Regrocer Pro should be On without buying, and say Shared by your family."
+     },
+     {
+      "title": "WHEN PRO ENDS",
+      "detail": "Cancel the sandbox subscription and wait for it to expire. Themes should go back to Regrocer and reminders should stop. Both should come back if you subscribe again."
+     }
+    ]
+   },
    "ratings": null,
    "reviews": null,
    "repo": {
@@ -1979,7 +2118,218 @@
     "base": "main",
     "version": "1.0",
     "lastCommitAt": "2026-12-07T09:11:52+00:00",
-    "merged": [],
+    "merged": [
+     {
+      "number": 115,
+      "title": "Listing notes: the 1.0 listing is on App Store Connect in 16 languages",
+      "mergedAt": "2026-12-07T09:11:53+00:00",
+      "base": "main"
+     },
+     {
+      "number": 120,
+      "title": "Build 2 of 1.0, as uploaded to TestFlight",
+      "mergedAt": "2026-12-06T22:51:12+00:00",
+      "base": "main"
+     },
+     {
+      "number": 119,
+      "title": "Lists and Pantry: drag items between categories, undo a check-off, expiry dates that stay put",
+      "mergedAt": "2026-12-06T22:25:07+00:00",
+      "base": "main"
+     },
+     {
+      "number": 118,
+      "title": "Tests: the StoreKit tests no longer hang on a fresh simulator",
+      "mergedAt": "2026-12-06T22:24:52+00:00",
+      "base": "main"
+     },
+     {
+      "number": 117,
+      "title": "A new app icon: a basket with a restock arrow",
+      "mergedAt": "2026-12-04T21:20:55+00:00",
+      "base": "main"
+     },
+     {
+      "number": 116,
+      "title": "Regrocer Pro: expiry reminders and every theme, by subscription or once, with a free trial",
+      "mergedAt": "2026-12-04T21:20:33+00:00",
+      "base": "main"
+     },
+     {
+      "number": 113,
+      "title": "Past items come back as they were, restocks keep batches apart, reminders fire once, and 29 more fixes",
+      "mergedAt": "2026-12-04T21:20:12+00:00",
+      "base": "main"
+     },
+     {
+      "number": 112,
+      "title": "Settings: a What's New page with each version's highlights",
+      "mergedAt": "2026-12-04T21:18:09+00:00",
+      "base": "main"
+     },
+     {
+      "number": 114,
+      "title": "App Store listing: subtitle, keywords and description in 16 languages",
+      "mergedAt": "2026-12-04T11:44:54+00:00",
+      "base": "main"
+     },
+     {
+      "number": 26,
+      "title": "fix: prevent share sheet from hanging",
+      "mergedAt": "2026-03-26T12:54:05+00:00",
+      "base": "main"
+     },
+     {
+      "number": 25,
+      "title": "feat: Core Data migration with full skills audit",
+      "mergedAt": "2026-03-26T09:03:16+00:00",
+      "base": "main"
+     },
+     {
+      "number": 24,
+      "title": "refactor: SwiftUI audit for item views and search",
+      "mergedAt": "2026-03-26T09:02:53+00:00",
+      "base": "feat/core-data-migration"
+     },
+     {
+      "number": 23,
+      "title": "refactor: extract pantry views into composable View structs",
+      "mergedAt": "2026-03-26T08:59:39+00:00",
+      "base": "feat/core-data-migration"
+     },
+     {
+      "number": 22,
+      "title": "fix: SwiftUI best practices for utilities and shared components",
+      "mergedAt": "2026-03-26T08:59:36+00:00",
+      "base": "feat/core-data-migration"
+     },
+     {
+      "number": 21,
+      "title": "fix: code quality for Settings, Insights, and Onboarding views",
+      "mergedAt": "2026-03-26T08:59:34+00:00",
+      "base": "feat/core-data-migration"
+     },
+     {
+      "number": 20,
+      "title": "refactor: extract View structs from List view computed properties",
+      "mergedAt": "2026-03-26T08:59:31+00:00",
+      "base": "feat/core-data-migration"
+     },
+     {
+      "number": 19,
+      "title": "fix: Core Data models and PersistenceController quality improvements",
+      "mergedAt": "2026-03-26T08:59:29+00:00",
+      "base": "feat/core-data-migration"
+     },
+     {
+      "number": 18,
+      "title": "fix: SwiftData audit fixes",
+      "mergedAt": "2026-03-25T08:15:20+00:00",
+      "base": "main"
+     },
+     {
+      "number": 17,
+      "title": "fix: share-before-metadata save order, fetchExistingShare, paywall glass",
+      "mergedAt": "2026-03-25T07:34:43+00:00",
+      "base": "main"
+     },
+     {
+      "number": 16,
+      "title": "feat: global search tab, sharing improvements, settings expansion",
+      "mergedAt": "2026-03-24T22:00:15+00:00",
+      "base": "main"
+     },
+     {
+      "number": 15,
+      "title": "Fix add item button hit target in tab bar accessory",
+      "mergedAt": "2026-03-23T19:15:45+00:00",
+      "base": "main"
+     },
+     {
+      "number": 14,
+      "title": "feat: pantry, sharing, themes, and polish",
+      "mergedAt": "2026-03-23T12:53:52+00:00",
+      "base": "main"
+     },
+     {
+      "number": 13,
+      "title": "fix: larger checkbox hit target and CLAUDE.md debugging guidance",
+      "mergedAt": "2026-03-20T08:30:41+00:00",
+      "base": "main"
+     },
+     {
+      "number": 12,
+      "title": "refactor: project-wide code review and SwiftLint setup",
+      "mergedAt": "2026-03-20T08:24:19+00:00",
+      "base": "main"
+     },
+     {
+      "number": 11,
+      "title": "feat: road to release — sharing, components, and UI polish",
+      "mergedAt": "2026-03-20T07:48:26+00:00",
+      "base": "main"
+     },
+     {
+      "number": 10,
+      "title": "fix: ProPaywallSheet close button not dismissing",
+      "mergedAt": "2026-03-20T07:45:11+00:00",
+      "base": "main"
+     },
+     {
+      "number": 8,
+      "title": "SwiftUI patterns audit and CloudKit polish",
+      "mergedAt": "2026-03-17T13:52:48+00:00",
+      "base": "main"
+     },
+     {
+      "number": 9,
+      "title": "feat: Pantry tab, CloudKit sync, and UI patterns audit",
+      "mergedAt": "2026-03-17T13:52:46+00:00",
+      "base": "main"
+     },
+     {
+      "number": 7,
+      "title": "feat: list view redesign, onboarding, and Pro IAP scaffolding",
+      "mergedAt": "2026-03-04T13:20:17+00:00",
+      "base": "main"
+     },
+     {
+      "number": 6,
+      "title": "feat: list view improvements, store theming, and settings redesign",
+      "mergedAt": "2026-03-03T09:50:18+00:00",
+      "base": "main"
+     },
+     {
+      "number": 5,
+      "title": "Adding themes and more",
+      "mergedAt": "2026-03-02T11:57:31+00:00",
+      "base": "main"
+     },
+     {
+      "number": 4,
+      "title": "Rename GroceryItem/GroceryList to RegrocerItem/RegrocerList",
+      "mergedAt": "2026-03-02T08:11:42+00:00",
+      "base": "main"
+     },
+     {
+      "number": 3,
+      "title": "Lists revisioning: undo, reorder, smart nav, search, category sorting",
+      "mergedAt": "2026-02-27T13:08:33+00:00",
+      "base": "main"
+     },
+     {
+      "number": 2,
+      "title": "List tab polish: collapsible categories, icons, reorder tabs",
+      "mergedAt": "2026-02-27T11:49:50+00:00",
+      "base": "main"
+     },
+     {
+      "number": 1,
+      "title": "Implement full Regrocer app",
+      "mergedAt": "2026-02-27T10:19:46+00:00",
+      "base": "main"
+     }
+    ],
     "open": [],
     "local": {
      "branch": "main",
@@ -1996,17 +2346,51 @@
      "worktrees": 0
     }
    },
-   "readiness": null,
+   "readiness": {
+    "version": "1.0",
+    "todo": [
+     {
+      "key": "screenshots",
+      "title": "Add screenshots",
+      "detail": ""
+     },
+     {
+      "key": "age-rating",
+      "title": "Answer the age rating questions",
+      "detail": "24 are unanswered."
+     },
+     {
+      "key": "review-details",
+      "title": "Add contact details for App Review",
+      "detail": ""
+     },
+     {
+      "key": "purchases",
+      "title": "Create the purchases the app sells",
+      "detail": "3 of 3 are not on App Store Connect: lifetime, monthly, yearly."
+     }
+    ],
+    "attached": false
+   },
    "status": {
-    "level": "blocked",
-    "label": "No data",
-    "step": "App Store Connect could not be read: it did not accept the key. What it last said about this app is more than 36 hours old, too old to go by.",
+    "level": "move",
+    "label": "Not ready to submit",
+    "step": "1.0 cannot be submitted yet: 4 things to set up on App Store Connect. Build 2 is in TestFlight.",
     "onStore": false
    },
-   "attention": [],
-   "errors": [
-    "App Store Connect could not be read: it did not accept the key. What it last said about this app is more than 36 hours old, too old to go by."
+   "attention": [
+    {
+     "level": "warn",
+     "kind": "release",
+     "text": "1.0 has build 2 uploaded but is not submitted for review."
+    },
+    {
+     "level": "warn",
+     "kind": "release",
+     "text": "1.0 cannot be submitted yet: 4 things to set up on App Store Connect."
+    }
    ],
+   "errors": [],
    "staples": [
     {
      "key": "notifications",
@@ -2158,56 +2542,30 @@
      "key": "test-notes",
      "group": "Release",
      "title": "The next version has test notes in the repo",
-     "state": "na",
+     "state": "pass",
      "detail": ""
     },
     {
      "key": "testflight-notes",
      "group": "Release",
      "title": "The build on TestFlight says what to test",
-     "state": "na",
+     "state": "pass",
      "detail": ""
     }
    ],
    "recommendations": [
     {
-     "priority": 0,
-     "title": "Check why App Store Connect could not be read for Regrocer",
-     "why": "App Store Connect could not be read: it did not accept the key. What it last said about this app is more than 36 hours old, too old to go by."
+     "priority": 2,
+     "title": "Finish setting up Regrocer 1.0 on App Store Connect",
+     "why": "It cannot be submitted until this is done: add screenshots, answer the age rating questions, add contact details for App Review, create the purchases the app sells."
+    },
+    {
+     "priority": 2,
+     "title": "Test build 2 of Regrocer 1.0",
+     "why": "The build is on TestFlight. Submitting waits for the setup."
     }
    ],
-   "numbers": {
-    "currency": "NOK",
-    "asOf": "2026-12-20",
-    "week": {
-     "downloads": 0,
-     "redownloads": 0,
-     "updates": 0,
-     "purchases": 0,
-     "proceeds": 0.0
-    },
-    "month": {
-     "downloads": 0,
-     "redownloads": 0,
-     "updates": 0,
-     "purchases": 0,
-     "proceeds": 0.0
-    },
-    "allTime": {
-     "downloads": 0,
-     "redownloads": 0,
-     "updates": 0,
-     "purchases": 0,
-     "proceeds": 0.0
-    },
-    "since": 2016,
-    "countries": {
-     "month": [],
-     "allTime": []
-    },
-    "subscribers": null,
-    "unconverted": []
-   },
+   "numbers": null,
    "aso": {
     "asOf": null,
     "onStore": false,
@@ -2680,7 +3038,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-20",
+    "asOf": "2026-12-21",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -2729,26 +3087,19 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-21T09:09:20Z",
+    "asOf": "2026-12-22T19:12:15Z",
     "onStore": true,
     "tracked": true,
     "keywords": 745,
     "searched": 326,
     "stores": 11,
-    "ranked": 5,
+    "ranked": 3,
     "top10": 0,
     "top3": 0,
-    "visibility": 0.7,
-    "change7": 0,
-    "change30": -4,
-    "best": [
-     {
-      "keyword": "memory book",
-      "store": "us",
-      "rank": 27,
-      "popularity": 19
-     }
-    ],
+    "visibility": 0,
+    "change7": null,
+    "change30": -100,
+    "best": [],
     "up": [],
     "down": [],
     "top10List": [],
@@ -3442,7 +3793,7 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-20",
+    "asOf": "2026-12-21",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -3531,34 +3882,25 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-21T09:13:04Z",
+    "asOf": "2026-12-22T19:16:32Z",
     "onStore": true,
     "tracked": true,
     "keywords": 246,
     "searched": 154,
     "stores": 16,
-    "ranked": 1,
+    "ranked": 2,
     "top10": 0,
     "top3": 0,
     "visibility": 0,
-    "change7": -100,
+    "change7": null,
     "change30": null,
     "best": [],
     "up": [],
-    "down": [
-     {
-      "keyword": "number puzzle",
-      "store": "us",
-      "rank": 120,
-      "was": 92,
-      "popularity": 38
-     }
-    ],
+    "down": [],
     "top10List": [],
     "top10Rare": [
      "abbina i numeri @it",
      "combina números @es",
-     "match de chiffres @fr",
      "matcha siffror @se",
      "tal-match puslespil @dk",
      "tallmatch-puslespill @no",
