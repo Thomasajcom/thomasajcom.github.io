@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Village — Viking Voyage</title>
-<meta name="description" content="Ideas for the village in Viking Voyage: build with the ships you beat, bend the raiders' path, and choose how loudly to tell the tale.">
+<meta name="description" content="Ideas for the village in Viking Voyage: who arrives, what they want, how to bend the raiders' path, and how loudly to tell the tale.">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,9 +15,9 @@
    last two sections are drawn from it. When an idea is chosen, write it there.
    Layout: the shore side of the GDD's sea chart. One wide sketch to play with,
    then one reading column. */
-:root{--land:#DDE3D3;--land2:#CBD4BE;--sand:#EADFC2;--water:#C6DADC;--timber:#8B6A45;--timber2:#6D5133;--stone:#7D8A8A}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--land:#1B2A24;--land2:#26392F;--sand:#3A3525;--water:#0E2630;--timber:#B08A5E;--timber2:#7C6040;--stone:#8C9C9C}}
-:root[data-theme="dark"]{--land:#1B2A24;--land2:#26392F;--sand:#3A3525;--water:#0E2630;--timber:#B08A5E;--timber2:#7C6040;--stone:#8C9C9C}
+:root{--land:#DDE3D3;--land2:#CBD4BE;--sand:#EADFC2;--water:#C6DADC;--timber:#8B6A45;--timber2:#6D5133}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--land:#1B2A24;--land2:#26392F;--sand:#3A3525;--water:#0E2630;--timber:#B08A5E;--timber2:#7C6040}}
+:root[data-theme="dark"]{--land:#1B2A24;--land2:#26392F;--sand:#3A3525;--water:#0E2630;--timber:#B08A5E;--timber2:#7C6040}
 
 .top{padding-block:32px 8px}
 .top-row{display:flex;justify-content:space-between;align-items:center;gap:16px}
@@ -87,12 +87,17 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 .key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--ink2)}
 .key b{color:var(--ink);font-weight:600}
 
-/* three ways to win */
+/* how people arrive, and what they want */
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:26px;border-block:1px solid var(--line)}
 .three>div{padding:20px 22px 22px;border-left:1px solid var(--line)}
 .three>div:first-child{border-left:0;padding-left:0}
-.three svg{display:block;width:100%;max-width:190px;height:78px;margin-bottom:12px}
 .three p{margin:6px 0 0;font-size:15px;color:var(--ink2)}
+
+.wants{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:20px}
+.wants figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.wants blockquote{margin:0;font:600 1.1rem/1.35 var(--display);text-wrap:pretty}
+.wants figcaption{font-size:14px;color:var(--ink2)}
+.wants figcaption b{display:block;color:var(--ink);font-weight:600}
 
 /* the feast */
 .feast{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;max-width:760px}
@@ -167,44 +172,78 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">Dark</button>
   </div>
   <h1>The village</h1>
-  <p class="pitch">Every building is a ship you beat, a friend you lost, or a prize you stole. You choose where it stands. Then raiders come to take it.</p>
+  <p class="pitch">People hear what you did at sea, and they come. Each one brings a trade, and you choose where to build for them. Raiders hear about it too.</p>
   <p class="aside">These are ideas to argue about, not decisions. What is already <a href="#settled">settled</a> and what still <a href="#questions">needs an answer</a> is at the bottom.</p>
 
   <ol class="steps" aria-label="One visit">
-    <li><a href="#beach"><i></i><b>The beach</b><small>Choose which beaten ships to haul ashore</small></a></li>
-    <li><a href="#board"><i></i><b>The board</b><small>Place them, and bend the raiders’ path</small></a></li>
     <li><a href="#feast"><i></i><b>The feast</b><small>Tell the tale, quietly or loudly</small></a></li>
+    <li><a href="#people"><i></i><b>The people</b><small>See who came, and what they want</small></a></li>
+    <li><a href="#board"><i></i><b>The board</b><small>Build, and bend the raiders’ path</small></a></li>
     <li class="far"><a href="#beacons"><i></i><b>The beacons</b><small>At sea: a strong foe calls you home</small></a></li>
   </ol>
 </header>
 
 <main class="wrap">
 
-<section id="beach">
-  <h2>The beach: the ships you beat become the village</h2>
-  <p class="lead">There is no building shop. How you win at sea decides what you can build at home.</p>
-  <div class="three">
-    <div>
-      <svg viewBox="0 0 190 78" aria-hidden="true"><g fill="none" stroke="var(--timber)" stroke-width="7" stroke-linecap="round"><path d="M14 58 58 44M34 30l40 16M80 62l46-8M92 26l34 14M140 60l36-18M142 24l26 6"/></g><path d="M4 70q12-7 24 0t24 0 24 0 24 0 24 0 24 0 24 0" fill="none" stroke="var(--sea)" stroke-width="2"/></svg>
-      <h3>Sink them: you get walls</h3>
-      <p>Only broken planks float ashore. They make palisades and towers.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 190 78" aria-hidden="true"><path d="M8 66Q24 18 95 14q71 4 87 52Z" fill="var(--timber)" stroke="var(--timber2)" stroke-width="2"/><path d="M95 14v52M22 44q73-26 146 0M14 56q81-22 162 0M42 28q53-14 106 0" fill="none" stroke="var(--timber2)" stroke-width="2"/><path d="M84 66V48h22v18" fill="var(--bg)" stroke="var(--timber2)" stroke-width="2"/></svg>
-      <h3>Strip them: you get roofs</h3>
-      <p>The hull is whole. Turn it upside down and it is a house.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 190 78" aria-hidden="true"><g fill="var(--timber)" stroke="var(--timber2)" stroke-width="2"><g id="folk"><circle cx="24" cy="26" r="9"/><path d="M10 68V52q0-12 14-12t14 12v16Z"/></g><use href="#folk" x="36"/><use href="#folk" x="72"/><use href="#folk" x="108"/><use href="#folk" x="144"/></g></svg>
-      <h3>Make them yield: you get people</h3>
-      <p>The crew comes too. New hands clear new ground to build on.</p>
+<section id="feast">
+  <h2>The feast: how loudly do you tell it?</h2>
+  <p class="lead">You come home and tell one tale from the voyage. Good news brings people. It also tells raiders where the prize is.</p>
+  <div class="feast">
+    <fieldset class="loud" aria-label="How loudly to tell the tale" id="loud">
+      <label><input type="radio" name="loud" value="0"> By the fire</label>
+      <label><input type="radio" name="loud" value="1" checked> In the hall</label>
+      <label><input type="radio" name="loud" value="2"> In every harbour</label>
+    </fieldset>
+    <div class="hear">
+      <div><svg viewBox="0 0 280 64" id="come" aria-hidden="true"></svg><p id="comeT"></p></div>
+      <div><svg viewBox="0 0 280 64" id="foe" aria-hidden="true"></svg><p id="foeT"></p></div>
     </div>
   </div>
   <ul class="points">
-    <li>The enemy’s type decides what its hull can become. A merchant makes a storehouse, a raider makes a smithy.</li>
-    <li>The map already shows enemy types. A player can now pick a fight because they want that roof.</li>
-    <li>All captains share one village. A village full of walls is a reason to sail with the Sailmaker or the Skald.</li>
-    <li>When you are defeated, your own wreck washes ashore with you. It is the finest hull on the beach.</li>
+    <li>The player picks the danger. An attack never feels like bad luck.</li>
+    <li>A prize at home always draws somebody, so storing one is never free. No prize, no attack.</li>
+    <li>Only a tale about a prize in the village can be told loudly.</li>
+    <li>Skip the visit and the tale is told by the fire. That is the smallest attack there is.</li>
+    <li>The tale comes first, so you know who is coming before you build.</li>
+    <li>There is no fame bar to fill. Each tale is one choice, and then it is spent.</li>
+  </ul>
+</section>
+
+<section id="people">
+  <h2>The people: who came, and what they want</h2>
+  <p class="lead">Nobody buys a building here. People arrive, and their trade is the building. A smith steps ashore, so now you can build a smithy. Timber raises it.</p>
+  <div class="three">
+    <div>
+      <h3>Your exploits bring them</h3>
+      <p>You did something worth hearing about. It makes no difference how you won.</p>
+    </div>
+    <div>
+      <h3>Events bring them</h3>
+      <p>Somebody asks to come along, or you free people another crew has taken.</p>
+    </div>
+    <div>
+      <h3>Your crew can settle</h3>
+      <p>Let a specialist go at home and they open a building, instead of just leaving.</p>
+    </div>
+  </div>
+  <ul class="points">
+    <li>Two or three turn up and you choose who stays, like a reward after a fight.</li>
+    <li>Every building has an owner with a name and a face. You never give anyone a job.</li>
+    <li>Every plank you build with is one you cannot repair with at sea.</li>
+  </ul>
+  <h3 class="group">Owners want things</h3>
+  <p class="lead">An owner can ask you for one thing. You find it on a raid or in an event. These are examples.</p>
+  <div class="wants">
+    <figure><blockquote>“Good iron. There is always some in a wreck.”</blockquote><figcaption><b>The smith</b> Look for a salvage stop</figcaption></figure>
+    <figure><blockquote>“The monks grow a herb I have only read about.”</blockquote><figcaption><b>The healer</b> Look for a small coastal raid</figcaption></figure>
+    <figure><blockquote>“A queen. A bee, I mean. Do not bring me a queen.”</blockquote><figcaption><b>The beekeeper</b> Look for a trader</figcaption></figure>
+    <figure><blockquote>“They took my brother. I would like him back.”</blockquote><figcaption><b>The lumberman</b> Look for a rival crew</figcaption></figure>
+  </div>
+  <ul class="points">
+    <li>The route map marks one place that has it. A want can change which way you sail.</li>
+    <li>It takes space in the hold, so it competes with timber and loot.</li>
+    <li>Bring it home and the building gets better for good.</li>
+    <li>Ignore it and nothing happens. A want is a wish, never upkeep.</li>
   </ul>
 </section>
 
@@ -218,7 +257,6 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
       <ul class="key">
         <li><b>Watchtower</b> each step beside it costs them one raider</li>
         <li><b>Palisade</b> they walk around it, or cut through if every way is shut</li>
-        <li><b>Runestone</b> they will not go near it</li>
         <li><b>Prize hall</b> what they came for</li>
       </ul>
     </div>
@@ -237,31 +275,8 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     <li>Neighbours help each other. A smithy beside the lumber yard sends you to sea with something better.</li>
     <li>Fire jumps between neighbours. Close together is strong, and close together burns.</li>
     <li>Each foe has one habit and its own landing place, so last visit’s perfect layout is never perfect twice.</li>
-    <li>Moving a building is free. A burnt one leaves its frame, and timber mends it.</li>
+    <li>Building costs timber, moving is free. A burnt building leaves its frame, and timber mends it.</li>
     <li>You never fight here. You set the board, sail away, and see how it went when you come home.</li>
-  </ul>
-</section>
-
-<section id="feast">
-  <h2>The feast: how loudly do you tell it?</h2>
-  <p class="lead">After building, you tell one tale from the voyage. Good news brings people. It also tells raiders where the prize is.</p>
-  <div class="feast">
-    <fieldset class="loud" aria-label="How loudly to tell the tale" id="loud">
-      <label><input type="radio" name="loud" value="0"> By the fire</label>
-      <label><input type="radio" name="loud" value="1" checked> In the hall</label>
-      <label><input type="radio" name="loud" value="2"> In every harbour</label>
-    </fieldset>
-    <div class="hear">
-      <div><svg viewBox="0 0 280 64" id="come" aria-hidden="true"></svg><p id="comeT"></p></div>
-      <div><svg viewBox="0 0 280 64" id="foe" aria-hidden="true"></svg><p id="foeT"></p></div>
-    </div>
-  </div>
-  <ul class="points">
-    <li>The player picks the danger. An attack never feels like bad luck.</li>
-    <li>A prize at home always draws somebody, so storing one is never free. No prize, no attack.</li>
-    <li>Only a tale about a prize in the village can be told loudly.</li>
-    <li>Skip the visit and the tale is told by the fire. That is the smallest attack there is.</li>
-    <li>There is no fame bar to fill. Each tale is one choice, and then it is spent.</li>
   </ul>
 </section>
 
@@ -275,7 +290,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
         <li>The voyage is cancelled. Its saga can be tried again.</li>
         <li>You keep your ship, crew, deck and cargo.</li>
         <li>You fight in the fjord, by the normal combat rules. Your towers have already hurt them.</li>
-        <li>Win, and their ship is yours. No other hull makes a building this good.</li>
+        <li>Win, and there is no better tale to tell. People will come.</li>
         <li>Lose, and the prize and the buildings on their path are gone. The expedition goes on.</li>
       </ul>
     </div>
@@ -318,7 +333,6 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
         <div><dt>Watchtower</dt><dd>Every step beside it costs them a raider.</dd></div>
         <div><dt>Goose pen</dt><dd>The first raider past it is chased back to the beach.</dd></div>
         <div><dt>Beehives</dt><dd>Helps every neighbour, and stings whoever walks past.</dd></div>
-        <div><dt>Runestone</dt><dd>Raised for a specialist you lost. Raiders will not go near it. It cannot be built any other way.</dd></div>
         <div><dt>Harbour chain</dt><dd>In the fjord, you choose the range the fight starts at.</dd></div>
         <div><dt>Prize hall</dt><dd>Holds a prize, which bends one rule for the buildings around it.</dd></div>
       </dl>
@@ -332,7 +346,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     </dl>
     <dl>
       <div><dt>Berserkers</dt><dd>Walk straight through palisades.</dd></div>
-      <div><dt>The dead</dt><dd>Ignore walls and towers. Only a runestone turns them.</dd></div>
+      <div><dt>Kidnappers</dt><dd>Ignore the prize. They go for the nearest roof and take its owner.</dd></div>
     </dl>
   </div>
 </section>
@@ -360,9 +374,10 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   <h2>What could go wrong</h2>
   <ul class="points">
     <li>The village steals the show. A visit that takes longer than a few fights has grown too big.</li>
-    <li>A player who loves one captain never has enough roofs. Every win should give a little of everything.</li>
-    <li>Players tow home every ship and stop choosing. The beach must hold fewer hulls than you beat.</li>
-    <li>The line gets solved with a maze of walls. Berserkers and the dead exist to break mazes.</li>
+    <li>Wants pile up and turn into a to-do list. One or two at a time is plenty.</li>
+    <li>A rough voyage brings home no timber, so nothing gets built. The lumber yard has to come early.</li>
+    <li>The right person never turns up. Choosing between newcomers softens that, but does not remove it.</li>
+    <li>The line gets solved with a maze of walls. Berserkers exist to break mazes.</li>
     <li>Loud tales become automatic for a strong village. A louder tale has to stay frightening.</li>
     <li>Raiders cutting down people reads grim beside geese and beehives. The tone needs care.</li>
   </ul>
@@ -409,6 +424,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     thieves: { name: "Thieves", habit: "Straight to the prize, burning nothing", n: 8, from: [1, 6] },
     torches: { name: "Torch-bearers", habit: "Burn every roof they pass", n: 8, from: [8, 6], burns: true },
     bears: { name: "Berserkers", habit: "Walk straight through palisades", n: 7, from: [4, 6], walls: true },
+    takers: { name: "Kidnappers", habit: "Take the owner of the nearest roof", n: 6, from: [9, 6], takes: true },
     strong: { name: "A strong foe", habit: "More than this village can hold", n: 18, from: [8, 6], burns: true }
   };
   var START = [
@@ -422,26 +438,22 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     { id: "w2", k: "wall", name: "Palisade", x: 5, y: 3 },
     { id: "w3", k: "wall", name: "Palisade", x: 6, y: 3 },
     { id: "w4", k: "wall", name: "Palisade", x: 1, y: 4 },
-    { id: "w5", k: "wall", name: "Palisade", x: 0, y: 4 },
-    { id: "stone", k: "stone", name: "Runestone", x: 9, y: 1 }
+    { id: "w5", k: "wall", name: "Palisade", x: 0, y: 4 }
   ];
 
   /* Cheapest way in. Everything has a price, so there is always a way. */
   function solve(pieces, foe) {
-    var at = {}, stones = [], towers = [], hall;
+    var at = {}, towers = [];
     pieces.forEach(function (p) {
       at[p.x + "," + p.y] = p;
-      if (p.k === "stone") stones.push(p);
       if (p.k === "tower") towers.push(p);
-      if (p.k === "hall") hall = p;
     });
     var near = function (a, x, y) { return Math.max(Math.abs(a.x - x), Math.abs(a.y - y)) <= 1; };
     var beside = function (a, x, y) { return Math.abs(a.x - x) + Math.abs(a.y - y) === 1; };
+    var goal = foe.takes ? "roof" : "hall";
     var cost = function (x, y) {
-      var c = 1, p = at[x + "," + y];
-      if (p) c += { wall: foe.walls ? 0 : 12, roof: 14, tower: 30, stone: 90, hall: 0 }[p.k];
-      if (stones.some(function (s) { return near(s, x, y); })) c += 40;
-      return c;
+      var p = at[x + "," + y];
+      return 1 + (!p || p.k === goal ? 0 : { wall: foe.walls ? 0 : 12, roof: 14, tower: 30, hall: 14 }[p.k]);
     };
     var D = [[0, -1], [-1, 0], [1, 0], [0, 1]], best = {}, prev = {}, todo = [], end = null;
     var push = function (c, x, y, d, from) {
@@ -454,7 +466,8 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
       for (var i = 1; i < todo.length; i++) if (todo[i][0] < todo[bi][0]) bi = i;
       var s = todo.splice(bi, 1)[0], key = s[1] + "," + s[2] + "," + s[3];
       if (s[0] > best[key] + 1e-9) continue;
-      if (s[1] === hall.x && s[2] === hall.y) { end = key; break; }
+      var on = at[s[1] + "," + s[2]];
+      if (on && on.k === goal) { end = key; break; }
       for (var d = 0; d < 4; d++) {
         var x = s[1] + D[d][0], y = s[2] + D[d][1];
         if (x >= 0 && y >= 0 && x < W && y < H) push(s[0] + cost(x, y) + (d === s[3] ? 0 : .01), x, y, d, key);
@@ -476,7 +489,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     burnt.slice().forEach(function (b) {
       pieces.forEach(function (p) { if (p.k === "roof" && !isBurnt(p) && beside(p, b.p.x, b.p.y)) burnt.push({ p: p, step: b.step + 1, from: b.p }); });
     });
-    return { path: path, left: left, falls: falls, burnt: burnt, cut: cut, stop: stop, held: !left };
+    return { path: path, left: left, falls: falls, burnt: burnt, cut: cut, stop: stop, held: !left, target: at[path[path.length - 1].join(",")] };
   }
 
   var svg = $("#svg"), pieces, foeKey = "thieves", sel = null, busy = false;
@@ -489,8 +502,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     hall: hull(31, 25, "roofc") + ribs(31, 25) + '<path d="M0-12 12 0 0 12-12 0Z" fill="var(--risk)" stroke="var(--bg)" stroke-width="2"/>',
     roof: hull(28, 20, "roofc") + ribs(28, 20) + flame,
     tower: '<rect x="-15" y="-15" width="30" height="30" fill="var(--ink2)"/><path d="M-20-20h10v10h-10zM10-20h10v10H10zM-20 10h10v10h-10zM10 10h10v10H10z" fill="var(--ink)"/><circle r="5" fill="var(--bg)"/>',
-    wall: '<g class="wallc"><path d="M-30 14v-22l6-8 6 8v22zM-18 14v-22l6-8 6 8v22zM-6 14v-22l6-8 6 8v22zM6 14v-22l6-8 6 8v22zM18 14v-22l6-8 6 8v22z" fill="var(--timber)" stroke="var(--timber2)" stroke-width="1.5"/></g>',
-    stone: '<path d="M-15 22V-8Q-15-25 0-25T15-8V22Z" fill="var(--stone)" stroke="var(--ink2)" stroke-width="2"/><path d="M-5-12V12M-5-10 4-3M-5-2 4 5M8-10V10" stroke="var(--bg)" stroke-width="2.5" fill="none"/>'
+    wall: '<g class="wallc"><path d="M-30 14v-22l6-8 6 8v22zM-18 14v-22l6-8 6 8v22zM-6 14v-22l6-8 6 8v22zM6 14v-22l6-8 6 8v22zM18 14v-22l6-8 6 8v22z" fill="var(--timber)" stroke="var(--timber2)" stroke-width="1.5"/></g>'
   };
   var GLYPH = { lumber: "Lumber yard", smithy: "Smithy", healer: "Healer", hall: "Prize hall" };
 
@@ -529,7 +541,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     $("#kills").innerHTML = r.falls.filter(function (f) { return f.step <= lim; }).map(function (f) {
       var c = r.path[f.step]; return '<circle cx="' + mid(c[0]) + '" cy="' + mid(c[1]) + '" r="13"/><text x="' + mid(c[0]) + '" y="' + (mid(c[1]) + 4.5) + '">−' + f.n + "</text>";
     }).join("");
-    $("#ship").innerHTML = '<g transform="translate(' + mid(foe.from[0]) + ' 500)"><path d="M-46 0C-24-20 24-20 46 0 24 20-24 20-46 0Z" fill="var(--risk)" stroke="var(--bg)" stroke-width="2"/><path d="M-46 0H46M-16-12V12M16-12V12" stroke="var(--bg)" stroke-width="1.5"/><circle r="13" fill="var(--bg)"/><text y="5" text-anchor="middle" style="font:700 15px var(--body);fill:var(--risk)">' + foe.n + "</text></g>";
+    $("#ship").innerHTML = '<g transform="translate(' + Math.min(mid(foe.from[0]), 586) + ' 500)"><path d="M-46 0C-24-20 24-20 46 0 24 20-24 20-46 0Z" fill="var(--risk)" stroke="var(--bg)" stroke-width="2"/><path d="M-46 0H46M-16-12V12M16-12V12" stroke="var(--bg)" stroke-width="1.5"/><circle r="13" fill="var(--bg)"/><text y="5" text-anchor="middle" style="font:700 15px var(--body);fill:var(--risk)">' + foe.n + "</text></g>";
     var roofs = pieces.filter(function (p) { return p.k === "roof"; }), helped = {}, h = "";
     roofs.forEach(function (a) { roofs.forEach(function (b) {
       if (a.id < b.id && Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1) { helped[a.id] = helped[b.id] = 1; h += '<path d="M' + mid(a.x) + " " + mid(a.y) + "L" + mid(b.x) + " " + mid(b.y) + '" stroke="var(--played)" stroke-width="16" stroke-linecap="round" opacity=".55"/>'; }
@@ -543,8 +555,8 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
   function say(r, foe, helped) {
     var direct = r.burnt.filter(function (b) { return !b.from; }), jumped = r.burnt.filter(function (b) { return b.from; }), p = [];
-    if (r.held) p.push(r.burnt.length ? "The prize is safe, but not everything is." : "The prize is safe and every roof stands.");
-    else p.push(r.left + " of " + foe.n + " reach the hall and take the prize.");
+    if (r.held) p.push(r.burnt.length ? "The prize is safe, but not everything is." : foe.takes ? "Nobody is taken." : "The prize is safe and every roof stands.");
+    else p.push(r.left + " of " + foe.n + (foe.takes ? " reach the " + r.target.name.toLowerCase() + " and take its owner. It stays shut until you bring them home." : " reach the hall and take the prize."));
     if (direct.length) p.push(cap(names(direct)) + (direct.length > 1 ? " burn." : " burns."));
     if (jumped.length) p.push("Fire jumps to " + names(jumped) + ".");
     if (r.cut.some(function (c) { return c.p.k === "wall"; })) p.push(foe.walls ? "They walk through your palisade." : "They cut through a palisade.");
@@ -638,8 +650,8 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   var ships = function (n) { return "<g>" + [[44, .7], [126, 1], [224, 1.5]].map(function (q, i) { return '<g opacity="' + (i < n ? 1 : .13) + '" transform="translate(' + q[0] + " 58) scale(" + q[1] + ')"><path d="M-28-10Q-22 0-14 0H14Q22 0 28-10 20-6 14-6H-14Q-20-6-28-10Z" fill="var(--risk)"/><path d="M0-6V-34M-13-32H13V-13H-13Z" fill="var(--risk)" stroke="var(--risk)" stroke-width="2"/></g>'; }).join("") + "</g>"; };
   var TALE = [
     [2, "A few people come.", 1, "Somebody always hears about a prize. A small band comes."],
-    [5, "More people come, and new ground is cleared.", 2, "Proper raiders hear too. Good defences can settle it."],
-    [9, "A crowd comes, and brings a kind of building you have never had.", 3, "A strong foe hears. You may have to come home."]
+    [5, "More people come, so you have more to choose from.", 2, "Proper raiders hear too. Good defences can settle it."],
+    [9, "A crowd comes, with trades you have never had.", 3, "A strong foe hears. You may have to come home."]
   ];
   var feast = function (i) { var t = TALE[i]; $("#come").innerHTML = folk(t[0]); $("#comeT").textContent = t[1]; $("#foe").innerHTML = ships(t[2]); $("#foeT").textContent = t[3]; };
   $("#loud").addEventListener("change", function (e) { feast(+e.target.value); });
@@ -648,13 +660,14 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   /* ═════════════ IDEAS TO PICK FROM ═════════════ */
   var IDEAS = [
     ["Suggested for the village", [
-      ["Ships become buildings", "You build with the ships you beat. How you won decides what you get.", "The voyage and the village feed each other, and it needs no shop.", "Cheap. The enemy types already exist."],
+      ["Owners want things", "A building’s owner asks for one thing. You find it on a raid or in an event.", "It gives you a reason to sail one way and not another.", "Medium. A list of wants, and a mark on the map."],
+      ["Choose who stays", "Two or three people arrive, and you keep one.", "Every village turns out different.", "Cheap. It works like a reward after a fight."],
+      ["A specialist settles", "Let a specialist go at home, and they open a building.", "Making room aboard becomes a gift and not only a loss.", "Cheap."],
+      ["Taken, not lost", "Raiders can take an owner. Their building stays shut until you bring them home.", "Losing at home starts a story, and the way to fix it is at sea.", "Medium. It works like a want."],
       ["Bend the line", "Raiders show their path. You move buildings to change it.", "It is a small puzzle with a new answer every visit.", "Medium. One board, one path, a few foes."],
       ["Close together burns", "Neighbours help each other, and fire jumps between them.", "One rule gives placement its hard choice.", "Cheap."],
       ["The loud tale", "You choose how loudly to tell the tale. Louder brings more people and a stronger foe.", "The player sets the difficulty by boasting.", "Cheap. One choice per visit."],
       ["The beacons", "A strong foe lights fires you can see at sea.", "It turns a rule into a moment players will talk about.", "Cheap. The fight uses the normal rules."],
-      ["Your wreck washes ashore", "After a defeat, your own ship becomes the best hull on the beach.", "Losing leaves something you can see and use.", "Nearly free."],
-      ["Runestones for the lost", "A lost specialist gets a stone that raiders will not go near.", "Grief becomes a piece on the board.", "Nearly free."],
       ["Prizes bend the rules", "Each stored prize changes one rule for the buildings around it.", "Every saga changes how the village plays.", "Medium. One rule per prize."],
       ["A village that answers", "Click the geese and they scatter. Click a roof and somebody shouts.", "Charm, for the price of a few small animations.", "Cheap."]
     ]],
@@ -662,7 +675,9 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
       ["The oath cup", "At the feast you swear to do one thing on the next voyage. Keep the oath and it is carved into the hall. Break it and nothing happens.", "It makes you play a voyage differently.", "Medium. It needs a list of good oaths."],
       ["Three make a great one", "Three of the same building, touching, become one bigger building.", "It frees space when the village is full.", "Medium. It adds a second placement puzzle."],
       ["The insult match", "Before a strong foe comes, their envoy insults you at your own table. You answer with things that happened on your voyages.", "It is funny, very Norse, and it suits the Skald.", "Expensive. It is all writing."],
-      ["The quarrel", "Two villagers want different things from the same building. You rule, and it changes for good.", "It gives the people a voice without managing them.", "Medium. It reuses story events."]
+      ["Two wants, one gift", "Two owners want the same thing and you have only one.", "A small, funny, painful choice.", "Cheap, once wants exist."],
+      ["Pilgrims", "Strangers come to see the prize you stored. Some of them stay.", "A stored prize brings good as well as danger.", "Cheap."],
+      ["The stowaway", "Somebody was hiding in the hold the whole time.", "A surprise on a day when you expected nobody.", "Nearly free."]
     ]],
     ["Suggested to leave out", [
       ["Board-game captures", "A raider who steps between two of your pieces is caught, as in the Viking game hnefatafl.", "Clever and authentic, but harder to read than a line and some towers.", "Medium."],
