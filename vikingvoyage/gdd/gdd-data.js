@@ -125,6 +125,7 @@ window.GDD = {
           list: ["Ship and upgrades", "Deck", "Specialists", "Hull damage", "Silver", "Every prize aboard, boon and drawback alike"] },
         { s: "decided", t: "At every homecoming you choose for each prize: carry it on, or leave it in the village.", why: "A player trying a new build should not have to risk a prize to do it.", see: ["village", "prize"] },
         { s: "decided", t: "A stored prize can be taken aboard again for a later voyage." },
+        { s: "decided", t: "Captains who share a village share its prizes. Completing a saga still counts per captain.", why: "It is a reason to try every captain.", see: ["village", "endings"] },
         { s: "decided", t: "A prize aboard is lost if the ship sinks. A prize in the village is safe from the sea. The saga counts either way." },
         { s: "decided", t: "A prize lost at sea is won back by playing its saga again. The saga still counts as completed from the first time.", see: ["village"] },
         { s: "decided", t: "Stacked drawbacks are what makes a long chain harder. The world never scales.", why: "Later voyages are harder because the captain is rich and increasingly haunted, not because enemies grew.", see: ["prize"] },
@@ -132,7 +133,7 @@ window.GDD = {
         { s: "decided", t: "Home is the best port in the game.",
           list: ["Full repair and refit, for silver", "The travelling salesman", "Re-equip consumables from the chest", "Free crew reassignment"] },
         { s: "decided", t: "The starting-deck builder is pre-expedition only. Mid-chain the deck changes through rewards and paid removal." },
-        { s: "decided", t: "Each saga at most once per expedition, unless its voyage was cancelled to defend the village. The chain is three sagas in any order, then the convergence." },
+        { s: "decided", t: "Each saga at most once per expedition, unless its voyage was cancelled to defend the village. The chain is three sagas in any order, then the convergence.", see: ["village", "production"] },
         { s: "decided", t: "Defeat at sea ends the expedition. No checkpoints, no retries.", see: ["defeat"] },
         { s: "decided", t: "Finishing the third saga while chained leads straight into the convergence as the final voyage.", see: ["endings"] },
         { s: "risk", t: "A defeat on the fourth voyage forfeits hours of play. Banking at every homecoming and save-and-quit are the counterweights and must be protected." },
@@ -141,7 +142,6 @@ window.GDD = {
         { s: "risk", t: "A player who stores every prize sails with no drawbacks, and the chain stops getting harder. Attacks on the village have to be the price of that.", see: ["village"] },
         { s: "risk", t: "A chained ship may outgrow the sagas. There is a warning sign for a chain that is too hard, but none yet for one that is too easy.", see: ["stakes"] },
         { s: "open", t: "After the third saga, is there a homecoming with repairs and the choice to conclude before the convergence begins?" },
-        { s: "open", t: "Can one captain sail with a prize another captain brought home?", rec: "Yes. The village is shared, so its prizes are too. Completing a saga still counts per captain.", see: ["endings"] }
       ],
       numbers: ["Home repair and refit prices between voyages"]
     },
@@ -272,9 +272,8 @@ window.GDD = {
         { s: "risk", t: "Unanswered wants weaken a village that is already struggling. The least a building gives must still be worth having.", see: ["rejected"] },
         { s: "risk", t: "A rough voyage can bring home no timber, and then nothing can be built or defended. The lumber yard has to come early." },
         { s: "risk", t: "A careful player may spend everything on defences, sail with no timber, and sink." },
-        { s: "open", t: "Which buildings are in the first version?", rec: "Lumber yard, healer, smithy, palisade, watchtower and prize hall. That is timber, healing, damage, two ways to defend, and a home for the prize.", see: ["production"] },
       ],
-      numbers: ["Plots in the village", "How many buildings the first version has", "How often somebody turns up, how many, and how many may stay", "What each building supplies per voyage", "How often a visit brings a new want", "How much less a building gives while its want is unanswered", "Timber to build and to mend", "How strong an attack is, and how that grows with stored prizes", "How strong a foe must be to call you home", "How much your defences weaken a foe before the fjord", "How damaged the ship is after losing in the fjord", "How much each defence is worth", "How many buildings a lost attack wrecks"]
+      numbers: ["Plots in the village", "How often somebody turns up, how many, and how many may stay", "What each building supplies per voyage", "How often a visit brings a new want", "How much less a building gives while its want is unanswered", "Timber to build and to mend", "How strong an attack is, and how that grows with stored prizes", "How strong a foe must be to call you home", "How much your defences weaken a foe before the fjord", "How damaged the ship is after losing in the fjord", "How much each defence is worth", "How many buildings a lost attack wrecks"]
     },
 
     /* ─────────────────────── CAPTAINS AND PROGRESSION ─────────────────────── */
@@ -912,11 +911,14 @@ window.GDD = {
         { s: "decided", t: "Features still to come, such as Act II, are described clearly to players." },
         { s: "decided", t: "After a won raid in the first version, the prize comes home and you can set out again. The sail home is skipped.", why: "Sail, raid, come home, build and set out again is a whole game, even before Act II exists.", see: ["expedition"] },
         { s: "decided", t: "In the first version, a prize's boon and drawback start on your next voyage, if you carry it. A stored prize gives neither.", why: "It gives players a real reason to risk carrying it.", see: ["prize"] },
-        { s: "decided", t: "The first version has the whole village except rivals to hunt, with only a handful of buildings. The fjord fight is in.", why: "The fjord fight reuses the normal combat, so it costs little.", see: ["village"] },
-        { s: "decided", t: "Until rivals arrive, a stolen prize is won back by playing its saga again." },
+        { s: "decided", t: "The first version has the whole village except rivals to hunt, with only a few buildings. The fjord fight is in.", why: "The fjord fight reuses the normal combat, so it costs little.", see: ["village"] },
+        { s: "decided", t: "The first version has six buildings.",
+          list: ["Lumber yard", "Healer", "Smithy", "Palisade", "Watchtower", "Prize hall"], why: "They cover timber, healing, damage, two ways to defend, and a home for the prize.", see: ["village"] },
+        { s: "decided", t: "Until rivals arrive, a stolen prize is won back by playing its saga again, even in the same expedition.", why: "With only a couple of sagas, there may be nothing else left to sail for.", see: ["expedition"] },
         { s: "decided", t: "Whether to build more before the Early Access release is decided once the first version is playable." },
         { s: "decided", t: "No cut order and no fallback scope. Everything ships by the full release." },
         { s: "decided", t: "No testing until the design is locked." },
+        { s: "decided", t: "The design is locked when everything the first version needs has an answer. Questions about later stages may stay open." },
         { s: "decided", t: "The heaviest content costs, in order.",
           list: [
             "Three sagas and the convergence, by a wide margin",
@@ -957,9 +959,7 @@ window.GDD = {
         { s: "decided", t: "Having no reputation system is the largest single scope saving.", see: ["rejected"] },
         { s: "risk", t: "A solo build of this size is a multi-year effort." },
         { s: "risk", t: "The first version stops at the raid. It leaves out Act II, the most original and least proven idea, so players first judge the more familiar half." },
-        { s: "open", t: "In the first version, does a stolen prize reopen its saga in the same expedition?", rec: "Yes. With only a couple of sagas, there may be nothing else left to sail for.", see: ["expedition", "village"] },
         { s: "open", t: "Which sagas are in the first version." },
-        { s: "open", t: "What 'locked' means: which open questions must be answered before testing starts.", rec: "Everything the first version needs has an answer. Questions about later stages may stay open." },
         { s: "open", t: "The first saga, captain and prize to build against." },
         { s: "open", t: "A per-saga content checklist: event counts, enemy counts, boss definitions." }
       ]
