@@ -43,6 +43,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 .points{margin:22px 0 0;padding:0;list-style:none;max-width:44em}
 .points li{padding:9px 0;border-bottom:1px solid var(--line2)}
 .points li:last-child{border-bottom:0}
+.set::after{content:"Settled";display:inline-block;margin-left:10px;padding:3px 6px;border:1px solid currentColor;border-radius:4px;font:500 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--sea);vertical-align:2px}
 
 /* the sketch */
 .sketch{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:24px;margin-top:24px;align-items:start}
@@ -88,16 +89,21 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 .key b{color:var(--ink);font-weight:600}
 
 /* how people arrive, and what they want */
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:26px;border-block:1px solid var(--line)}
-.three>div{padding:20px 22px 22px;border-left:1px solid var(--line)}
-.three>div:first-child{border-left:0;padding-left:0}
-.three p{margin:6px 0 0;font-size:15px;color:var(--ink2)}
-
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:22px 24px;margin:26px 0 0}
+.ways div{border-top:3px solid var(--sea);padding-top:12px}
+.ways dt{font:700 1.1rem/1.25 var(--display)}
+.ways dd{margin:5px 0 0;font-size:15px;line-height:1.45;color:var(--ink2)}
 .wants{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:20px}
 .wants figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
 .wants blockquote{margin:0;font:600 1.1rem/1.35 var(--display);text-wrap:pretty}
 .wants figcaption{font-size:14px;color:var(--ink2)}
 .wants figcaption b{display:block;color:var(--ink);font-weight:600}
+.output{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;margin:26px 0 0;padding:0;max-width:860px}
+.output div{display:flex;gap:7px;color:var(--sea);margin-bottom:10px}
+.output svg{width:26px;height:33px}
+.output .gone{opacity:.16}
+.output b{display:block;font-weight:600}
+.output span{display:block;font-size:15px;line-height:1.45;color:var(--ink2);margin-top:2px}
 
 /* the feast */
 .feast{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;max-width:760px}
@@ -152,9 +158,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   .steps::before{left:11px;right:auto;top:14px;bottom:40px;border-top:0;border-left:2px solid var(--ink)}
   .steps a{display:grid;grid-template-columns:24px 1fr;column-gap:14px;text-align:left;padding:6px 0}
   .steps i{grid-row:1/span 2;margin:3px auto 0}
-  .three,.fork,.two{grid-template-columns:minmax(0,1fr)}
-  .three>div,.three>div:first-child{border-left:0;padding:18px 0;border-top:1px solid var(--line)}
-  .three>div:first-child{border-top:0}
+  .fork,.two,.output{grid-template-columns:minmax(0,1fr)}
   .fork>div+div,.two>div+div{margin-top:24px}
   .idea{grid-template-columns:minmax(0,1fr)}
   .pick{justify-self:start}
@@ -173,7 +177,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   </div>
   <h1>The village</h1>
   <p class="pitch">People hear what you did at sea, and they come. Each one brings a trade, and you choose where to build for them. Raiders hear about it too.</p>
-  <p class="aside">These are ideas to argue about, not decisions. What is already <a href="#settled">settled</a> and what still <a href="#questions">needs an answer</a> is at the bottom.</p>
+  <p class="aside">Lines marked “Settled” are decided. The rest are ideas to argue about. The full lists of what is <a href="#settled">settled</a> and what still <a href="#questions">needs an answer</a> are at the bottom.</p>
 
   <ol class="steps" aria-label="One visit">
     <li><a href="#feast"><i></i><b>The feast</b><small>Tell the tale, quietly or loudly</small></a></li>
@@ -200,7 +204,8 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     </div>
   </div>
   <ul class="points">
-    <li>The player picks the danger. An attack never feels like bad luck.</li>
+    <li class="set">You choose how loudly to tell it. Louder brings more people and a stronger foe.</li>
+    <li>The player picks the danger, so an attack never feels like bad luck.</li>
     <li>A prize at home always draws somebody, so storing one is never free. No prize, no attack.</li>
     <li>Only a tale about a prize in the village can be told loudly.</li>
     <li>Skip the visit and the tale is told by the fire. That is the smallest attack there is.</li>
@@ -212,24 +217,18 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 <section id="people">
   <h2>The people: who came, and what they want</h2>
   <p class="lead">Nobody buys a building here. People arrive, and their trade is the building. A smith steps ashore, so now you can build a smithy. Timber raises it.</p>
-  <div class="three">
-    <div>
-      <h3>Your exploits bring them</h3>
-      <p>You did something worth hearing about. It makes no difference how you won.</p>
-    </div>
-    <div>
-      <h3>Events bring them</h3>
-      <p>Somebody asks to come along, or you free people another crew has taken.</p>
-    </div>
-    <div>
-      <h3>Your crew can settle</h3>
-      <p>Let a specialist go at home and they open a building, instead of just leaving.</p>
-    </div>
-  </div>
+  <dl class="ways">
+    <div><dt>Your exploits</dt><dd>You did something worth hearing about. It makes no difference how you won.</dd></div>
+    <div><dt>Events</dt><dd>Somebody asks to come along, or you free captives another crew has taken.</dd></div>
+    <div><dt>Your own crew</dt><dd>Let a specialist go at home and they settle and open a building.</dd></div>
+    <div><dt>Pilgrims</dt><dd>Strangers come to see the prize you stored. Some of them stay.</dd></div>
+    <div><dt>A stowaway</dt><dd>Somebody was hiding in the hold the whole time.</dd></div>
+  </dl>
   <ul class="points">
-    <li>Two or three turn up and you choose who stays, like a reward after a fight.</li>
+    <li class="set">These five ways bring people.</li>
+    <li class="set">When several arrive, the player chooses who stays.</li>
     <li>Every building has an owner with a name and a face. You never give anyone a job.</li>
-    <li>Every plank you build with is one you cannot repair with at sea.</li>
+    <li class="set">Every plank you build with is one you cannot repair with at sea.</li>
   </ul>
   <h3 class="group">Owners want things</h3>
   <p class="lead">An owner can ask you for one thing. You find it on a raid or in an event. These are examples.</p>
@@ -239,11 +238,17 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     <figure><blockquote>“A queen. A bee, I mean. Do not bring me a queen.”</blockquote><figcaption><b>The beekeeper</b> Look for a trader</figcaption></figure>
     <figure><blockquote>“They took my brother. I would like him back.”</blockquote><figcaption><b>The lumberman</b> Look for a rival crew</figcaption></figure>
   </div>
+  <ol class="output" aria-label="What a want does to the healer’s draughts">
+    <li><div><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M8 1h8v3h-2v6c5 2 8 6 8 10 0 6-4 9-10 9S2 26 2 20c0-4 3-8 8-10V4H8Z" fill="currentColor"/></svg><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M8 1h8v3h-2v6c5 2 8 6 8 10 0 6-4 9-10 9S2 26 2 20c0-4 3-8 8-10V4H8Z" fill="currentColor"/></svg><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M8 1h8v3h-2v6c5 2 8 6 8 10 0 6-4 9-10 9S2 26 2 20c0-4 3-8 8-10V4H8Z" fill="currentColor"/></svg></div><b>The healer asks</b><span>You have one voyage to find the herb. Nothing changes yet.</span></li>
+    <li><div><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M8 1h8v3h-2v6c5 2 8 6 8 10 0 6-4 9-10 9S2 26 2 20c0-4 3-8 8-10V4H8Z" fill="currentColor"/></svg><svg class="gone" viewBox="0 0 24 30" aria-hidden="true"><path d="M8 1h8v3h-2v6c5 2 8 6 8 10 0 6-4 9-10 9S2 26 2 20c0-4 3-8 8-10V4H8Z" fill="currentColor"/></svg><svg class="gone" viewBox="0 0 24 30" aria-hidden="true"><path d="M8 1h8v3h-2v6c5 2 8 6 8 10 0 6-4 9-10 9S2 26 2 20c0-4 3-8 8-10V4H8Z" fill="currentColor"/></svg></div><b>You come home without it</b><span>The hut gives you less. It never gives nothing.</span></li>
+    <li><div><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M8 1h8v3h-2v6c5 2 8 6 8 10 0 6-4 9-10 9S2 26 2 20c0-4 3-8 8-10V4H8Z" fill="currentColor"/></svg><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M8 1h8v3h-2v6c5 2 8 6 8 10 0 6-4 9-10 9S2 26 2 20c0-4 3-8 8-10V4H8Z" fill="currentColor"/></svg><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M8 1h8v3h-2v6c5 2 8 6 8 10 0 6-4 9-10 9S2 26 2 20c0-4 3-8 8-10V4H8Z" fill="currentColor"/></svg></div><b>You bring it home</b><span>The hut gives you everything again.</span></li>
+  </ol>
   <ul class="points">
-    <li>The route map marks one place that has it. A want can change which way you sail.</li>
+    <li class="set">A visit can bring one new want, never more. Sometimes it brings none.</li>
+    <li class="set">Raiders who get through can take an owner. That building stays shut until you bring them home.</li>
+    <li>The route map marks one place where the thing, or the person, can be found.</li>
     <li>It takes space in the hold, so it competes with timber and loot.</li>
-    <li>Bring it home and the building gets better for good.</li>
-    <li>Ignore it and nothing happens. A want is a wish, never upkeep.</li>
+    <li>Answer a want and the owner thanks you with one extra item. Otherwise a want can only cost you.</li>
   </ul>
 </section>
 
@@ -312,7 +317,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 
 <section id="buildings">
   <h2>What you can build</h2>
-  <p class="lead">Each building does one thing you can say in one sentence. These are examples to react to.</p>
+  <p class="lead">Each building does one thing you can say in one sentence. For a voyage that is timber or a one-use item, never a lasting effect. These are examples to react to.</p>
   <div class="two">
     <div>
       <h3>For the voyage</h3>
@@ -322,8 +327,6 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
         <div><dt>Smithy</dt><dd>Fire pots, for a burst of damage.</dd></div>
         <div><dt>Rune-carver</dt><dd>A charm that lifts a curse.</dd></div>
         <div><dt>Bathhouse</dt><dd>A clear head: something that clears junk cards.</dd></div>
-        <div><dt>Storehouse</dt><dd>Room to equip one more consumable.</dd></div>
-        <div><dt>Boathouse</dt><dd>Unlocks another class of ship.</dd></div>
       </dl>
     </div>
     <div>
@@ -374,9 +377,9 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   <h2>What could go wrong</h2>
   <ul class="points">
     <li>The village steals the show. A visit that takes longer than a few fights has grown too big.</li>
-    <li>Wants pile up and turn into a to-do list. One or two at a time is plenty.</li>
+    <li>Ignored wants pile up until the village is weak and the player stops caring.</li>
     <li>A rough voyage brings home no timber, so nothing gets built. The lumber yard has to come early.</li>
-    <li>The right person never turns up. Choosing between newcomers softens that, but does not remove it.</li>
+    <li>The right person never turns up. Choosing who stays softens that, but does not remove it.</li>
     <li>The line gets solved with a maze of walls. Berserkers exist to break mazes.</li>
     <li>Loud tales become automatic for a strong village. A louder tale has to stay frightening.</li>
     <li>Raiders cutting down people reads grim beside geese and beehives. The tone needs care.</li>
@@ -660,13 +663,8 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   /* ═════════════ IDEAS TO PICK FROM ═════════════ */
   var IDEAS = [
     ["Suggested for the village", [
-      ["Owners want things", "A building’s owner asks for one thing. You find it on a raid or in an event.", "It gives you a reason to sail one way and not another.", "Medium. A list of wants, and a mark on the map."],
-      ["Choose who stays", "Two or three people arrive, and you keep one.", "Every village turns out different.", "Cheap. It works like a reward after a fight."],
-      ["A specialist settles", "Let a specialist go at home, and they open a building.", "Making room aboard becomes a gift and not only a loss.", "Cheap."],
-      ["Taken, not lost", "Raiders can take an owner. Their building stays shut until you bring them home.", "Losing at home starts a story, and the way to fix it is at sea.", "Medium. It works like a want."],
       ["Bend the line", "Raiders show their path. You move buildings to change it.", "It is a small puzzle with a new answer every visit.", "Medium. One board, one path, a few foes."],
       ["Close together burns", "Neighbours help each other, and fire jumps between them.", "One rule gives placement its hard choice.", "Cheap."],
-      ["The loud tale", "You choose how loudly to tell the tale. Louder brings more people and a stronger foe.", "The player sets the difficulty by boasting.", "Cheap. One choice per visit."],
       ["The beacons", "A strong foe lights fires you can see at sea.", "It turns a rule into a moment players will talk about.", "Cheap. The fight uses the normal rules."],
       ["Prizes bend the rules", "Each stored prize changes one rule for the buildings around it.", "Every saga changes how the village plays.", "Medium. One rule per prize."],
       ["A village that answers", "Click the geese and they scatter. Click a roof and somebody shouts.", "Charm, for the price of a few small animations.", "Cheap."]
@@ -675,9 +673,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
       ["The oath cup", "At the feast you swear to do one thing on the next voyage. Keep the oath and it is carved into the hall. Break it and nothing happens.", "It makes you play a voyage differently.", "Medium. It needs a list of good oaths."],
       ["Three make a great one", "Three of the same building, touching, become one bigger building.", "It frees space when the village is full.", "Medium. It adds a second placement puzzle."],
       ["The insult match", "Before a strong foe comes, their envoy insults you at your own table. You answer with things that happened on your voyages.", "It is funny, very Norse, and it suits the Skald.", "Expensive. It is all writing."],
-      ["Two wants, one gift", "Two owners want the same thing and you have only one.", "A small, funny, painful choice.", "Cheap, once wants exist."],
-      ["Pilgrims", "Strangers come to see the prize you stored. Some of them stay.", "A stored prize brings good as well as danger.", "Cheap."],
-      ["The stowaway", "Somebody was hiding in the hold the whole time.", "A surprise on a day when you expected nobody.", "Nearly free."]
+      ["Two wants, one gift", "Two owners want the same thing and you have only one.", "A small, funny, painful choice.", "Cheap, once wants exist."]
     ]],
     ["Suggested to leave out", [
       ["Board-game captures", "A raider who steps between two of your pieces is caught, as in the Viking game hnefatafl.", "Clever and authentic, but harder to read than a line and some towers.", "Medium."],
