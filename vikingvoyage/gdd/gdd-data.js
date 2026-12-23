@@ -126,6 +126,7 @@ window.GDD = {
         { s: "decided", t: "At every homecoming you choose for each prize: carry it on, or leave it in the village.", why: "A player trying a new build should not have to risk a prize to do it.", see: ["village", "prize"] },
         { s: "decided", t: "A stored prize can be taken aboard again for a later voyage." },
         { s: "decided", t: "A prize aboard is lost if the ship sinks. A prize in the village is safe from the sea. The saga counts either way." },
+        { s: "decided", t: "A prize lost at sea is won back by playing its saga again. The saga still counts as completed from the first time.", see: ["village"] },
         { s: "decided", t: "Stacked drawbacks are what makes a long chain harder. The world never scales.", why: "Later voyages are harder because the captain is rich and increasingly haunted, not because enemies grew.", see: ["prize"] },
         { s: "decided", t: "Which saga to take first is the chain's strategy: which boon you want longest, which drawback you can live with." },
         { s: "decided", t: "Home is the best port in the game.",
@@ -140,8 +141,7 @@ window.GDD = {
         { s: "risk", t: "A player who stores every prize sails with no drawbacks, and the chain stops getting harder. Attacks on the village have to be the price of that.", see: ["village"] },
         { s: "risk", t: "A chained ship may outgrow the sagas. There is a warning sign for a chain that is too hard, but none yet for one that is too easy.", see: ["stakes"] },
         { s: "open", t: "After the third saga, is there a homecoming with repairs and the choice to conclude before the convergence begins?" },
-        { s: "open", t: "Can one captain sail with a prize another captain brought home?", rec: "Yes. The village is shared, so its prizes are too. Completing a saga still counts per captain.", see: ["endings"] },
-        { s: "open", t: "How is a prize that was lost at sea won back?", rec: "By playing its saga again. The first time still counts.", see: ["village"] }
+        { s: "open", t: "Can one captain sail with a prize another captain brought home?", rec: "Yes. The village is shared, so its prizes are too. Completing a saga still counts per captain.", see: ["endings"] }
       ],
       numbers: ["Home repair and refit prices between voyages"]
     },
@@ -201,6 +201,7 @@ window.GDD = {
         { s: "decided", t: "Your home settlement is a village that grows between voyages.", why: "It turns what you bring home into something you can see.", see: ["roster"] },
         { s: "decided", t: "The voyage stays the main game. A visit to the village takes 10–15 minutes at most, and often no time at all.", why: "It is the breath between voyages, not a second game to manage." },
         { s: "decided", t: "A visit opens with the feast.", why: "The tale decides who attacks, so you know before you spend any timber." },
+        { s: "decided", t: "You choose to store or carry each prize before the feast.", why: "A loud tale needs a prize that stays in the village.", see: ["expedition"] },
         { s: "decided", t: "The village grows with people. They come because tales of your voyages have spread." },
         { s: "decided", t: "People arrive in five ways.", see: ["events", "ship", "prize"],
           list: [
@@ -271,9 +272,9 @@ window.GDD = {
         { s: "risk", t: "Unanswered wants weaken a village that is already struggling. The least a building gives must still be worth having.", see: ["rejected"] },
         { s: "risk", t: "A rough voyage can bring home no timber, and then nothing can be built or defended. The lumber yard has to come early." },
         { s: "risk", t: "A careful player may spend everything on defences, sail with no timber, and sink." },
-        { s: "open", t: "Do you choose to store or carry a prize before the feast?", rec: "Yes. How loudly you can tell the tale depends on whether a prize stays in the village.", see: ["expedition"] },
+        { s: "open", t: "Which buildings are in the first version?", rec: "Lumber yard, healer, smithy, palisade, watchtower and prize hall. That is timber, healing, damage, two ways to defend, and a home for the prize.", see: ["production"] },
       ],
-      numbers: ["Plots in the village", "How often somebody turns up, how many, and how many may stay", "What each building supplies per voyage", "How often a visit brings a new want", "How much less a building gives while its want is unanswered", "Timber to build and to mend", "How strong an attack is, and how that grows with stored prizes", "How strong a foe must be to call you home", "How much your defences weaken a foe before the fjord", "How damaged the ship is after losing in the fjord", "How much each defence is worth", "How many buildings a lost attack wrecks"]
+      numbers: ["Plots in the village", "How many buildings the first version has", "How often somebody turns up, how many, and how many may stay", "What each building supplies per voyage", "How often a visit brings a new want", "How much less a building gives while its want is unanswered", "Timber to build and to mend", "How strong an attack is, and how that grows with stored prizes", "How strong a foe must be to call you home", "How much your defences weaken a foe before the fjord", "How damaged the ship is after losing in the fjord", "How much each defence is worth", "How many buildings a lost attack wrecks"]
     },
 
     /* ─────────────────────── CAPTAINS AND PROGRESSION ─────────────────────── */
@@ -553,7 +554,7 @@ window.GDD = {
         { s: "open", t: "The three prizes, their boons and their drawbacks." },
         { s: "open", t: "What does activating the prize cost?", rec: "It wakes the drawback one step, for the rest of the expedition. The drawback still creeps in slowly by itself." },
         { s: "open", t: "How often can the prize be activated?", rec: "Once per fight, for no energy. The price is the limit.", see: ["turn"] },
-        { s: "open", t: "What stops a player activating it freely in the last fight before concluding?", rec: "The prize comes home as awake as you made it, and gives the village less.", see: ["progression"] }
+        { s: "open", t: "What stops a player activating it freely in the last fight before concluding?", rec: "The prize stays as awake as you left it, for the next time anyone carries it.", see: ["expedition"] }
       ]
     },
 
@@ -909,6 +910,10 @@ window.GDD = {
         { s: "decided", t: "The first version.",
           list: ["Three captains", "The village", "A couple of sagas", "Act I", "The raid"], see: ["roster", "voyage"] },
         { s: "decided", t: "Features still to come, such as Act II, are described clearly to players." },
+        { s: "decided", t: "After a won raid in the first version, the prize comes home and you can set out again. The sail home is skipped.", why: "Sail, raid, come home, build and set out again is a whole game, even before Act II exists.", see: ["expedition"] },
+        { s: "decided", t: "In the first version, a prize's boon and drawback start on your next voyage, if you carry it. A stored prize gives neither.", why: "It gives players a real reason to risk carrying it.", see: ["prize"] },
+        { s: "decided", t: "The first version has the whole village except rivals to hunt, with only a handful of buildings. The fjord fight is in.", why: "The fjord fight reuses the normal combat, so it costs little.", see: ["village"] },
+        { s: "decided", t: "Until rivals arrive, a stolen prize is won back by playing its saga again." },
         { s: "decided", t: "Whether to build more before the Early Access release is decided once the first version is playable." },
         { s: "decided", t: "No cut order and no fallback scope. Everything ships by the full release." },
         { s: "decided", t: "No testing until the design is locked." },
@@ -952,11 +957,9 @@ window.GDD = {
         { s: "decided", t: "Having no reputation system is the largest single scope saving.", see: ["rejected"] },
         { s: "risk", t: "A solo build of this size is a multi-year effort." },
         { s: "risk", t: "The first version stops at the raid. It leaves out Act II, the most original and least proven idea, so players first judge the more familiar half." },
-        { s: "open", t: "What happens after a won raid in the first version: does the prize come home, and can you set out again?", rec: "Yes to both. The prize goes to the village or stays aboard, so it matters before Act II exists.", see: ["village"] },
-        { s: "open", t: "What a prize's boon and drawback do in a version without Act II." },
-        { s: "open", t: "How much of the village is in the first version?", rec: "Buildings, people, supplies, stored prizes and attacks. It is the part players return to between voyages.", see: ["village"] },
+        { s: "open", t: "In the first version, does a stolen prize reopen its saga in the same expedition?", rec: "Yes. With only a couple of sagas, there may be nothing else left to sail for.", see: ["expedition", "village"] },
         { s: "open", t: "Which sagas are in the first version." },
-        { s: "open", t: "What 'locked' means: which open questions must be answered before testing starts." },
+        { s: "open", t: "What 'locked' means: which open questions must be answered before testing starts.", rec: "Everything the first version needs has an answer. Questions about later stages may stay open." },
         { s: "open", t: "The first saga, captain and prize to build against." },
         { s: "open", t: "A per-saga content checklist: event counts, enemy counts, boss definitions." }
       ]
