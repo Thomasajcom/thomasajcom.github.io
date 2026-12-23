@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T07:04:38+00:00",
+ "generatedAt": "2026-12-23T23:26:03+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -366,24 +366,24 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-21",
+    "asOf": "2026-12-22",
     "week": {
      "downloads": 5,
-     "redownloads": 3,
+     "redownloads": 4,
      "updates": 2,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 17,
-     "redownloads": 7,
+     "downloads": 16,
+     "redownloads": 8,
      "updates": 16,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
      "downloads": 507,
-     "redownloads": 113,
+     "redownloads": 114,
      "updates": 121,
      "purchases": 1,
      "proceeds": 0.0
@@ -397,7 +397,7 @@
       ],
       [
        "DE",
-       3
+       2
       ],
       [
        "IT",
@@ -479,7 +479,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-22T13:55:48Z",
+    "asOf": "2026-12-23T12:12:34Z",
     "onStore": true,
     "tracked": true,
     "keywords": 379,
@@ -488,8 +488,8 @@
     "ranked": 26,
     "top10": 1,
     "top3": 1,
-    "visibility": 14.96,
-    "change7": 24,
+    "visibility": 14.48,
+    "change7": 20,
     "change30": null,
     "best": [
      {
@@ -501,62 +501,59 @@
      {
       "keyword": "gaveliste",
       "store": "no",
-      "rank": 16,
+      "rank": 17,
       "popularity": 32
-     },
-     {
-      "keyword": "ギフト",
-      "store": "jp",
-      "rank": 37,
-      "popularity": 47
-     }
-    ],
-    "up": [
-     {
-      "keyword": "ギフト",
-      "store": "jp",
-      "rank": 37,
-      "was": 0,
-      "popularity": 47
      },
      {
       "keyword": "gift list",
       "store": "gb",
-      "rank": 77,
+      "rank": 59,
+      "popularity": 51
+     }
+    ],
+    "up": [
+     {
+      "keyword": "gift list",
+      "store": "gb",
+      "rank": 59,
       "was": 175,
       "popularity": 51
+     },
+     {
+      "keyword": "ギフト",
+      "store": "jp",
+      "rank": 63,
+      "was": 0,
+      "popularity": 47
      }
     ],
     "down": [
      {
-      "keyword": "kringle",
-      "store": "au",
-      "rank": 72,
-      "was": 59,
-      "popularity": 24
-     },
-     {
       "keyword": "lista regali",
       "store": "it",
-      "rank": 60,
+      "rank": 74,
       "was": 56,
       "popularity": 30
+     },
+     {
+      "keyword": "kringle",
+      "store": "au",
+      "rank": 79,
+      "was": 59,
+      "popularity": 24
      }
     ],
     "top10List": [
      "プレゼント記録 @jp"
     ],
     "top10Rare": [
-     "bryllupsdag @no",
      "bursdagsgave @no",
-     "cadeaulijst @nl",
      "fødselsdagsgave @dk",
      "gaveideer @no",
      "presang @au",
      "presang @ca",
      "presang @cn",
      "presang @de",
-     "presang @dk",
      "presang @es",
      "presang @fr",
      "presang @it",
@@ -583,7 +580,7 @@
     "next": {
      "priority": 3,
      "title": "Push “gaveliste” into the top 10 in Norway",
-     "why": "Presang is #16 for it (popularity 32), in the title. More ratings in that store is the next lever.",
+     "why": "Presang is #17 for it (popularity 32), in the title. More ratings in that store is the next lever.",
      "store": "no"
     }
    }
@@ -1009,27 +1006,27 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-21",
+    "asOf": "2026-12-22",
     "week": {
-     "downloads": 3,
-     "redownloads": 10,
-     "updates": 3,
+     "downloads": 2,
+     "redownloads": 15,
+     "updates": 4,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 30,
-     "redownloads": 97,
-     "updates": 20,
+     "downloads": 28,
+     "redownloads": 98,
+     "updates": 22,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
      "downloads": 11585,
-     "redownloads": 12121,
-     "updates": 11572,
+     "redownloads": 12126,
+     "updates": 11574,
      "purchases": 75,
-     "proceeds": 2447.27
+     "proceeds": 2445.34
     },
     "since": 2016,
     "countries": {
@@ -1075,11 +1072,11 @@
        1
       ],
       [
-       "IT",
+       "KR",
        1
       ],
       [
-       "KR",
+       "TR",
        1
       ]
      ],
@@ -1138,68 +1135,68 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-22T19:10:19Z",
+    "asOf": "2026-12-23T14:01:14Z",
     "onStore": true,
     "tracked": true,
     "keywords": 823,
     "searched": 342,
     "stores": 20,
-    "ranked": 59,
+    "ranked": 58,
     "top10": 1,
     "top3": 0,
-    "visibility": 30.11,
-    "change7": 6,
+    "visibility": 26.24,
+    "change7": -7,
     "change30": null,
     "best": [
      {
       "keyword": "skatt",
       "store": "no",
-      "rank": 6,
+      "rank": 7,
       "popularity": 28
      },
      {
       "keyword": "porcentagem",
       "store": "br",
-      "rank": 11,
+      "rank": 12,
       "popularity": 32
      },
      {
-      "keyword": "percentage calculator",
-      "store": "us",
+      "keyword": "prozentrechner",
+      "store": "de",
       "rank": 18,
-      "popularity": 40
+      "popularity": 35
      }
     ],
     "up": [
      {
-      "keyword": "porcentagem",
-      "store": "br",
-      "rank": 11,
-      "was": 16,
-      "popularity": 32
+      "keyword": "免税",
+      "store": "cn",
+      "rank": 50,
+      "was": 134,
+      "popularity": 51
      },
      {
-      "keyword": "percentage calculator",
-      "store": "gb",
-      "rank": 25,
-      "was": 54,
+      "keyword": "porcentagem",
+      "store": "br",
+      "rank": 12,
+      "was": 16,
       "popularity": 32
      }
     ],
     "down": [
+     {
+      "keyword": "kalkulator",
+      "store": "no",
+      "rank": 131,
+      "was": 70,
+      "popularity": 66
+     },
      {
       "keyword": "打折",
       "store": "cn",
       "rank": 0,
       "was": 30,
       "popularity": 21
-     },
-     {
-      "keyword": "退稅",
-      "store": "tw",
-      "rank": 101,
-      "was": 95,
-      "popularity": 44
      }
     ],
     "top10List": [
@@ -1213,8 +1210,10 @@
      "gratuidad @es",
      "juomaraha @fi",
      "kateprosentti @fi",
+     "mva kalkulator @no",
      "percent calculator @cn",
      "percent calculator @us",
+     "procent calculator @nl",
      "procent räknare @se",
      "procent van @nl",
      "procenten @nl",
@@ -1859,14 +1858,9 @@
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     }
    ],
-   "stale": {
-    "why": "it did not accept the key",
-    "since": "2026-12-22T06:39:16+00:00",
-    "all": false
-   },
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-21",
+    "asOf": "2026-12-22",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -1915,7 +1909,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-22T19:13:39Z",
+    "asOf": "2026-12-23T14:55:35Z",
     "onStore": true,
     "tracked": true,
     "keywords": 572,
@@ -3038,7 +3032,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-21",
+    "asOf": "2026-12-22",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -3087,13 +3081,13 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-22T19:12:15Z",
+    "asOf": "2026-12-23T14:47:05Z",
     "onStore": true,
     "tracked": true,
     "keywords": 745,
     "searched": 326,
     "stores": 11,
-    "ranked": 3,
+    "ranked": 4,
     "top10": 0,
     "top3": 0,
     "visibility": 0,
@@ -3364,7 +3358,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 1
     }
    },
    "readiness": null,
@@ -3603,7 +3597,16 @@
     "version": "1.1.6",
     "lastCommitAt": "2026-05-21T08:24:59+00:00",
     "merged": [],
-    "open": [],
+    "open": [
+     {
+      "number": 69,
+      "title": "Your run is saved when the app closes, plus clearer purchases, reminders and accessibility",
+      "draft": false,
+      "createdAt": "2026-12-23T23:25:21+00:00",
+      "branch": "fixes/1.1.7-first-batch",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -3616,14 +3619,14 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 1
     }
    },
    "readiness": null,
    "status": {
-    "level": "settled",
-    "label": "Settled",
-    "step": "On the App Store. Nothing going on.",
+    "level": "progress",
+    "label": "Unreleased changes",
+    "step": "Since 1.1.6: 1 open. No new version started.",
     "onStore": true
    },
    "attention": [],
@@ -3790,27 +3793,33 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “Your run is saved when the app closes, plus clearer purchases, reminders and accessibility” in Tenfall",
+     "why": "#69 has been open since 2026-12-23."
+    }
+   ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-21",
+    "asOf": "2026-12-22",
     "week": {
      "downloads": 0,
-     "redownloads": 0,
+     "redownloads": 2,
      "updates": 0,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 3,
-     "redownloads": 0,
+     "redownloads": 2,
      "updates": 0,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
      "downloads": 25,
-     "redownloads": 6,
+     "redownloads": 8,
      "updates": 24,
      "purchases": 0,
      "proceeds": 0.0
@@ -3882,13 +3891,13 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-22T19:16:32Z",
+    "asOf": "2026-12-23T16:11:55Z",
     "onStore": true,
     "tracked": true,
     "keywords": 246,
     "searched": 154,
     "stores": 16,
-    "ranked": 2,
+    "ranked": 1,
     "top10": 0,
     "top3": 0,
     "visibility": 0,
