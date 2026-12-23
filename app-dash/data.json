@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T23:26:03+00:00",
+ "generatedAt": "2026-12-23T23:46:33+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3345,7 +3345,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 121,
+      "title": "A dog, a viking or somebody's gran can show the exercises, with a switch to keep it serious",
+      "draft": false,
+      "createdAt": "2026-12-23T23:46:16+00:00",
+      "branch": "figure-cast",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -3358,7 +3367,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 2
     }
    },
    "readiness": null,
@@ -3538,7 +3547,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “A dog, a viking or somebody's gran can show the exercises, with a switch to keep it serious” in Extra Gear",
+     "why": "#121 has been open since 2026-12-23."
+    }
+   ],
    "numbers": null,
    "aso": null
   },
