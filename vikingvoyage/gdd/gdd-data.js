@@ -196,10 +196,10 @@ window.GDD = {
     {
       id: "village", part: "game", title: "The village",
       sum: "The home your voyages build, and the place your prizes have to be defended.",
-      page: { href: "village.html", label: "Open the village page", note: "ideas, with a sketch to play with" },
+      page: { href: "village.html", label: "Open the village page", note: "ideas, with a mead hall to play" },
       items: [
         { s: "decided", t: "Your home settlement is a village that grows between voyages.", why: "It turns what you bring home into something you can see.", see: ["roster"] },
-        { s: "decided", t: "The voyage stays the main game. A visit to the village takes 10–15 minutes at most, and often no time at all.", why: "It is the breath between voyages, not a second game to manage." },
+        { s: "decided", t: "The voyage stays the main game. A visit to the village takes 10–15 minutes at most, and often no time at all.", why: "It is the breath between voyages." },
         { s: "decided", t: "A visit opens with the feast.", why: "The tale decides who attacks, so you know before you spend any timber." },
         { s: "decided", t: "You choose to store or carry each prize before the feast.", why: "A loud tale needs a prize that stays in the village.", see: ["expedition"] },
         { s: "decided", t: "The village grows with people. They come because tales of your voyages have spread." },
@@ -222,7 +222,8 @@ window.GDD = {
         { s: "decided", t: "How you win at sea makes no difference to what you can build." },
         { s: "decided", t: "Buildings cost timber, defences included.", why: "Every plank you build with is one you cannot repair with at sea. A safer village means a harder voyage.", see: ["resources"] },
         { s: "decided", t: "A burnt building is mended with timber, for less than it cost to build." },
-        { s: "decided", t: "You place each building yourself." },
+        { s: "decided", t: "You place each building yourself, wherever you like. No spot is a bad one.", why: "Placing should feel free. Putting a wall in front of what you love is the only thing to think about." },
+        { s: "decided", t: "When you are home there is also a game to play, separate from the voyages and from placing buildings.", why: "Placing a building takes a moment. There has to be something to do next." },
         { s: "decided", t: "After a voyage you hold a feast, and choose how loudly to tell the tale.", why: "The player picks the danger, so an attack never feels like bad luck." },
         { s: "decided", t: "A louder tale brings more people and a stronger foe." },
         { s: "decided", t: "Skip a visit and the quiet tale is told for you.", why: "It brings the fewest people and the weakest attack, so skipping is always safe." },
@@ -272,6 +273,7 @@ window.GDD = {
         { s: "risk", t: "Unanswered wants weaken a village that is already struggling. The least a building gives must still be worth having.", see: ["rejected"] },
         { s: "risk", t: "A rough voyage can bring home no timber, and then nothing can be built or defended. The lumber yard has to come early." },
         { s: "risk", t: "A careful player may spend everything on defences, sail with no timber, and sink." },
+        { s: "open", t: "What is the game you play at home?", rec: "Hosting the mead hall. Slide drinks to shouting guests, then tell the tale as big as you dare. There is one to try on the village page." }
       ],
       numbers: ["Plots in the village", "How often somebody turns up, how many, and how many may stay", "What each building supplies per voyage", "How often a visit brings a new want", "How much less a building gives while its want is unanswered", "Timber to build and to mend", "How strong an attack is, and how that grows with stored prizes", "How strong a foe must be to call you home", "How much your defences weaken a foe before the fjord", "How damaged the ship is after losing in the fjord", "How much each defence is worth", "How many buildings a lost attack wrecks"]
     },

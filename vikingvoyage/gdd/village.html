@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Village — Viking Voyage</title>
-<meta name="description" content="Ideas for the village in Viking Voyage: who arrives, what they want, how loudly to tell the tale, and where the timber goes.">
+<meta name="description" content="Ideas for the village in Viking Voyage: the game you play at home, who arrives, what they want, how loudly to tell the tale, and where the timber goes.">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,6 +114,36 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 .hear p{margin:6px 0 0;font-size:15px;min-height:3em}
 .hear g>*{transition:opacity .25s}
 
+/* the mead hall */
+.hall{margin-top:26px;max-width:1000px}
+.hud{display:flex;align-items:center;gap:8px 20px;min-height:32px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.candle{flex:1;height:8px;border-radius:4px;background:var(--line2);overflow:hidden}
+.candle i{display:block;height:100%;background:var(--open);transform-origin:left}
+.hallbox{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--sand);aspect-ratio:2/1}
+.hallbox.tall{aspect-ratio:10/19}
+.hallbox canvas{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hallbox canvas.live{touch-action:none;cursor:crosshair}
+.hallbox canvas:focus-visible{outline:3px solid var(--sea);outline-offset:-3px;border-radius:12px}
+.over{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(430px,calc(100% - 32px));background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.over h3{font-size:1.35rem}
+.over p{margin:8px 0 16px;line-height:1.5}
+.over .btn{touch-action:manipulation}
+.hallctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:46px;margin-top:10px}
+.hallctl p{margin:0;font-size:15px;color:var(--ink2);flex:1 1 260px}
+.hallctl kbd{font:500 12px var(--mono);color:var(--ink3);margin-left:8px}
+@media (hover:none){.hallctl kbd{display:none}}
+.hallctl [aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--bg)}
+.hallctl [aria-pressed=true] kbd{color:inherit}
+#boastB{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;padding:12px 26px}
+.adds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:0;margin:16px 0 0;padding:0}
+.adds legend{padding:0 0 8px;font-weight:600}
+.adds label{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;align-content:start}
+.adds label:hover{background:var(--hover)}
+.adds label:has(input:checked){border-color:var(--sea);background:var(--panel)}
+.adds input{accent-color:var(--sea);width:16px;height:16px;margin:3px 0 0}
+.adds b{font-weight:600}
+.adds small{grid-column:2;font-size:14px;line-height:1.4;color:var(--ink2)}
+
 /* the beacons */
 .fork{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:26px;max-width:860px}
 .fork>div{border-top:3px solid var(--sea);padding-top:14px}
@@ -160,6 +190,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   .idea{grid-template-columns:minmax(0,1fr)}
   .pick{justify-self:start}
   .feast{padding:16px}
+  .adds{grid-template-columns:minmax(0,1fr)}
   .hear{gap:16px}
 }
 @media (prefers-reduced-motion:reduce){.piece .body,.hear g>*{transition:none}}
@@ -185,6 +216,43 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 </header>
 
 <main class="wrap">
+
+<section id="evening">
+  <h2>What you play at home: the mead hall</h2>
+  <p class="lead">You host the evening with your own two hands. First you slide drinks down the long table to whoever is shouting. Then you stand up and tell your tale, as big as you dare. Try it.</p>
+  <div class="hall">
+    <div class="hud"><span class="candle" id="candleBox" aria-hidden="true"><i id="candle"></i></span><span id="hallGifts"></span><span id="hallBad"></span></div>
+    <div class="hallbox" id="hallBox">
+      <canvas id="hall" tabindex="0" role="application" aria-label="The mead hall. Hold Space to choose how hard to slide and let go to send it. Up and down arrows aim. Number keys change what you slide. In the second half, hold Space to make the story bigger."></canvas>
+      <div class="over" id="hallOver"></div>
+    </div>
+    <div class="hallctl"><div class="btns" id="wares" hidden></div><button class="btn main" type="button" id="boastB" hidden>Hold to boast</button><p id="hallSay" aria-live="polite"></p></div>
+    <fieldset class="adds" id="hallB">
+      <legend>Build something, and the next evening changes</legend>
+      <label><input type="checkbox" value="yard"><b>Lumber yard</b><small>A longer table with two more seats.</small></label>
+      <label><input type="checkbox" value="smithy"><b>Smithy</b><small>A spit, so you can serve roast boar. Heavy, and it shoves everything aside.</small></label>
+      <label><input type="checkbox" value="healer"><b>Healer</b><small>Hot broth. Very slippery, and it calms one angry guest.</small></label>
+    </fieldset>
+  </div>
+  <p class="aside">This is a sketch to see if the idea is fun. Its counts and times are placeholders. Keyboard: hold Space for power, arrows to aim.</p>
+  <ul class="points">
+    <li>Every building brings one new thing to the evening. That is what is left to do after you place it.</li>
+    <li>What you brought home is what you serve. Sink a wine trader, and there is wine on the table.</li>
+    <li>Your guests are the people who live in your village, and whoever has come to hear the tale.</li>
+    <li>Happy guests leave timber and one-use items for the next voyage.</li>
+    <li>The better you served them, the more they will believe.</li>
+    <li>The boast decides how loud the tale is. It replaces picking it from a list.</li>
+    <li>A brawl ends the evening early. You never lose anything you already had.</li>
+    <li>It takes a few minutes. Skip it, and the quiet tale is told for you.</li>
+  </ul>
+
+  <h3 class="group">Three other games it could be</h3>
+  <dl class="ways">
+    <div><dt>The ice game</dt><dd>Your village plays the next one at a rough Viking ball game on the frozen fjord. Pull back and fling your people across the ice. The smith is heavy, the child is quick, and the goose obeys nobody. Each building adds a player.</dd></div>
+    <div><dt>The workshops</dt><dd>You make everything yourself. Hammer the hot iron before it cools, or brew the draught before it boils over. Each building is its own small game, and good work makes a better item.</dd></div>
+    <div><dt>The chieftain’s chair</dt><dd>Your people bring you their quarrels. Whose goose is it? Question them, look at what they brought, catch the liar, and decide. Each building brings new trouble.</dd></div>
+  </dl>
+</section>
 
 <section id="feast">
   <h2>The feast: how loudly do you tell it?</h2>
@@ -354,11 +422,12 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 
 <section id="tests">
   <h2>Why not a harvest mini-game?</h2>
-  <p class="lead">Ball X Pit lets you aim your workers once, then you watch them bounce. That wears out because the watching is the game. Anything we add should pass five tests.</p>
+  <p class="lead">Ball X Pit lets you aim your workers once, then you watch them bounce. That wears out because the watching is the game. The game you play at home should pass six tests.</p>
   <ul class="points">
-    <li>You decide something. You never only watch.</li>
+    <li>Your hands are busy. You never only watch.</li>
     <li>It differs each time because the voyage was different, not because dice were rolled.</li>
     <li>It changes the next voyage.</li>
+    <li>Every building adds something to it.</li>
     <li>One sentence explains it.</li>
     <li>Skipping it is never punished.</li>
   </ul>
@@ -374,6 +443,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 <section id="worries">
   <h2>What could go wrong</h2>
   <ul class="points">
+    <li>The hall gets dull once your hands have learned it. New buildings, new guests and what you brought home have to keep changing it.</li>
     <li>The village steals the show. A visit that takes longer than a few fights has grown too big.</li>
     <li>Ignored wants pile up until the village is weak and the player stops caring.</li>
     <li>A rough voyage brings home no timber, so nothing gets built. The lumber yard has to come early.</li>
@@ -418,6 +488,316 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   if (store.get("vv-gdd-theme")) root.setAttribute("data-theme", store.get("vv-gdd-theme"));
   paint();
   themeBtn.addEventListener("click", function () { var n = isDark() ? "light" : "dark"; root.setAttribute("data-theme", n); store.set("vv-gdd-theme", n); paint(); });
+
+  /* ═════════════ THE MEAD HALL ═════════════
+     Two halves of one evening. Serving: slide wares along a table (u is along it,
+     v is across it, so a phone can stand the table on end). Then the boast. */
+  (function () {
+    var cv = $("#hall"), ctx = cv.getContext("2d"), box = $("#hallBox");
+    var T = 60, OFF = 78, SEATS = [215, 335, 455, 575], TOP = 720, PULL = 130, EVENING = 60;
+    var WARE = {
+      mead: { name: "Mead", r: 13, slow: 300, heavy: 1, gift: 1 },
+      roast: { name: "Roast boar", r: 22, slow: 460, heavy: 4, gift: 3, from: "smithy" },
+      broth: { name: "Hot broth", r: 15, slow: 170, heavy: 1, gift: 1, from: "healer" }
+    };
+    var TALES = [
+      ["We met a ship.", "We met three ships.", "We met ten ships.", "A hundred ships.", "A hundred ships, all on fire.", "On fire, and rowed by bears.", "I was one of the bears."],
+      ["There was some wind.", "There was a storm.", "Waves as tall as this hall.", "Waves as tall as the mountain.", "We sailed over the mountain.", "We landed on the moon.", "The moon was afraid of me."],
+      ["I caught a fish.", "It was a big fish.", "It was a whale.", "It was two whales.", "One whale was inside the other.", "Inside that one, a farm.", "The farmer says hello."],
+      ["Their gate was open.", "Their gate was shut.", "Their gate was iron.", "I broke the gate with one hand.", "I broke it with one look.", "I ate the gate.", "It needed salt."]
+    ];
+    var FOLK = [
+      { name: "The child", lo: 3.3, hi: 6.6, skin: "#F0C9A4", hair: "#D9A441", cloak: "#5B8C6E", small: 1 },
+      { name: "The smith", lo: .9, hi: 2.9, skin: "#D9A27C", hair: "#3A2A22", cloak: "#7A4B3A", beard: 1, lip: "#EDB39A" },
+      { name: "The healer", lo: 1.4, hi: 4, skin: "#C98F68", hair: "#A33F2B", cloak: "#3F7C86" },
+      { name: "The fisherman", lo: .8, hi: 3.1, skin: "#E6B48E", hair: "#C9CDCB", cloak: "#4A6272", beard: 1 },
+      { name: "The stranger", lo: 2.2, hi: 4.9, skin: "#B97F5B", hair: "#1F2426", cloak: "#6B5A86" }
+    ];
+    var G = { mode: "idle" }, W, H, tall, C = {}, last = 0, going = false, held = {};
+    var rnd = function (a, b) { return a + Math.random() * (b - a); };
+    var mix = function (a, b, t) { return a + (b - a) * Math.min(1, t); };
+    var has = function (k) { return $('#hallB [value="' + k + '"]').checked; };
+    var P = function (u, v) { return tall ? [W / 2 + v, H - OFF - u] : [OFF + u, H / 2 + v]; };
+    var pop = function (t, u, v, c) { G.pops.push({ t: t, u: u, v: v, a: 1.1, c: c }); };
+    var many = function (n, w) { return n + " " + w + (n === 1 ? "" : "s"); };
+    var say = function (t) { $("#hallSay").textContent = t; };
+    var len = function () { return G.yard ? 660 : 540; };
+
+    /* ── serving ── */
+    function open() {
+      G = { mode: "serve", t: 0, next: .4, items: [], pops: [], seats: [], gifts: 0, served: 0, angry: 0, ware: "mead", ang: 0, wait: 0, yard: has("yard"), smithy: has("smithy"), healer: has("healer"), goose: null, geese: [17, 40] };
+      SEATS.slice(0, G.yard ? 4 : 3).forEach(function (u) { G.seats.push({ u: u, side: -1 }, { u: u, side: 1 }); });
+      say("Pull back from anywhere, aim along the table, and let go.");
+      wares(); show(); hud(); go();
+    }
+    function flick(du, dv, p) {
+      if (G.mode !== "serve" || G.wait > 0 || du <= 0) return;
+      var d = Math.sqrt(du * du + dv * dv), s = TOP * Math.min(1, p);
+      G.items.push({ k: G.ware, u: 40, v: 0, du: du / d * s, dv: dv / d * s, r: WARE[G.ware].r });
+      G.wait = .3;
+    }
+    function serve(dt) {
+      var L = len(); G.t += dt; G.wait -= dt; G.next -= dt;
+      var free = G.seats.filter(function (s) { return !s.g; });
+      if (G.next <= 0 && free.length && G.t < EVENING - 4) {
+        var s = free[Math.floor(Math.random() * free.length)], x = Math.random(), pat = mix(17, 11, G.t / EVENING);
+        s.g = { want: G.smithy && x < .3 ? "roast" : G.healer && x > .72 ? "broth" : "mead", left: pat, max: pat, look: Math.floor(Math.random() * 5), at: 0 };
+        G.next = mix(2.7, 1.45, G.t / EVENING);
+      }
+      if (G.geese.length && G.t > G.geese[0]) { G.geese.shift(); var sd = Math.random() < .5 ? -1 : 1; G.goose = { u: rnd(150, L - 90), v: -sd * (T + 10), dir: sd, sp: 26 }; pop("Honk!", G.goose.u, G.goose.v); }
+      if (G.goose) { G.goose.v += G.goose.dir * G.goose.sp * dt; if (Math.abs(G.goose.v) > T + 16) G.goose = null; }
+      G.items.forEach(function (i) {
+        if (i.gone) { i.gone -= dt; return; }
+        var sp = Math.sqrt(i.du * i.du + i.dv * i.dv), n = Math.max(0, sp - WARE[i.k].slow * dt);
+        if (sp) { i.du *= n / sp; i.dv *= n / sp; }
+        i.u += i.du * dt; i.v += i.dv * dt;
+        if (i.u > L || Math.abs(i.v) > T) {
+          i.gone = .35;
+          var lap = G.seats.filter(function (s) { return s.g && s.g.want && i.u < L && s.side * i.v > 0 && Math.abs(s.u - i.u) < 44; })[0];
+          if (lap) { lap.g.left -= 3; pop("In my lap!", lap.u, lap.side * (T + 30), "risk"); } else pop("Crash!", Math.min(i.u, L), i.v);
+        }
+        var o = G.goose;
+        if (o && Math.pow(o.u - i.u, 2) + Math.pow(o.v - i.v, 2) < Math.pow(i.r + 15, 2) && sp > 20) { i.du *= -.35; i.dv = rnd(-60, 60); i.u += i.du > 0 ? 6 : -6; o.sp = 190; pop("HONK!", o.u, o.v, "risk"); }
+      });
+      G.items.forEach(function (a, n) { G.items.slice(n + 1).forEach(function (b) {
+        if (a.gone || b.gone) return;
+        var x = b.u - a.u, y = b.v - a.v, d = Math.sqrt(x * x + y * y) || 1, m = a.r + b.r;
+        if (d >= m) return;
+        x /= d; y /= d;
+        var ma = WARE[a.k].heavy, mb = WARE[b.k].heavy, sum = ma + mb, push = m - d, hit = (a.du - b.du) * x + (a.dv - b.dv) * y;
+        a.u -= x * push * mb / sum; a.v -= y * push * mb / sum; b.u += x * push * ma / sum; b.v += y * push * ma / sum;
+        if (hit > 0) { var j = 1.75 * hit / sum; a.du -= j * mb * x; a.dv -= j * mb * y; b.du += j * ma * x; b.dv += j * ma * y; }
+      }); });
+      G.seats.forEach(function (s) {
+        var g = s.g; if (!g) return;
+        g.left -= dt; g.at = Math.min(1, g.at + dt * 4);
+        if (!g.want) { if (g.left <= 0) s.g = null; return; }
+        var i = G.items.filter(function (i) { return !i.gone && i.k === g.want && Math.abs(i.u - s.u) < 46 && i.v * s.side > -34 && i.du * i.du + i.dv * i.dv < 22500; })[0];
+        if (i) {
+          G.items.splice(G.items.indexOf(i), 1); g.has = g.want; g.want = null; g.left = 1.3; G.served++; G.gifts += WARE[i.k].gift;
+          pop("+" + WARE[i.k].gift, s.u, s.side * (T + 6), "played");
+          if (i.k === "broth" && G.angry) { G.angry--; pop("Calmer", s.u, s.side * (T + 40), "played"); }
+          hud();
+        } else if (g.left <= 0) {
+          s.g = null; G.angry++; pop("Bah!", s.u, s.side * (T + 30), "risk"); hud();
+          G.items.forEach(function (i) { i.du += rnd(-70, 70); i.dv += rnd(-70, 70); });
+        }
+      });
+      G.items = G.items.filter(function (i) { return i.gone === undefined || i.gone > 0; });
+      if (held.space && G.mode === "serve") G.pow = (G.pow || 0) + dt / 1.1;
+      $("#candle").style.transform = "scaleX(" + Math.max(0, 1 - G.t / EVENING) + ")";
+      if (G.angry >= 3 || G.t >= EVENING) {
+        var brawl = G.angry >= 3; G.mode = "served"; G.pull = null;
+        over(brawl ? "A brawl breaks out" : "The candle is out", (brawl ? "The evening ends early, but you keep what you were given. " : "") + "You served " + many(G.served, "guest") + " and were left " + many(G.gifts, "gift") + ". Now stand up and tell them about the voyage.", "Tell the tale", boast);
+        say(""); show();
+      }
+    }
+
+    /* ── the boast ── */
+    function boast() {
+      var pool = TALES.slice().sort(function () { return Math.random() - .5; }).slice(0, 3), calm = Math.min(1, (G.served || 0) / 22);
+      G = { mode: "boast", served: G.served, gifts: G.gifts, calm: calm, pool: pool, n: 0, cheers: 0, size: 0, pops: [], bones: [], b: 0, t: 0 };
+      story(); show(); go();
+      say("Hold to make the story bigger. Watch their faces, and let go before they stop believing you.");
+    }
+    function story() {
+      G.b = 0; G.hold = false; G.done = 0; G.verdict = "";
+      G.folk = FOLK.map(function (f) { return { f: f, lo: f.lo + rnd(-.4, .4), hi: f.hi + rnd(-.8, .5) + G.calm * .5, mood: "bored" }; });
+    }
+    function hold(on) {
+      if (G.mode !== "boast" || G.done) return;
+      if (on) { G.hold = true; return; }
+      if (!G.hold) return;
+      G.hold = false; if (G.b > .25) land();
+    }
+    function land() {
+      var out = G.folk.filter(function (p) { return p.mood === "angry"; }).length, yes = 0;
+      G.hold = false; G.done = 2.4;
+      G.folk.forEach(function (p) { if (out < 3 && (p.mood === "rapt" || p.mood === "doubt")) { p.mood = "cheer"; yes++; } });
+      G.cheers += yes; if (yes) G.size += G.b;
+      G.verdict = out >= 3 ? "Nobody believes a word." : yes === 5 ? "The whole hall roars!" : yes ? yes + " of 5 cheer." : "They yawn.";
+      say(G.verdict); hud();
+    }
+    function telling(dt) {
+      G.t += dt;
+      G.bones.forEach(function (o) { o.t += dt * 1.5; }); G.bones = G.bones.filter(function (o) { return o.t < 1; });
+      if (G.hold) {
+        G.b = Math.min(6.99, G.b + dt * (.85 + .26 * G.b));
+        G.folk.forEach(function (p, i) {
+          if (p.mood === "angry") return;
+          p.mood = G.b < p.lo ? "bored" : G.b < p.hi - .6 ? "rapt" : G.b < p.hi ? "doubt" : "angry";
+          if (p.mood === "angry") G.bones.push({ i: i, t: 0, s: rnd(-9, 9) });
+        });
+        if (G.b >= 6.98 || G.folk.filter(function (p) { return p.mood === "angry"; }).length >= 3) land();
+      }
+      if (G.done) {
+        G.done -= dt;
+        if (G.done <= 0) {
+          G.n++;
+          if (G.n < 3) { story(); say("Story " + (G.n + 1) + " of 3. They have heard bigger."); }
+          else {
+            var loud = G.size / 3, k = loud < 1.7 ? 0 : loud < 2.9 ? 1 : 2;
+            G.mode = "told"; show();
+            over(G.cheers + " of 15 cheers", ["It stays a story by the fire. A few people hear it, and so does a small band.", "They repeat it in every hall. More people will come, and so will proper raiders.", "They repeat it in every harbour. A crowd will come, and so will a strong foe."][k] + " You sail with " + many(G.gifts, "gift") + ".", "Another evening", function () { G = { mode: "idle" }; open(); });
+            say("Add a building below, and the next evening has something new in it.");
+          }
+        }
+      }
+    }
+
+    /* ── drawing ── */
+    var disc = function (x, y, r, c) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); };
+    var oval = function (x, y, a, b, c, rot) { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(x, y, a, b, rot || 0, 0, 7); ctx.fill(); };
+    var words = function (t, x, y, px, c, w) { ctx.font = (w || 700) + " " + px + "px " + C.display; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = c; ctx.fillText(t, x, y); };
+    function ware(k, x, y, s) {
+      ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+      if (k === "mead") { ctx.strokeStyle = "#6D4A22"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(13, 0, 6, -1.4, 1.4); ctx.stroke(); disc(0, 0, 13, "#6D4A22"); disc(0, 0, 10, "#F3E2B0"); disc(-3, -3, 3, "#FFF8E0"); disc(4, 2, 2.4, "#FFF8E0"); }
+      if (k === "roast") { oval(0, 0, 23, 18, "#EDE6D6"); ctx.strokeStyle = "#F8F3E6"; ctx.lineWidth = 6; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(20, -6); ctx.stroke(); oval(-3, 1, 15, 12, "#8E3F22", -.3); oval(-6, -3, 6, 3.4, "#C46B3A", -.3); }
+      if (k === "broth") { disc(0, 0, 15, "#4F6B70"); disc(0, 0, 11.5, "#D98A3D"); disc(-3, 2, 2.4, "#7FA05A"); disc(4, -3, 2, "#7FA05A"); }
+      ctx.restore();
+    }
+    function drawServe() {
+      var L = len(), i;
+      ctx.fillStyle = C.sand; ctx.fillRect(0, 0, W, H);
+      ctx.save(); if (tall) { ctx.translate(W / 2, H - OFF); ctx.rotate(-Math.PI / 2); } else ctx.translate(OFF, H / 2);
+      ctx.fillStyle = C.timber2; ctx.fillRect(-4, -T - 4, L + 8, 2 * T + 8);
+      ctx.fillStyle = C.timber; ctx.fillRect(0, -T, L, 2 * T);
+      ctx.strokeStyle = C.timber2; ctx.lineWidth = 1.5; ctx.beginPath(); for (i = 1; i < 4; i++) { ctx.moveTo(0, -T + i * T / 2); ctx.lineTo(L, -T + i * T / 2); } ctx.stroke();
+      ctx.restore();
+      var me = P(-34, 0); disc(me[0], me[1], 25, C.sea); disc(me[0], me[1], 16, "#E6B48E"); ctx.fillStyle = "#A9762F"; ctx.beginPath(); ctx.arc(me[0], me[1], 16, tall ? 0 : Math.PI / 2, tall ? Math.PI : Math.PI * 1.5); ctx.fill();
+      (G.seats || []).forEach(function (s) {
+        var g = s.g, b = P(s.u, s.side * (T + 33));
+        if (!g) { oval(b[0], b[1], 15, 15, C.line); return; }
+        var f = FOLK[g.look], shake = g.want && g.left < 3.2 ? Math.sin(G.t * 40) * 2 : 0;
+        ctx.globalAlpha = g.at;
+        oval(b[0] + shake, b[1], tall ? 17 : 24, tall ? 24 : 17, f.cloak); disc(b[0] + shake, b[1], 13, f.skin); disc(b[0] + shake - (tall ? -s.side * 4 : 0), b[1] + (tall ? 0 : s.side * 4), 11, f.hair);
+        if (g.has) { var c = P(s.u, s.side * (T - 6)); ware(g.has, c[0], c[1], .8); }
+        if (g.want) {
+          var q = P(s.u, s.side * (T + 84)), left = g.left / g.max;
+          disc(q[0], q[1], 24, C.panel); ware(g.want, q[0], q[1], g.want === "roast" ? .72 : .95);
+          ctx.strokeStyle = left > .5 ? C.played : left > .25 ? C.open : C.risk; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.arc(q[0], q[1], 24, -Math.PI / 2, -Math.PI / 2 + Math.max(.01, left) * Math.PI * 2); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      });
+      (G.items || []).forEach(function (o) { var p = P(o.u, o.v); if (o.gone) ctx.globalAlpha = Math.max(0, o.gone / .35); ware(o.k, p[0], p[1], o.gone ? .6 + o.gone : 1); ctx.globalAlpha = 1; });
+      if (G.goose) { var o = P(G.goose.u, G.goose.v), wob = Math.sin(G.t * 12) * 2; oval(o[0] + wob, o[1], 17, 12, "#F7F5EE", tall ? 0 : 1.57); var hd = P(G.goose.u, G.goose.v + G.goose.dir * 17); disc(hd[0] + wob, hd[1], 6, "#F7F5EE"); var bk = P(G.goose.u, G.goose.v + G.goose.dir * 24); disc(bk[0] + wob, bk[1], 3.4, "#E08A2B"); }
+      if (G.mode === "serve") {
+        var h = P(40, 0), a = aim(); if (G.wait <= 0) ware(G.ware, h[0], h[1], 1);
+        if (a && a.u > 0) {
+          var e = P(40 + a.u * (60 + 150 * a.p), a.v * (60 + 150 * a.p));
+          ctx.strokeStyle = C.panel; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.setLineDash([2, 11]); ctx.beginPath(); ctx.moveTo(h[0], h[1]); ctx.lineTo(e[0], e[1]); ctx.stroke(); ctx.setLineDash([]); disc(e[0], e[1], 5, C.panel);
+        }
+      }
+      pops();
+    }
+    function aim() {
+      if (G.pull) { var x = G.pull.x0 - G.pull.x, y = G.pull.y0 - G.pull.y, u = tall ? -y : x, v = tall ? x : y, d = Math.sqrt(u * u + v * v); return d < 8 ? null : { u: u / d, v: v / d, p: Math.min(1, d / PULL) }; }
+      if (held.space) { var q = (G.pow || 0) % 2; return { u: Math.cos(G.ang), v: Math.sin(G.ang), p: q > 1 ? 2 - q : q }; }
+      return G.ang ? { u: Math.cos(G.ang), v: Math.sin(G.ang), p: 0 } : null;
+    }
+    function pops() { G.pops.forEach(function (p) { var q = P(p.u, p.v); ctx.globalAlpha = Math.min(1, p.a * 1.6); ctx.lineWidth = 5; ctx.strokeStyle = C.bg; ctx.lineJoin = "round"; ctx.font = "800 20px " + C.display; ctx.textAlign = "center"; ctx.textBaseline = "middle"; var y = q[1] - (1.1 - p.a) * 26; ctx.strokeText(p.t, q[0], y); words(p.t, q[0], y, 20, C[p.c] || C.ink, 800); ctx.globalAlpha = 1; }); }
+
+    var spot = function (i) { return tall ? [[100, 372], [300, 372], [200, 497], [100, 622], [300, 622]][i] : [92 + i * 154, 264]; };
+    function face(p, i) {
+      var q = spot(i), x = q[0], y = q[1], f = p.f, r = f.small ? 36 : 44, m = p.mood, dark = "#1D2A2D";
+      if (m === "cheer") y -= Math.abs(Math.sin(G.t * 9 + i)) * 16; if (m === "rapt") y -= 4; if (m === "angry") x += Math.sin(G.t * 30) * 1.5;
+      oval(x, y + r + 16, r * 1.2, r * .68, f.cloak); disc(x, y - 5, r + 4, f.hair); disc(x, y, r, f.skin);
+      if (f.beard) { ctx.fillStyle = f.hair; ctx.beginPath(); ctx.arc(x, y + 5, r, .25, Math.PI - .25); ctx.fill(); }
+      ctx.fillStyle = f.hair; ctx.beginPath(); ctx.arc(x, y - 3, r, Math.PI + .64, -.64); ctx.fill();
+      var wide = m === "rapt" || m === "cheer" ? 8 : 6, ey = y - 2;
+      [-1, 1].forEach(function (s) {
+        var ex = x + s * r * .36; disc(ex, ey, wide, "#fff"); disc(ex, ey, wide * .5, dark);
+        if (m === "bored") { ctx.fillStyle = f.skin; ctx.fillRect(ex - 8, ey - 8, 16, 8); }
+        ctx.strokeStyle = dark; ctx.lineWidth = 3.4; ctx.lineCap = "round"; ctx.beginPath();
+        var up = m === "doubt" && s === 1 ? -20 : m === "rapt" || m === "cheer" ? -16 : -11, slant = m === "angry" ? 4 * s : 0;
+        ctx.moveTo(ex - 8, ey + up + slant); ctx.lineTo(ex + 8, ey + up - slant); ctx.stroke();
+      });
+      var my = y + r * .5; ctx.strokeStyle = f.lip || dark; ctx.lineWidth = 3.4; ctx.beginPath();
+      if (m === "rapt" || m === "cheer") { ctx.fillStyle = "#5B1F1A"; ctx.arc(x, my - 4, m === "cheer" ? 13 : 9, 0, Math.PI); ctx.closePath(); ctx.fill(); }
+      else if (m === "doubt") { ctx.moveTo(x - 10, my + 3); ctx.quadraticCurveTo(x, my + 2, x + 11, my - 5); ctx.stroke(); }
+      else if (m === "angry") { ctx.arc(x, my + 8, 10, Math.PI + .3, -.3); ctx.stroke(); }
+      else { ctx.moveTo(x - 9, my); ctx.lineTo(x + 9, my); ctx.stroke(); }
+      words(f.name, x, y + r + 63 + (m === "cheer" ? Math.abs(Math.sin(G.t * 9 + i)) * 16 : 0), 14, C.ink, 600);
+      if (m === "angry" && !G.done) words("Nonsense!", x, y - r - 20, 17, C.risk, 800);
+      if (m === "doubt") words("Hm.", x, y - r - 20, 17, C.open, 800);
+    }
+    function drawBoast() {
+      ctx.fillStyle = C.sand; ctx.fillRect(0, 0, W, H); ctx.fillStyle = C.timber; ctx.fillRect(0, H - 12, W, 12);
+      var wide = W - 48, high = tall ? 220 : 150, line = G.pool[Math.min(2, G.n)][Math.min(6, Math.floor(G.b))], px = 24 + G.b * 5, rows, big;
+      ctx.fillStyle = C.panel; ctx.beginPath(); ctx.roundRect(24, 24, wide, high, 14); ctx.fill();
+      do { ctx.font = "800 " + px + "px " + C.display; rows = [""]; big = 0;
+        line.split(" ").forEach(function (w) { var t = (rows[rows.length - 1] + " " + w).trim(); if (ctx.measureText(t).width > wide - 40 && rows[rows.length - 1]) rows.push(w); else rows[rows.length - 1] = t; });
+        rows.forEach(function (t) { big = Math.max(big, ctx.measureText(t).width); }); px -= 2;
+      } while ((rows.length * px * 1.15 > high - 50 || big > wide - 30) && px > 16);
+      var sh = G.hold ? G.b * .5 : 0;
+      rows.forEach(function (t, i) { words(t, W / 2 + rnd(-sh, sh), 24 + high / 2 - 6 + (i - (rows.length - 1) / 2) * px * 1.2 + rnd(-sh, sh), px + 2, G.verdict ? C.ink3 : C.ink, 800); });
+      words(G.verdict || (G.hold ? "" : "Story " + (G.n + 1) + " of 3. Hold to tell it."), W / 2, high + 6, 17, G.verdict ? C.sea : C.ink2, 700);
+      G.folk.forEach(face);
+      G.bones.forEach(function (o) { var a = spot(o.i), x = a[0] + (W / 2 - a[0]) * o.t, y = a[1] - 50 + (60 - a[1] + 50) * o.t - Math.sin(o.t * 3.1) * 50; ctx.save(); ctx.translate(x, y); ctx.rotate(o.s * o.t); ctx.fillStyle = "#F6F1E4"; ctx.strokeStyle = "#1D2A2D"; ctx.lineWidth = 1.5; [[-13, -4], [-13, 4], [13, -4], [13, 4]].forEach(function (c) { ctx.beginPath(); ctx.arc(c[0], c[1], 5, 0, 7); ctx.fill(); ctx.stroke(); }); ctx.fillRect(-13, -4, 26, 8); ctx.restore(); });
+    }
+    function draw() {
+      var st = getComputedStyle(document.documentElement); ["bg", "panel", "ink", "ink2", "ink3", "line", "sea", "open", "risk", "played", "sand", "timber", "timber2", "display"].forEach(function (k) { C[k] = st.getPropertyValue("--" + k).trim(); });
+      if (G.mode === "boast" || G.mode === "told") drawBoast(); else { if (!G.pops) G.pops = []; if (G.mode === "idle") { G.yard = has("yard"); G.seats = []; SEATS.slice(0, G.yard ? 4 : 3).forEach(function (u) { G.seats.push({ u: u, side: -1 }, { u: u, side: 1 }); }); } drawServe(); }
+    }
+    function fit() {
+      var w = box.clientWidth; tall = w < 560; W = tall ? 400 : 800; H = tall ? 760 : 400; if (!w) return;
+      box.classList.toggle("tall", tall);
+      var k = w / W * Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(W * k); cv.height = Math.round(H * k); ctx.setTransform(k, 0, 0, k, 0, 0); draw();
+    }
+
+    /* ── the parts around the picture ── */
+    function over(h, p, b, f) { $("#hallOver").innerHTML = "<h3>" + esc(h) + "</h3><p>" + esc(p) + '</p><button class="btn main" type="button">' + esc(b) + "</button>"; var k = $("#hallOver button"); if (G.mode !== "idle") { k.disabled = true; setTimeout(function () { k.disabled = false; }, 500); } /* a last quick flick must not press it */
+      k.addEventListener("click", function () { f(); cv.focus({ preventScroll: true }); }); }
+    function show() {
+      var m = G.mode, on = m === "serve" || m === "boast";
+      $("#hallOver").hidden = on; $("#wares").hidden = m !== "serve" || !(G.smithy || G.healer); $("#boastB").hidden = m !== "boast"; $("#candleBox").style.visibility = m === "serve" || m === "idle" ? "visible" : "hidden";
+      cv.classList.toggle("live", on); hud();
+    }
+    function hud() {
+      var m = G.mode; $("#hallGifts").textContent = m === "idle" ? "" : many(G.gifts || 0, "gift");
+      $("#hallBad").textContent = m === "serve" ? G.angry + " of 3 angry" : m === "boast" || m === "told" ? many(G.cheers, "cheer") : "";
+    }
+    function wares() {
+      $("#wares").innerHTML = Object.keys(WARE).filter(function (k) { return !WARE[k].from || G[WARE[k].from]; }).map(function (k, i) { return '<button class="btn" type="button" data-w="' + k + '" aria-pressed="' + (k === G.ware) + '">' + WARE[k].name + "<kbd>" + (i + 1) + "</kbd></button>"; }).join("");
+    }
+    var take = function (k) { if (!k || G.mode !== "serve") return; G.ware = k; $("#wares").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.w === k); }); };
+    function tick(now) {
+      var dt = Math.min(.034, (now - last) / 1000 || 0); last = now;
+      step(dt); draw();
+      if (G.mode === "serve" || G.mode === "boast") requestAnimationFrame(tick); else going = false;
+    }
+    function step(dt) { G.pops.forEach(function (p) { p.a -= dt; }); G.pops = G.pops.filter(function (p) { return p.a > 0; }); if (G.mode === "serve") serve(dt); else if (G.mode === "boast") telling(dt); }
+    function go() { if (going) return; going = true; last = performance.now(); requestAnimationFrame(tick); }
+
+    var at = function (e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+    cv.addEventListener("pointerdown", function (e) {
+      if (G.mode === "boast") { cv.setPointerCapture(e.pointerId); hold(true); return; }
+      if (G.mode !== "serve") return;
+      var q = at(e); cv.setPointerCapture(e.pointerId); G.pull = { x0: q.x, y0: q.y, x: q.x, y: q.y };
+    });
+    cv.addEventListener("pointermove", function (e) { if (G.pull) { var q = at(e); G.pull.x = q.x; G.pull.y = q.y; } });
+    cv.addEventListener("pointerup", function () { hold(false); if (!G.pull) return; var a = aim(); G.pull = null; if (a) flick(a.u, a.v, a.p); });
+    cv.addEventListener("pointercancel", function () { G.pull = null; hold(false); });
+    cv.addEventListener("keydown", function (e) {
+      if (G.mode !== "serve" && G.mode !== "boast") return;
+      if (e.key === " ") { e.preventDefault(); if (!e.repeat) { held.space = true; G.pow = 0; hold(true); } }
+      else if (G.mode === "serve" && /^Arrow/.test(e.key)) { e.preventDefault(); G.ang = Math.max(-.5, Math.min(.5, G.ang + (e.key === "ArrowUp" || e.key === "ArrowLeft" ? -.04 : .04))); }
+      else if (/^[123]$/.test(e.key)) { var b = $("#wares").querySelectorAll("button")[+e.key - 1]; if (b) take(b.dataset.w); }
+    });
+    cv.addEventListener("keyup", function (e) { if (e.key !== " " || !held.space) return; var a = aim(); held.space = false; if (G.mode === "serve" && a) flick(a.u, a.v, a.p); hold(false); });
+    cv.addEventListener("blur", function () { if (held.space) { held.space = false; hold(false); } });
+    $("#wares").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { take(b.dataset.w); cv.focus({ preventScroll: true }); } });
+    var hb = $("#boastB"); hb.addEventListener("pointerdown", function (e) { hb.setPointerCapture(e.pointerId); hold(true); });
+    ["pointerup", "pointercancel"].forEach(function (n) { hb.addEventListener(n, function () { hold(false); }); });
+    hb.addEventListener("keydown", function (e) { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); hold(true); } }); hb.addEventListener("keyup", function () { hold(false); });
+    $("#hallB").addEventListener("change", function () { if (G.mode === "idle") draw(); else if (G.mode === "serve" || G.mode === "boast") say("That counts from the next evening."); });
+    $("#theme").addEventListener("click", function () { setTimeout(draw); });
+    new ResizeObserver(fit).observe(box);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    over("Your hall is filling up", "Guests shout for a drink. Pull back, aim down the table, and let go. Too soft and it stops short. Too hard and it flies off the end.", "Open the doors", open);
+    fit(); show();
+    cv.game = { now: function () { return G; }, step: step, flick: flick, hold: hold, take: take, boast: boast, open: open }; /* for checking the sketch from a script */
+  })();
 
   /* ═════════════ THE SKETCH ═════════════ */
   var W = 10, H = 5, C = 64, PLANKS = 10;
@@ -551,6 +931,12 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 
   /* ═════════════ IDEAS TO PICK FROM ═════════════ */
   var IDEAS = [
+    ["The game you play at home", [
+      ["The mead hall", "Slide drinks down the table to shouting guests, then tell the tale as big as you dare.", "It is busy, funny, and every building changes it. It also turns the loud tale into something you do.", "Medium. One table, simple rules, and the fun is in the feel."],
+      ["The ice game", "Fling your people across the ice in a rough ball game against another village.", "Every owner becomes a player with their own habit. It needs good opponents to stay fresh.", "Medium to expensive."],
+      ["The workshops", "Hammer, brew and saw by hand. Each building is its own small game.", "Every building gives you something new to do, but each one is small and wears out sooner.", "Expensive. It is many games, not one."],
+      ["The chieftain’s chair", "Settle your people’s quarrels and catch the liar.", "It gives the village the most character, but each case is only new once.", "Expensive. It is all writing."]
+    ]],
     ["Suggested for the village", [
       ["The beacons", "A strong foe lights fires you can see at sea.", "It turns a rule into a moment players will talk about.", "Cheap. The fight uses the normal rules."],
       ["A village that answers", "Click the geese and they scatter. Click a roof and somebody shouts.", "Charm, for the price of a few small animations.", "Cheap."]
