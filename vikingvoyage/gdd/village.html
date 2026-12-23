@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Village — Viking Voyage</title>
-<meta name="description" content="Ideas for the village in Viking Voyage: who arrives, what they want, how to bend the raiders' path, and how loudly to tell the tale.">
+<meta name="description" content="Ideas for the village in Viking Voyage: who arrives, what they want, how loudly to tell the tale, and where the timber goes.">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,15 +57,14 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 .piece:hover .ring{stroke:var(--ink3);stroke-width:1.5}
 .piece.sel .ring,.piece:focus-visible .ring{stroke:var(--sea);stroke-width:3}
 .piece text{font:600 12px var(--body);fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
-.flame{opacity:0}
-.burning .flame{opacity:1}
-.burning .roofc{fill:var(--risk-bg);stroke:var(--risk)}
-.cut .wallc{opacity:.35}
-.line{fill:none;stroke:var(--risk);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.1 11}
-.line.ghost{opacity:.28}
-.kills circle{fill:var(--bg);stroke:var(--risk);stroke-width:2}
-.kills text{font:600 13px var(--body);fill:var(--risk);text-anchor:middle}
-.raiders circle{fill:var(--risk);stroke:var(--bg);stroke-width:1.5}
+#guards{opacity:.15}
+.guard{fill:var(--sea)}
+.pile{margin-top:14px}
+.pile svg{display:block;width:100%;max-width:520px;height:auto}
+.pile p{margin:6px 0 0;font-size:16px}
+.build{display:grid;gap:6px}
+.build .btn{display:flex;justify-content:space-between;gap:12px;align-items:baseline;text-align:left;padding:8px 12px}
+.build .btn span{font-weight:400;font-size:13.5px;color:var(--ink2)}
 .panel{display:grid;gap:18px}
 .foes{display:grid;gap:6px;border:0;margin:0;padding:0}
 .foes legend{padding:0 0 8px}
@@ -85,8 +84,6 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 .btn.main{background:var(--sea);border-color:var(--sea);color:var(--bg)}
 .btn.main:hover{filter:brightness(1.1)}
 .btn:disabled{opacity:.5;cursor:default}
-.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--ink2)}
-.key b{color:var(--ink);font-weight:600}
 
 /* how people arrive, and what they want */
 .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:22px 24px;margin:26px 0 0}
@@ -182,7 +179,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   <ol class="steps" aria-label="One visit">
     <li><a href="#feast"><i></i><b>The feast</b><small>Tell the tale, quietly or loudly</small></a></li>
     <li><a href="#people"><i></i><b>The people</b><small>See who came, and what they want</small></a></li>
-    <li><a href="#board"><i></i><b>The board</b><small>Build, and bend the raiders’ path</small></a></li>
+    <li><a href="#timber"><i></i><b>The timber</b><small>Build, defend, or keep it for the ship</small></a></li>
     <li class="far"><a href="#beacons"><i></i><b>The beacons</b><small>At sea: a strong foe calls you home</small></a></li>
   </ol>
 </header>
@@ -226,7 +223,9 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   </dl>
   <ul class="points">
     <li class="set">These five ways bring people.</li>
+    <li class="set">Not every homecoming brings somebody new.</li>
     <li class="set">When several arrive, the player chooses who stays.</li>
+    <li class="set">A specialist who settles counts as that choice. You keep them or a newcomer, not both.</li>
     <li>Every building has an owner with a name and a face. You never give anyone a job.</li>
     <li class="set">Every plank you build with is one you cannot repair with at sea.</li>
   </ul>
@@ -246,42 +245,37 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   <ul class="points">
     <li class="set">A visit can bring one new want, never more. Sometimes it brings none.</li>
     <li class="set">Raiders who get through can take an owner. That building stays shut until you bring them home.</li>
-    <li>The route map marks one place where the thing, or the person, can be found.</li>
+    <li class="set">Answer a want and the owner thanks you with one extra item.</li>
+    <li class="set">With a scout aboard or a lighthouse at home, the route map marks where the thing, or the person, is.</li>
+    <li>Without either, you only know what kind of stop to look for.</li>
     <li>It takes space in the hold, so it competes with timber and loot.</li>
-    <li>Answer a want and the owner thanks you with one extra item. Otherwise a want can only cost you.</li>
   </ul>
 </section>
 
-<section id="board">
-  <h2>The board: bend the line</h2>
-  <p class="lead">Raiders show you their way in before they come, just as an enemy ship shows its next action. Move anything and the line changes. Drag a piece, or pick one and use the arrow keys.</p>
+<section id="timber">
+  <h2>The timber: one pile, three uses</h2>
+  <p class="lead">You come home with a pile of planks. Build with them, defend with them, or keep them aboard to mend the ship. A safer village means a harder voyage.</p>
 
   <div class="sketch">
     <div>
-      <div class="board"><svg id="svg" viewBox="0 0 640 536" role="group" aria-label="The village, seen from above"></svg></div>
-      <ul class="key">
-        <li><b>Watchtower</b> each step beside it costs them one raider</li>
-        <li><b>Palisade</b> they walk around it, or cut through if every way is shut</li>
-        <li><b>Prize hall</b> what they came for</li>
-      </ul>
+      <div class="board"><svg id="svg" viewBox="0 0 640 410" role="group" aria-label="The village, seen from above"></svg></div>
+      <div class="pile"><svg id="pile" viewBox="0 0 400 17" aria-hidden="true"></svg><p id="pileT"></p></div>
     </div>
     <div class="panel">
-      <fieldset class="foes" id="foes"><legend class="mono">Who is coming</legend></fieldset>
+      <fieldset class="foes" id="foes"><legend class="mono">How loud was the tale?</legend></fieldset>
+      <div class="build" id="build" role="group" aria-label="Build"></div>
       <div class="verdict" id="verdict" aria-live="polite"></div>
-      <div class="btns">
-        <button class="btn main" id="go" type="button">Let them come</button>
-        <button class="btn" id="reset" type="button">Put it all back</button>
-      </div>
     </div>
   </div>
-  <p class="aside">This is a drawing that moves, not a test of the game. The counts in it are placeholders.</p>
+  <p class="aside">Drag any piece to move it, or pick one and use the arrow keys. This is a drawing to argue over, not a test of the game. Its counts are placeholders.</p>
 
   <ul class="points">
-    <li>Neighbours help each other. A smithy beside the lumber yard sends you to sea with something better.</li>
-    <li>Fire jumps between neighbours. Close together is strong, and close together burns.</li>
-    <li>Each foe has one habit and its own landing place, so last visit’s perfect layout is never perfect twice.</li>
-    <li>Building costs timber, moving is free. A burnt building leaves its frame, and timber mends it.</li>
-    <li>You never fight here. You set the board, sail away, and see how it went when you come home.</li>
+    <li class="set">Buildings and defences both cost timber.</li>
+    <li class="set">Defences work by themselves. You never fight here.</li>
+    <li>All your defences together decide whether the raiders are stopped.</li>
+    <li>If they are not, each defence still protects the people beside it. That is the shaded ground in the drawing.</li>
+    <li>Buildings beside each other help each other. The green link shows it.</li>
+    <li>Moving a building is free. A burnt one leaves its frame, and timber mends it.</li>
   </ul>
 </section>
 
@@ -294,7 +288,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
       <ul>
         <li>The voyage is cancelled. Its saga can be tried again.</li>
         <li>You keep your ship, crew, deck and cargo.</li>
-        <li>You fight in the fjord, by the normal combat rules. Your towers have already hurt them.</li>
+        <li>You fight in the fjord, by the normal combat rules. Your defences have already hurt them.</li>
         <li>Win, and there is no better tale to tell. People will come.</li>
         <li>Lose, and the prize and the buildings on their path are gone. The expedition goes on.</li>
       </ul>
@@ -317,7 +311,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 
 <section id="buildings">
   <h2>What you can build</h2>
-  <p class="lead">Each building does one thing you can say in one sentence. For a voyage that is timber or a one-use item, never a lasting effect. These are examples to react to.</p>
+  <p class="lead">Each building does one thing you can say in one sentence. For a voyage that is timber, a one-use item or knowledge, never lasting strength. These are examples to react to.</p>
   <div class="two">
     <div>
       <h3>For the voyage</h3>
@@ -327,31 +321,27 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
         <div><dt>Smithy</dt><dd>Fire pots, for a burst of damage.</dd></div>
         <div><dt>Rune-carver</dt><dd>A charm that lifts a curse.</dd></div>
         <div><dt>Bathhouse</dt><dd>A clear head: something that clears junk cards.</dd></div>
+        <div><dt>Lighthouse</dt><dd>Marks wanted things and taken people on the route map.</dd></div>
       </dl>
     </div>
     <div>
       <h3>For the village</h3>
       <dl>
-        <div><dt>Palisade</dt><dd>Raiders walk around it.</dd></div>
-        <div><dt>Watchtower</dt><dd>Every step beside it costs them a raider.</dd></div>
-        <div><dt>Goose pen</dt><dd>The first raider past it is chased back to the beach.</dd></div>
-        <div><dt>Beehives</dt><dd>Helps every neighbour, and stings whoever walks past.</dd></div>
+        <div><dt>Palisade</dt><dd>Cheap. Stops a few raiders.</dd></div>
+        <div><dt>Watchtower</dt><dd>Costs more, stops more.</dd></div>
+        <div><dt>Goose pen</dt><dd>Wakes everybody in time. A small band turns back.</dd></div>
+        <div><dt>Beehives</dt><dd>Helps every building beside it.</dd></div>
         <div><dt>Harbour chain</dt><dd>In the fjord, you choose the range the fight starts at.</dd></div>
         <div><dt>Prize hall</dt><dd>Holds a prize, which bends one rule for the buildings around it.</dd></div>
       </dl>
     </div>
   </div>
-  <h3 class="group">Four foes, one habit each</h3>
-  <div class="two" style="margin-top:0">
-    <dl>
-      <div><dt>Thieves</dt><dd>Take the shortest way to the prize and burn nothing.</dd></div>
-      <div><dt>Torch-bearers</dt><dd>Burn every roof they pass.</dd></div>
-    </dl>
-    <dl>
-      <div><dt>Berserkers</dt><dd>Walk straight through palisades.</dd></div>
-      <div><dt>Kidnappers</dt><dd>Ignore the prize. They go for the nearest roof and take its owner.</dd></div>
-    </dl>
-  </div>
+  <h3 class="group">Three kinds of raider</h3>
+  <dl class="ways">
+    <div><dt>Thieves</dt><dd>Come for the prize.</dd></div>
+    <div><dt>Torch-bearers</dt><dd>Come to burn. Fire jumps between buildings that touch.</dd></div>
+    <div><dt>Kidnappers</dt><dd>Come for your people.</dd></div>
+  </dl>
 </section>
 
 <section id="tests">
@@ -380,9 +370,9 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     <li>Ignored wants pile up until the village is weak and the player stops caring.</li>
     <li>A rough voyage brings home no timber, so nothing gets built. The lumber yard has to come early.</li>
     <li>The right person never turns up. Choosing who stays softens that, but does not remove it.</li>
-    <li>The line gets solved with a maze of walls. Berserkers exist to break mazes.</li>
+    <li>A careful player spends every plank on defences, sails with none, and sinks.</li>
     <li>Loud tales become automatic for a strong village. A louder tale has to stay frightening.</li>
-    <li>Raiders cutting down people reads grim beside geese and beehives. The tone needs care.</li>
+    <li>Raiders who take people read grim beside geese and beehives. The tone needs care.</li>
   </ul>
 </section>
 
@@ -422,237 +412,133 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   themeBtn.addEventListener("click", function () { var n = isDark() ? "light" : "dark"; root.setAttribute("data-theme", n); store.set("vv-gdd-theme", n); paint(); });
 
   /* ═════════════ THE SKETCH ═════════════ */
-  var W = 10, H = 7, C = 64;
-  var FOES = {
-    thieves: { name: "Thieves", habit: "Straight to the prize, burning nothing", n: 8, from: [1, 6] },
-    torches: { name: "Torch-bearers", habit: "Burn every roof they pass", n: 8, from: [8, 6], burns: true },
-    bears: { name: "Berserkers", habit: "Walk straight through palisades", n: 7, from: [4, 6], walls: true },
-    takers: { name: "Kidnappers", habit: "Take the owner of the nearest roof", n: 6, from: [9, 6], takes: true },
-    strong: { name: "A strong foe", habit: "More than this village can hold", n: 18, from: [8, 6], burns: true }
+  var W = 10, H = 5, C = 64, PLANKS = 10;
+  var TALES = [
+    { name: "By the fire", who: "A small band comes", n: 3 },
+    { name: "In the hall", who: "Proper raiders come", n: 6 },
+    { name: "In every harbour", who: "A strong foe comes", n: 14 }
+  ];
+  /* what can be built: cost in planks, raiders stopped, and where it first lands */
+  var KINDS = {
+    wall: { name: "Palisade", cost: 1, stops: 1, at: [[4, 3], [5, 3], [3, 3], [6, 3], [2, 4], [7, 4], [1, 3], [8, 3], [4, 4], [5, 4]] },
+    tower: { name: "Watchtower", cost: 2, stops: 3, at: [[2, 1], [7, 3], [6, 0], [3, 4], [0, 2]] },
+    smithy: { name: "Smithy", cost: 3, art: "roof", gives: "fire pots for the voyage", owner: "the smith", one: true, at: [[8, 1], [8, 2], [6, 2]] }
   };
   var START = [
     { id: "hall", k: "hall", name: "Prize hall", x: 5, y: 1 },
-    { id: "lumber", k: "roof", name: "Lumber yard", x: 7, y: 3 },
-    { id: "smithy", k: "roof", name: "Smithy", x: 7, y: 2 },
-    { id: "healer", k: "roof", name: "Healer’s hut", x: 2, y: 2 },
-    { id: "t1", k: "tower", name: "Watchtower", x: 3, y: 3 },
-    { id: "t2", k: "tower", name: "Watchtower", x: 6, y: 5 },
-    { id: "w1", k: "wall", name: "Palisade", x: 4, y: 4 },
-    { id: "w2", k: "wall", name: "Palisade", x: 5, y: 3 },
-    { id: "w3", k: "wall", name: "Palisade", x: 6, y: 3 },
-    { id: "w4", k: "wall", name: "Palisade", x: 1, y: 4 },
-    { id: "w5", k: "wall", name: "Palisade", x: 0, y: 4 }
+    { id: "lumber", k: "roof", name: "Lumber yard", owner: "the lumberman", x: 7, y: 1 },
+    { id: "healer", k: "roof", name: "Healer", owner: "the healer", x: 2, y: 2 }
   ];
-
-  /* Cheapest way in. Everything has a price, so there is always a way. */
-  function solve(pieces, foe) {
-    var at = {}, towers = [];
-    pieces.forEach(function (p) {
-      at[p.x + "," + p.y] = p;
-      if (p.k === "tower") towers.push(p);
-    });
-    var near = function (a, x, y) { return Math.max(Math.abs(a.x - x), Math.abs(a.y - y)) <= 1; };
-    var beside = function (a, x, y) { return Math.abs(a.x - x) + Math.abs(a.y - y) === 1; };
-    var goal = foe.takes ? "roof" : "hall";
-    var cost = function (x, y) {
-      var p = at[x + "," + y];
-      return 1 + (!p || p.k === goal ? 0 : { wall: foe.walls ? 0 : 12, roof: 14, tower: 30, hall: 14 }[p.k]);
-    };
-    var D = [[0, -1], [-1, 0], [1, 0], [0, 1]], best = {}, prev = {}, todo = [], end = null;
-    var push = function (c, x, y, d, from) {
-      var k = x + "," + y + "," + d;
-      if (best[k] === undefined || c < best[k] - 1e-9) { best[k] = c; prev[k] = from; todo.push([c, x, y, d]); }
-    };
-    push(0, foe.from[0], foe.from[1], 0, null);
-    while (todo.length) {
-      var bi = 0;
-      for (var i = 1; i < todo.length; i++) if (todo[i][0] < todo[bi][0]) bi = i;
-      var s = todo.splice(bi, 1)[0], key = s[1] + "," + s[2] + "," + s[3];
-      if (s[0] > best[key] + 1e-9) continue;
-      var on = at[s[1] + "," + s[2]];
-      if (on && on.k === goal) { end = key; break; }
-      for (var d = 0; d < 4; d++) {
-        var x = s[1] + D[d][0], y = s[2] + D[d][1];
-        if (x >= 0 && y >= 0 && x < W && y < H) push(s[0] + cost(x, y) + (d === s[3] ? 0 : .01), x, y, d, key);
-      }
-    }
-    var path = [];
-    for (var k = end; k; k = prev[k]) { var q = k.split(","); path.unshift([+q[0], +q[1]]); }
-
-    var left = foe.n, falls = [], burnt = [], cut = [], stop = path.length - 1;
-    var isBurnt = function (p) { return burnt.some(function (b) { return b.p === p; }); };
-    for (var j = 0; j < path.length - 1; j++) {
-      var px = path[j][0], py = path[j][1], here = at[px + "," + py];
-      if (here) cut.push({ p: here, step: j });
-      if (foe.burns) pieces.forEach(function (p) { if (p.k === "roof" && !isBurnt(p) && (p === here || beside(p, px, py))) burnt.push({ p: p, step: j }); });
-      var hit = Math.min(left, towers.filter(function (t) { return t !== here && near(t, px, py); }).length);
-      if (hit) { left -= hit; falls.push({ step: j, n: hit }); }
-      if (!left) { stop = j; break; }
-    }
-    burnt.slice().forEach(function (b) {
-      pieces.forEach(function (p) { if (p.k === "roof" && !isBurnt(p) && beside(p, b.p.x, b.p.y)) burnt.push({ p: p, step: b.step + 1, from: b.p }); });
-    });
-    return { path: path, left: left, falls: falls, burnt: burnt, cut: cut, stop: stop, held: !left, target: at[path[path.length - 1].join(",")] };
-  }
-
-  var svg = $("#svg"), pieces, foeKey = "thieves", sel = null, busy = false;
+  var svg = $("#svg"), pieces, tale = 1, sel = null, made = 0, dragging = null;
   var mid = function (n) { return n * C + C / 2; };
+  var isRoof = function (p) { return p.k === "roof" || p.k === "smithy"; };
+  var isGuard = function (p) { return p.k === "wall" || p.k === "tower"; };
+  var spent = function () { return pieces.reduce(function (a, p) { return a + (KINDS[p.k] ? KINDS[p.k].cost : 0); }, 0); };
 
-  var hull = function (a, b, cls) { return '<path class="' + cls + '" d="M' + -a + " 0C" + -a * .55 + " " + -b + " " + a * .55 + " " + -b + " " + a + " 0C" + a * .55 + " " + b + " " + -a * .55 + " " + b + " " + -a + ' 0Z" fill="var(--timber)" stroke="var(--timber2)" stroke-width="2"/>'; };
-  var ribs = function (a, b) { return '<path d="M' + -a + " 0H" + a + "M" + -a * .45 + " " + -b * .6 + "V" + b * .6 + "M" + a * .45 + " " + -b * .6 + "V" + b * .6 + '" stroke="var(--timber2)" stroke-width="1.5" fill="none"/>'; };
-  var flame = '<path class="flame" d="M0-24C9-13 13-8 13 0A13 13 0 0 1-13 0C-13-6-7-8-6-14-2-12-1-17 0-24Z" fill="var(--risk)" stroke="var(--bg)" stroke-width="1.5"/>';
+  var hull = function (a, b) { return '<path d="M' + -a + " 0C" + -a * .55 + " " + -b + " " + a * .55 + " " + -b + " " + a + " 0C" + a * .55 + " " + b + " " + -a * .55 + " " + b + " " + -a + ' 0Z" fill="var(--timber)" stroke="var(--timber2)" stroke-width="2"/><path d="M' + -a + " 0H" + a + "M" + -a * .45 + " " + -b * .6 + "V" + b * .6 + "M" + a * .45 + " " + -b * .6 + "V" + b * .6 + '" stroke="var(--timber2)" stroke-width="1.5" fill="none"/>'; };
   var ART = {
-    hall: hull(31, 25, "roofc") + ribs(31, 25) + '<path d="M0-12 12 0 0 12-12 0Z" fill="var(--risk)" stroke="var(--bg)" stroke-width="2"/>',
-    roof: hull(28, 20, "roofc") + ribs(28, 20) + flame,
+    hall: hull(31, 25) + '<path d="M0-12 12 0 0 12-12 0Z" fill="var(--risk)" stroke="var(--bg)" stroke-width="2"/>',
+    roof: hull(28, 20),
     tower: '<rect x="-15" y="-15" width="30" height="30" fill="var(--ink2)"/><path d="M-20-20h10v10h-10zM10-20h10v10H10zM-20 10h10v10h-10zM10 10h10v10H10z" fill="var(--ink)"/><circle r="5" fill="var(--bg)"/>',
-    wall: '<g class="wallc"><path d="M-30 14v-22l6-8 6 8v22zM-18 14v-22l6-8 6 8v22zM-6 14v-22l6-8 6 8v22zM6 14v-22l6-8 6 8v22zM18 14v-22l6-8 6 8v22z" fill="var(--timber)" stroke="var(--timber2)" stroke-width="1.5"/></g>'
+    wall: '<path d="M-30 14v-22l6-8 6 8v22zM-18 14v-22l6-8 6 8v22zM-6 14v-22l6-8 6 8v22zM6 14v-22l6-8 6 8v22zM18 14v-22l6-8 6 8v22z" fill="var(--timber)" stroke="var(--timber2)" stroke-width="1.5"/>'
   };
-  var GLYPH = { lumber: "Lumber yard", smithy: "Smithy", healer: "Healer", hall: "Prize hall" };
-
   svg.innerHTML =
-    '<rect width="640" height="536" fill="var(--water)"/>' +
-    '<path d="M0 0H640V452Q600 446 568 462T496 456Q440 442 392 462T304 466Q256 450 208 460T96 470Q44 456 0 462Z" fill="var(--sand)"/>' +
-    '<path d="M0 0H640V420Q590 412 540 422T400 418Q330 408 260 422T110 424Q50 414 0 422Z" fill="var(--land)"/>' +
+    '<rect width="640" height="410" fill="var(--water)"/>' +
+    '<path d="M0 0H640V332Q600 326 568 342T496 336Q440 322 392 342T304 346Q256 330 208 340T96 350Q44 336 0 342Z" fill="var(--sand)"/>' +
+    '<path d="M0 0H640V304Q590 296 540 306T400 302Q330 292 260 306T110 308Q50 298 0 306Z" fill="var(--land)"/>' +
     '<g fill="none" stroke="var(--land2)" stroke-width="2"><path d="M0 60Q90 30 180 34T380 20Q520 20 640 60M0 26Q120 4 240 8T470 2M0 200Q40 170 30 120T90 60M640 250Q590 220 600 150T640 100"/></g>' +
-    '<g fill="var(--ink3)" opacity=".28">' + (function () { var s = ""; for (var y = 0; y <= H; y++) for (var x = 0; x <= W; x++) s += '<circle cx="' + x * C + '" cy="' + y * C + '" r="1.6"/>'; return s; })() + "</g>" +
-    '<g fill="none" stroke="var(--sea)" stroke-width="1.5" opacity=".45"><path d="M20 502q10-6 20 0t20 0M250 516q10-6 20 0t20 0M390 498q10-6 20 0t20 0M596 516q10-6 20 0t20 0"/></g>' +
-    '<g id="helps"></g><path id="ghost" class="line ghost"/><path id="way" class="line"/><g id="ship"></g><g id="ps"></g><g id="kills" class="kills"></g><g id="men" class="raiders"></g>';
+    '<g fill="none" stroke="var(--sea)" stroke-width="1.5" opacity=".45"><path d="M20 376q10-6 20 0t20 0M250 392q10-6 20 0t20 0M560 384q10-6 20 0t20 0"/></g>' +
+    '<g id="guards"></g><g id="helps"></g><g id="ship"></g><g id="ps"></g>';
 
-  function drawPieces() {
-    $("#ps").innerHTML = pieces.map(function (p) {
-      return '<g class="piece" data-id="' + p.id + '" tabindex="0" role="button" aria-label="' + esc(p.name) + '"><g class="body"><rect x="-32" y="-32" width="64" height="64" fill="transparent"/><rect class="ring" x="-31" y="-31" width="62" height="62" rx="8"/>' + ART[p.k] +
-        (GLYPH[p.id] ? '<text y="31">' + GLYPH[p.id] + "</text>" : "") + "</g></g>";
-    }).join("");
-  }
   var node = function (id) { return $('#ps [data-id="' + id + '"]'); };
   var place = function (p, x, y) { node(p.id).firstChild.style.transform = "translate(" + x + "px," + y + "px)"; };
-  var toPath = function (cells) { return cells.map(function (c, i) { return (i ? "L" : "M") + mid(c[0]) + " " + mid(c[1]); }).join(""); };
-
-  /* Draw everything the raid would do, up to a given step. */
-  function draw(upto) {
-    var foe = FOES[foeKey], r = solve(pieces, foe), full = upto === undefined, lim = full ? 1e9 : upto;
-    pieces.forEach(function (p) {
-      if (p !== dragging) place(p, mid(p.x), mid(p.y));
-      var n = node(p.id);
-      n.classList.toggle("sel", sel === p.id);
-      n.classList.toggle("burning", r.burnt.some(function (b) { return b.p === p && b.step <= lim; }));
-      n.classList.toggle("cut", r.cut.some(function (b) { return b.p === p && b.step <= lim; }));
-    });
-    var beach = [[foe.from[0], foe.from[1] + .75]];
-    $("#way").setAttribute("d", toPath(beach.concat(r.path.slice(0, r.stop + 1))));
-    $("#ghost").setAttribute("d", r.held ? toPath(r.path.slice(r.stop)) : "");
-    $("#kills").innerHTML = r.falls.filter(function (f) { return f.step <= lim; }).map(function (f) {
-      var c = r.path[f.step]; return '<circle cx="' + mid(c[0]) + '" cy="' + mid(c[1]) + '" r="13"/><text x="' + mid(c[0]) + '" y="' + (mid(c[1]) + 4.5) + '">−' + f.n + "</text>";
+  function drawPieces() {
+    $("#ps").innerHTML = pieces.map(function (p) {
+      return '<g class="piece" data-id="' + p.id + '" tabindex="0" role="button" aria-label="' + esc(p.name) + '"><g class="body" style="transform:translate(' + mid(p.x) + "px," + mid(p.y) + 'px)"><rect x="-32" y="-32" width="64" height="64" fill="transparent"/><rect class="ring" x="-31" y="-31" width="62" height="62" rx="8"/>' + ART[isRoof(p) ? "roof" : p.k] +
+        (isGuard(p) ? "" : '<text y="31">' + esc(p.name) + "</text>") + "</g></g>";
     }).join("");
-    $("#ship").innerHTML = '<g transform="translate(' + Math.min(mid(foe.from[0]), 586) + ' 500)"><path d="M-46 0C-24-20 24-20 46 0 24 20-24 20-46 0Z" fill="var(--risk)" stroke="var(--bg)" stroke-width="2"/><path d="M-46 0H46M-16-12V12M16-12V12" stroke="var(--bg)" stroke-width="1.5"/><circle r="13" fill="var(--bg)"/><text y="5" text-anchor="middle" style="font:700 15px var(--body);fill:var(--risk)">' + foe.n + "</text></g>";
-    var roofs = pieces.filter(function (p) { return p.k === "roof"; }), helped = {}, h = "";
-    roofs.forEach(function (a) { roofs.forEach(function (b) {
-      if (a.id < b.id && Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1) { helped[a.id] = helped[b.id] = 1; h += '<path d="M' + mid(a.x) + " " + mid(a.y) + "L" + mid(b.x) + " " + mid(b.y) + '" stroke="var(--played)" stroke-width="16" stroke-linecap="round" opacity=".55"/>'; }
+  }
+  function draw() {
+    pieces.forEach(function (p) { if (p !== dragging) place(p, mid(p.x), mid(p.y)); node(p.id).classList.toggle("sel", sel === p.id); });
+    var guards = pieces.filter(isGuard), roofs = pieces.filter(isRoof), foe = TALES[tale], left = PLANKS - spent();
+    $("#guards").innerHTML = guards.map(function (g) { return '<rect class="guard" x="' + (g.x - 1) * C + '" y="' + (g.y - 1) * C + '" width="' + 3 * C + '" height="' + 3 * C + '" rx="18"/>'; }).join("");
+    var helped = {}, h = "";
+    roofs.forEach(function (a, i) { roofs.slice(i + 1).forEach(function (b) {
+      if (Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1) { helped[a.id] = helped[b.id] = 1; h += '<path d="M' + mid(a.x) + " " + mid(a.y) + "L" + mid(b.x) + " " + mid(b.y) + '" stroke="var(--played)" stroke-width="16" stroke-linecap="round" opacity=".55"/>'; }
     }); });
     $("#helps").innerHTML = h;
-    if (full) say(r, foe, Object.keys(helped).length);
-    return r;
-  }
+    $("#ship").innerHTML = '<g transform="translate(440 376)"><path d="M-54 0C-28-22 28-22 54 0 28 22-28 22-54 0Z" fill="var(--risk)" stroke="var(--bg)" stroke-width="2"/><path d="M-54 0H54M-22-13V13M22-13V13" stroke="var(--bg)" stroke-width="1.5"/><circle r="14" fill="var(--bg)"/><text y="5.5" text-anchor="middle" style="font:700 16px var(--body);fill:var(--risk)">' + foe.n + "</text></g>";
+    $("#pile").innerHTML = Array.apply(0, Array(PLANKS)).map(function (_, i) { return '<g transform="translate(' + (i * 40 + 2) + ' 3)" opacity="' + (i < left ? 1 : .16) + '"><rect width="35" height="11" rx="2" fill="var(--timber)" stroke="var(--timber2)" stroke-width="1.5"/><path d="M6 4h14M12 7.5h17" stroke="var(--timber2)" stroke-width="1"/></g>'; }).join("");
+    $("#pileT").innerHTML = "<b>" + left + " of " + PLANKS + " planks</b> sail with you to mend the ship.";
+    Object.keys(KINDS).forEach(function (k) { var K = KINDS[k]; $('#build [data-k="' + k + '"]').disabled = K.cost > left || (K.one && pieces.some(function (p) { return p.k === k; })); });
+    var picked = pieces.filter(function (p) { return p.id === sel; })[0];
+    $("#down").disabled = !(picked && KINDS[picked.k]);
 
-  var names = function (list) { var n = list.map(function (b) { return "the " + b.p.name.toLowerCase(); }); return n.length > 1 ? n.slice(0, -1).join(", ") + " and " + n[n.length - 1] : n[0]; };
-  var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
-  function say(r, foe, helped) {
-    var direct = r.burnt.filter(function (b) { return !b.from; }), jumped = r.burnt.filter(function (b) { return b.from; }), p = [];
-    if (r.held) p.push(r.burnt.length ? "The prize is safe, but not everything is." : foe.takes ? "Nobody is taken." : "The prize is safe and every roof stands.");
-    else p.push(r.left + " of " + foe.n + (foe.takes ? " reach the " + r.target.name.toLowerCase() + " and take its owner. It stays shut until you bring them home." : " reach the hall and take the prize."));
-    if (direct.length) p.push(cap(names(direct)) + (direct.length > 1 ? " burn." : " burns."));
-    if (jumped.length) p.push("Fire jumps to " + names(jumped) + ".");
-    if (r.cut.some(function (c) { return c.p.k === "wall"; })) p.push(foe.walls ? "They walk through your palisade." : "They cut through a palisade.");
-    p.push(helped ? helped + " roofs help each other." : "No roof has a neighbour to help it.");
-    if (foeKey === "strong" && !r.held) p.push("This is when the beacons light. Do you turn back?");
+    var stops = guards.reduce(function (a, g) { return a + KINDS[g.k].stops; }, 0), held = stops >= foe.n, out = [];
+    out.push(foe.n + " raiders are coming. Your defences stop " + (stops ? stops : "none") + ".");
+    if (!held) {
+      var open = roofs.filter(function (r) { return !guards.some(function (g) { return Math.max(Math.abs(g.x - r.x), Math.abs(g.y - r.y)) <= 1; }); })[0];
+      out.push(open ? "They take the prize, and they take " + open.owner + "." : "They take the prize. Every roof is protected, so nobody is taken.");
+      if (tale === 2) out.push("A foe this strong lights the beacons. You could come home and fight.");
+    }
+    if (pieces.some(function (p) { return p.k === "smithy"; })) out.push("The smithy gives you fire pots for the voyage.");
+    if (!left) out.push("You sail with no timber. One bad fight and nothing can be mended.");
     var v = $("#verdict");
-    v.className = "verdict" + (r.held ? " held" : "");
-    v.innerHTML = "<b>" + (r.held ? "Your defences hold" : "Your defences fall short") + "</b>" + p.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("");
+    v.className = "verdict" + (held ? " held" : "");
+    v.innerHTML = "<b>" + (held ? "The village is safe" : "The village falls short") + "</b>" + out.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("");
   }
 
-  /* ── moving pieces ── */
-  var dragging = null;
-  var freeAt = function (x, y, p) {
-    var f = FOES[foeKey].from;
-    return x >= 0 && y >= 0 && x < W && y < H && !(x === f[0] && y === f[1]) && !pieces.some(function (q) { return q !== p && q.x === x && q.y === y; });
-  };
+  /* ── moving, building, taking down ── */
+  var freeAt = function (x, y, p) { return x >= 0 && y >= 0 && x < W && y < H && !pieces.some(function (q) { return q !== p && q.x === x && q.y === y; }); };
   var byId = function (id) { return pieces.filter(function (p) { return p.id === id; })[0]; };
-  function spot(e) {
-    var m = svg.getScreenCTM().inverse(), pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m);
-    return { px: pt.x, py: pt.y, x: Math.floor(pt.x / C), y: Math.floor(pt.y / C) };
-  }
+  function spot(e) { var pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return { px: pt.x, py: pt.y, x: Math.floor(pt.x / C), y: Math.floor(pt.y / C) }; }
   svg.addEventListener("pointerdown", function (e) {
-    if (busy) return;
     var g = e.target.closest(".piece"), s = spot(e);
-    if (g) {
-      dragging = byId(g.dataset.id); sel = dragging.id;
-      svg.setPointerCapture(e.pointerId); g.classList.add("drag"); draw();
-    } else if (sel && freeAt(s.x, s.y, byId(sel))) { var p = byId(sel); p.x = s.x; p.y = s.y; draw(); }
+    if (g) { dragging = byId(g.dataset.id); sel = dragging.id; svg.setPointerCapture(e.pointerId); g.classList.add("drag"); draw(); }
+    else if (sel && freeAt(s.x, s.y, byId(sel))) { var p = byId(sel); p.x = s.x; p.y = s.y; draw(); }
   });
   svg.addEventListener("pointermove", function (e) {
     if (!dragging) return;
     var s = spot(e);
-    place(dragging, Math.max(20, Math.min(620, s.px)), Math.max(20, Math.min(440, s.py)));
+    place(dragging, Math.max(20, Math.min(620, s.px)), Math.max(20, Math.min(310, s.py)));
     if ((s.x !== dragging.x || s.y !== dragging.y) && freeAt(s.x, s.y, dragging)) { dragging.x = s.x; dragging.y = s.y; draw(); }
   });
   var drop = function () { if (!dragging) return; node(dragging.id).classList.remove("drag"); dragging = null; draw(); };
   svg.addEventListener("pointerup", drop);
   svg.addEventListener("pointercancel", drop);
+  var takeDown = function () { var p = byId(sel); if (!p || !KINDS[p.k]) return; pieces.splice(pieces.indexOf(p), 1); sel = null; drawPieces(); draw(); };
   svg.addEventListener("keydown", function (e) {
     var g = e.target.closest(".piece"), d = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
-    if (!g || busy || !d) return;
+    if (!g) return;
+    var p = byId(g.dataset.id);
+    if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); sel = p.id; takeDown(); return; }
+    if (!d) return;
     e.preventDefault();
-    var p = byId(g.dataset.id), x = p.x + d[0], y = p.y + d[1];
+    var x = p.x + d[0], y = p.y + d[1];
     while (x >= 0 && y >= 0 && x < W && y < H && !freeAt(x, y, p)) { x += d[0]; y += d[1]; }
     if (freeAt(x, y, p)) { p.x = x; p.y = y; sel = p.id; draw(); }
   });
-
-  /* ── watch the attack ── */
-  function play() {
-    var r = solve(pieces, FOES[foeKey]), step = -1, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (still) { draw(); return; }
-    busy = true; $("#go").disabled = $("#reset").disabled = true; $("#foes").disabled = true;
-    var left = FOES[foeKey].n, last = null, STEP = 170;
-    var tick = function (t) {
-      if (last === null) last = t;
-      var at = (t - last) / STEP - 1, now = Math.floor(at);
-      if (now > step) {
-        for (var i = step + 1; i <= Math.min(now, r.stop); i++) r.falls.forEach(function (f) { if (f.step === i) left -= f.n; });
-        step = now; draw(Math.max(-1, step));
-      }
-      var cells = [[FOES[foeKey].from[0], FOES[foeKey].from[1] + .75]].concat(r.path), men = "";
-      for (var m = 0; m < left; m++) {
-        var a = Math.max(0, Math.min(cells.length - 1, at + 1 - Math.floor(m / 2) * .32)), lo = Math.floor(a), hi = Math.min(cells.length - 1, lo + 1), f = a - lo;
-        var x = mid(cells[lo][0]) + (mid(cells[hi][0]) - mid(cells[lo][0])) * f, y = mid(cells[lo][1]) + (mid(cells[hi][1]) - mid(cells[lo][1])) * f;
-        men += '<circle r="6" cx="' + (x + (m % 2 ? 7 : -7)) + '" cy="' + (y + (m % 2 ? 5 : -5)) + '"/>';
-      }
-      $("#men").innerHTML = men;
-      if (at < r.stop + 2.5) requestAnimationFrame(tick);
-      else { busy = false; $("#men").innerHTML = ""; $("#go").disabled = $("#reset").disabled = false; $("#foes").disabled = false; draw(); }
-    };
-    requestAnimationFrame(tick);
-  }
-
-  var fresh = function () { pieces = START.map(function (p) { return Object.assign({}, p); }); sel = null; };
-  $("#foes").insertAdjacentHTML("beforeend", Object.keys(FOES).map(function (k) {
-    return '<label><input type="radio" name="foe" value="' + k + '"' + (k === foeKey ? " checked" : "") + "><b>" + FOES[k].name + "</b><small>" + FOES[k].habit + "</small></label>";
-  }).join(""));
-  $("#foes").addEventListener("change", function (e) {
-    foeKey = e.target.value;
-    /* a piece standing on the new landing place steps aside */
-    var f = FOES[foeKey].from;
-    pieces.forEach(function (p) { if (p.x === f[0] && p.y === f[1]) for (var i = 0; i < W * H; i++) { var x = (p.x + i) % W, y = (p.y + W * H - Math.floor((p.x + i) / W)) % H; if (freeAt(x, y, p)) { p.x = x; p.y = y; return; } } });
-    draw();
+  $("#foes").insertAdjacentHTML("beforeend", TALES.map(function (t, i) { return '<label><input type="radio" name="tale" value="' + i + '"' + (i === tale ? " checked" : "") + "><b>" + t.name + "</b><small>" + t.who + "</small></label>"; }).join(""));
+  $("#foes").addEventListener("change", function (e) { tale = +e.target.value; draw(); });
+  $("#build").innerHTML = Object.keys(KINDS).map(function (k) { var K = KINDS[k]; return '<button class="btn" type="button" data-k="' + k + '">' + K.name + "<span>" + K.cost + (K.cost > 1 ? " planks, " : " plank, ") + (K.stops ? "stops " + K.stops : "gives fire pots") + "</span></button>"; }).join("") +
+    '<div class="btns"><button class="btn" id="down" type="button">Take down</button><button class="btn" id="reset" type="button">Start over</button></div>';
+  $("#build").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-k]"); if (!b) return;
+    var K = KINDS[b.dataset.k], at = K.at.filter(function (c) { return freeAt(c[0], c[1]); })[0];
+    for (var i = 0; !at && i < W * H; i++) if (freeAt(i % W, Math.floor(i / W))) at = [i % W, Math.floor(i / W)];
+    var p = { id: "m" + (++made), k: b.dataset.k, name: K.name, owner: K.owner, x: at[0], y: at[1] };
+    pieces.push(p); sel = p.id; drawPieces(); draw();
   });
-  $("#go").addEventListener("click", play);
-  $("#reset").addEventListener("click", function () { fresh(); draw(); });
-  fresh(); drawPieces(); draw();
+  $("#down").addEventListener("click", takeDown);
+  var fresh = function () { pieces = START.map(function (p) { return Object.assign({}, p); }); sel = null; drawPieces(); draw(); };
+  $("#reset").addEventListener("click", fresh);
+  fresh();
 
   /* ═════════════ THE FEAST ═════════════ */
   var folk = function (n) { var s = "<g>"; for (var i = 0; i < 9; i++) s += '<path opacity="' + (i < n ? 1 : .13) + '" transform="translate(' + (16 + i * 30) + ' 0)" d="M0 14a7 7 0 1 1 .01 0ZM-10 58V32q0-13 10-13t10 13v26Z" fill="var(--sea)"/>'; return s + "</g>"; };
   var ships = function (n) { return "<g>" + [[44, .7], [126, 1], [224, 1.5]].map(function (q, i) { return '<g opacity="' + (i < n ? 1 : .13) + '" transform="translate(' + q[0] + " 58) scale(" + q[1] + ')"><path d="M-28-10Q-22 0-14 0H14Q22 0 28-10 20-6 14-6H-14Q-20-6-28-10Z" fill="var(--risk)"/><path d="M0-6V-34M-13-32H13V-13H-13Z" fill="var(--risk)" stroke="var(--risk)" stroke-width="2"/></g>'; }).join("") + "</g>"; };
   var TALE = [
-    [2, "A few people come.", 1, "Somebody always hears about a prize. A small band comes."],
+    [1, "Perhaps somebody comes. Perhaps nobody does.", 1, "Somebody always hears about a prize. A small band comes."],
     [5, "More people come, so you have more to choose from.", 2, "Proper raiders hear too. Good defences can settle it."],
     [9, "A crowd comes, with trades you have never had.", 3, "A strong foe hears. You may have to come home."]
   ];
@@ -663,7 +549,6 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   /* ═════════════ IDEAS TO PICK FROM ═════════════ */
   var IDEAS = [
     ["Suggested for the village", [
-      ["Bend the line", "Raiders show their path. You move buildings to change it.", "It is a small puzzle with a new answer every visit.", "Medium. One board, one path, a few foes."],
       ["Close together burns", "Neighbours help each other, and fire jumps between them.", "One rule gives placement its hard choice.", "Cheap."],
       ["The beacons", "A strong foe lights fires you can see at sea.", "It turns a rule into a moment players will talk about.", "Cheap. The fight uses the normal rules."],
       ["Prizes bend the rules", "Each stored prize changes one rule for the buildings around it.", "Every saga changes how the village plays.", "Medium. One rule per prize."],
@@ -676,7 +561,6 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
       ["Two wants, one gift", "Two owners want the same thing and you have only one.", "A small, funny, painful choice.", "Cheap, once wants exist."]
     ]],
     ["Suggested to leave out", [
-      ["Board-game captures", "A raider who steps between two of your pieces is caught, as in the Viking game hnefatafl.", "Clever and authentic, but harder to read than a line and some towers.", "Medium."],
       ["Packing the hold", "Fit supplies into the ship like puzzle pieces.", "Fun, but it is a second placement game right after the first.", "Medium."],
       ["Workers to assign", "Send villagers to jobs.", "It turns the breath between voyages into work.", "Medium."],
       ["A harvest mini-game", "Fishing, chopping or bouncing workers around.", "You solve it once and repeat it forever.", "Medium."],
