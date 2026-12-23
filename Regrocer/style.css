@@ -135,6 +135,15 @@ nav .container {
   margin: 0 auto 40px;
 }
 
+.coming-soon {
+  display: inline-block;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: var(--green-deep);
+  color: var(--white);
+  font-weight: 600;
+}
+
 .app-store-badge {
   display: inline-block;
   transition: opacity 0.2s;
