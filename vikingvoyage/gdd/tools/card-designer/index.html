@@ -1,0 +1,1545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Viking Voyage — Card Designer</title>
+<meta name="claude:search" content="A card designer for a Viking naval card game. Write tactic cards, crew cards, negative cards and consumables, sort them under Captains, Random and Generic, and build each captain with a base deck. Cards are drawn as parchment card faces while you type, with counts for every group. Also a deck builder or card editor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&family=Alegreya+Sans+SC:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════════════
+   VIKING VOYAGE — the Card Designer.
+   Where the game's cards and captains are written. One page, one library.
+   With server.py beside it, the library saves to library.json by itself.
+   Without it, the library is kept in the browser.
+
+   The card faces drawn here are a working proof in the Vellum & Iron look:
+   they show whether the words fit, not the final art direction.
+   ═══════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#ece4d2; --panel:#f6f0e2; --panel2:#fbf7ec; --line:#d3c8ae; --line2:#b9ad90;
+  --ink:#1c1712; --ink2:#574d40; --ink3:#857a68;
+  --madder:#9e2b25; --madder2:#7f201b; --sea:#3e6b63; --amber:#a86a17;
+  --str:#9e2b25; --dex:#3e6b63; --con:#3d4a55; --cha:#96662a; --luk:#6b3a4a;
+  --ui:'Alegreya Sans',system-ui,sans-serif; --sc:'Alegreya Sans SC','Alegreya Sans',sans-serif;
+  --serif:'Alegreya',Georgia,serif; --disp:'IM Fell English SC','Alegreya',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 var(--ui);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--madder);outline-offset:2px}
+.ph{color:rgba(28,23,18,.38);font-style:italic;font-weight:400}
+
+/* ── top bar ── */
+.top{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:9px 18px;
+  background:var(--panel2);border-bottom:1px solid var(--line2)}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand svg{width:30px;height:30px}
+.brand b{display:block;font:400 20px/1 var(--disp);white-space:nowrap}
+.brand small{display:block;font:700 10.5px/1.2 var(--sc);letter-spacing:.24em;text-transform:uppercase;color:var(--madder)}
+.tabs{display:flex;gap:2px;margin-left:4px}
+.tab{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:6px;font:700 14.5px var(--ui);color:var(--ink2);border:1px solid transparent}
+.tab:hover{background:var(--panel)}
+.tab.on{background:var(--ink);color:#f6efdd}
+.tab .n{font:700 12.5px var(--ui);background:rgba(28,23,18,.09);padding:0 7px;border-radius:9px;min-width:22px;text-align:center}
+.tab.on .n{background:rgba(246,239,221,.2)}
+.tab.sep{margin-left:8px;border-color:var(--line2)}
+.tab.sep.on{border-color:var(--ink)}
+.tab.drop{outline:2px dashed var(--madder)}
+.grow{flex:1}
+.search input{transition:width .15s;width:92px;padding:7px 11px;border:1px solid var(--line2);border-radius:6px;background:#fff}
+.save{display:flex;align-items:center;gap:8px;padding:6px 11px;border:1px solid var(--line2);border-radius:6px;font-size:13.5px;color:var(--ink2);background:var(--panel);white-space:nowrap}
+.save i{width:9px;height:9px;border-radius:50%;background:var(--sea);flex:none}
+.save.browser i{background:var(--amber)} .save.saving i{background:var(--ink3)}
+.save.error i,.save.conflict i{background:var(--madder)} .save.error,.save.conflict{color:var(--madder);border-color:var(--madder)}
+.search input:focus{width:170px}
+.btn{padding:7px 13px;border:1px solid var(--line2);border-radius:6px;background:var(--panel);font-weight:700;font-size:14px;white-space:nowrap}
+.btn:hover{border-color:var(--ink2)}
+.btn.pri{background:var(--madder);border-color:var(--madder);color:#fbf3e2}
+.btn.pri:hover{background:var(--madder2)}
+.btn.sm{padding:4px 9px;font-size:13px}
+.btn.danger{color:var(--madder)}
+.link{color:var(--madder);font-weight:700;font-size:13.5px;text-decoration:underline;text-underline-offset:2px}
+.banner{display:flex;align-items:center;gap:12px;padding:9px 18px;background:#f3ddc9;border-bottom:1px solid #d9a98a;font-size:14.5px}
+.banner b{color:var(--madder2)}
+.waiting{padding:90px 24px;text-align:center;color:var(--ink2);font-size:17px} .waiting .btn{margin:14px 4px 0}
+
+/* ── layout ── */
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);align-items:start}
+.app.wide{grid-template-columns:minmax(0,1fr)}
+.app.wide .rail{display:none}
+.rail{position:sticky;top:56px;max-height:calc(100vh - 56px);overflow:auto;padding:16px 10px 30px 14px;border-right:1px solid var(--line)}
+.main{padding:18px 22px 80px;min-width:0}
+
+/* ── rail ── */
+.rh{display:flex;align-items:center;gap:6px;margin:14px 4px 5px;font:800 11.5px var(--sc);letter-spacing:.2em;text-transform:uppercase;color:var(--madder)}
+.rh:first-child{margin-top:0}
+.rh .n{margin-left:auto;color:var(--ink3);letter-spacing:0}
+.ri{display:flex;align-items:center;gap:7px;width:100%;padding:6px 8px;border-radius:5px;text-align:left;font-size:14.5px;border:1px solid transparent}
+.ri:hover{background:var(--panel)}
+.ri.on{background:var(--panel2);border-color:var(--line2);font-weight:700}
+.ri.drop{border:1px dashed var(--madder);background:#f6e3d6}
+.ri .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ri .n{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.ri .n small{color:var(--ink3);font-size:12px}
+.ri .dot{width:10px;height:10px;border-radius:2px;flex:none;transform:rotate(45deg)}
+.ri .ed{font-size:12px;color:var(--ink3);text-decoration:underline;visibility:hidden}
+.ri:hover .ed,.ri:focus-within .ed{visibility:visible}
+.radd{margin:4px 0 0 8px;font-size:13.5px;color:var(--madder);font-weight:700}
+.radd:hover{text-decoration:underline}
+.rnote{margin:2px 8px 6px;font-size:12.5px;line-height:1.3;color:var(--ink3)}
+
+/* ── gallery ── */
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.bar select{padding:6px 8px;border:1px solid var(--line2);border-radius:6px;background:var(--panel2);font-size:13.5px}
+.bar .cnt{font-size:14px;color:var(--ink2);margin-right:4px}
+.two{display:inline-flex;border:1px solid var(--line2);border-radius:6px;overflow:hidden}
+.two button{padding:6px 11px;font-size:13.5px;font-weight:700;background:var(--panel)}
+.two button.on{background:var(--ink);color:#f6efdd}
+.cat-h{margin:26px 0 4px;font:400 26px/1 var(--disp);display:flex;align-items:baseline;gap:12px}
+.cat-h:first-of-type{margin-top:0}
+.cat-h small{font:400 14px var(--ui);color:var(--ink2)}
+.sec{margin:0 0 26px}
+.sec-h{display:flex;align-items:center;gap:12px;padding:10px 0 9px;border-bottom:1px solid var(--line2);margin-bottom:14px;flex-wrap:wrap}
+.sec-h h2{font:700 18px var(--serif)}
+.sec-h .role{font:700 11px var(--sc);letter-spacing:.2em;text-transform:uppercase;color:var(--madder)}
+.sec-h .count{font-size:14px;color:var(--ink2)}
+.prog{display:inline-block;flex:none;width:90px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--sea)}
+.port{width:44px;height:44px;border-radius:50%;flex:none;background:var(--ink2) center/cover;display:grid;place-items:center;color:#f6efdd;font:400 17px var(--disp);border:2px solid var(--ink)}
+.pips{display:flex;gap:5px}
+.pip{font:800 10.5px var(--sc);letter-spacing:.06em;padding:2px 6px;border-radius:3px;color:#fbf3e2;background:var(--c)}
+.pip.mid{background:none;color:var(--ink2);border:1px solid var(--line2)}
+.grid{display:flex;flex-wrap:wrap;gap:16px 14px;align-items:flex-start}
+.tile{position:relative;width:188px;text-align:left;border-radius:11px;display:block;cursor:pointer}
+.tile:hover{transform:translateY(-2px)} .tile.dragging{opacity:.4}
+.tile .st{position:absolute;z-index:3;bottom:-6px;right:8px;display:flex;gap:3px}
+.tile .st span{height:18px;min-width:18px;padding:0 5px;border-radius:9px;font:800 11px/18px var(--ui);color:#fff;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.s-idea{background:#857a68}.s-draft{background:var(--amber)}.s-done{background:var(--sea)}.s-warn{background:var(--madder)}
+.tile.item{height:263px;display:grid;place-items:center}
+.add{width:188px;height:263px;border:2px dashed var(--line2);border-radius:11px;display:grid;place-items:center;color:var(--ink2);font-weight:700;font-size:15px}
+.add.short{height:92px} .add.short span{display:inline;font-size:22px;margin-right:6px;vertical-align:-2px}
+.add:hover{border-color:var(--madder);color:var(--madder);background:var(--panel)}
+.add span{display:block;font:400 34px/1 var(--serif)}
+.hint{margin:-4px 0 18px;padding:10px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink2)}
+.empty{padding:40px 20px;text-align:center;color:var(--ink2)}
+.empty h2{font:400 26px var(--disp);color:var(--ink);margin-bottom:6px}
+
+/* ── table ── */
+.tbl{width:100%;border-collapse:collapse;font-size:14px;background:var(--panel2);border:1px solid var(--line)}
+.tbl th{font:800 11px var(--sc);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:7px 8px;border-bottom:1px solid var(--line2);white-space:nowrap}
+.tbl td{padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl input,.tbl select{padding:4px 6px;border:1px solid transparent;border-radius:4px;background:transparent;width:100%}
+.tbl input:hover,.tbl select:hover,.tbl input:focus,.tbl select:focus{border-color:var(--line2);background:#fff}
+.tbl .t{min-width:130px;font-weight:700} .tbl .w{color:var(--ink2);white-space:nowrap}
+.tbl .x{width:30%;max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink2)}
+.tbl .c{min-width:56px} .tbl .s{min-width:92px}
+.scroll{overflow-x:auto}
+.sw{display:inline-block;width:9px;height:9px;border-radius:2px;transform:rotate(45deg);background:var(--c);margin-right:7px}
+
+/* ── editor ── */
+.ed-bar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.crumb{font-size:14.5px;color:var(--ink2)} .crumb b{color:var(--ink)}
+.ed-body{display:grid;grid-template-columns:minmax(300px,640px) minmax(590px,1fr);gap:22px;align-items:start}
+@media (max-width:979px){.ed-body{grid-template-columns:minmax(0,1fr)} .ed-side{order:-1;position:static;max-height:none}}
+.ed-form{display:flex;flex-direction:column;gap:14px}
+.ed-side{position:sticky;top:70px;max-height:calc(100vh - 82px);overflow-y:auto;display:flex;flex-direction:column;gap:14px;min-width:0;padding:0 6px 18px 0}
+.ed-side>*{flex:none}
+.faces{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.facecap{font:800 10.5px var(--sc);letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+.box{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.box h3{font:800 11.5px var(--sc);letter-spacing:.2em;text-transform:uppercase;color:var(--madder);margin-bottom:8px}
+.box p.note{font-size:13px;color:var(--ink2);margin-top:7px;line-height:1.35}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:12px;background:var(--panel2)}
+legend{font:800 11.5px var(--sc);letter-spacing:.2em;text-transform:uppercase;color:var(--madder);padding:0 6px}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fl{font:700 13px var(--ui);color:var(--ink2);display:flex;gap:8px;align-items:baseline}
+.fl em{font-style:normal;font-weight:400;font-size:12.5px;color:var(--ink3)}
+.f input[type=text],.f input[type=number],.f textarea,.f select{width:100%;padding:8px 10px;border:1px solid var(--line2);border-radius:6px;background:#fff;font:15.5px/1.35 var(--serif)}
+.f textarea{resize:none;overflow:hidden;min-height:38px}
+.f input.big{font:400 22px var(--disp);padding:7px 10px}
+.row{display:flex;gap:12px} .row>*{flex:1} .row>.fix{flex:none}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{padding:6px 11px;border:1px solid var(--line2);border-radius:6px;background:#fff;font-weight:700;font-size:14px;min-width:38px}
+.seg button:hover{border-color:var(--ink2)}
+.seg button.on{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fbf3e2}
+.seg.cost button{border-radius:50%;width:38px;height:38px;padding:0;font-size:16px}
+.statline{display:flex;gap:6px}
+.statline div{flex:1;text-align:center;border:1px solid var(--line2);border-radius:6px;padding:5px 0;background:#fff}
+.statline b{display:block;font:700 20px/1 var(--serif);color:var(--c)}
+.statline span{font:800 10.5px var(--sc);letter-spacing:.14em;color:var(--c)}
+.art{display:flex;align-items:center;gap:10px}
+.art .thumb{width:64px;height:46px;border:1px solid var(--line2);border-radius:4px;background:#ddd3b9 center/cover;flex:none}
+details.rules{font-size:13.5px;color:var(--ink2)}
+details.rules summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+details.rules ul{margin:6px 0 0 18px;line-height:1.45}
+.odds{display:grid;grid-template-columns:auto 1fr auto;gap:5px 10px;align-items:center;font-size:14px}
+.odds .bar2{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.odds .bar2 i{display:block;height:100%;background:var(--c)}
+.odds b{font-variant-numeric:tabular-nums}
+.chk{list-style:none;display:flex;flex-direction:column;gap:5px;font-size:14px}
+.chk li{padding-left:18px;position:relative}
+.chk li::before{content:'';position:absolute;left:2px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.chk li.warn::before{background:var(--madder)} .chk li.ok::before{background:var(--sea)}
+.chk button{text-align:left;text-decoration:underline;text-underline-offset:2px}
+.stamp{font-size:12.5px;color:var(--ink3)}
+
+/* deck builder */
+.deck{display:flex;flex-direction:column;gap:2px}
+.dk{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:14.5px}
+.dk .q{display:flex;align-items:center;gap:2px;flex:none}
+.dk .q button{width:26px;height:26px;border:1px solid var(--line2);border-radius:5px;background:#fff;font-weight:700}
+.dk .q b{width:24px;text-align:center;font-variant-numeric:tabular-nums}
+.dk .q b.z{color:var(--ink3);font-weight:400}
+.dk .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dk .w{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+.dk-h{font:800 11px var(--sc);letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-top:6px}
+.mini{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--ink2)}
+.mini b{color:var(--ink)}
+
+/* ── overview ── */
+.ov{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.ov>*{grid-column:span 6;min-width:0} .ov>.w12{grid-column:span 12} .ov>.w4{grid-column:span 4}
+@media (max-width:1000px){.ov>*,.ov>.w4{grid-column:span 12}}
+.nums{display:flex;gap:10px;flex-wrap:wrap}
+.num{flex:1;min-width:120px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.num b{display:block;font:400 38px/1 var(--disp)} .num span{font-size:13.5px;color:var(--ink2)}
+.num.hero{background:var(--ink);border-color:var(--ink);color:#f6efdd} .num.hero span{color:#cfc4ad}
+.stack{display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--line);margin:4px 0 8px}
+.stack i{display:block;height:100%}
+.keys{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--ink2)}
+.keys i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.mx{width:100%;border-collapse:collapse;font-size:14px;text-align:center}
+.mx th{font:800 11px var(--sc);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);padding:4px}
+.mx th.l,.mx td.l{text-align:left}
+.mx td{padding:6px 4px;border:1px solid var(--line);font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--c,var(--ink)) calc(var(--a,0)*1%),#fff)}
+.mx td.z{color:var(--ink3)} .mx td.tot{font-weight:700;background:var(--panel)}
+.gt{width:100%;border-collapse:collapse;font-size:14px}
+.gt th{font:800 11px var(--sc);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:4px 8px 4px 0}
+.gt td{padding:5px 8px 5px 0;border-top:1px solid var(--line)}
+.gt .r{text-align:right;font-variant-numeric:tabular-nums}
+.hb{display:grid;grid-template-columns:auto 1fr auto;gap:5px 10px;align-items:center;font-size:14px}
+.hb .bar2{height:10px;background:var(--line);border-radius:5px;overflow:hidden} .hb .bar2 i{display:block;height:100%;background:var(--c,var(--ink2))}
+
+/* ── dialogs, toast ── */
+#modal{display:none;position:fixed;inset:0;z-index:60;place-items:center}
+#modal.on{display:grid}
+.veil{position:absolute;inset:0;background:rgba(28,23,18,.5)}
+.dlg{position:relative;width:min(520px,92vw);max-height:88vh;overflow:auto;background:var(--panel2);border:1px solid var(--ink);border-radius:10px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.dlg h2{font:400 24px var(--disp)} .dlg p{font-size:14.5px;color:var(--ink2);line-height:1.4}
+.dlg .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
+.dlg .opt{display:block;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line2);border-radius:7px;background:#fff}
+.dlg .opt:hover{border-color:var(--madder)} .dlg .opt b{display:block} .dlg .opt span{font-size:13.5px;color:var(--ink2)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:70;display:none;align-items:center;gap:14px;background:var(--ink);color:#f6efdd;padding:10px 16px;border-radius:8px;font-size:14.5px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#toast.on{display:flex} #toast button{color:#f1b9a6;font-weight:700;text-decoration:underline}
+
+/* ═══════════ CARD FACES — a working proof, Vellum & Iron ═══════════
+   Hand face 188×263 and full face 376×526, each laid out natively. */
+.pc{--plate:var(--str);position:relative;flex:none;overflow:hidden;border-radius:11px;color:#14100c;font-family:var(--serif);
+  background:radial-gradient(88% 66% at 50% 32%,#efe6d1 0%,#e3d8be 46%,#cabd9d 100%);
+  box-shadow:0 1px 0 rgba(255,244,220,.6) inset,0 9px 20px -9px rgba(40,28,10,.6),0 2px 5px rgba(40,28,10,.3)}
+.pc.crew{background:radial-gradient(88% 66% at 50% 32%,#f4ebd5 0%,#e9dfc4 46%,#cfc19f 100%)}
+.pc.full{width:376px;height:526px;padding:16px 18px 13px}
+.pc.hand{width:188px;height:263px;padding:8px 9px 7px}
+.pc-in{height:100%;display:flex;flex-direction:column}
+.pc-head{display:flex;align-items:center;gap:10px}
+.hand .pc-head{gap:6px}
+.pc-cost{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;color:#f5ecd6;font:700 20px/1 var(--serif);
+  background:radial-gradient(circle at 33% 28%,#565043,#33302a 58%,#0c0a08);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.hand .pc-cost{width:24px;height:24px;font-size:13.5px}
+.pc-titles{flex:1;min-width:0}
+.pc-title{font:400 21px/1.04 var(--disp)}
+.hand .pc-title{font-size:13.5px}
+.pc-sub{font:800 10px var(--sc);letter-spacing:.18em;text-transform:uppercase;color:#5a5044;margin-top:3px}
+.pc-stat{width:40px;height:44px;flex:none;display:grid;place-items:center;background:var(--plate);color:#f5ecd6;
+  clip-path:polygon(50% 0,100% 22%,100% 78%,50% 100%,0 78%,0 22%);font:800 12px var(--sc);letter-spacing:.04em}
+.hand .pc-stat{width:24px;height:27px;font-size:8px}
+.pc-art{flex:none;margin-top:10px;height:150px;border:1.5px solid #14100c;overflow:hidden;background:#cfc3a4}
+.hand .pc-art{margin-top:5px;height:66px;border-width:1px}
+.pc-art img{width:100%;height:100%;object-fit:cover;display:block}
+.pc-art.none{background:repeating-linear-gradient(135deg,#d8cdb0 0 7px,#cfc3a4 7px 14px)}
+.pc-range{flex:none;display:flex;margin-top:8px;border:1.5px solid #14100c}
+.hand .pc-range{margin-top:4px;border-width:1px}
+.pc-band{flex:1;text-align:center;font:800 10px/1 var(--sc);letter-spacing:.22em;text-transform:uppercase;padding:4px 0}
+.hand .pc-band{font-size:7.5px;padding:2.5px 0}
+.pc-band+.pc-band{border-left:1.5px solid #14100c}
+.pc-band.off{color:rgba(20,16,12,.3);background:repeating-linear-gradient(135deg,transparent 0 4px,rgba(20,16,12,.09) 4px 5px)}
+.pc-band.best{background:var(--plate);color:#f5ecd6}
+.pc-band.move::before{content:'\25B8\00a0'}
+.pc-rules{flex:1;min-height:0;overflow:hidden;margin-top:9px;display:flex;flex-direction:column;gap:6px}
+.hand .pc-rules{margin-top:5px;gap:3px}
+.pc-lbl{font:800 9px var(--sc);letter-spacing:.24em;text-transform:uppercase;color:#5a5044}
+.hand .pc-lbl{display:none}
+.pc-rules p{font-size:14.4px;line-height:1.22}
+.hand .pc-rules p{font-size:9.7px;line-height:1.17}
+.pc-rules p+p{margin-top:4px}
+.pc.crew .pc-rules b.n{color:var(--madder)}
+.pc-split{display:flex;align-items:center;gap:6px;flex:none}
+.pc-split i{flex:1;height:1px;background:rgba(20,16,12,.55)}
+.pc-d20{font:800 8px/1 var(--sc);letter-spacing:.06em;background:#14100c;color:#efe6d1;padding:3px 6px;border-radius:2px}
+.hand .pc-d20{font-size:6.5px;padding:2px 4px}
+.pc-tag{display:inline-block;background:var(--plate);color:#f5ecd6;font:800 9px/1.5 var(--sc);letter-spacing:.12em;text-transform:uppercase;padding:0 6px;margin-right:6px;vertical-align:1px}
+.hand .pc-tag{font-size:7px;padding:0 4px;margin-right:4px}
+.pc-grt{color:#3b332a}
+.pc-grt::before{content:'\25C6\00a0';color:var(--madder);font-size:.8em}
+.pc-foot{flex:none;margin-top:6px;padding-top:6px;border-top:1px solid rgba(20,16,12,.4);display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.pc-type{font:800 9px var(--sc);letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+.pc-flav{font:italic 12.2px/1.15 'IM Fell English',var(--serif);text-align:right;color:#3b332a}
+
+/* negative card: a scrap, not a card */
+.pj{flex:none;display:grid;place-items:center}
+.pj.full{width:376px;height:526px} .pj.hand{width:188px;height:263px}
+.pj-in{width:84%;padding:9% 8%;background:#b9ae90;color:#14100c;font-family:var(--serif);transform:rotate(-2deg);
+  box-shadow:0 8px 18px -8px rgba(40,28,10,.7);clip-path:polygon(0 3%,7% 0,96% 2%,100% 9%,98% 95%,91% 100%,5% 98%,0 92%)}
+.pj-k{font:800 9px var(--sc);letter-spacing:.2em;text-transform:uppercase;color:var(--madder2)}
+.pj-n{font:400 23px/1.05 var(--disp);margin:8px 0}
+.pj-d{font-size:14.5px;line-height:1.25} .pj-f{font:italic 12.5px/1.2 'IM Fell English',var(--serif);margin-top:10px;color:#3b332a}
+.pj-c{display:inline-block;margin-top:12px;border:1.5px solid #14100c;padding:3px 9px;font:800 10px var(--sc);letter-spacing:.14em;text-transform:uppercase}
+.pj.hand .pj-k{font-size:7px}.pj.hand .pj-n{font-size:14px;margin:4px 0}.pj.hand .pj-d{font-size:9.6px}
+.pj.hand .pj-f{display:none}.pj.hand .pj-c{font-size:7px;margin-top:6px;border-width:1px;padding:2px 5px}
+
+/* consumable: a 98×138 tile */
+.pk{flex:none;width:98px;height:138px;border-radius:7px;padding:8px 7px 7px;display:flex;flex-direction:column;align-items:center;color:#14100c;font-family:var(--serif);
+  background:radial-gradient(88% 66% at 50% 32%,#efe6d1 0%,#e3d8be 46%,#cabd9d 100%);box-shadow:0 7px 14px -7px rgba(40,28,10,.6),0 2px 4px rgba(40,28,10,.3)}
+.pk svg{width:44px;height:44px;margin-top:4px}
+.pk-n{flex:1;display:grid;place-items:center;text-align:center;font:400 13px/1.05 var(--disp);margin-top:4px}
+.pk-f{width:100%;display:flex;align-items:center;justify-content:space-between}
+.pk-f .pc-cost{width:22px;height:22px;font-size:12.5px}
+.pk-o{font:800 7.5px/1.1 var(--sc);letter-spacing:.14em;text-transform:uppercase;text-align:right}
+.pk.x2{zoom:2}
+
+/* captain: the open face 378 wide, the resting face 252×263 */
+.pl{flex:none;border-radius:11px;overflow:hidden;background:#1b1712;color:#e9dfc8;font-family:var(--serif);box-shadow:0 9px 20px -9px rgba(40,28,10,.7),0 2px 5px rgba(40,28,10,.35)}
+.pl.open{width:378px;min-height:526px} .pl.rest{width:252px;height:263px;position:relative}
+.pl-port{position:relative;height:236px;background:linear-gradient(160deg,var(--plate),#14100c 85%) center/cover;display:grid;place-items:center}
+.pl.rest .pl-port{position:absolute;inset:0;height:auto}
+.pl-port img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pl-ini{font:400 92px/1 var(--disp);color:rgba(245,236,214,.22)}
+.pl-who{position:absolute;left:14px;bottom:10px;right:14px;text-shadow:0 1px 3px #000}
+.pl.rest .pl-who{bottom:auto;top:10px}
+.pl-who .a{font:400 26px/1 var(--disp);color:#f5ecd6} .pl-who .b{font:800 11px var(--sc);letter-spacing:.22em;text-transform:uppercase;color:#e2c9a0;margin-top:3px}
+.pl.rest .pl-who .a{font-size:20px}
+.pl-ab{margin:12px 14px 0;padding:10px 12px;background:#2a241c;border:1px solid #4a4034;border-radius:6px}
+.pl.rest .pl-ab{position:absolute;left:8px;right:8px;bottom:8px;margin:0;padding:7px 9px;background:rgba(27,23,18,.9)}
+.pl-abh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.pl-abh .pc-cost{width:28px;height:28px;font-size:15px;background:radial-gradient(circle at 33% 28%,#8a8273,#565043 58%,#2a261f)}
+.pl-abn{flex:1;font:400 17px/1 var(--disp);color:#f5ecd6}
+.pl-once{font:800 9px var(--sc);letter-spacing:.12em;border:1px solid #6b6252;border-radius:9px;padding:1px 7px;color:#cfc4ad}
+.pl-ab p{font-size:13.8px;line-height:1.25} .pl-ab p+p{margin-top:5px}
+.pl.rest .pl-ab p{font-size:11.8px;line-height:1.2}
+.pl-ab .pc-grt{color:#cfc4ad} .pl-ab .ph{color:rgba(233,223,200,.4)}
+.pl-stats{display:flex;margin:12px 14px 0;border:1px solid #4a4034;border-radius:6px}
+.pl-stats div{flex:1;text-align:center;padding:6px 0} .pl-stats div+div{border-left:1px solid #4a4034}
+.pl-stats b{display:block;font:700 19px/1 var(--serif)} .pl-stats span{font:800 9.5px var(--sc);letter-spacing:.14em}
+.pl-sect{margin:12px 14px 0} .pl-sect .th{font:800 9.5px var(--sc);letter-spacing:.22em;text-transform:uppercase;color:#a8b8a4}
+.pl-sect .tn{font:400 16px var(--disp);color:#f5ecd6;margin:2px 0} .pl-sect p{font-size:13.6px;line-height:1.25}
+.pl-quote{margin:12px 14px 0;font:italic 13px/1.25 'IM Fell English',var(--serif);color:#b9ad90}
+.pl-foot{margin:12px 14px 12px;padding-top:8px;border-top:1px solid #4a4034;font:800 9px var(--sc);letter-spacing:.16em;text-transform:uppercase;color:#857a68;text-align:center}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 60 60" fill="none" stroke="#9e2b25" aria-hidden="true"><circle cx="30" cy="30" r="26" stroke-width="3.4"/><circle cx="30" cy="30" r="11" stroke-width="3"/><circle cx="30" cy="30" r="3.6" fill="#9e2b25" stroke="none"/><path stroke-width="3" d="M30 4v15M30 41v15M4 30h15M41 30h15M12 12l10 10M48 12L38 22M12 48l10-10M48 48L38 38"/></svg>
+    <div><b>Card Designer</b><small>Viking Voyage</small></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Categories"></nav>
+  <div class="grow"></div>
+  <div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search cards"></div>
+  <button class="save" id="save" data-act="saving" title="How saving works"><i></i><span>Loading</span></button>
+  <button class="btn" data-act="menu">Library</button>
+</header>
+<div id="banner"></div>
+<div class="app" id="app">
+  <aside class="rail" id="rail"></aside>
+  <main class="main" id="main"></main>
+</div>
+<div id="modal"></div>
+<div id="toast"></div>
+<input type="file" id="pickLib" accept="application/json,.json" hidden>
+<input type="file" id="pickArt" accept="image/png,image/jpeg,image/webp" hidden>
+
+<script>
+'use strict';
+/* ═══════════════════ WHAT THE DESIGN DOCUMENT FIXES ═══════════════════ */
+const STATS = {
+  STR:{n:'Strength',    c:'#9e2b25', wins:'Sinking them'},
+  DEX:{n:'Dexterity',   c:'#3e6b63', wins:'Stripping them, area by area'},
+  CON:{n:'Constitution',c:'#3d4a55', wins:'Outlasting them'},
+  CHA:{n:'Charisma',    c:'#96662a', wins:'Breaking their crew, then demanding surrender'},
+  LUK:{n:'Luck',        c:'#6b3a4a', wins:'Gambling on the dice'}
+};
+const STAT_KEYS = Object.keys(STATS);
+const CARD_STATS = ['STR','DEX','CON','CHA'];           // no card can use Luck as its statistic
+const AREAS = ['Hull','Sail','Weapons','Cargo','Crew'];
+const CATS = [
+  {id:'captain', name:'Captains', blurb:'Cards that belong to one captain.'},
+  {id:'random',  name:'Random',   blurb:'Cards that only turn up during a voyage: rewards, events, the salesman.'},
+  {id:'generic', name:'Generic',  blurb:'Cards any captain may put in a starting deck.'}
+];
+const KINDS = {tactic:'Tactic', crew:'Crew card', junk:'Negative card', item:'Consumable'};
+const RANGES = [['either','Either range'],['closeBest','Stronger at Close'],['farBest','Stronger at Far'],['closeOnly','Close only'],['farOnly','Far only']];
+const ROLES = ['Attack','Defence','Repair','Range','Demand','Other'];
+const STATUS = {idea:'Idea', draft:'Draft', done:'Done'};
+const BENDS = [['cargo','Cargo'],['supplies','Repair supplies'],['crew','Crew'],['silver','Silver']];
+const FORMAT = 'viking-voyage-cards';
+const LS_LIB = 'vv-card-designer-v1', LS_UI = 'vv-card-designer-ui', LS_UNSAVED = 'vv-card-designer-unsaved';
+
+/* hand-drawn glyphs, three inks, from the card system */
+const GLYPHS = {
+  draught:`<svg viewBox="0 0 48 48"><path d="M18 6C32 10 42 24 44 44 28 38 14 26 6 14Z" fill="#14100c"/><path d="M18 6 6 14" stroke="#9e2b25" stroke-width="5.4" stroke-linecap="round"/></svg>`,
+  charm:`<svg viewBox="0 0 48 48" fill="none" stroke-linejoin="round"><circle cx="24" cy="9" r="5" stroke="#14100c" stroke-width="2.8"/><path d="M24 16 40 30 24 44 8 30Z" stroke="#14100c" stroke-width="2.8"/><path d="M19 24v12M19 24l10 12M29 24v12" stroke="#9e2b25" stroke-width="2.8" stroke-linecap="round"/></svg>`,
+  purge:`<svg viewBox="0 0 48 48" fill="none" stroke-linejoin="round"><path d="M13 7h22v34H13z" stroke="#14100c" stroke-width="2.8"/><path d="M18 15h12M18 21h12M18 27h8" stroke="#14100c" stroke-width="2" opacity=".55"/><path d="M5 37 43 10" stroke="#9e2b25" stroke-width="4" stroke-linecap="round"/></svg>`,
+  fury:`<svg viewBox="0 0 48 48"><rect x="18" y="4" width="5.5" height="40" fill="#14100c"/><path d="M23.5 8 37 5.5C44 13 44.5 24 39.5 33L23.5 30Z" fill="#9e2b25" stroke="#14100c" stroke-width="2.4" stroke-linejoin="round"/></svg>`
+};
+const GLYPH_NAMES = {draught:'Horn', charm:'Charm', purge:'Scrap', fury:'Axe'};
+
+/* ═══════════════════ SMALL TOOLS ═══════════════════ */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const escAttr = s => esc(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const uid = p => p + '-' + Math.random().toString(36).slice(2,10);
+const clone = o => JSON.parse(JSON.stringify(o));
+const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
+const getPath = (o, p) => p.split('.').reduce((a, k) => a == null ? a : a[k], o);
+function setPath(o, p, v){ const ks = p.split('.'); const last = ks.pop(); ks.reduce((a, k) => a[k] ??= {}, o)[last] = v; }
+const ph = t => `<span class="ph">${t}</span>`;
+
+/* Designers write plain words. Numbers, areas and ranges are set bold for them;
+   *asterisks* make anything else bold. */
+function fmt(s){
+  let h = esc(String(s ?? '').trim());
+  if(!h) return '';
+  h = h.replace(/\b\d+\b/g, '<b class="n">$&</b>');
+  h = h.replace(/\b(Hull|Sail|Weapons|Cargo|Crew|Close|Far)\b/g, '<b>$1</b>');
+  h = h.replace(/\*([^*\n]+)\*/g, '<b>$1</b>');
+  return h.replace(/\n/g, '<br>');
+}
+const plain = s => esc(String(s ?? '').trim()).replace(/\n/g, '<br>');
+/* a picture is a file in art/, one kept with the published page, or an image kept inside the library */
+const artURL = s => /^(art\/[\w.\-]+|\/_blob\/[\w\-]{8,80}|data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+)$/.test(s || '') ? s : '';
+const fullName = k => `${k.name || ''} ${k.byname || ''}`.trim() || 'Unnamed captain';
+
+/* ═══════════════════ THE LIBRARY ═══════════════════ */
+function blankCard(over){
+  return Object.assign({id:uid('c'), kind:'tactic', cat:'generic', group:'', title:'', sub:'', cost:1, stat:'STR',
+    range:'either', move:'', targets:[], roles:[], sure:'', short:'', bonus:'', greater:'', flavour:'', art:'',
+    spec:'', sig:false, source:'', destroy:null, glyph:'draught', status:'idea', notes:'', by:'', at:''}, over);
+}
+function blankCaptain(over){
+  const ability = {name:'', cost:null, sure:'', bonus:'', greater:'', short:''}, passive = {name:'', text:'', bends:''};
+  const k = Object.assign({id:uid('k'), name:'', byname:'', role:'', best:'STR', worst:'CHA', wins:'', avail:'start', availNote:'',
+    story:'', quote:'', portrait:'', ability, passive, deck:[], target:null, status:'draft', notes:'', by:'', at:''}, over);
+  k.ability = Object.assign(ability, over?.ability); k.passive = Object.assign(passive, over?.passive);   // always in the same order
+  return k;
+}
+/* A new library starts with the three captains the design document names.
+   Nothing here is invented: unset numbers stay empty. */
+function seed(){
+  return {format:FORMAT, version:1, meta:{savedAt:'', savedBy:''},
+    rules:{target:16, best:10, mid:5, worst:0},
+    captains:[
+      blankCaptain({id:'k-thorgrim', name:'Thorgrim', byname:'Cold-Iron', role:'The Whaler', best:'STR', worst:'CHA', wins:'Sinking them',
+        ability:{name:'Cold Iron', cost:null, short:'', greater:'',
+          sure:'Harpoon the Hull. At Far, haul the enemy to Close. At Close, the blow lands harder instead.',
+          bonus:'The line holds, and they cannot pull away next turn.'},
+        passive:{name:'Nothing Wasted', text:'A ship you sink gives up more salvage.', bends:'cargo'}}),
+      blankCaptain({id:'k-thora', name:'Thora', byname:'Wool-Wind', role:'The Sailmaker', best:'DEX', worst:'STR', wins:'Stripping them, area by area',
+        ability:{name:'Needle\u2019s Eye', cost:null, short:'', greater:'',
+          sure:'Strike one chosen area precisely, from any range.',
+          bonus:'The strike also damages a second area of your choice.'},
+        passive:{name:'Mend and Make Do', text:'Your own area repairs use fewer supplies.', bends:'supplies'}}),
+      blankCaptain({id:'k-eirikur', name:'Eirikur', byname:'Gull-Tongue', role:'The Skald', best:'CHA', worst:'DEX', wins:'Breaking their crew, then demanding surrender',
+        avail:'later', availNote:'Arrives after a number of finished expeditions',
+        ability:{name:'The Shaming Verse', cost:null, short:'', greater:'',
+          sure:'A mocking verse that damages the enemy\u2019s Crew area.',
+          bonus:'A ship that is damaged enough surrenders. If it cannot surrender yet, the verse does more Crew damage.'},
+        passive:{name:'Sung Home', text:'Your injured specialists are rescued more often.', bends:'crew'}})
+    ],
+    groups:[], cards:[]};
+}
+function normalise(l){
+  const base = seed();
+  l = l && typeof l === 'object' ? l : {};
+  const out = {format:FORMAT, version:1, meta:Object.assign({savedAt:'', savedBy:''}, l.meta),
+    rules:Object.assign(base.rules, l.rules), captains:[], groups:[], cards:[]};
+  for(const k of ['target','best','mid','worst']) out.rules[k] = Number(out.rules[k]) || 0;
+  (l.captains || []).forEach(k => { const b = blankCaptain(); const c = Object.assign(b, k);
+    c.ability = Object.assign(blankCaptain().ability, k.ability); c.passive = Object.assign(blankCaptain().passive, k.passive);
+    c.deck = Array.isArray(k.deck) ? k.deck.filter(d => d && d.id && d.n > 0).map(d => ({id:d.id, n:d.n})) : [];
+    for(const o of [c, c.ability, c.passive]) for(const f in o) if(o[f] == null && f !== 'cost' && f !== 'target') o[f] = '';
+    if(!STATS[c.best]) c.best = 'STR'; if(!STATS[c.worst]) c.worst = 'CHA'; out.captains.push(c); });
+  (l.groups || []).forEach(g => { if(g && g.id && (g.cat === 'random' || g.cat === 'generic')) out.groups.push({id:g.id, cat:g.cat, name:String(g.name || 'Group'), target:g.target ?? null}); });
+  (l.cards || []).forEach(c => { const b = Object.assign(blankCard(), c);
+    if(!KINDS[b.kind]) b.kind = 'tactic'; if(!CATS.some(x => x.id === b.cat)) b.cat = 'generic'; if(!STATUS[b.status]) b.status = 'idea';
+    const blank = blankCard(); for(const f in blank) if(typeof blank[f] === 'string') b[f] = String(b[f] ?? '');
+    b.targets = Array.isArray(b.targets) ? b.targets : []; b.roles = Array.isArray(b.roles) ? b.roles : []; out.cards.push(b); });
+  return out;
+}
+
+let lib = seed();
+let ui = {tab:'all', group:null, mode:'gallery', edit:null, q:'', kind:'', stat:'', cost:'', status:'', sort:'group', name:''};
+const overflow = {};          // id → {full, hand}: text that runs off a face, measured when drawn
+
+const cap = id => lib.captains.find(k => k.id === id);
+const card = id => lib.cards.find(c => c.id === id);
+const group = id => lib.groups.find(g => g.id === id);
+const cardsIn = (cat, gid) => lib.cards.filter(c => c.cat === cat && (gid === undefined || homeOf(c) === gid));
+/* a card whose captain or group has gone lives in the loose pile ('') */
+function homeOf(c){ return c.cat === 'captain' ? (cap(c.group) ? c.group : '') : (group(c.group)?.cat === c.cat ? c.group : ''); }
+function whereName(c){
+  const cat = CATS.find(x => x.id === c.cat).name, h = homeOf(c);
+  if(c.cat === 'captain') return h ? fullName(cap(h)) : 'No captain yet';
+  return cat + (h ? ' \u203a ' + group(h).name : '');
+}
+const statOf = (k, s) => s === k.best ? lib.rules.best : s === k.worst ? lib.rules.worst : lib.rules.mid;
+/* the chance the roll effect lands: d20 plus the statistic, against the target */
+const bonusOdds = v => Math.max(0, Math.min(100, (v + 21 - lib.rules.target) * 5));
+
+/* ═══════════════════ CHECKS ═══════════════════ */
+function checks(c){
+  const out = [], todo = m => out.push({lvl:'todo', m}), warn = m => out.push({lvl:'warn', m});
+  const isItem = c.kind === 'item';
+  if(!c.title.trim()) todo('Give it a name.');
+  else if(lib.cards.some(o => o !== c && o.title.trim().toLowerCase() === c.title.trim().toLowerCase())) warn('Another card has this name.');
+  if(c.cat === 'captain' && !homeOf(c)) warn('Pick the captain it belongs to.');
+  if(c.kind === 'tactic' || c.kind === 'crew'){
+    if(!c.sure.trim()) todo('Write the guaranteed effect.');
+    if(!c.bonus.trim()) todo('Write the roll effect.');
+    if(!c.greater.trim()) todo('Write the greater effect.');
+    if(!CARD_STATS.includes(c.stat)) warn('No card can use Luck as its statistic.');
+    if(c.move && c.range === (c.move === 'close' ? 'farOnly' : 'closeOnly')) warn(`It moves to ${c.move === 'close' ? 'Close' : 'Far'} but only works at the other range.`);
+    if(c.kind === 'crew'){
+      if(!c.spec.trim()) todo('Name the specialist type.');
+      else if(c.sig && lib.cards.some(o => o !== c && o.kind === 'crew' && o.sig && o.spec.trim().toLowerCase() === c.spec.trim().toLowerCase())) warn(`${c.spec} already has a signature card.`);
+    }
+    const o = overflow[c.id];
+    if(o?.full) warn('The words run off the full face.');
+    if(o?.hand) warn(c.short.trim() ? 'The hand wording still runs off the hand face.' : 'The words run off the hand face. Write a shorter hand wording.');
+  }else if(!c.sure.trim()) todo(isItem ? 'Write what it does.' : 'Write what it says.');
+  return out;
+}
+function captainChecks(k){
+  const out = [], todo = m => out.push({lvl:'todo', m}), warn = m => out.push({lvl:'warn', m});
+  if(!k.name.trim()) todo('Give the captain a name.');
+  if(k.best === k.worst) warn('Best and worst statistic are the same.');
+  if(!k.ability.name.trim()) todo('Name the ability.');
+  if(!k.ability.sure.trim()) todo('Write the ability\u2019s guaranteed effect.');
+  if(!k.ability.bonus.trim()) todo('Write the ability\u2019s roll effect.');
+  if(!k.ability.greater.trim()) todo('Write the ability\u2019s greater effect.');
+  if(k.ability.cost == null) todo('Set the ability\u2019s energy cost.');
+  if(!k.passive.text.trim()) todo('Write the passive.');
+  if(!k.passive.bends) todo('Say which resource the passive bends.');
+  const deck = deckOf(k);
+  if(!deck.length) todo('Build the base deck.');
+  else if(!deck.some(d => d.card.roles.includes('Repair'))) warn('The base deck has no card with the Repair role. Every starting deck contains repair cards.');
+  if(!k.story.trim()) todo('Write a line or two of story.');
+  if(!artURL(k.portrait)) todo('Add a portrait.');
+  return out;
+}
+const deckOf = k => k.deck.map(d => ({card:card(d.id), n:d.n})).filter(d => d.card);
+const deckSize = k => deckOf(k).reduce((a, d) => a + d.n, 0);
+
+/* ═══════════════════ FACES ═══════════════════ */
+function bandCls(c, b){
+  const r = c.range || 'either';
+  const st = r === 'either' ? 'on' : r.startsWith(b) ? 'best' : r.endsWith('Only') ? 'off' : 'on';
+  return st + (c.move === b ? ' move' : '');
+}
+function face(c, size){
+  if(c.kind === 'junk') return `<div class="pj ${size}"><div class="pj-in">
+      <div class="pj-k">Negative${size === 'full' ? ' \u00b7 jammed into your deck' : ''}</div>
+      <div class="pj-n">${esc(c.title) || ph('Untitled')}</div>
+      <div class="pj-d">${fmt(c.sure) || ph('What it says')}</div>
+      ${c.flavour.trim() ? `<div class="pj-f">${plain(c.flavour)}</div>` : ''}
+      <span class="pj-c">Destroy \u00b7 ${c.destroy ?? '?'} energy</span></div></div>`;
+  if(c.kind === 'item') return `<div class="pk${size === 'full' ? ' x2' : ''}">${GLYPHS[c.glyph] || GLYPHS.draught}
+      <div class="pk-n">${esc(c.title) || ph('Untitled')}</div>
+      <div class="pk-f"><span class="pc-cost">${c.cost ?? '?'}</span><span class="pk-o">One<br>use</span></div></div>`;
+  const hand = size === 'hand', st = STATS[c.stat] || STATS.STR, art = artURL(c.art);
+  const type = c.kind === 'crew' ? `Crew${c.spec.trim() ? ' \u00b7 ' + esc(c.spec) : ''}${c.sig ? ' \u00b7 Signature' : ''}` : 'Tactic';
+  return `<article class="pc ${size}${c.kind === 'crew' ? ' crew' : ''}" style="--plate:${st.c}"><div class="pc-in">
+    <div class="pc-head"><div class="pc-cost">${c.cost ?? '?'}</div>
+      <div class="pc-titles"><div class="pc-title">${esc(c.title) || ph('Untitled')}</div>${!hand && c.sub.trim() ? `<div class="pc-sub">${esc(c.sub)}</div>` : ''}</div>
+      <div class="pc-stat"><span>${esc(c.stat)}</span></div></div>
+    <div class="pc-art${art ? '' : ' none'}">${art ? `<img src="${escAttr(art)}" alt="">` : ''}</div>
+    <div class="pc-range"><div class="pc-band ${bandCls(c,'close')}">Close</div><div class="pc-band ${bandCls(c,'far')}">Far</div></div>
+    <div class="pc-rules">
+      <div><div class="pc-lbl">Sure</div><p>${fmt(hand && c.short.trim() ? c.short : c.sure) || ph('Guaranteed effect')}</p></div>
+      <div class="pc-split"><i></i><span class="pc-d20">d20</span><i></i></div>
+      <div><p><span class="pc-tag">${hand ? esc(c.stat) : st.n + ' roll'}</span>${fmt(c.bonus) || ph('Roll effect')}</p>
+        ${hand ? '' : `<p class="pc-grt">${fmt(c.greater) || ph('Greater effect')}</p>`}</div>
+    </div>
+    ${hand ? '' : `<div class="pc-foot"><div class="pc-type">${type}</div><div class="pc-flav">${plain(c.flavour)}</div></div>`}
+  </div></article>`;
+}
+function captainFace(k, size){
+  const st = STATS[k.best], ab = k.ability, port = artURL(k.portrait);
+  const who = `<div class="pl-who"><div class="a">${esc(k.name) || 'Unnamed'}</div><div class="b">${esc(k.byname)}</div></div>`;
+  const picture = `<div class="pl-port">${port ? `<img src="${escAttr(port)}" alt="">` : `<span class="pl-ini">${esc((k.name || '?')[0])}</span>`}${size === 'open' ? who : ''}</div>`;
+  const head = `<div class="pl-abh"><span class="pc-cost">${ab.cost ?? '?'}</span><span class="pl-abn">${esc(ab.name) || ph('Ability')}</span><span class="pl-once">1\u00d7/turn</span></div>`;
+  if(size === 'rest'){
+    const prose = ab.short.trim() || [ab.sure.trim(), ab.bonus.trim() && `${st.n} roll: ${ab.bonus.trim()}`].filter(Boolean).join(' ');
+    return `<div class="pl rest" style="--plate:${st.c}">${picture}${who}<div class="pl-ab">${head}<p>${fmt(prose) || ph('The ability, in calm prose')}</p></div></div>`;
+  }
+  return `<div class="pl open" style="--plate:${st.c}">${picture}
+    <div class="pl-ab">${head}<p>${fmt(ab.sure) || ph('Guaranteed effect')}</p>
+      <p><span class="pc-tag">${st.n} roll</span>${fmt(ab.bonus) || ph('Roll effect')}</p>
+      <p class="pc-grt">${fmt(ab.greater) || ph('Greater effect')}</p></div>
+    <div class="pl-stats">${STAT_KEYS.map(s => `<div style="color:${s === k.best ? '#f5ecd6' : s === k.worst ? '#857a68' : '#cfc4ad'}"><b>${statOf(k, s)}</b><span>${s}</span></div>`).join('')}</div>
+    <div class="pl-sect"><div class="th">Always active</div><div class="tn">${esc(k.passive.name) || ph('Passive')}</div><p>${fmt(k.passive.text)}</p></div>
+    ${k.quote.trim() ? `<p class="pl-quote">${plain(k.quote)}</p>` : ''}
+    <div class="pl-foot">Always available \u00b7 Never drawn \u00b7 Once per turn</div></div>`;
+}
+
+/* ═══════════════════ DRAWING THE PAGE ═══════════════════ */
+function matches(c){
+  if(ui.kind && c.kind !== ui.kind) return false;
+  if(ui.stat && (c.stat !== ui.stat || c.kind === 'junk' || c.kind === 'item')) return false;
+  if(ui.cost !== '' && String(c.cost) !== ui.cost) return false;
+  if(ui.status && c.status !== ui.status) return false;
+  if(ui.q){ const hay = [c.title, c.sub, c.sure, c.bonus, c.greater, c.flavour, c.spec, c.notes, c.source].join(' ').toLowerCase();
+    if(!ui.q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false; }
+  return true;
+}
+const filtering = () => !!(ui.kind || ui.stat || ui.cost !== '' || ui.status || ui.q);
+function sorted(list){
+  const by = {title:(a, b) => a.title.localeCompare(b.title), cost:(a, b) => (a.cost ?? 9) - (b.cost ?? 9) || a.title.localeCompare(b.title),
+    stat:(a, b) => STAT_KEYS.indexOf(a.stat) - STAT_KEYS.indexOf(b.stat) || (a.cost ?? 9) - (b.cost ?? 9), recent:(a, b) => (b.at || '').localeCompare(a.at || '')}[ui.sort];
+  return by ? [...list].sort(by) : list;
+}
+/* the sections on screen: one per captain or group, in the chosen category */
+function sections(){
+  const out = [];
+  for(const cat of CATS){
+    if(ui.tab !== 'all' && ui.tab !== cat.id) continue;
+    const homes = cat.id === 'captain' ? lib.captains.map(k => ({id:k.id, k})) : lib.groups.filter(g => g.cat === cat.id).map(g => ({id:g.id, g}));
+    const loose = cardsIn(cat.id, '');
+    if(loose.length || (cat.id !== 'captain' && !homes.length)) homes.push({id:''});
+    for(const h of homes){
+      if(ui.group && (ui.group.cat !== cat.id || ui.group.id !== h.id)) continue;
+      out.push({cat, id:h.id, k:h.k, g:h.g, all:cardsIn(cat.id, h.id), cards:sorted(cardsIn(cat.id, h.id).filter(matches))});
+    }
+  }
+  return out;
+}
+const countCat = id => lib.cards.filter(c => c.cat === id).length;
+
+function renderTabs(){
+  const t = (id, label, n, cls = '') => `<button class="tab ${cls}${ui.tab === id && !ui.edit ? ' on' : ''}" data-act="tab" data-v="${id}" ${id !== 'all' && id !== 'overview' ? `data-drop="${id}|"` : ''}>${label}${n === null ? '' : `<span class="n">${n}</span>`}</button>`;
+  $('#tabs').innerHTML = t('all', 'All', lib.cards.length) + CATS.map(c => t(c.id, c.name, countCat(c.id))).join('') + t('overview', 'Overview', null, 'sep');
+}
+function renderRail(){
+  let h = '';
+  for(const cat of CATS){
+    if(ui.tab !== 'all' && ui.tab !== cat.id) continue;
+    const on = id => ui.group && ui.group.cat === cat.id && ui.group.id === id ? ' on' : '';
+    h += `<div class="rh">${cat.name}<span class="n">${countCat(cat.id)}</span></div><p class="rnote">${cat.blurb}</p>`;
+    if(cat.id === 'captain'){
+      h += lib.captains.map(k => `<div class="ri${on(k.id)}" data-act="pick" data-cat="captain" data-id="${k.id}" data-drop="captain|${k.id}" role="button" tabindex="0">
+        <i class="dot" style="background:${STATS[k.best].c}"></i><span class="nm">${esc(fullName(k))}</span>
+        <button class="ed" data-act="editCaptain" data-id="${k.id}">Edit</button>${countHTML(cardsIn('captain', k.id).length, k.target)}</div>`).join('');
+      if(cardsIn('captain', '').length) h += `<div class="ri${on('')}" data-act="pick" data-cat="captain" data-id="" role="button" tabindex="0"><span class="nm">No captain yet</span>${countHTML(cardsIn('captain', '').length)}</div>`;
+      h += `<button class="radd" data-act="newCaptain">+ New captain</button>`;
+    }else{
+      h += lib.groups.filter(g => g.cat === cat.id).map(g => `<div class="ri${on(g.id)}" data-act="pick" data-cat="${cat.id}" data-id="${g.id}" data-drop="${cat.id}|${g.id}" role="button" tabindex="0">
+        <span class="nm">${esc(g.name)}</span><button class="ed" data-act="editGroup" data-id="${g.id}">Edit</button>${countHTML(cardsIn(cat.id, g.id).length, g.target)}</div>`).join('');
+      const loose = cardsIn(cat.id, '').length;
+      if(loose || !lib.groups.some(g => g.cat === cat.id)) h += `<div class="ri${on('')}" data-act="pick" data-cat="${cat.id}" data-id="" data-drop="${cat.id}|" role="button" tabindex="0"><span class="nm">Not grouped</span>${countHTML(loose)}</div>`;
+      h += `<button class="radd" data-act="newGroup" data-cat="${cat.id}">+ New group</button>`;
+    }
+  }
+  $('#rail').innerHTML = h;
+}
+const countHTML = (n, target) => `<span class="n">${n}${target ? `<small> / ${target}</small>` : ''}</span>`;
+
+function renderMain(){
+  $('#app').classList.toggle('wide', !!ui.edit || ui.tab === 'overview');
+  const m = $('#main');
+  if(store.wait){ m.innerHTML = `<div class="waiting"><p>${esc(store.wait)}</p>${store.retry ? '<button class="btn pri" data-act="cloudRetry">Try again</button>' : ''}${store.waitActs || ''}</div>`; return; }
+  if(ui.edit?.type === 'card' && card(ui.edit.id)) m.innerHTML = cardEditor(card(ui.edit.id));
+  else if(ui.edit?.type === 'captain' && cap(ui.edit.id)) m.innerHTML = captainEditor(cap(ui.edit.id));
+  else { ui.edit = null; m.innerHTML = ui.tab === 'overview' ? overview() : browse(); }
+  $$('textarea', m).forEach(grow);
+  measure();
+}
+function renderAll(){ renderTabs(); renderRail(); renderMain(); saveUI(); hotKeep(); }
+
+function tileHTML(c){
+  const n = checks(c).length;
+  return `<div class="tile${c.kind === 'item' ? ' item' : ''}" role="button" tabindex="0" data-act="open" data-id="${c.id}" draggable="true" title="${escAttr(c.title || 'Untitled')}">
+    <span class="st">${n ? `<span class="s-warn" title="${plural(n, 'thing')} to look at">${n}</span>` : ''}<span class="s-${c.status}" title="${STATUS[c.status]}">${STATUS[c.status][0]}</span></span>
+    ${face(c, 'hand')}</div>`;
+}
+function sectionHead(s){
+  const n = s.all.length, shown = s.cards.length, target = s.k?.target ?? s.g?.target;
+  const count = `<span class="count">${filtering() ? `${shown} of ${plural(n, 'card')}` : plural(n, 'card')}${target ? ` \u00b7 ${target} planned` : ''}</span>${target ? `<span class="prog"><i style="width:${Math.min(100, n / target * 100)}%"></i></span>` : ''}`;
+  if(s.k){ const k = s.k, p = artURL(k.portrait);
+    return `<div class="sec-h"><span class="port" style="${p ? `background-image:url('${escAttr(p)}')` : `background-color:${STATS[k.best].c}`}">${p ? '' : esc((k.name || '?')[0])}</span>
+      <div><h2>${esc(fullName(k))}</h2><span class="role">${esc(k.role)}</span></div>
+      <div class="pips">${STAT_KEYS.map(x => `<span class="pip${x !== k.best && x !== k.worst ? ' mid' : ''}" style="--c:${x === k.best ? STATS[x].c : '#857a68'}">${x} ${statOf(k, x)}</span>`).join('')}</div>
+      ${count}<span class="count">Base deck: ${plural(deckSize(k), 'card')}</span><span class="grow"></span>
+      <button class="btn sm" data-act="editCaptain" data-id="${k.id}">Edit captain</button></div>`; }
+  const name = s.g ? esc(s.g.name) : s.cat.id === 'captain' ? 'No captain yet' : 'Not grouped';
+  return `<div class="sec-h"><h2>${name}</h2>${count}<span class="grow"></span>${s.g ? `<button class="btn sm" data-act="editGroup" data-id="${s.g.id}">Edit group</button>` : ''}</div>`;
+}
+function browse(){
+  const secs = sections(), total = secs.reduce((a, s) => a + s.cards.length, 0);
+  const opt = (v, l, cur) => `<option value="${v}"${String(cur) === String(v) ? ' selected' : ''}>${l}</option>`;
+  let h = `<div class="bar">
+    <button class="btn pri" data-act="new">+ New card</button>
+    <span class="cnt">${plural(total, 'card')}${filtering() ? ' match' : ''}</span>
+    <select data-ch="filter" data-k="kind" aria-label="Kind">${opt('', 'Every kind', ui.kind)}${Object.entries(KINDS).map(([v, l]) => opt(v, l + 's', ui.kind)).join('')}</select>
+    <select data-ch="filter" data-k="stat" aria-label="Statistic">${opt('', 'Every statistic', ui.stat)}${CARD_STATS.map(s => opt(s, STATS[s].n, ui.stat)).join('')}</select>
+    <select data-ch="filter" data-k="cost" aria-label="Energy cost">${opt('', 'Every cost', ui.cost)}${[0,1,2,3].map(n => opt(n, `Costs ${n}`, ui.cost)).join('')}</select>
+    <select data-ch="filter" data-k="status" aria-label="Status">${opt('', 'Every status', ui.status)}${Object.entries(STATUS).map(([v, l]) => opt(v, l, ui.status)).join('')}</select>
+    ${filtering() ? `<button class="link" data-act="clearFilters">Clear</button>` : ''}
+    <span class="grow"></span>
+    <select data-ch="filter" data-k="sort" aria-label="Order">${opt('group', 'In the order made', ui.sort)}${opt('title', 'By name', ui.sort)}${opt('cost', 'By cost', ui.sort)}${opt('stat', 'By statistic', ui.sort)}${opt('recent', 'Latest change first', ui.sort)}</select>
+    <span class="two"><button class="${ui.mode === 'gallery' ? 'on' : ''}" data-act="mode" data-v="gallery">Cards</button><button class="${ui.mode === 'table' ? 'on' : ''}" data-act="mode" data-v="table">List</button></span>
+  </div>`;
+  if(!lib.cards.length) h += `<p class="hint">No cards yet. Press <b>New card</b> in any group below, or the letter <b>N</b>. Everything saves by itself.</p>`;
+  let lastCat = null;
+  for(const s of secs){
+    if(filtering() && !s.cards.length) continue;
+    if(ui.tab === 'all' && !ui.group && s.cat !== lastCat){ lastCat = s.cat; h += `<h1 class="cat-h">${s.cat.name}<small>${s.cat.blurb}</small></h1>`; }
+    h += `<section class="sec">${sectionHead(s)}`;
+    if(ui.mode === 'table') h += tableHTML(s);
+    else h += `<div class="grid">${s.cards.map(tileHTML).join('')}${filtering() ? '' : `<button class="add${s.cards.length ? '' : ' short'}" data-act="new" data-cat="${s.cat.id}" data-id="${s.id}"><div><span>+</span>New card</div></button>`}</div>`;
+    h += `</section>`;
+  }
+  if(filtering() && !total && lib.cards.length) h += `<div class="empty"><h2>Nothing matches</h2><p><button class="link" data-act="clearFilters">Clear the filters</button></p></div>`;
+  return h;
+}
+function tableHTML(s){
+  if(!s.cards.length) return `<p class="rnote">No cards here yet. <button class="link" data-act="new" data-cat="${s.cat.id}" data-id="${s.id}">Add one</button></p>`;
+  const sel = (c, f, opts) => `<select data-tf="${f}" data-id="${c.id}" aria-label="${f}">${opts.map(([v, l]) => `<option value="${v}"${String(c[f]) === String(v) ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+  return `<div class="scroll"><table class="tbl"><thead><tr><th>Name</th><th>Cost</th><th>Statistic</th><th>Kind and range</th><th>Guaranteed effect</th><th>Status</th><th></th></tr></thead><tbody>${s.cards.map(c => {
+    const play = c.kind === 'tactic' || c.kind === 'crew', n = checks(c).length;
+    return `<tr><td class="t"><input type="text" data-tf="title" data-id="${c.id}" value="${escAttr(c.title)}" placeholder="Untitled" aria-label="Name"></td>
+      <td class="c">${c.kind === 'junk' ? '' : sel(c, 'cost', (c.kind === 'item' ? [['', '?']] : []).concat([0,1,2,3].map(x => [x, x])))}</td>
+      <td class="w">${play ? `<span class="sw" style="--c:${(STATS[c.stat] || STATS.STR).c}"></span>` + sel(c, 'stat', CARD_STATS.map(x => [x, STATS[x].n])).replace('<select', '<select style="width:auto"') : ''}</td>
+      <td class="w">${play ? (c.kind === 'crew' ? 'Crew \u00b7 ' : '') + RANGES.find(r => r[0] === c.range)[1] + (c.move ? ` \u00b7 to ${c.move === 'close' ? 'Close' : 'Far'}` : '') : KINDS[c.kind]}</td>
+      <td class="x" title="${escAttr(c.sure)}">${esc(c.sure)}</td>
+      <td class="s">${sel(c, 'status', Object.entries(STATUS))}</td>
+      <td class="w"><button class="btn sm" data-act="open" data-id="${c.id}" title="${n ? plural(n, 'thing') + ' to do' : 'Nothing missing'}">Open${n ? ` <b style="color:var(--madder)">${n}</b>` : ''}</button></td></tr>`; }).join('')}</tbody></table></div>`;
+}
+
+/* ── form pieces: every control edits the thing that is open ── */
+const editing = () => ui.edit ? (ui.edit.type === 'card' ? card(ui.edit.id) : cap(ui.edit.id)) : null;
+const val = p => getPath(editing(), p);
+const F = {
+  text:(label, p, o = {}) => `<label class="f${o.fix ? ' fix' : ''}"><span class="fl">${label}${o.hint ? `<em>${o.hint}</em>` : ''}</span><input type="text" class="${o.cls || ''}" data-f="${p}" value="${escAttr(val(p) ?? '')}" placeholder="${escAttr(o.ph || '')}"${o.list ? ` list="${o.list}"` : ''}${o.focus ? ' data-focus' : ''}></label>`,
+  num:(label, p, o = {}) => `<label class="f fix" style="width:${o.w || 120}px"><span class="fl">${label}${o.hint ? `<em>${o.hint}</em>` : ''}</span><input type="number" data-f="${p}" data-num value="${escAttr(val(p) ?? '')}" min="${o.min ?? 0}" max="${o.max ?? 99}" placeholder="${o.ph || 'not set'}"></label>`,
+  area:(label, p, o = {}) => `<label class="f"><span class="fl">${label}${o.hint ? `<em>${o.hint}</em>` : ''}</span><textarea data-f="${p}" rows="${o.rows || 2}" placeholder="${escAttr(o.ph || '')}">${esc(val(p) ?? '')}</textarea></label>`,
+  seg:(label, p, opts, o = {}) => `<div class="f"><span class="fl">${label}${o.hint ? `<em>${o.hint}</em>` : ''}</span><div class="seg ${o.cls || ''}">${opts.map(([v, l, c]) => `<button type="button" class="${String(val(p) ?? '') === String(v) ? 'on' : ''}" data-act="set" data-f="${p}" data-v="${escAttr(v)}"${o.num ? ' data-num' : ''}${c ? ` style="--c:${c}"` : ''}>${l}</button>`).join('')}</div></div>`,
+  chips:(label, p, opts, o = {}) => `<div class="f"><span class="fl">${label}${o.hint ? `<em>${o.hint}</em>` : ''}</span><div class="seg">${opts.map(v => `<button type="button" class="${(val(p) || []).includes(v) ? 'on' : ''}" data-act="toggle" data-f="${p}" data-v="${escAttr(v)}">${v}</button>`).join('')}</div></div>`,
+  art:(label, p) => { const a = artURL(val(p)); return `<div class="f"><span class="fl">${label}</span><div class="art"><span class="thumb" ${a ? `style="background-image:url('${escAttr(a)}')"` : ''}></span>
+    <button type="button" class="btn sm" data-act="art" data-f="${p}">${a ? 'Change picture' : 'Add a picture'}</button>${a ? `<button type="button" class="link" data-act="set" data-f="${p}" data-v="">Remove</button>` : ''}</div></div>`; }
+};
+const statSeg = (label, p, keys, o) => F.seg(label, p, keys.map(s => [s, STATS[s].n, STATS[s].c]), o);
+const statusField = () => F.seg('Status', 'status', Object.entries(STATUS).map(([v, l]) => [v, l, v === 'done' ? '#3e6b63' : v === 'draft' ? '#a86a17' : '#857a68']));
+const stamp = x => x.at ? `<p class="stamp">Last changed ${new Date(x.at).toLocaleString([], {dateStyle:'medium', timeStyle:'short'})}${x.by ? ' by ' + esc(x.by) : ''}</p>` : '';
+const checkList = list => list.length ? `<ul class="chk">${list.map(c => `<li class="${c.lvl}">${esc(c.m)}</li>`).join('')}</ul>` : `<ul class="chk"><li class="ok">Nothing missing.</li></ul>`;
+
+function cardEditor(c){
+  const play = c.kind === 'tactic' || c.kind === 'crew', i = lib.cards.indexOf(c);
+  const homes = c.cat === 'captain' ? lib.captains.map(k => [k.id, fullName(k)]) : lib.groups.filter(g => g.cat === c.cat).map(g => [g.id, g.name]);
+  const home = homeOf(c);
+  const where = `<div class="row">${F.seg('Category', 'cat', CATS.map(x => [x.id, x.name === 'Captains' ? 'Captain' : x.name]))}
+    <label class="f"><span class="fl">${c.cat === 'captain' ? 'Captain' : 'Group'}</span><select data-ch="home">
+      ${c.cat === 'captain' ? (home ? '' : '<option value="" selected>Pick a captain</option>') : `<option value=""${home ? '' : ' selected'}>Not grouped</option>`}
+      ${homes.map(([v, l]) => `<option value="${v}"${home === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}
+      ${c.cat === 'captain' ? '' : '<option value="__new">+ New group\u2026</option>'}</select></label></div>`;
+  let fields = `<fieldset><legend>What it is</legend>
+      ${F.text(c.kind === 'item' ? 'Name' : 'Card name', 'title', {cls:'big', ph:'Untitled', focus:true})}
+      ${F.seg('Kind', 'kind', Object.entries(KINDS).map(([v, l]) => [v, l.replace(' card', '')]))}
+      ${where}</fieldset>`;
+  if(play) fields += `<fieldset><legend>The numbers</legend>
+      ${F.seg('Energy cost', 'cost', [0,1,2,3].map(n => [n, n]), {cls:'cost', num:true})}
+      ${statSeg('Statistic', 'stat', CARD_STATS, {hint:'Luck is never a card\u2019s statistic'})}
+      ${F.seg('Range', 'range', RANGES)}
+      ${F.seg('Changes the range', 'move', [['', 'No'], ['close', 'Moves to Close'], ['far', 'Moves to Far']], {hint:'a range card always does something else too'})}
+      ${F.chips('Hits', 'targets', AREAS.concat(['Chosen area']), {hint:'optional'})}
+      ${F.chips('Role', 'roles', ROLES, {hint:'for counting only, never printed'})}
+      ${c.kind === 'crew' ? `<div class="row">${F.text('Specialist type', 'spec', {ph:'Bowmaster', list:'specs'})}${F.seg('Signature card', 'sig', [['false', 'No'], ['true', 'Yes']], {hint:'one per type'})}</div>
+        <datalist id="specs">${[...new Set(lib.cards.map(x => x.spec.trim()).filter(Boolean))].map(s => `<option value="${escAttr(s)}">`).join('')}</datalist>` : ''}
+    </fieldset>
+    <fieldset><legend>The words</legend>
+      ${F.area('Guaranteed effect', 'sure', {ph:'What always happens', hint:'numbers, areas and ranges turn bold by themselves'})}
+      ${F.area('Roll effect', 'bonus', {ph:'The extra when the roll lands', hint:`the ${(STATS[c.stat] || STATS.STR).n} roll`})}
+      ${F.area('Greater effect', 'greater', {ph:'The larger extra', hint:'the Luck roll, after the roll effect lands'})}
+      ${F.area('Shorter wording for the hand face', 'short', {ph:'Leave empty to print the guaranteed effect as it is', hint:'optional'})}
+      ${F.text('Subtitle', 'sub', {ph:'Oar Work', hint:'optional, full face only'})}
+      ${F.area('Flavour', 'flavour', {ph:'A line in the world\u2019s voice', hint:'optional'})}
+      ${F.art('Picture', 'art')}
+    </fieldset>`;
+  else if(c.kind === 'junk') fields += `<fieldset><legend>The words</legend>
+      ${F.area('What it says', 'sure', {ph:'Cannot be played. Fills a hand slot until removed.'})}
+      <div class="row">${F.text('Where it comes from', 'source', {ph:'Which enemy jams it in'})}${F.num('Energy to destroy', 'destroy', {max:9, w:150})}</div>
+      ${F.area('Flavour', 'flavour', {hint:'optional'})}</fieldset>`;
+  else fields += `<fieldset><legend>The item</legend>
+      ${F.area('What it does', 'sure', {ph:'One use. What happens when it is spent.'})}
+      <div class="row">${F.num('Energy cost', 'cost', {max:9})}${F.seg('Picture', 'glyph', Object.entries(GLYPH_NAMES))}</div>
+      ${F.text('Where it comes from', 'source', {ph:'Which building, port or event'})}</fieldset>`;
+  fields += `<fieldset><legend>For the designers</legend>${statusField()}${F.area('Notes', 'notes', {ph:'Why it exists, what to try, what worries you. Never printed.'})}${stamp(c)}</fieldset>
+    <details class="rules"><summary>What the design document says about cards</summary><ul>
+      <li>Every card has a guaranteed effect, then a d20 roll for something extra. Dice only ever give.</li>
+      <li>Cards cost 0 to 3 energy.</li><li>No card can use Luck as its statistic.</li>
+      <li>Most cards work at either range, stronger at one. Some work at only one.</li>
+      <li>Every range change is a card, and it always does something else too.</li>
+      <li>No rarity. All cards are peers, except crew cards, which grow with the type\u2019s level.</li></ul></details>`;
+  const odds = play ? `<div class="box"><h3>Who lands the roll effect</h3><div class="odds">${lib.captains.map(k => { const v = statOf(k, c.stat), o = bonusOdds(v);
+      return `<span>${esc(k.name || 'Unnamed')} <small style="color:var(--ink3)">${c.stat} ${v}</small></span><span class="bar2"><i style="width:${o}%;--c:${STATS[k.best].c}"></i></span><b>${o}%</b>`; }).join('')}</div>
+      <p class="note">d20 plus the statistic, against ${lib.rules.target}. Range and the situation shift it in play. The greater effect is a second d20 with Luck; its target is not set yet.</p></div>` : '';
+  return `<div class="ed-bar"><button class="btn" data-act="close">\u2190 Back</button>
+      <span class="crumb">${esc(whereName(c))} \u203a <b>${esc(c.title) || 'Untitled'}</b></span><span class="grow"></span>
+      <button class="btn sm" data-act="step" data-v="-1" ${i <= 0 ? 'disabled' : ''}>Previous</button><button class="btn sm" data-act="step" data-v="1" ${i >= lib.cards.length - 1 ? 'disabled' : ''}>Next</button>
+      <button class="btn sm" data-act="duplicate">Duplicate</button><button class="btn sm danger" data-act="deleteCard">Delete</button></div>
+    <div class="ed-body"><div class="ed-form">${fields}</div>
+      <aside class="ed-side"><div class="faces" id="faces">${facesHTML(c)}</div>
+        <div class="box"><h3>To do on this card</h3><div id="checks">${checkList(checks(c))}</div></div>${odds}</aside></div>`;
+}
+const facesHTML = c => c.kind === 'item'
+  ? `<div><div class="facecap">Twice its size</div>${face(c, 'full')}</div><div><div class="facecap">As printed, 98 \u00d7 138</div>${face(c, 'hand')}</div>`
+  : `<div><div class="facecap">Full face</div>${face(c, 'full')}</div><div><div class="facecap">Hand face</div>${face(c, 'hand')}</div>`;
+
+function captainEditor(k){
+  const own = cardsIn('captain', k.id);
+  const pool = lib.cards.filter(c => (c.kind === 'tactic' || c.kind === 'crew') && ((c.cat === 'captain' && c.group === k.id) || c.cat === 'generic'));
+  const qty = id => k.deck.find(d => d.id === id)?.n || 0;
+  const row = c => `<div class="dk"><span class="q"><button type="button" data-act="deck" data-id="${c.id}" data-v="-1" aria-label="One fewer">\u2212</button><b class="${qty(c.id) ? '' : 'z'}">${qty(c.id)}</b><button type="button" data-act="deck" data-id="${c.id}" data-v="1" aria-label="One more">+</button></span>
+      <span class="sw" style="--c:${(STATS[c.stat] || STATS.STR).c}"></span><span class="nm">${esc(c.title) || 'Untitled'}</span><span class="w">${c.cost} energy \u00b7 ${c.stat}${c.roles.length ? ' \u00b7 ' + c.roles.join(', ') : ''}</span></div>`;
+  const deck = deckOf(k), size = deckSize(k);
+  const tally = f => { const t = {}; deck.forEach(d => [].concat(f(d.card)).forEach(x => t[x] = (t[x] || 0) + d.n)); return t; };
+  const costs = tally(c => c.cost), stats = tally(c => c.stat), roles = tally(c => c.roles);
+  const mine = pool.filter(c => c.cat === 'captain'), shared = pool.filter(c => c.cat === 'generic');
+  const deckBox = `<fieldset><legend>Base deck \u00b7 ${plural(size, 'card')}</legend>
+      ${pool.length ? '' : `<p class="rnote" style="margin:0">Nothing to pick from yet. A base deck is built from this captain\u2019s own cards and the Generic cards.</p>`}
+      <div class="deck">${mine.length ? `<div class="dk-h">${esc(k.name || 'This captain')}\u2019s own cards</div>${mine.map(row).join('')}` : ''}
+        ${shared.length ? `<div class="dk-h">Generic cards</div>${shared.map(row).join('')}` : ''}</div>
+      ${size ? `<div class="mini"><span>Cost: ${[0,1,2,3].map(n => `<b>${costs[n] || 0}</b>\u00d7${n}`).join(' \u00b7 ')}</span>
+        <span>${CARD_STATS.filter(s => stats[s]).map(s => `<b>${stats[s]}</b> ${STATS[s].n}`).join(' \u00b7 ')}</span>
+        ${Object.keys(roles).length ? `<span>${Object.entries(roles).map(([r, n]) => `<b>${n}</b> ${r}`).join(' \u00b7 ')}</span>` : ''}</div>` : ''}
+      <button type="button" class="btn sm" style="align-self:flex-start" data-act="new" data-cat="captain" data-id="${k.id}">+ New card for ${esc(k.name || 'this captain')}</button></fieldset>`;
+  const form = `<fieldset><legend>Who they are</legend>
+      <div class="row">${F.text('Name', 'name', {cls:'big', ph:'Thorgrim', focus:true})}${F.text('Byname', 'byname', {cls:'big', ph:'Cold-Iron'})}</div>
+      ${F.text('Trade before raiding', 'role', {ph:'The Whaler', hint:'the trade explains the kit'})}
+      ${statSeg('Best statistic', 'best', STAT_KEYS)}${statSeg('Worst statistic', 'worst', STAT_KEYS)}
+      <div class="f"><span class="fl">Statistics<em>one peak, one hole, three equal in the middle; they never change</em></span>
+        <div class="statline">${STAT_KEYS.map(s => `<div style="--c:${STATS[s].c}"><b>${statOf(k, s)}</b><span>${s}</span></div>`).join('')}</div></div>
+      ${F.text('Wins a fight by', 'wins', {ph:STATS[k.best].wins})}
+      <div class="row">${F.seg('Available', 'avail', [['start', 'From the start'], ['later', 'Arrives later']])}${k.avail === 'later' ? F.text('How they arrive', 'availNote', {ph:'After a number of finished expeditions'}) : ''}</div>
+    </fieldset>
+    <fieldset><legend>Ability \u00b7 once per turn</legend>
+      <div class="row">${F.text('Name', 'ability.name', {ph:'Cold Iron'})}${F.num('Energy cost', 'ability.cost', {max:9})}</div>
+      ${F.area('Guaranteed effect', 'ability.sure', {ph:'What always happens'})}
+      ${F.area('Roll effect', 'ability.bonus', {ph:'The extra when the roll lands', hint:`the ${STATS[k.best].n} roll`})}
+      ${F.area('Greater effect', 'ability.greater', {ph:'The larger extra', hint:'the Luck roll'})}
+      ${F.area('Calm prose for the rail face', 'ability.short', {ph:'Leave empty to join the effects above', hint:'optional'})}
+    </fieldset>
+    <fieldset><legend>Passive \u00b7 always on</legend>
+      ${F.text('Name', 'passive.name', {ph:'Nothing Wasted'})}
+      ${F.area('What it does', 'passive.text', {ph:'One sentence'})}
+      ${F.seg('The resource it bends', 'passive.bends', BENDS)}
+    </fieldset>
+    <fieldset><legend>Story and portrait</legend>
+      ${F.area('Story', 'story', {ph:'A line or two. Who they were at home, and why they sail.', rows:3})}
+      ${F.area('Quote', 'quote', {ph:'Printed on the open face', hint:'optional'})}
+      ${F.art('Portrait', 'portrait')}
+    </fieldset>
+    ${deckBox}
+    <fieldset><legend>For the designers</legend>
+      <div class="row">${statusField()}${F.num('Own cards planned', 'target', {max:200, w:170, ph:'no plan'})}</div>
+      ${F.area('Notes', 'notes', {ph:'Never printed.'})}${stamp(k)}</fieldset>
+    <details class="rules"><summary>What the design document says about captains</summary><ul>
+      <li>Each captain champions one statistic, and with it one way to win a fight.</li>
+      <li>The passive bends one resource: cargo, repair supplies, crew or silver. One sentence, no micromanagement.</li>
+      <li>The ability works like a card: a guaranteed effect, then a d20 roll on the captain\u2019s best statistic.</li>
+      <li>It works once per turn and is priced to use most of a turn\u2019s energy.</li>
+      <li>No part of a kit grants information. Scouting belongs to specialists.</li>
+      <li>A Luck captain\u2019s kit bends the dice rule for them alone.</li></ul></details>`;
+  return `<div class="ed-bar"><button class="btn" data-act="close">\u2190 Back</button>
+      <span class="crumb">Captain creator \u203a <b>${esc(fullName(k))}</b></span><span class="grow"></span>
+      <span class="crumb">${plural(own.length, 'own card')}</span>
+      <button class="btn sm" data-act="showCaptain" data-id="${k.id}">See their cards</button>
+      <button class="btn sm" data-act="duplicateCaptain">Duplicate</button><button class="btn sm danger" data-act="deleteCaptain">Delete</button></div>
+    <div class="ed-body"><div class="ed-form">${form}</div>
+      <aside class="ed-side"><div class="faces" id="faces">${captainFacesHTML(k)}</div>
+        <div class="box"><h3>To do on this captain</h3><div id="checks">${checkList(captainChecks(k))}</div></div></aside></div>`;
+}
+const captainFacesHTML = k => `<div><div class="facecap">Open face</div>${captainFace(k, 'open')}</div><div><div class="facecap">At rest, on the rail</div>${captainFace(k, 'rest')}</div>`;
+
+/* ── overview: how much has been made ── */
+function overview(){
+  const all = lib.cards, play = all.filter(c => c.kind === 'tactic' || c.kind === 'crew');
+  const by = (list, f) => list.reduce((t, c) => ([].concat(f(c)).forEach(k => t[k] = (t[k] || 0) + 1), t), {});
+  const st = by(all, c => c.status), kinds = by(all, c => c.kind), ranges = by(play, c => c.range), roles = by(play, c => c.roles.length ? c.roles : 'No role yet');
+  const num = (n, l, hero) => `<div class="num${hero ? ' hero' : ''}"><b>${n}</b><span>${l}</span></div>`;
+  const pct = n => all.length ? n / all.length * 100 : 0;
+  const hb = (rows, max) => `<div class="hb">${rows.map(([l, n, c]) => `<span>${l}</span><span class="bar2"><i style="width:${max ? n / max * 100 : 0}%${c ? `;--c:${c}` : ''}"></i></span><b>${n}</b>`).join('')}</div>`;
+  const maxCell = Math.max(1, ...CARD_STATS.flatMap(s => [0,1,2,3].map(n => play.filter(c => c.stat === s && c.cost === n).length)));
+  const matrix = `<table class="mx"><thead><tr><th class="l">Statistic</th>${[0,1,2,3].map(n => `<th>Costs ${n}</th>`).join('')}<th>All</th></tr></thead><tbody>
+    ${CARD_STATS.map(s => `<tr><td class="l"><span class="sw" style="--c:${STATS[s].c}"></span>${STATS[s].n}</td>${[0,1,2,3].map(n => { const v = play.filter(c => c.stat === s && c.cost === n).length;
+      return `<td class="${v ? '' : 'z'}" style="--c:${STATS[s].c};--a:${Math.round(v / maxCell * 45)}">${v}</td>`; }).join('')}<td class="tot">${play.filter(c => c.stat === s).length}</td></tr>`).join('')}
+    <tr><td class="l tot">All</td>${[0,1,2,3].map(n => `<td class="tot">${play.filter(c => c.cost === n).length}</td>`).join('')}<td class="tot">${play.length}</td></tr></tbody></table>`;
+  const homes = [];
+  for(const cat of CATS){
+    const list = cat.id === 'captain' ? lib.captains.map(k => [k.id, fullName(k), k.target]) : lib.groups.filter(g => g.cat === cat.id).map(g => [g.id, g.name, g.target]);
+    if(cardsIn(cat.id, '').length) list.push(['', cat.id === 'captain' ? 'No captain yet' : 'Not grouped', null]);
+    list.forEach(([id, name, target]) => homes.push({cat, id, name, target, cards:cardsIn(cat.id, id)}));
+  }
+  const homeRows = homes.map(h => { const d = h.cards.filter(c => c.status === 'done').length;
+    return `<tr><td>${h.cat.name}</td><td><button class="link" data-act="pick" data-cat="${h.cat.id}" data-id="${h.id}" data-jump>${esc(h.name)}</button></td>
+      <td class="r">${h.cards.length}</td><td class="r">${h.target || ''}</td><td>${h.target ? `<span class="prog"><i style="width:${Math.min(100, h.cards.length / h.target * 100)}%"></i></span>` : ''}</td><td class="r">${d}</td></tr>`; }).join('');
+  const capRows = lib.captains.map(k => { const fit = s => play.filter(c => c.stat === s && (c.cat !== 'captain' || c.group === k.id)).length;
+    const mid = STAT_KEYS.filter(s => s !== k.best && s !== k.worst).reduce((a, s) => a + fit(s), 0);
+    return `<tr><td><button class="link" data-act="editCaptain" data-id="${k.id}">${esc(fullName(k))}</button></td><td class="r">${cardsIn('captain', k.id).length}</td><td class="r">${deckSize(k)}</td>
+      <td class="r">${fit(k.best)}</td><td class="r">${mid}</td><td class="r">${fit(k.worst)}</td><td class="r">${captainChecks(k).length}</td></tr>`; }).join('');
+  const todo = all.map(c => ({c, list:checks(c)})).filter(x => x.list.length);
+  const specs = {}; all.filter(c => c.kind === 'crew' && c.spec.trim()).forEach(c => { const s = specs[c.spec.trim()] ??= {n:0, sig:0}; s.n++; if(c.sig) s.sig++; });
+  return `<div class="ov">
+    <div class="nums w12">${num(all.length, 'written so far', true)}${CATS.map(c => num(countCat(c.id), c.id === 'captain' ? 'for captains' : c.name.toLowerCase())).join('')}${num(lib.captains.length, 'captains')}${num(st.done || 0, 'marked done')}</div>
+    <div class="box"><h3>How far along</h3><div class="stack"><i style="width:${pct(st.done || 0)}%;background:var(--sea)"></i><i style="width:${pct(st.draft || 0)}%;background:var(--amber)"></i><i style="width:${pct(st.idea || 0)}%;background:#857a68"></i></div>
+      <div class="keys"><span><i style="background:var(--sea)"></i>${st.done || 0} done</span><span><i style="background:var(--amber)"></i>${st.draft || 0} draft</span><span><i style="background:#857a68"></i>${st.idea || 0} idea</span></div>
+      <h3 style="margin-top:16px">By kind</h3>${hb(Object.entries(KINDS).map(([k, l]) => [l + 's', kinds[k] || 0]), Math.max(1, ...Object.values(kinds)))}</div>
+    <div class="box"><h3>Statistic against energy cost</h3>${matrix}<p class="note">Tactics and crew cards. An empty row is a statistic nobody has cards for.</p></div>
+    <div class="box"><h3>Range</h3>${hb(RANGES.map(([v, l]) => [l, ranges[v] || 0]), Math.max(1, ...Object.values(ranges)))}
+      <p class="note">${play.filter(c => c.move).length} of these change the range.</p></div>
+    <div class="box"><h3>Role</h3>${hb(ROLES.concat(['No role yet']).map(r => [r, roles[r] || 0]), Math.max(1, ...Object.values(roles)))}</div>
+    <div class="box w12"><h3>Captains</h3><table class="gt"><thead><tr><th>Captain</th><th class="r">Own cards</th><th class="r">Base deck</th><th class="r">Cards on their best</th><th class="r">On the middle three</th><th class="r">On their worst</th><th class="r">To do</th></tr></thead><tbody>${capRows}</tbody></table>
+      <p class="note">The last three columns count each captain\u2019s own cards plus every Random and Generic card, by how often its roll effect would land for them.</p></div>
+    <div class="box w12"><h3>Every group</h3>${homes.length ? `<table class="gt"><thead><tr><th>Category</th><th>Group</th><th class="r">Cards</th><th class="r">Planned</th><th></th><th class="r">Done</th></tr></thead><tbody>${homeRows}</tbody></table>` : '<p class="note">No groups yet.</p>'}</div>
+    ${Object.keys(specs).length ? `<div class="box"><h3>Specialist types</h3><table class="gt"><thead><tr><th>Type</th><th class="r">Cards</th><th>Signature</th></tr></thead><tbody>${Object.entries(specs).map(([s, v]) => `<tr><td>${esc(s)}</td><td class="r">${v.n}</td><td>${v.sig === 1 ? 'Yes' : v.sig ? 'More than one' : 'None yet'}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    <div class="box${Object.keys(specs).length ? '' : ' w12'}"><h3>Cards with something to do \u00b7 ${todo.length}</h3>${todo.length ? `<ul class="chk">${todo.slice(0, 60).map(x => `<li class="${x.list.some(l => l.lvl === 'warn') ? 'warn' : ''}"><button data-act="open" data-id="${x.c.id}">${esc(x.c.title) || 'Untitled'}</button>: ${esc(x.list.map(l => l.m).join(' '))}</li>`).join('')}</ul>${todo.length > 60 ? `<p class="note">And ${todo.length - 60} more.</p>` : ''}` : '<ul class="chk"><li class="ok">Nothing missing on any card.</li></ul>'}</div>
+  </div>`;
+}
+
+/* after drawing: grow the text boxes, and see whether any words run off a face */
+function grow(t){ t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
+function measure(){
+  const e = editing();
+  if(e && ui.edit.type === 'card'){
+    const was = JSON.stringify(overflow[e.id] || {}), now = {};
+    $$('#faces .pc').forEach(el => { const r = $('.pc-rules', el); now[el.classList.contains('hand') ? 'hand' : 'full'] = r.scrollHeight > r.clientHeight + 1; });
+    overflow[e.id] = now;
+    if(JSON.stringify(now) !== was && $('#checks')) $('#checks').innerHTML = checkList(checks(e));
+  }else if(!ui.edit && ui.mode === 'gallery'){
+    $$('.tile').forEach(t => { const r = $('.pc-rules', t); if(r) (overflow[t.dataset.id] ??= {}).hand = r.scrollHeight > r.clientHeight + 1; });
+  }
+}
+/* typing redraws the faces and the counts, never the form you are typing in */
+function refreshEditor(){
+  const e = editing(); if(!e) return;
+  $('#faces').innerHTML = ui.edit.type === 'card' ? facesHTML(e) : captainFacesHTML(e);
+  measure();
+  $('#checks').innerHTML = checkList(ui.edit.type === 'card' ? checks(e) : captainChecks(e));
+  const b = $('.crumb b'); if(b) b.textContent = ui.edit.type === 'card' ? (e.title || 'Untitled') : fullName(e);
+}
+
+/* ═══════════════════ CHANGING THINGS ═══════════════════ */
+let snap = '', undoStack = [], redoStack = [], lastChange = 0;
+function changed(thing){
+  if(thing){ thing.at = new Date().toISOString(); thing.by = ui.name || thing.by || ''; }
+  const now = Date.now(), cur = JSON.stringify(lib);
+  if(cur === snap) return;
+  if(now - lastChange > 900){ undoStack.push(snap); if(undoStack.length > 80) undoStack.shift(); }   // one burst of typing is one step
+  lastChange = now; redoStack = []; snap = cur;
+  scheduleSave();
+}
+function timeTravel(from, to){
+  if(!from.length) return toast(from === undoStack ? 'Nothing to undo.' : 'Nothing to redo.');
+  to.push(snap); snap = from.pop(); lib = JSON.parse(snap); lastChange = 0;
+  renderAll(); scheduleSave();
+}
+function context(el){
+  if(el?.dataset.cat) return {cat:el.dataset.cat, group:el.dataset.id || ''};
+  if(ui.group) return {cat:ui.group.cat, group:ui.group.id};
+  if(ui.tab === 'captain') return {cat:'captain', group:lib.captains[0]?.id || ''};
+  return {cat:ui.tab === 'random' ? 'random' : 'generic', group:''};
+}
+function newCard(el){
+  const ctx = context(el), k = ctx.cat === 'captain' ? cap(ctx.group) : null;
+  const c = blankCard({cat:ctx.cat, group:ctx.group, stat:k && CARD_STATS.includes(k.best) ? k.best : 'STR'});
+  lib.cards.push(c); changed(c); openEdit('card', c.id);
+}
+function openEdit(type, id){ ui.edit = {type, id}; renderAll(); window.scrollTo(0, 0); const f = $('[data-focus]'); if(f && !f.value) f.focus(); }
+function moveCard(c, cat, gid){
+  if(c.cat === cat && homeOf(c) === gid) return;
+  c.cat = cat; c.group = gid;
+  lib.captains.forEach(k => { if(!(cat === 'generic' || (cat === 'captain' && gid === k.id))) k.deck = k.deck.filter(d => d.id !== c.id); });
+  changed(c);
+}
+function removeCard(c){
+  lib.cards = lib.cards.filter(x => x !== c);
+  lib.captains.forEach(k => k.deck = k.deck.filter(d => d.id !== c.id));
+  lastChange = 0; changed();
+}
+
+const ACT = {
+  tab(el){ ui.tab = el.dataset.v; ui.group = null; ui.edit = null; renderAll(); window.scrollTo(0, 0); },
+  pick(el){ const g = {cat:el.dataset.cat, id:el.dataset.id};
+    if('jump' in el.dataset){ ui.tab = g.cat; ui.group = g; }
+    else ui.group = ui.group && ui.group.cat === g.cat && ui.group.id === g.id ? null : g;
+    ui.edit = null; renderAll(); },
+  mode(el){ ui.mode = el.dataset.v; renderAll(); },
+  clearFilters(){ ui.kind = ui.stat = ui.cost = ui.status = ui.q = ''; $('#q').value = ''; renderAll(); },
+  new: newCard,
+  open(el){ openEdit('card', el.dataset.id); },
+  close(){ ui.edit = null; renderAll(); },
+  step(el){ const i = lib.cards.indexOf(editing()) + Number(el.dataset.v); if(lib.cards[i]) openEdit('card', lib.cards[i].id); },
+  set(el){ const e = editing(), f = el.dataset.f; let v = el.dataset.v;
+    if('num' in el.dataset) v = Number(v); else if(v === 'true' || v === 'false') v = v === 'true';
+    if(f === 'cat'){ if(e.cat !== v) moveCard(e, v, v === 'captain' ? (ui.group?.cat === 'captain' ? ui.group.id : lib.captains[0]?.id || '') : ''); }
+    else if(f === 'kind'){ e.kind = v; if(v === 'item' && !CARD_STATS.includes(e.stat)) e.stat = 'STR'; if(v === 'tactic' || v === 'crew') e.cost ??= 1; changed(e); }
+    else { setPath(e, f, v); changed(e); }
+    renderAll(); },
+  toggle(el){ const e = editing(), list = getPath(e, el.dataset.f) || [], v = el.dataset.v;
+    setPath(e, el.dataset.f, list.includes(v) ? list.filter(x => x !== v) : [...list, v]); changed(e); renderAll(); },
+  duplicate(){ const c = editing(), d = Object.assign(clone(c), {id:uid('c'), title:c.title ? c.title + ' (copy)' : '', sig:false, status:'idea'});
+    lib.cards.splice(lib.cards.indexOf(c) + 1, 0, d); lastChange = 0; changed(d); openEdit('card', d.id); },
+  deleteCard(){ const c = editing(); ui.edit = null; removeCard(c); renderAll(); toast(`Deleted \u201c${c.title || 'Untitled'}\u201d.`, 'Undo', () => timeTravel(undoStack, redoStack)); },
+  art(el){ artField = el.dataset.f; $('#pickArt').click(); },
+  deck(el){ const k = editing(), id = el.dataset.id, d = k.deck.find(x => x.id === id), n = Math.max(0, (d?.n || 0) + Number(el.dataset.v));
+    if(d) d.n = n; else if(n) k.deck.push({id, n}); k.deck = k.deck.filter(x => x.n > 0); changed(k); renderAll(); },
+  newCaptain(){ const k = blankCaptain({status:'idea'}); lib.captains.push(k); lastChange = 0; changed(k); openEdit('captain', k.id); },
+  editCaptain(el, ev){ ev.stopPropagation(); openEdit('captain', el.dataset.id); },
+  showCaptain(el){ ui.tab = 'captain'; ui.group = {cat:'captain', id:el.dataset.id}; ui.edit = null; renderAll(); },
+  duplicateCaptain(){ const k = editing(), d = Object.assign(clone(k), {id:uid('k'), name:k.name ? k.name + ' (copy)' : '', deck:[], status:'idea'});
+    lib.captains.push(d); lastChange = 0; changed(d); openEdit('captain', d.id); },
+  deleteCaptain(){ const k = editing(), n = cardsIn('captain', k.id).length;
+    ask(`Delete ${fullName(k)}?`, n ? `Their ${plural(n, 'card')} will be kept, under \u201cNo captain yet\u201d.` : 'They have no cards.', [['Delete the captain', () => {
+      lib.captains = lib.captains.filter(x => x !== k); ui.edit = null; ui.group = null; lastChange = 0; changed(); renderAll();
+      toast(`Deleted ${fullName(k)}.`, 'Undo', () => timeTravel(undoStack, redoStack)); }, 'pri']]); },
+  newGroup(el){ groupDialog(null, el.dataset.cat); },
+  editGroup(el, ev){ ev.stopPropagation(); groupDialog(group(el.dataset.id)); },
+  menu: libraryMenu, saving: savingDialog, cloudRetry(){ cloudOpen({}); },
+  diskAgain, diskNotNow(){ store.wait = ''; store.waitActs = ''; renderAll(); }, noTip(){ ui.tip = 1; saveUI(); $('#banner').innerHTML = ''; },
+  closeModal(){ closeModal(); },
+  m(el){ const fn = modalActs[el.dataset.k]; if(fn) fn(el); }
+};
+const CH = {
+  filter(el){ ui[el.dataset.k] = el.value; renderAll(); },
+  home(el){ const c = editing();
+    if(el.value === '__new') return groupDialog(null, c.cat, g => { moveCard(c, c.cat, g.id); renderAll(); }, () => renderAll());
+    moveCard(c, c.cat, el.value); renderAll(); }
+};
+document.addEventListener('click', ev => { const el = ev.target.closest('[data-act]'); if(store.wait && el && !['saving','cloudRetry','closeModal','diskAgain','diskNotNow','m'].includes(el.dataset.act)) return; if(el && ACT[el.dataset.act] && !el.disabled) ACT[el.dataset.act](el, ev); });
+document.addEventListener('change', ev => { const el = ev.target; if(el.dataset.ch) CH[el.dataset.ch](el);
+  else if(el.dataset.tf && el.tagName === 'SELECT'){ const c = card(el.dataset.id), f = el.dataset.tf; c[f] = f === 'cost' ? (el.value === '' ? null : Number(el.value)) : el.value; changed(c); renderTabs(); if(f === 'stat') renderMain(); } });
+document.addEventListener('input', ev => { const el = ev.target;
+  if(el.id === 'q'){ ui.q = el.value.trim(); if(ui.edit || ui.tab === 'overview'){ ui.edit = null; if(ui.tab === 'overview') ui.tab = 'all'; renderAll(); } else renderMain(); return; }
+  if(el.dataset.tf && el.tagName === 'INPUT'){ const c = card(el.dataset.id); c.title = el.value; changed(c); return; }
+  if(el.dataset.f === undefined || !editing() || el.closest('#modal')) return;
+  const e = editing(); let v = el.value;
+  if('num' in el.dataset) v = v === '' ? null : Math.max(Number(el.min), Math.min(Number(el.max), Number(v)));
+  setPath(e, el.dataset.f, v); if(el.tagName === 'TEXTAREA') grow(el);
+  changed(e); refreshEditor(); renderTabs(); });
+document.addEventListener('keydown', ev => {
+  if(store.wait && ev.key !== 'Escape') return;
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName), mod = ev.metaKey || ev.ctrlKey;
+  if(ev.key === 'Escape'){ if($('#modal').classList.contains('on')) closeModal(); else if(typing) ev.target.blur(); else if(ui.edit) ACT.close(); return; }
+  if((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('.ri,.tile')){ ev.preventDefault(); ev.target.click(); return; }
+  if($('#modal').classList.contains('on')) return;
+  if(mod && ev.key.toLowerCase() === 'z' && !typing){ ev.preventDefault(); ev.shiftKey ? timeTravel(redoStack, undoStack) : timeTravel(undoStack, redoStack); return; }
+  if(mod && ev.key.toLowerCase() === 'd' && ui.edit?.type === 'card'){ ev.preventDefault(); ACT.duplicate(); return; }
+  if(typing || mod || ev.altKey) return;
+  if(ev.key === 'n' || ev.key === 'N'){ ev.preventDefault(); newCard(); }
+  else if(ev.key === '/'){ ev.preventDefault(); $('#q').focus(); }
+});
+
+/* dragging a card onto a group, a captain or a category moves it there */
+let dragId = null;
+document.addEventListener('dragstart', ev => { const t = ev.target.closest?.('.tile'); if(!t) return; dragId = t.dataset.id; t.classList.add('dragging'); ev.dataTransfer.effectAllowed = 'move'; ev.dataTransfer.setData('text/plain', dragId); });
+document.addEventListener('dragend', () => { dragId = null; $$('.dragging,.drop').forEach(e => e.classList.remove('dragging', 'drop')); });
+document.addEventListener('dragover', ev => { const d = dragId && ev.target.closest?.('[data-drop]'); $$('.drop').forEach(e => e !== d && e.classList.remove('drop')); if(d){ ev.preventDefault(); d.classList.add('drop'); } });
+document.addEventListener('drop', ev => { const d = dragId && ev.target.closest?.('[data-drop]'); if(!d) return; ev.preventDefault();
+  const [cat, gid] = d.dataset.drop.split('|'), c = card(dragId);
+  if(cat === 'captain' && !gid) return toast('Drop it on a captain.');
+  moveCard(c, cat, gid); renderAll(); toast(`Moved to ${whereName(c)}.`, 'Undo', () => timeTravel(undoStack, redoStack)); });
+
+/* ═══════════════════ DIALOGS ═══════════════════ */
+let modalActs = {}, toastT, artField = null;
+function modal(html, acts){ modalActs = acts || {}; const m = $('#modal'); m.innerHTML = `<div class="veil" data-act="closeModal"></div><div class="dlg" role="dialog" aria-modal="true">${html}</div>`; m.classList.add('on'); ($('[data-focus]', m) || $('button', m))?.focus(); }
+function closeModal(){ $('#modal').classList.remove('on'); $('#modal').innerHTML = ''; const fn = modalActs.onClose; modalActs = {}; if(fn) fn(); }
+function ask(title, text, buttons){
+  const acts = {}; buttons.forEach(([, fn], i) => acts['b' + i] = () => { modalActs.onClose = null; closeModal(); fn(); });
+  modal(`<h2>${esc(title)}</h2><p>${esc(text)}</p><div class="acts"><button class="btn" data-act="closeModal">${buttons.length ? 'Cancel' : 'Close'}</button>${buttons.map(([l, , cls], i) => `<button class="btn ${cls || ''}" data-act="m" data-k="b${i}">${esc(l)}</button>`).join('')}</div>`, acts);
+}
+function toast(msg, label, fn){ const t = $('#toast'); t.innerHTML = `<span>${esc(msg)}</span>${label ? `<button>${esc(label)}</button>` : ''}`; t.classList.add('on');
+  if(label) $('button', t).onclick = () => { t.classList.remove('on'); fn(); }; clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 6000); }
+function groupDialog(g, cat, onMade, onCancel){
+  const isNew = !g, catName = CATS.find(c => c.id === (g?.cat || cat)).name;
+  modal(`<h2>${isNew ? `New group in ${catName}` : 'Edit group'}</h2>
+    <label class="f"><span class="fl">Name</span><input type="text" id="gName" value="${escAttr(g?.name || '')}" placeholder="Repair" data-focus></label>
+    <label class="f"><span class="fl">Cards planned<em>optional; shows how far along the group is</em></span><input type="number" id="gTarget" min="0" max="500" value="${g?.target || ''}" placeholder="no plan"></label>
+    <div class="acts">${isNew ? '' : `<button class="btn sm" data-act="m" data-k="up">Move up</button><button class="btn sm" data-act="m" data-k="down">Move down</button><button class="btn sm danger" data-act="m" data-k="del">Delete group</button><span class="grow"></span>`}
+      <button class="btn" data-act="closeModal">Cancel</button><button class="btn pri" data-act="m" data-k="ok">${isNew ? 'Make group' : 'Save'}</button></div>`, {
+    onClose: onCancel,
+    ok(){ const name = $('#gName').value.trim(); if(!name) return $('#gName').focus();
+      const target = Number($('#gTarget').value) || null;
+      if(isNew){ g = {id:uid('g'), cat, name, target}; lib.groups.push(g); } else { g.name = name; g.target = target; }
+      lastChange = 0; changed(); modalActs.onClose = null; closeModal(); if(onMade) onMade(g); else renderAll(); },
+    del(){ const n = cardsIn(g.cat, g.id).length; lib.groups = lib.groups.filter(x => x !== g); if(ui.group?.id === g.id) ui.group = null;
+      lastChange = 0; changed(); closeModal(); renderAll(); toast(`Deleted the group.${n ? ` Its ${plural(n, 'card')} are under Not grouped.` : ''}`, 'Undo', () => timeTravel(undoStack, redoStack)); },
+    up(){ shift(-1); }, down(){ shift(1); }
+  });
+  function shift(d){ const same = lib.groups.filter(x => x.cat === g.cat), i = same.indexOf(g), other = same[i + d]; if(!other) return;
+    const a = lib.groups.indexOf(g), b = lib.groups.indexOf(other); [lib.groups[a], lib.groups[b]] = [other, g]; lastChange = 0; changed(); renderRail(); renderMain(); }
+}
+$('#modal').addEventListener('keydown', ev => { if(ev.key === 'Enter' && ev.target.tagName === 'INPUT' && modalActs.ok){ ev.preventDefault(); modalActs.ok(); } });
+
+function libraryMenu(){
+  const o = (k, title, text) => `<button class="opt" data-act="m" data-k="${k}"><b>${title}</b><span>${text}</span></button>`;
+  modal(`<h2>The library</h2>
+    <label class="f"><span class="fl">Your name<em>stamped on what you change</em></span><input type="text" id="who" value="${escAttr(ui.name)}" placeholder="Who is designing?" data-focus></label>
+    ${o('download', 'Download a copy', 'The whole library as one file, to keep or to send.')}
+    ${o('open', 'Bring in a library file', 'Add another designer\u2019s cards to yours, or replace yours with theirs.')}
+    ${o('forge', 'Bring in a Card Forge file', 'A chest exported from the old Card Forge. Its cards arrive in Random, marked for checking.')}
+    ${o('rules', 'The dice numbers', `The card target is ${lib.rules.target}. A captain\u2019s statistics are ${lib.rules.best}, ${lib.rules.mid} and ${lib.rules.worst}.`)}
+    <div class="acts"><button class="btn pri" data-act="closeModal">Done</button></div>`, {
+    onClose(){},
+    async download(){ const name = `viking-voyage-cards-${new Date().toISOString().slice(0, 10)}.json`, text = JSON.stringify(lib, null, 2);
+      if(store.mode === 'cloud'){
+        if(cloud.downloads){ try{ await cloud.downloads.save({filename:name, data:text}); toast('Copy saved.'); }catch(e){ if(e?.code !== 'declined') toast('The copy could not be saved here.'); } }
+        else { try{ await navigator.clipboard.writeText(text); toast('This page cannot save files here, so the library was copied. Paste it into a file.'); }catch(e){ toast('This page cannot save or copy a file here.'); } }
+        return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type:'application/json'}));
+      a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); },
+    open(){ pickMode = 'library'; $('#pickLib').click(); },
+    forge(){ pickMode = 'forge'; $('#pickLib').click(); },
+    rules: rulesDialog
+  });
+  $('#who').addEventListener('input', ev => { ui.name = ev.target.value.trim(); saveUI(); });
+}
+function rulesDialog(){
+  const f = (k, l) => `<label class="f"><span class="fl">${l}</span><input type="number" id="r-${k}" min="0" max="30" value="${lib.rules[k]}"></label>`;
+  modal(`<h2>The dice numbers</h2><p>A statistic is the number added to the d20. These are the first values in the design document. Change them here only when the document changes.</p>
+    <div class="row">${f('target', 'Card target')}${f('best', 'Best statistic')}</div><div class="row">${f('mid', 'Middle three')}${f('worst', 'Worst statistic')}</div>
+    <div class="acts"><button class="btn" data-act="closeModal">Cancel</button><button class="btn pri" data-act="m" data-k="ok">Save</button></div>`, {
+    ok(){ for(const k of ['target','best','mid','worst']) lib.rules[k] = Number($('#r-' + k).value) || 0; lastChange = 0; changed(); closeModal(); renderAll(); } });
+}
+function savingDialog(){
+  const file = store.mode === 'server';
+  modal(`<h2>How saving works</h2>${store.mode === 'cloud'
+    ? `<p>Everything you change is saved <b>online, with this page</b>, a moment after you change it. There is nothing to export.</p>
+       <p>Each card, captain and group is saved by itself. Two people changing different cards do not overwrite each other. If two people change the same card, the later save wins.</p>
+       <p>Whoever may open this page sees the same library. To keep a copy outside it, use <b>Library \u203a Download a copy</b>.</p>`
+    : file
+    ? `<p>Everything you change is written to <b>${esc(store.file)}</b>, in the Card Designer folder, a moment after you change it. There is nothing to export.</p>
+       <p>Before the file is replaced, the old one is copied to the <b>backups</b> folder. If the file changes while you have it open, you are asked which version to keep.</p>
+       <p>To hand the library on, send or commit that one file.</p>`
+    : store.mode === 'disk'
+    ? `<p>Everything you change is written to <b>${esc(disk.name)}</b> on this computer, a moment after you change it. There is nothing to export.</p>
+       <p>The browser asks for your permission again each time you come back. If the file changes while you have it open, you are asked which version to keep.</p>
+       <p>To hand the library on, send that one file.</p>
+       <button class="opt" data-act="m" data-k="stop"><b>Stop using this file</b><span>Go back to what this browser holds. The file stays as it is.</span></button>`
+    : `<p>Your work is kept <b>in this browser only</b>. It stays here between visits, but it is not in a file and nobody else can see it.</p>
+       ${disk.can ? `<p>This browser can write to a file on your computer instead. Choose the file once, and every change goes into it, with nothing to export.</p>
+       <button class="opt" data-act="m" data-k="fresh"><b>Save to a new file</b><span>What is on screen now goes into it.</span></button>
+       <button class="opt" data-act="m" data-k="open"><b>Open a library file</b><span>The file replaces what is on screen. What this browser holds stays in the browser.</span></button>
+       ${disk.waiting ? `<button class="opt" data-act="m" data-k="again"><b>Open ${esc(disk.waiting.name)} again</b><span>The file you used last time.</span></button>` : ''}`
+       : `<p>Chrome and Edge can write to a file on your computer by themselves. This browser cannot, so use <b>Library \u203a Download a copy</b> to keep or send your work.</p>
+       <p>From the project folder, <code>python3 card-designer/server.py</code> saves to a file in any browser.</p>`}`}
+    ${store.error ? `<p style="color:var(--madder)"><b>${esc(store.error)}</b></p>` : ''}
+    <div class="acts"><button class="btn pri" data-act="closeModal">Close</button></div>`, {fresh:diskNew, open:diskOpen, again:diskAgain, stop(){ closeModal(); diskStop(); }});
+}
+
+/* ── bringing in a file ── */
+let pickMode = 'library';
+$('#pickLib').addEventListener('change', async ev => { const f = ev.target.files[0]; ev.target.value = ''; if(!f) return;
+  let data; try{ data = JSON.parse(await f.text()); }catch(e){ return ask('That file could not be read', 'It is not a JSON file.', []); }
+  if(pickMode === 'forge'){ if(!data || !Array.isArray(data.cards) || !data.leaders) return ask('Not a Card Forge file', 'A Card Forge chest has leaders and cards in it. This file does not.', []); data = fromForge(data); }
+  else if(!data || data.format !== FORMAT) return ask('Not a card library', 'This file was not made by the Card Designer. For an old Card Forge chest, use \u201cBring in a Card Forge file\u201d.', []);
+  mergeDialog(normalise(data), f.name); });
+function mergeDialog(theirs, name){
+  const lists = ['captains','groups','cards'], tally = {fresh:0, differ:0, same:0};
+  lists.forEach(l => theirs[l].forEach(t => { const m = lib[l].find(x => x.id === t.id); if(!m) tally.fresh++; else if(JSON.stringify(m) === JSON.stringify(t)) tally.same++; else tally.differ++; }));
+  const run = mode => { modalActs.onClose = null; closeModal();
+    if(mode === 'replace') lib = theirs;
+    else lists.forEach(l => theirs[l].forEach(t => { const i = lib[l].findIndex(x => x.id === t.id); if(i < 0) lib[l].push(t); else if(mode === 'theirs') lib[l][i] = t; }));
+    lastChange = 0; changed(); ui.edit = null; ui.group = null; renderAll(); toast(mode === 'replace' ? 'Library replaced.' : 'Brought in.', 'Undo', () => timeTravel(undoStack, redoStack)); };
+  const o = (k, title, text) => `<button class="opt" data-act="m" data-k="${k}"><b>${title}</b><span>${text}</span></button>`;
+  modal(`<h2>Bring in ${esc(name)}</h2><p>It holds ${plural(theirs.captains.length, 'captain')} and ${plural(theirs.cards.length, 'card')}. Against your library: <b>${tally.fresh} new</b>, <b>${tally.differ} that differ</b> from yours, ${tally.same} the same.</p>
+    ${o('add', 'Add what is new', 'Yours stay as they are. Only things you do not have are added.')}
+    ${tally.differ ? o('theirs', 'Add what is new, and take their version where they differ', `${plural(tally.differ, 'thing')} of yours will be overwritten.`) : ''}
+    ${o('replace', 'Replace my whole library', 'Everything of yours is dropped for the file\u2019s contents.')}
+    <div class="acts"><button class="btn" data-act="closeModal">Cancel</button></div>`, {add:() => run('add'), theirs:() => run('theirs'), replace:() => run('replace')});
+}
+/* An old Card Forge chest: three range bands, typed thresholds and odds, leaders.
+   Carry over the words; leave the old numbers behind. */
+function fromForge(db){
+  const text = s => new DOMParser().parseFromString(String(s ?? '').replace(/<br\s*\/?>/gi, '\n'), 'text/html').body.textContent.trim();
+  const note = 'Brought in from the Card Forge, which used three range bands and its own roll numbers. Check the range and the wording.';
+  const gid = 'g-forge', out = {format:FORMAT, groups:[{id:gid, cat:'random', name:'From the Card Forge', target:null}], captains:[], cards:[]};
+  const specs = Object.fromEntries((db.specialists || []).map(s => [s.id, s]));
+  (db.cards || []).forEach(c => {
+    const b = c.bands || {}, near = !!b.close, far = !!b.far;
+    const range = near && far ? (c.best === 'close' ? 'closeBest' : c.best === 'far' ? 'farBest' : 'either') : near ? (b.normal ? 'closeBest' : 'closeOnly') : far ? (b.normal ? 'farBest' : 'farOnly') : 'either';
+    const sp = specs[c.ownerId];
+    out.cards.push(blankCard({id:'forge-' + c.id, kind:c.kind === 'negative' ? 'junk' : c.kind === 'crew' ? 'crew' : 'tactic', cat:'random', group:gid,
+      title:text(c.title), sub:text(c.sub), cost:Math.max(0, Math.min(3, Number(c.cost) || 0)), stat:STATS[c.stat] ? c.stat : 'STR', range,
+      move:c.shiftTo === 'close' || c.shiftTo === 'far' ? c.shiftTo : '', targets:(c.targets || []).filter(t => AREAS.includes(t)),
+      sure:text(c.kind === 'negative' ? c.text : c.sure), bonus:text(c.bonus), greater:text(c.greater), flavour:text(c.flav), source:text(c.source),
+      destroy:c.kind === 'negative' && c.destroy != null ? Number(c.destroy) : null, spec:sp ? text(sp.role) : '', sig:!!(sp && sp.cardId === c.id),
+      art:artURL(c.art) && c.art.startsWith('data:') ? c.art : '', notes:note}));
+  });
+  (db.consumables || []).forEach(k => out.cards.push(blankCard({id:'forge-' + k.id, kind:'item', cat:'random', group:gid, title:text(k.name), sure:text(k.text), cost:k.cost == null ? null : Number(k.cost), notes:note})));
+  (db.leaders || []).forEach(l => { const st = l.stats || {}, keys = STAT_KEYS.filter(s => typeof st[s] === 'number');
+    const best = keys.reduce((a, s) => st[s] > st[a] ? s : a, keys[0] || 'STR'), worst = keys.reduce((a, s) => st[s] < st[a] ? s : a, keys[0] || 'CHA');
+    out.captains.push(blankCaptain({id:'forge-' + l.id, name:text(l.name), byname:text(l.epithet), best, worst:worst === best ? (best === 'CHA' ? 'STR' : 'CHA') : worst, quote:text(l.quote),
+      portrait:artURL(l.portrait) && l.portrait.startsWith('data:') ? l.portrait : '', status:'idea', notes:note,
+      ability:{name:text(l.abilityName), cost:l.abilityCost == null ? null : Number(l.abilityCost), sure:text(l.abilityText), bonus:'', greater:'', short:''},
+      passive:{name:text(l.passiveName), text:text(l.passiveText), bends:''}})); });
+  return out;
+}
+
+/* ── pictures: made smaller here, then kept in art/ beside the library ── */
+$('#pickArt').addEventListener('change', async ev => { const f = ev.target.files[0]; ev.target.value = ''; const e = editing(); if(!f || !e || !artField) return;
+  try{
+    if(store.mode === 'cloud' && !cloud.assets) return toast('Pictures can be added here only by someone who may edit this page.');
+    const img = await createImageBitmap(f), max = store.mode === 'server' || store.mode === 'cloud' ? 1000 : 440, k = Math.min(1, max / Math.max(img.width, img.height));
+    const cv = document.createElement('canvas'); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k); cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+    let path;
+    if(store.mode === 'server'){
+      const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', .86));
+      const slug = ((ui.edit.type === 'card' ? e.title : fullName(e)) || 'picture').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'picture';
+      const r = await fetch(`api/art?name=${slug}-${Date.now().toString(36)}.jpg`, {method:'POST', headers:{'X-Card-Designer':'1', 'Content-Type':'image/jpeg'}, body:blob});
+      const j = await r.json(); if(!r.ok) throw new Error(j.error || 'The picture could not be saved.'); path = j.path;
+    }else if(store.mode === 'cloud'){
+      const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', .86));
+      try{ path = '/_blob/' + (await cloud.assets.upload(blob, {type:'image/jpeg'})).id; }catch(e){ throw new Error(e?.code === 'quota_or_state' ? 'There is no room left for pictures on this page.' : 'The picture could not be saved.'); }
+    }else path = cv.toDataURL('image/jpeg', .8);
+    setPath(e, artField, path); changed(e); renderAll();
+  }catch(err){ toast(err.message || 'That picture could not be read.'); } });
+
+/* ═══════════════════ SAVING ═══════════════════ */
+const store = {mode:'browser', etag:null, file:'library.json', saving:false, again:false, timer:null, force:false, error:'', wait:'', waitActs:'', retry:false, locked:false};
+function setSave(state, text, tip){ const b = $('#save'); b.className = 'save ' + state; $('span', b).textContent = text; b.title = (tip ? tip + '. ' : '') + 'How saving works'; }
+const clock = () => new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+function scheduleSave(ms = 700, quiet){ clearTimeout(store.timer); store.timer = setTimeout(() => { store.timer = null; saveNow(); }, ms); if(!quiet && (store.mode === 'server' || (store.mode === 'cloud' && !store.locked))) setSave('saving', 'Saving'); hotKeep(); }
+async function saveNow(){
+  if(store.saving){ store.again = true; return; }
+  if(store.mode === 'cloud') return cloudSaveNow();
+  if(store.mode === 'disk') return diskSaveNow();
+  lib.meta.savedAt = new Date().toISOString(); lib.meta.savedBy = ui.name || '';
+  snap = JSON.stringify(lib);
+  if(store.mode !== 'server'){
+    try{ localStorage.setItem(LS_LIB, snap); setSave('browser', 'In this browser only'); }
+    catch(e){ store.error = 'The browser\u2019s storage is full. Download a copy now.'; setSave('error', 'Not saved: storage is full'); }
+    return;
+  }
+  store.saving = true;
+  try{
+    const r = await fetch('api/library', {method:'PUT', headers:{'Content-Type':'application/json', 'X-Card-Designer':'1', 'If-Match':store.force ? '*' : store.etag}, body:JSON.stringify({library:lib})});
+    const j = await r.json();
+    if(r.ok){ store.etag = j.etag; store.force = false; store.error = ''; localStorage.removeItem(LS_UNSAVED); setSave('file', `Saved to ${store.file}`, `Last saved at ${clock()}`); }
+    else if(r.status === 409){ keepUnsaved(); setSave('conflict', 'Not saved: the file changed'); conflictDialog(); }
+    else { keepUnsaved(); store.error = j.error || 'The server refused the save.'; setSave('error', 'Not saved'); }
+  }catch(e){ keepUnsaved(); store.error = 'The server cannot be reached. Your work is kept in this browser and will be saved when it is back.'; setSave('error', 'Not saved: server not reachable'); scheduleSave(5000, true); }
+  store.saving = false;
+  if(store.again){ store.again = false; saveNow(); }
+}
+function keepUnsaved(){ try{ localStorage.setItem(LS_UNSAVED, snap); }catch(e){} }
+function dropUnsaved(){ try{ localStorage.removeItem(LS_UNSAVED); }catch(e){} }
+function conflictDialog(){
+  modal(`<h2>The library file changed</h2><p>${esc(store.file)} was changed after you opened it: someone else saved, or the file was replaced. Your latest changes have not been written.</p>
+    <button class="opt" data-act="m" data-k="theirs"><b>Load the file</b><span>See what is in it now. Your unsaved changes are dropped.</span></button>
+    <button class="opt" data-act="m" data-k="mine"><b>Keep mine</b><span>Write your version over the file.${store.mode === 'server' ? ' The other version goes to the backups folder.' : ''}</span></button>`, {
+    onClose(){}, theirs(){ modalActs.onClose = null; closeModal(); dropUnsaved(); store.mode === 'disk' ? diskReload() : reload(); },
+    mine(){ modalActs.onClose = null; closeModal(); store.force = true; saveNow(); } });
+}
+async function fetchLibrary(){ const r = await fetch('api/library', {cache:'no-store'}); const j = await r.json(); if(!r.ok) throw new Error(j.error || 'The library could not be loaded.'); return j; }
+async function reload(){ try{ const j = await fetchLibrary(); store.etag = j.etag; lib = j.library ? normalise(j.library) : seed(); snap = JSON.stringify(lib); undoStack = []; redoStack = []; renderAll(); setSave('file', `Saved to ${store.file}`, `Loaded at ${clock()}`); }catch(e){ toast(e.message); } }
+/* coming back to the window: if the file changed elsewhere and nothing here is waiting, show the new file */
+window.addEventListener('focus', async () => { if(store.mode !== 'server' || store.saving || store.timer || $('#modal').classList.contains('on')) return;
+  try{ const j = await (await fetch('api/etag', {cache:'no-store'})).json(); if(j.etag !== store.etag && j.etag !== 'none' && !store.saving && !store.timer){ await reload(); toast('The library file changed, so it was loaded again.'); } }catch(e){} });
+window.addEventListener('pagehide', () => { if(!store.timer && !store.saving) return; clearTimeout(store.timer); store.timer = null; if(store.mode !== 'browser'){ snap = JSON.stringify(lib); keepUnsaved(); } saveNow(); });
+
+function offerUnsaved(){
+  let waiting = null; try{ waiting = localStorage.getItem(LS_UNSAVED); }catch(e){}
+  if(!waiting) return;
+  let theirs = null; try{ theirs = normalise(JSON.parse(waiting)); }catch(e){}
+  const body = l => JSON.stringify(l.cards) + JSON.stringify(l.captains) + JSON.stringify(l.groups);
+  if(!theirs || body(theirs) === body(lib)) return dropUnsaved();
+  $('#banner').innerHTML = `<div class="banner"><span><b>This browser holds changes that never reached the library</b>${theirs.meta.savedAt ? ', from ' + new Date(theirs.meta.savedAt).toLocaleString([], {dateStyle:'medium', timeStyle:'short'}) : ''}.</span><span class="grow"></span><button class="btn sm" id="restore">Restore them</button><button class="btn sm" id="discard">Discard them</button></div>`;
+  $('#restore').onclick = () => { lib = theirs; lastChange = 0; changed(); renderAll(); $('#banner').innerHTML = ''; };
+  $('#discard').onclick = () => { dropUnsaved(); $('#banner').innerHTML = ''; };
+}
+/* ═══════════════════ A FILE ON THIS COMPUTER ═══════════════════
+   Opened from a plain web address, the page has no server to write for it. Chrome and Edge still
+   let it be given one file on this computer, and it then writes every change into that file.
+   The browser asks first, and asks again on the next visit. */
+const disk = {handle:null, waiting:null, name:'', stamp:0, can:typeof window.showSaveFilePicker === 'function'};
+const FILE_TYPES = [{description:'Card library', accept:{'application/json':['.json']}}];
+/* the chosen file is remembered between visits: remembered() reads it, remembered(file) keeps it, remembered(null) forgets it */
+function remembered(handle){
+  return new Promise(done => { try{ const open = indexedDB.open('vv-card-designer', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('kv');
+    open.onerror = () => done(null);
+    open.onsuccess = () => { const tx = open.result.transaction('kv', 'readwrite'), st = tx.objectStore('kv');
+      const rq = handle === undefined ? st.get('library') : handle ? st.put(handle, 'library') : st.delete('library');
+      tx.oncomplete = () => done(handle === undefined ? rq.result || null : null); tx.onerror = tx.onabort = () => done(null); };
+  }catch(e){ done(null); } });
+}
+const browserLibrary = () => { try{ const raw = localStorage.getItem(LS_LIB); return raw ? normalise(JSON.parse(raw)) : seed(); }catch(e){ return seed(); } };
+/* start using a file. fresh: what is on screen goes into it. Otherwise the file replaces what is on screen. */
+async function diskUse(handle, fresh){
+  let next = null, stamp = 0;
+  if(!fresh){ const f = await handle.getFile(), text = await f.text();
+    if(text.trim()){ let data = null; try{ data = JSON.parse(text); }catch(e){}
+      if(!data || data.format !== FORMAT){ ask('Not a card library', `${handle.name} was not made by the Card Designer. Nothing was changed.`, []); return false; }
+      next = normalise(data); stamp = f.lastModified; }
+    else fresh = true; }   // an empty file is started with what is here
+  disk.handle = handle; disk.waiting = null; disk.name = handle.name; disk.stamp = stamp;
+  store.mode = 'disk'; store.file = handle.name; store.error = ''; store.wait = ''; store.waitActs = '';
+  if(next){ lib = next; undoStack = []; redoStack = []; }
+  snap = JSON.stringify(lib); remembered(handle); $('#banner').innerHTML = '';
+  if(fresh){ store.force = true; await saveNow(); } else setSave('file', `Saved to ${disk.name}`, 'Loaded just now');
+  renderAll(); if(!fresh) offerUnsaved();
+  return true;
+}
+async function diskNew(){
+  try{ const h = await window.showSaveFilePicker({suggestedName:'viking-voyage-cards.json', types:FILE_TYPES});
+    closeModal(); if(await diskUse(h, true) && !store.error) toast(`Every change is now written to ${h.name}.`);
+  }catch(e){ if(e?.name !== 'AbortError') toast('That file could not be used.'); } }
+async function diskOpen(){
+  try{ const [h] = await window.showOpenFilePicker({types:FILE_TYPES});
+    let may = 'granted'; try{ may = await h.requestPermission({mode:'readwrite'}); }catch(e){}
+    if(may === 'denied') return toast('Without permission to write to it, the file cannot be used for saving.');
+    closeModal(); if(await diskUse(h, false)) toast(`Every change is now written to ${h.name}.`);
+  }catch(e){ if(e?.name !== 'AbortError') toast('That file could not be opened.'); } }
+/* a new visit: the browser has to be asked again before the page may touch the file */
+async function diskResume(handle){
+  let may = 'prompt'; try{ may = await handle.queryPermission({mode:'readwrite'}); }catch(e){}
+  if(may === 'granted'){ try{ if(await diskUse(handle, false)) return; }catch(e){} }
+  disk.waiting = handle;
+  store.wait = `Your library is in ${handle.name}. The browser asks before this page may open it again.`;
+  store.waitActs = `<button class="btn pri" data-act="diskAgain">Open ${esc(handle.name)}</button> <button class="btn" data-act="diskNotNow">Work in this browser instead</button>`;
+}
+async function diskAgain(){
+  const h = disk.waiting || disk.handle; if(!h) return;
+  try{ const may = await h.requestPermission({mode:'readwrite'}); if(may !== 'granted') return toast('The browser did not give permission.');
+    if(disk.handle === h){ $('#banner').innerHTML = ''; store.error = ''; closeModal(); return saveNow(); }
+    closeModal(); await diskUse(h, false);
+  }catch(e){ if(e?.name === 'NotFoundError'){ toast(`${h.name} has been moved or deleted.`); diskStop(); } else toast('That file could not be opened.'); } }
+function diskStop(){
+  remembered(null); disk.handle = null; disk.waiting = null; disk.name = ''; store.mode = 'browser'; store.error = ''; store.wait = ''; store.waitActs = ''; store.force = false;
+  lib = browserLibrary(); snap = JSON.stringify(lib); undoStack = []; redoStack = []; $('#banner').innerHTML = '';
+  setSave('browser', 'In this browser only'); renderAll();
+}
+async function diskReload(){
+  try{ const f = await disk.handle.getFile(), data = JSON.parse(await f.text()); if(!data || data.format !== FORMAT) throw 0;
+    lib = normalise(data); disk.stamp = f.lastModified; snap = JSON.stringify(lib); undoStack = []; redoStack = []; store.error = ''; store.force = false;
+    renderAll(); setSave('file', `Saved to ${disk.name}`, `Loaded at ${clock()}`); return true;
+  }catch(e){ toast(`${disk.name} could not be read as a card library.`); return false; } }
+async function diskSaveNow(){
+  store.saving = true; setSave('saving', 'Saving');
+  lib.meta.savedAt = new Date().toISOString(); lib.meta.savedBy = ui.name || ''; snap = JSON.stringify(lib);
+  try{
+    const now = store.force ? null : await disk.handle.getFile();
+    if(now && now.lastModified !== disk.stamp){ keepUnsaved(); setSave('conflict', 'Not saved: the file changed'); conflictDialog(); }
+    else {
+      const w = await disk.handle.createWritable(); await w.write(JSON.stringify(lib, null, 2) + '\n'); await w.close();
+      disk.stamp = (await disk.handle.getFile()).lastModified;
+      store.force = false; store.error = ''; dropUnsaved(); $('#needFile')?.remove(); setSave('file', `Saved to ${disk.name}`, `Last saved at ${clock()}`);
+    }
+  }catch(e){
+    keepUnsaved();
+    if(e?.name === 'NotAllowedError' || e?.name === 'SecurityError'){
+      store.error = `The browser needs your permission again before this page may write to ${disk.name}. Your work is kept in this browser until then.`; setSave('error', 'Not saved: permission needed');
+      $('#banner').innerHTML = `<div class="banner" id="needFile"><span><b>Not saved.</b> The browser needs your permission again to write to ${esc(disk.name)}.</span><span class="grow"></span><button class="btn sm" data-act="diskAgain">Allow</button></div>`; }
+    else if(e?.name === 'NotFoundError'){ store.error = `${disk.name} has been moved or deleted. Your work is kept in this browser. Choose a file again from this window.`; setSave('error', 'Not saved: the file is gone'); }
+    else { store.error = `${disk.name} could not be written. Your work is kept in this browser.`; setSave('error', 'Not saved'); }
+  }
+  store.saving = false;
+  if(store.again){ store.again = false; saveNow(); }
+}
+/* coming back to the window: if the file changed elsewhere and nothing here is waiting, show the new file */
+window.addEventListener('focus', async () => { if(store.mode !== 'disk' || store.wait || store.saving || store.timer || store.error || $('#modal').classList.contains('on')) return;
+  try{ const f = await disk.handle.getFile(); if(f.lastModified !== disk.stamp && !store.saving && !store.timer && await diskReload()) toast(`${disk.name} changed, so it was loaded again.`); }catch(e){} });
+
+/* ═══════════════════ THE PUBLISHED PAGE ═══════════════════
+   Published as a Claude artifact, the page has no server beside it. Its library is kept online
+   with the page: one saved entry for each card, captain and group, and one for their order.
+   Only what changed is written, so two designers on different cards do not overwrite each other. */
+const cloud = {db:null, assets:null, downloads:null, saved:{}, live:{}, wrote:{}, dead:'', heard:null};
+const LISTS = ['captains','groups','cards'];
+const hot = window.claude?.hot;
+/* a new version of the page reloads it: carry over where you were and anything not saved yet */
+function hotKeep(){ try{ hot?.snapshot?.(() => ({tab:ui.tab, edit:ui.edit, group:ui.group,
+  lib:store.mode === 'cloud' && !store.wait && (store.timer || store.saving || store.error) ? JSON.parse(JSON.stringify(lib)) : null})); }catch(e){} }
+const pause = ms => new Promise(r => setTimeout(r, ms));
+const emptyLibrary = () => Object.assign(seed(), {captains:[]});
+/* an entry's name may hold only some characters; anything else is spelt out */
+const entryKey = id => /^[A-Za-z0-9_\-~:@+][A-Za-z0-9_\-.~:@+]{0,119}$/.test(id) ? id
+  : 'x' + Array.from(new TextEncoder().encode(String(id))).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 118);
+/* everything the library should hold, as text, by entry */
+function cloudWant(l = lib){
+  const want = {};
+  LISTS.forEach(k => l[k].forEach(x => { want[k + '/' + entryKey(x.id)] = JSON.stringify(x); }));
+  want['library/meta'] = JSON.stringify({format:FORMAT, version:1, rules:l.rules, order:Object.fromEntries(LISTS.map(k => [k, l[k].map(x => x.id)]))});
+  return want;
+}
+/* The page listens to the library once and keeps listening. A view counts only when it is the
+   store's own answer: a copy remembered from an earlier visit is not proof of what is saved. */
+const SOURCES = ['meta', ...LISTS];
+function cloudListen(){
+  cloud.live = {}; cloud.dead = '';
+  const hear = (k, ref) => ref.onSnapshot(s => { if(s.metadata?.fromCache) return; cloud.live[k] = {s, at:Date.now()}; cloud.heard?.(); },
+    e => { cloud.dead = e?.code || 'unavailable'; cloud.heard?.(); });
+  hear('meta', cloud.db.doc('library/meta')); LISTS.forEach(k => hear(k, cloud.db.collection(k).limit(1000)));
+}
+const cloudHeard = () => SOURCES.every(k => cloud.live[k]);
+function cloudView(){
+  const meta = cloud.live.meta.s, m = meta.exists ? meta.data() : null, raw = {format:FORMAT, rules:m?.rules, captains:[], groups:[], cards:[]};
+  LISTS.forEach(k => {
+    const place = new Map((Array.isArray(m?.order?.[k]) ? m.order[k] : []).map((id, n) => [id, n]));
+    const found = cloud.live[k].s.docs.map(d => d.data()).filter(x => x && x.id).map(x => JSON.parse(JSON.stringify(x)));
+    found.sort((a, b) => (place.get(a.id) ?? 1e9) - (place.get(b.id) ?? 1e9));
+    raw[k] = found; });
+  return {lib:normalise(raw), empty:!m && LISTS.every(k => !cloud.live[k].s.docs.length), full:LISTS.some(k => cloud.live[k].s.docs.length >= 1000)};
+}
+function cloudShow(got){ lib = got.lib; cloud.saved = cloudWant(); snap = JSON.stringify(lib); undoStack = []; redoStack = []; }
+async function cloudOpen(kept){
+  store.mode = 'cloud'; store.retry = false; store.error = ''; store.wait = 'Opening the library\u2026'; lib = emptyLibrary(); snap = JSON.stringify(lib);
+  renderAll(); setSave('saving', 'Opening');
+  const slow = setTimeout(() => { store.wait = 'The library cannot be reached yet. Still trying\u2026'; renderMain(); }, 10000);
+  try{
+    if(!cloud.db){
+      cloud.db = await window.claude.use('db');
+      window.claude.use('assets').then(a => { cloud.assets = a; }, () => {});
+      window.claude.use('downloads').then(d => { cloud.downloads = d; }, () => {});
+    }
+    if(!cloud.db){ clearTimeout(slow); return cloudAbsent(); }
+    cloudListen();
+    await new Promise(done => { cloud.heard = () => { if(cloud.dead || cloudHeard()){ cloud.heard = null; done(); } }; cloud.heard(); });
+    clearTimeout(slow);
+    if(cloud.dead) throw {code:cloud.dead};
+    const got = cloudView(); cloudShow(got); store.wait = '';
+    if(kept.tab) ui.tab = kept.tab; if(kept.group) ui.group = kept.group; if(kept.edit) ui.edit = kept.edit;
+    setSave('file', 'Saved online', 'Loaded just now');
+    if(kept.lib){ lib = normalise(kept.lib); lastChange = 0; changed(); }
+    renderAll();
+    if(got.empty && !lib.captains.length) offerCaptains();
+    else if(got.full) $('#banner').innerHTML = `<div class="banner"><span><b>This library has grown past what the page can open at once.</b> Some cards may be missing here.</span></div>`;
+    offerUnsaved();
+  }catch(e){
+    clearTimeout(slow);
+    store.wait = 'The library could not be opened. Nothing has been lost.'; store.retry = true; renderMain(); setSave('error', 'Not opened');
+  }
+}
+/* signed out, or opened somewhere the online library cannot follow: keep work in this browser instead */
+function cloudAbsent(){
+  store.mode = 'browser'; store.wait = '';
+  try{ const raw = localStorage.getItem(LS_LIB); lib = raw ? normalise(JSON.parse(raw)) : seed(); }catch(e){ lib = seed(); }
+  snap = JSON.stringify(lib); setSave('browser', 'In this browser only');
+  $('#banner').innerHTML = `<div class="banner"><span><b>The online library could not be opened here.</b> You may be signed out. Until it opens, work is kept in this browser only.</span></div>`;
+  renderAll();
+}
+function offerCaptains(){
+  $('#banner').innerHTML = `<div class="banner"><span><b>This library is empty.</b> Start it with the three captains the design document names?</span><span class="grow"></span><button class="btn sm" id="startCaps">Add the three captains</button></div>`;
+  $('#startCaps').onclick = () => { $('#banner').innerHTML = ''; if(lib.captains.length) return; lib.captains = seed().captains; lastChange = 0; changed(); renderAll(); };
+}
+/* a picture kept inside a card (from a file that was brought in) moves out to the page's own storage */
+async function liftPictures(){
+  if(!cloud.assets) return;
+  const spots = [...lib.cards.map(c => [c, 'art']), ...lib.captains.map(k => [k, 'portrait'])].filter(([o, f]) => String(o[f] || '').startsWith('data:image/'));
+  for(const [o, f] of spots){
+    const m = /^data:(image\/(?:png|jpeg|webp));base64,(.+)$/.exec(o[f]); if(!m) continue;
+    try{ const bytes = Uint8Array.from(atob(m[2]), ch => ch.charCodeAt(0));
+      const up = await cloud.assets.upload(new Blob([bytes], {type:m[1]}), {type:m[1]});
+      if(o[f] === m[0]) o[f] = '/_blob/' + up.id;
+    }catch(e){ break; }
+  }
+  if(spots.length) snap = JSON.stringify(lib);
+}
+async function cloudWrite(path, json){
+  for(let tries = 0; ; tries++){
+    try{ const ref = cloud.db.doc(path); if(json == null) await ref.delete(); else await ref.set(JSON.parse(json)); return; }
+    catch(e){
+      if(e?.code === 'unavailable' && tries < 1){ await pause(500 + Math.random() * 700); continue; }
+      if(e?.code === 'resource_exhausted' && tries < 3){ await pause(2500); continue; }
+      throw e; }
+  }
+}
+async function cloudSaveNow(){
+  if(store.wait || store.locked) return;
+  store.saving = true; setSave('saving', 'Saving');
+  try{
+    await liftPictures();
+    const want = cloudWant(), todo = [];
+    for(const p in want) if(want[p] !== cloud.saved[p]) todo.push([p, want[p]]);
+    for(const p in cloud.saved) if(!(p in want)) todo.push([p, null]);
+    todo.sort((a, b) => (a[0] === 'library/meta') - (b[0] === 'library/meta'));   // the order goes last
+    let n = 0;
+    for(const [p, json] of todo){
+      if(todo.length > 6) setSave('saving', `Saving ${++n} of ${todo.length}`);
+      if(json && new Blob([json]).size > 250000){ const x = JSON.parse(json); throw {code:'too_big', what:x.title || x.name || 'One entry'}; }
+      await cloudWrite(p, json); cloud.wrote[p === 'library/meta' ? 'meta' : p.split('/')[0]] = Date.now();
+      if(json == null) delete cloud.saved[p]; else cloud.saved[p] = json;
+    }
+    store.error = ''; dropUnsaved(); setSave('file', 'Saved online', `Last saved at ${clock()}`);
+  }catch(e){
+    snap = JSON.stringify(lib); keepUnsaved();
+    const code = e?.code || '';
+    if(code === 'too_big'){ store.error = `\u201c${e.what}\u201d is too big to save, most likely because of a picture kept inside it. Remove the picture and add it again.`; setSave('error', 'Not saved: one entry is too big'); }
+    else if(code === 'invalid_argument'){ store.locked = true; store.error = 'You may look at this library but not change it. Ask its owner to let you contribute.'; setSave('error', 'Not saved: you can only look'); }
+    else if(code === 'quota_exceeded'){ store.error = 'The online library is full. Remove something, or download a copy and start a new one.'; setSave('error', 'Not saved: the library is full'); }
+    else if(['revoked','not_granted','capability_disabled','capability_removed'].includes(code)){ store.locked = true; store.error = 'This page has lost its online library. Your work is kept in this browser. Reload the page.'; setSave('error', 'Not saved: reload the page'); }
+    else { store.error = 'The online library cannot be reached. Your work is kept in this browser and will be saved when it is back.'; setSave('error', 'Not saved: cannot reach the library'); scheduleSave(8000, true); }
+  }
+  store.saving = false; hotKeep();
+  if(store.again){ store.again = false; saveNow(); }
+}
+/* coming back to the page: if the library changed elsewhere and nothing here is waiting, show it.
+   Only a settled view counts, heard after this page's own last save. */
+function cloudLook(){
+  if(store.mode !== 'cloud' || store.wait || store.locked || store.saving || store.timer || store.error || cloud.dead || $('#modal').classList.contains('on') || !cloudHeard()) return;
+  if(SOURCES.some(k => cloud.live[k].s.metadata?.hasPendingWrites || cloud.live[k].at < (cloud.wrote[k] || 0))) return;
+  const got = cloudView(), theirs = cloudWant(got.lib), keys = Object.keys(theirs);
+  if(keys.length === Object.keys(cloud.saved).length && keys.every(k => theirs[k] === cloud.saved[k])) return;
+  cloudShow(got); renderAll(); toast('The library changed elsewhere, so it was loaded again.');
+}
+window.addEventListener('focus', cloudLook);
+document.addEventListener('visibilitychange', () => { if(!document.hidden) cloudLook(); });
+
+function saveUI(){ try{ localStorage.setItem(LS_UI, JSON.stringify({tab:ui.tab, mode:ui.mode, sort:ui.sort, name:ui.name, tip:ui.tip})); }catch(e){} }
+
+async function boot(kept){
+  try{ Object.assign(ui, JSON.parse(localStorage.getItem(LS_UI)) || {}); }catch(e){}
+  if(!['all','overview'].concat(CATS.map(c => c.id)).includes(ui.tab)) ui.tab = 'all';
+  ui.edit = null; ui.group = null;
+  if(typeof window.claude?.use === 'function') return cloudOpen(kept || {});
+  let found = null, broken = '';
+  try{
+    const r = await fetch('api/library', {cache:'no-store'});
+    if((r.headers.get('content-type') || '').includes('json')){ const j = await r.json();
+      if(r.ok && 'etag' in j){ store.mode = 'server'; store.etag = j.etag; store.file = j.file; found = j.library; } else if(!r.ok) broken = j.error || ''; }
+  }catch(e){}
+  if(store.mode === 'server'){
+    lib = found ? normalise(found) : seed(); snap = JSON.stringify(lib);
+    if(found) setSave('file', `Saved to ${store.file}`, 'Loaded just now'); else saveNow();
+    offerUnsaved();
+  }else{
+    lib = browserLibrary();
+    snap = JSON.stringify(lib); setSave('browser', 'In this browser only');
+    const last = disk.can ? await remembered() : null;
+    if(last) await diskResume(last);
+    else if(disk.can && !ui.tip && !broken) $('#banner').innerHTML = `<div class="banner"><span><b>Your work is kept in this browser only.</b> This browser can write it to a file on your computer instead.</span><span class="grow"></span><button class="btn sm" data-act="saving">Save to a file</button><button class="btn sm" data-act="noTip">Not now</button></div>`;
+    if(broken){ store.error = broken; $('#banner').innerHTML = `<div class="banner"><span><b>The library file could not be read.</b> ${esc(broken)} Until then, work is kept in this browser.</span></div>`; }
+  }
+  if(!['all','overview'].concat(CATS.map(c => c.id)).includes(ui.tab)) ui.tab = 'all';
+  ui.edit = null; ui.group = null;
+  renderAll();
+}
+hot?.ready ? hot.ready(boot) : boot(hot?.data ?? {});
+</script>
+</body>
+</html>
