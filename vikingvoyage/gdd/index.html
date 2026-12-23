@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="tools.css">
 <style>
 /* Layout: a sea-chart header (the voyage drawn as a route), then a sticky module
    list on the left and one reading column of short statements on the right.
@@ -86,15 +87,9 @@ main{min-width:0;max-width:720px}
 .mod h2 a{color:inherit;text-decoration:none}
 .mod h2 a:hover::after{content:" #";color:var(--ink3);font-weight:500}
 .sum{margin:6px 0 0;color:var(--ink2);font-size:17px;line-height:1.4}
-.plays{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:26px}
-.play{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--sea);color:var(--bg);font-weight:600;text-decoration:none}
-.play:hover{background:var(--ink)}
-.play svg{width:11px;height:12px;flex:none}
-.plays p{margin:0;font-size:14px;color:var(--ink2)}
 .own-page{display:inline-flex;align-items:center;gap:10px;margin:14px 0 2px;padding:9px 14px;border:1px solid var(--sea);border-radius:8px;font-weight:600;font-size:15px;text-decoration:none}
 .own-page:hover{background:var(--hover)}
 .own-page span{font-weight:400;color:var(--ink2)}
-.top .own-page{margin-top:24px}
 .mod-meter{display:flex;align-items:center;gap:12px;margin:14px 0 6px}
 .mod-meter .lock-bar{flex:1;height:4px;border-radius:2px}
 .mod-meter span{font:500 11px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);white-space:nowrap}
@@ -171,7 +166,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--ink3
   .route-return{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chev{transition:none}}
-@media print{.bar,.side,.theme,.plays,.more{display:none}.cols{display:block}.grp{display:block!important}.extra{display:block}.mod{break-inside:avoid-page}}
+@media print{.bar,.side,.theme,.more{display:none}.cols{display:block}.grp{display:block!important}.extra{display:block}.mod{break-inside:avoid-page}}
 </style>
 </head>
 <body>
@@ -184,12 +179,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--ink3
   <h1 id="title"></h1>
   <p class="pitch" id="pitch"></p>
   <ul class="facts" id="facts"></ul>
-  <div class="plays">
-    <a class="play" href="https://thomasaj.com/vikingvoyage/gdd/opusplaytest/"><svg viewBox="0 0 11 12" aria-hidden="true"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg>Play the test fight</a>
-    <a class="play" href="https://thomasaj.com/vikingvoyage/gdd/fableplaytest/"><svg viewBox="0 0 11 12" aria-hidden="true"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg>Play the Fable test fight</a>
-    <p>One sea fight, in the browser. Best on a computer. Its numbers are placeholders.</p>
-  </div>
-  <div id="pages"></div>
+  <div id="tools"></div>
 
   <div class="route-scroll">
     <nav class="route" aria-label="One voyage, start to finish">
@@ -233,6 +223,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--ink3
 </footer>
 
 <script src="gdd-data.js"></script>
+<script src="tools.js"></script>
 <script>
 (function () {
   "use strict";
@@ -280,7 +271,6 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--ink3
 
   /* a module may have a page of its own */
   var pageLink = function (m) { return m.page ? '<a class="own-page" href="' + esc(m.page.href) + '">' + esc(m.page.label) + " <span>" + esc(m.page.note) + "</span></a>" : ""; };
-  $("#pages").innerHTML = G.modules.map(pageLink).join("");
 
   /* ── counts ── */
   var total = { decided: 0, played: 0, open: 0, risk: 0, rejected: 0, num: 0 };

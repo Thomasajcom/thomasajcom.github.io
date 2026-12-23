@@ -1,0 +1,18 @@
+/* The "Tools and pages" list on the design page. Colours come from the page itself. */
+.tools{margin-top:34px}
+.tools h2{font:750 1.35rem/1.1 var(--display);letter-spacing:-.01em;margin:0 0 14px}
+.tools-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 28px}
+.tools section{min-width:0;border-top:2px solid var(--ink)}
+.tools h3{font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:10px 0 4px}
+.tools ul{list-style:none;margin:0 -10px;padding:0}
+.tools a{display:block;padding:8px 10px;border-radius:8px;color:inherit;text-decoration:none}
+.tools a:hover{background:var(--hover)}
+.tools b{font-weight:600;color:var(--sea)}
+.tools a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.tools small{display:block;font-size:14px;line-height:1.4;color:var(--ink2);margin-top:1px}
+.tools .tag{white-space:nowrap}
+.tools-grid[data-groups="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:980px){.tools-grid[data-groups="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:980px){.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.tools-grid,.tools-grid[data-groups="3"]{grid-template-columns:minmax(0,1fr)}}
+@media print{.tools{display:none}}

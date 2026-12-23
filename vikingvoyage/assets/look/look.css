@@ -1,0 +1,135 @@
+/* Red Thread — the interface.
+   Everything here is cloth, cord, bead or bone. Colours are the dyes in art.js.
+   Red is only ever you. Raven is only ever them. The wrong thread is only ever the prize. */
+@font-face{font-family:Stave;src:url(stave.woff2) format("woff2");font-display:block}
+:root{
+  --fleece:#ECE8DC; --fleece2:#C9C6BA; --grey:#8E928F; --raven:#12181C; --raven2:#232D33; --night:#16232B; --night2:#1F323D; --night3:#2B4250;
+  --woad:#2F6283; --sky:#8DB2BE; --red:#E2432F; --red2:#A62B22; --weld:#E0B23C; --weld2:#B98722; --wrong:#8FF2CC;
+  --str:#8A3F1C; --dex:#265C49; --con:#25536F; --cha:#66305D; --luk:#7A5A12; --none:#55514A;
+  --head:Stave,"Piazzolla",serif; --text:Piazzolla,"Iowan Old Style",Georgia,serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+.ic{flex:none;display:block}
+canvas{display:block}
+
+/* ── the hand card, 188 x 263, and the full card, 376 x 526 ─────────── */
+.card{--c:var(--none);position:relative;display:block;width:188px;height:263px;flex:none;padding:0;border:0;border-radius:3px;color:var(--fleece);background:var(--c);text-align:left;font:500 14px/1.24 var(--text);box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 -3px 0 rgba(0,0,0,.28) inset,0 8px 18px rgba(4,9,12,.5)}
+.card::before{content:"";position:absolute;inset:0;border-radius:3px;background:var(--cloth);opacity:.8;pointer-events:none}
+.card>*{position:relative}
+.card[data-stat=str]{--c:var(--str)}.card[data-stat=dex]{--c:var(--dex)}.card[data-stat=con]{--c:var(--con)}.card[data-stat=cha]{--c:var(--cha)}
+button.card{cursor:pointer}
+.card .edge{position:absolute;left:0;top:0;bottom:0;width:18px;background-position:0 0;box-shadow:2px 0 0 rgba(0,0,0,.28)}
+.card .pic{position:absolute;left:18px;top:0;width:170px;height:95px}
+.card .cost{position:absolute;left:4px;top:5px}
+.card .body{position:absolute;left:18px;right:0;top:95px;bottom:0;padding:7px 9px 0;display:flex;flex-direction:column}
+.card h4{font:400 17px/1.05 var(--head);margin:0 0 3px;letter-spacing:.01em}
+.card .rng{display:flex;align-items:center;gap:5px;font-size:12.5px;line-height:1;margin:0 0 5px;color:rgba(255,255,255,.82)}
+.card p{margin:0}
+.card b{font-weight:800}
+.card .roll{margin-top:auto;padding:5px 0 5px;border-top:1.5px dashed rgba(255,255,255,.38);font-size:13px;line-height:1.2;color:#FBEBC2}
+.card .roll strong{font:400 16px/1 var(--head);color:#FFD979;margin-right:3px}
+.hem{flex:none;display:flex;gap:1px;height:9px;margin:0 0 7px}
+.hem i{flex:1;background:rgba(0,0,0,.34);transform:skewX(-14deg)}
+.hem i.on{background:#F0C04A}
+.hem i.lift{background:#FFE9A8}
+.hem i.hit{background:#fff;box-shadow:0 0 0 2px #fff}
+.card.full{width:376px;height:526px;font-size:18px;line-height:1.3;border-radius:5px}
+.card.full .edge{width:30px}
+.card.full .pic{left:30px;width:346px;height:194px}
+.card.full .cost{left:-8px;top:-8px}
+.card.full .body{left:30px;top:194px;padding:14px 18px 0}
+.card.full h4{font-size:31px;margin:0 0 5px}
+.card.full .rng{font-size:16px;margin:0 0 10px;gap:8px}
+.card.full .roll{margin-top:10px;font-size:16.5px;line-height:1.28;padding:9px 0 8px}
+.card.full .roll+.hem{height:12px}
+.card.full .roll strong{font-size:23px}
+.card.full .roll small{display:block;font-size:14.5px;color:rgba(255,255,255,.75)}
+.card.full .fl{margin-top:auto;padding:0 0 14px;font-style:italic;font-size:16px;color:rgba(255,255,255,.78)}
+/* a crew card is the only one with a fringe: one knot for each level */
+.fringe{position:absolute!important;left:0;right:0;top:100%;height:22px;display:flex;justify-content:space-between;padding:0 3px}
+.fringe i{width:2.5px;height:20px;background:var(--fleece2);position:relative}
+.fringe i.k::after{content:"";position:absolute;left:-3.5px;top:6px;width:10px;height:9px;border-radius:50%;background:var(--weld)}
+.card .who{position:absolute;right:6px;top:73px;display:flex;align-items:center;gap:4px;font-size:12.5px;line-height:1;padding:4px 6px;background:rgba(18,24,28,.86)}
+/* cards that cannot be played: each reason has its own shape */
+.card.dead{filter:none}
+.card .stop{position:absolute;left:18px;right:0;top:62px;height:33px;display:flex;align-items:center;justify-content:center;gap:6px;font:400 15px/1 var(--head);background:var(--fleece);color:var(--raven);z-index:2}
+.card.is-range{transform-origin:50% 100%}
+.card.is-range .pic,.card.is-range .body{opacity:.45}
+.card.is-range .stop{background:repeating-linear-gradient(90deg,var(--sky) 0 10px,#A9C6C8 10px 20px)}
+.card.is-hurt .body{opacity:.5}
+.card.is-hurt .stop{background:linear-gradient(#F6F3EA 0 40%,#D8D4C6 40% 60%,#F6F3EA 60%);transform:rotate(-5deg) scaleX(1.05)}
+.card.is-timber .pic{opacity:.35}.card.is-timber .body{opacity:.5}
+.card.is-timber .stop{background:#C49A66;border-radius:2px;box-shadow:inset 0 -7px 0 #8A6340}
+.card.junk{--c:#6B6557;clip-path:polygon(0 2%,5% 0,11% 2.500%,19% .5%,30% 2%,44% 0,57% 2%,69% .4%,82% 2.500%,92% .3%,100% 2%,98.500% 14%,100% 29%,98% 45%,100% 62%,98.300% 79%,100% 97%,93% 100%,84% 97.500%,71% 100%,60% 98%,47% 100%,33% 97.700%,20% 100%,9% 98%,0 100%,1.700% 84%,0 66%,1.500% 48%,0 31%,1.700% 16%)}
+.card.junk .pic{left:0;width:188px}.card.junk .body{left:0;padding:9px 14px 0}
+.cardback{position:relative;width:188px;height:263px;border-radius:3px;background:var(--red2);box-shadow:0 8px 18px rgba(4,9,12,.5)}
+.cardback canvas{border-radius:3px}
+
+/* glass beads: energy */
+.bead{--s:34px;position:relative;width:var(--s);height:var(--s);border-radius:50%;display:grid;place-items:center;font:400 calc(var(--s)*.56)/1 var(--head);color:#fff;text-shadow:0 1px 2px rgba(0,20,40,.8);background:radial-gradient(circle at 32% 26%,#E9FAFF 0 7%,transparent 16%),radial-gradient(circle at 62% 76%,rgba(150,226,255,.75) 0 12%,transparent 40%),conic-gradient(from 40deg,#1E6FA0,#2E93C4 25%,#195A86 42%,#2E93C4 62%,#154D74 80%,#1E6FA0);box-shadow:0 0 0 2.5px #0E2836,inset 0 -4px 7px rgba(0,18,34,.6),0 3px 5px rgba(0,0,0,.45)}
+.bead.off{background:rgba(10,18,23,.7);box-shadow:inset 0 0 0 2.5px #4C6675;color:#A9BCC4;text-shadow:none}
+.beads{display:flex;align-items:center;gap:10px;position:relative;padding:0 18px}
+.beads::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:repeating-linear-gradient(110deg,#C9C6BA 0 5px,#8E928F 5px 8px)}
+
+/* ── the captain ────────────────────────────────────────────────────── */
+.cap{--c:var(--none);position:relative;width:252px;height:263px;flex:none;overflow:hidden;border-radius:3px;background:var(--c);color:var(--fleece);font:500 15px/1.27 var(--text);box-shadow:0 0 0 3px var(--red),0 10px 24px rgba(4,9,12,.55)}
+.cap[data-stat=str]{--c:var(--str)}.cap[data-stat=dex]{--c:var(--dex)}.cap[data-stat=cha]{--c:var(--cha)}
+.cap .pic{position:absolute;inset:0 0 auto 0;width:252px;height:172px}
+.cap .nm{position:absolute;left:0;right:0;top:121px;padding:20px 12px 11px;font:400 24px/1 var(--head);background:linear-gradient(transparent,rgba(10,16,20,.86) 62%)}
+.cap .ab{position:absolute;left:0;right:0;top:170px;bottom:0;padding:9px 12px 8px 54px;background:var(--cloth),var(--c)}
+.cap .ab .bead{position:absolute;left:10px;top:12px}
+.cap h5{margin:0 0 2px;font:400 17px/1.1 var(--head);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.cap p{margin:0}
+.chip{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font:600 12.5px/1 var(--text);padding:4px 7px;background:rgba(10,16,20,.5);color:#fff}
+.cap .curse{position:absolute;right:8px;top:8px;background:var(--raven);color:var(--wrong)}
+.cap.spent .ab p,.cap.spent .ab h5{opacity:.5;text-decoration:line-through;text-decoration-thickness:1.5px}
+.cap.open{width:378px;height:526px;font-size:16.5px}
+.cap.open .pic{width:378px;height:246px}
+.cap.open .nm{top:178px;font-size:33px;padding:28px 18px 16px}
+.cap.open .ab{top:246px;padding:12px 18px 12px 66px}
+.cap.open .ab .bead{left:16px;top:16px;--s:38px}
+.cap.open h5{font-size:20px}
+.cap.open .more{margin:9px 0 0 -48px;padding-top:9px;border-top:1.5px dashed rgba(255,255,255,.35)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:0;padding:0;list-style:none}
+.stats li{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px 5px;background:rgba(10,16,20,.34);font:400 19px/1 var(--head)}
+.stats li small{font:500 12px/1 var(--text)}
+.stats li.best{background:var(--fleece);color:var(--raven)}
+.stats li.worst{opacity:.72}
+
+/* ── small parts ────────────────────────────────────────────────────── */
+.item{position:relative;width:98px;height:138px;flex:none;border:0;padding:0;cursor:pointer;background:var(--cloth),#D8D2C0;color:var(--raven);font:600 14px/1.1 var(--text);text-align:center;border-radius:3px 3px 12px 12px;box-shadow:0 6px 14px rgba(4,9,12,.45)}
+.item::before{content:"";position:absolute;left:0;right:0;top:13px;height:5px;background:repeating-linear-gradient(110deg,#A6432F 0 6px,#7C2A1E 6px 9px)}
+.item canvas{position:absolute;left:17px;top:28px;width:64px;height:64px}
+.item span{position:absolute;left:4px;right:4px;bottom:9px}
+.item .bead{position:absolute;left:-8px;top:-8px;--s:28px}
+.face{position:relative;flex:none;overflow:hidden;background:var(--raven);box-shadow:0 0 0 2px var(--fleece2),0 4px 10px rgba(4,9,12,.45)}
+.face.me{box-shadow:0 0 0 3px var(--red),0 4px 10px rgba(4,9,12,.45)}
+.face.foe{box-shadow:0 0 0 3px var(--raven),0 0 0 5px var(--grey)}
+.mark{--p:0;position:relative;display:grid;place-items:center;width:46px;height:46px;border:0;padding:0;color:var(--fleece);background:none;font:inherit}
+button.mark{cursor:pointer}
+.mark::before{content:"";position:absolute;inset:3px;transform:rotate(45deg);background:var(--night);box-shadow:0 0 0 2.5px var(--fleece2)}
+.mark .ic{position:relative}
+.mark.foe::before{background:var(--raven);box-shadow:0 0 0 2.5px var(--grey)}
+.mark.hurt::before{background:repeating-linear-gradient(45deg,var(--night) 0 5px,#5C6E76 5px 7px);clip-path:polygon(0 0,58% 0,66% 14%,80% 6%,100% 26%,100% 100%,0 100%);box-shadow:none;outline:0}
+.mark.hurt{color:var(--weld)}
+.mark.out::before{background:repeating-linear-gradient(90deg,var(--grey) 0 2px,transparent 2px 6px);box-shadow:none;transform:rotate(45deg)}
+.mark.out .ic{opacity:.5}
+.mark.out::after{content:"";position:absolute;inset:8px;background:linear-gradient(45deg,transparent 44%,var(--fleece) 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,var(--fleece) 44% 56%,transparent 56%)}
+.mark.aim::before{background:var(--red);box-shadow:0 0 0 3px #fff}
+.mark small{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 14px/1.15 var(--text);text-shadow:0 0 4px var(--raven),0 0 4px var(--raven),0 0 4px var(--raven);margin-top:3px}
+/* a bar is a woven band. What is gone is bare warp, with loose ends. */
+.bar{position:relative;height:22px;background:repeating-linear-gradient(90deg,rgba(201,198,186,.75) 0 1.5px,transparent 1.5px 5px),#0D1418;box-shadow:0 0 0 2px rgba(10,16,20,.7)}
+.bar i{position:absolute;inset:0 auto 0 0;background-repeat:repeat-x;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 14%,calc(100% - 9px) 28%,calc(100% - 1px) 44%,calc(100% - 8px) 60%,100% 76%,calc(100% - 6px) 100%,0 100%);transition:width .5s}
+.tag{position:relative;display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 14px;background:var(--raven);color:var(--fleece);font:600 18px/1.15 var(--text);box-shadow:0 0 0 2px var(--grey)}
+.tag b{font:400 20px/1 var(--head)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border:0;padding:11px 20px;cursor:pointer;color:var(--fleece);background:var(--night2);font:400 20px/1 var(--head);text-decoration:none;box-shadow:inset 0 0 0 2px var(--night2),inset 0 0 0 3.5px rgba(236,232,220,.55)}
+.btn:hover{background:var(--night3)}
+.btn.go{background:var(--red);color:#fff;box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 4.500px rgba(255,255,255,.75),0 6px 0 var(--red2)}
+.btn.go:hover{background:#EE5440}
+.btn:disabled{opacity:.45;cursor:default}
+.panel{position:relative;padding:22px 24px;color:var(--fleece);background:var(--cloth),var(--night);box-shadow:0 14px 34px rgba(4,9,12,.5);font:500 18px/1.36 var(--text)}
+.panel::after{content:"";position:absolute;inset:7px;border:2px dashed rgba(201,198,186,.34);pointer-events:none}
+.panel h2,.panel h3{font-family:var(--head);font-weight:400;margin:0}
+.panel p{margin:0}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

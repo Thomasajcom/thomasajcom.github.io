@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Thread — a look for Viking Voyage</title>
+<meta name="description" content="A complete look for Viking Voyage: the whole game is one wall hanging, woven while you play.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Piazzolla:ital,opsz,wght@0,8..30,400..800;1,8..30,400..700&display=swap">
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="page.css">
+<style>
+.hero{position:relative;overflow:hidden;background:#2B2748}
+.hero canvas{width:100%;height:clamp(420px,56vw,680px);object-fit:cover;object-position:72% 50%;max-width:none}
+.hero .say{position:absolute;left:max(20px,(100% - 1180px)/2);top:clamp(28px,6vw,84px);width:min(560px,100% - 40px)}
+.hero h1{text-shadow:0 4px 0 #1B1634}
+.hero p{font-size:clamp(19px,2vw,24px);line-height:1.35;margin:16px 0 0;text-shadow:0 0 8px #2B2748,0 0 8px #2B2748,0 0 4px #2B2748}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:30px}
+.rules canvas{width:100%!important;height:auto!important;aspect-ratio:1}
+.rules h3{margin:16px 0 6px}.rules p{margin:0;font-size:17px;line-height:1.42;color:#D3D6CE}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+.shots a{text-decoration:none;display:block}.shots img{display:block;width:100%;height:auto;aspect-ratio:16/9;box-shadow:0 0 0 2px #40525A}
+.shots a:hover img{box-shadow:0 0 0 4px var(--red)}.shots b{display:block;font:400 20px/1.1 var(--head);margin-top:11px}
+.shots .wide{grid-column:span 2;grid-row:span 2}
+.shots span{font-size:16px;color:#C2C9C4;line-height:1.35;display:block;margin-top:3px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}
+.trio canvas{width:100%!important;height:auto!important;aspect-ratio:300/420}
+.trio p{margin:4px 0 0;font-size:17px;line-height:1.4;color:#D3D6CE}.trio h3{margin-top:14px}
+.bands{display:grid;gap:4px;margin-top:28px}
+.bands div{display:grid;grid-template-columns:190px 1fr;align-items:center;min-height:54px}
+.bands b{font:400 22px/1 var(--head)}.bands i{display:block;height:54px}
+.loomer{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:34px;align-items:center;margin-top:28px}
+.loomer canvas{width:100%;aspect-ratio:640/460}
+.loomer label{display:grid;gap:8px;font-weight:700}.loomer input{width:100%;accent-color:var(--red);height:28px}
+.dyes{display:flex;flex-wrap:wrap;margin-top:28px}
+.dyes div{flex:1 1 104px;height:138px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:15px;line-height:1.25}
+.dyes b{font:400 18px/1.1 var(--head)}
+.skies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:4px}
+.skies canvas{width:100%!important;height:auto!important;aspect-ratio:380/150}
+.type{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:28px}
+.type .a{font:400 clamp(34px,5vw,60px)/1.05 var(--head);overflow-wrap:anywhere}.type .b{font-size:22px;line-height:1.5;margin:0}
+.type small{display:block;margin-top:12px;font-size:16px;color:#C2C9C4}
+.hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 34px;margin-top:32px}
+.hud .see{min-height:78px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.hud .mark{margin-bottom:20px}
+.hud h3{margin:14px 0 5px;font-size:21px}.hud p{margin:0;font-size:17px;line-height:1.42;color:#D3D6CE}
+.hud .hem{width:270px;height:16px}
+.open{margin:20px 0 0;padding:0;list-style:none;max-width:70ch}.open li{padding:10px 0 10px 30px;position:relative;border-top:1px solid #2F424C}
+.open li::before{content:"";position:absolute;left:0;top:23px;width:18px;border-top:4px dashed var(--red)}
+@media (max-width:900px){.rules,.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.shots,.hud{grid-template-columns:repeat(2,minmax(0,1fr))}.loomer,.type{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.shots,.hud,.trio{grid-template-columns:minmax(0,1fr)}.shots .wide{grid-column:auto;grid-row:auto}.bands div{grid-template-columns:112px 1fr}.bands b{font-size:18px}.rules{gap:26px 16px}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Red Thread"><div class="wrap"><b>Red Thread</b><a href="index.html" aria-current="page">The look</a><a href="screens.html#battle">Battle</a><a href="cards.html">Cards and captains</a><a href="screens.html#title">Every screen</a><a href="../../gdd/index.html">Design document</a></div></nav>
+
+<header class="hero"><canvas id="hero" role="img" aria-label="A woven longship with a red and white sail at dusk. A single red thread runs out behind it."></canvas>
+<div class="say"><h1>Red Thread</h1><p>The whole game is one wall hanging, woven while you play. The red thread in it is you.</p><div class="go-row"><a class="btn go" href="screens.html#battle">Open the battle</a><a class="btn" href="screens.html#title">Walk through every screen</a></div></div></header>
+
+<main>
+<section class="wrap"><h2>Four things to know</h2><p class="lede">Every picture, card and menu follows these. Learn them once and you can read any screen.</p><div class="rules" id="rules"></div></section>
+
+<section class="wrap"><h2>The screens</h2><p class="lede">All of them can be clicked through. In the battle, cards roll dice, tear sails and sink the enemy.</p>
+<div class="shots">
+<a class="wide" href="screens.html#battle"><img src="shots/battle.jpg" alt="The battle screen" width="1280" height="720"><b>Battle</b><span>You stand at your own stern. Your ship, their ship, and what they will do next.</span></a>
+<a href="screens.html#captains"><img src="shots/captains.jpg" alt="The captain select screen" width="640" height="360"><b>Captains</b><span>Someone you have not met is not woven yet.</span></a>
+<a href="screens.html#map"><img src="shots/map.jpg" alt="The route map" width="640" height="360"><b>Route map</b><span>Your route is sewn as you sail it.</span></a>
+<a href="screens.html#village"><img src="shots/village.jpg" alt="The village" width="640" height="360"><b>The village</b><span>Pick a spot, and a building is woven in.</span></a>
+<a href="screens.html#encounter"><img src="shots/encounter.jpg" alt="A mythic encounter" width="640" height="360"><b>Mythic encounter</b><span>One picture of its own, and three choices.</span></a>
+<a href="screens.html#homecoming"><img src="shots/homecoming.jpg" alt="The homecoming choice" width="640" height="360"><b>Homecoming</b><span>A warm shore on one side, a cold sea on the other.</span></a>
+<a href="screens.html#feast"><img src="shots/feast.jpg" alt="The feast" width="640" height="360"><b>The feast</b><span>Choose how loudly to tell the tale.</span></a>
+<a href="screens.html#defeat"><img src="shots/defeat.jpg" alt="The defeat screen" width="640" height="360"><b>Defeat</b><span>The cloth is torn. The thread is still in your hand.</span></a>
+<a href="screens.html#hanging"><img src="shots/hanging.jpg" alt="The end of a voyage" width="640" height="360"><b>The hanging</b><span>One picture for each stop, kept in your hall.</span></a>
+</div><p class="lede">Also there: the title, choosing a saga, the reward, the port, the prize, who stays, and settings.</p></section>
+
+<section class="wrap"><h2>The captains</h2><p class="lede">Flat shapes, big silhouettes, one lit side. Each holds the red thread as part of their trade.</p><div class="trio" id="trio"></div><div class="go-row"><a class="btn" href="cards.html">See their cards</a></div></section>
+
+<section class="wrap"><h2>A pattern for each statistic</h2><p class="lede">Woven down the left edge of every card. The colour helps, but the pattern is enough on its own.</p><div class="bands" id="bands"></div></section>
+
+<section class="wrap"><h2>The parts on screen</h2><div class="hud" id="hud"></div></section>
+
+<section class="wrap"><h2>How a picture becomes cloth</h2><p class="lede">Pictures are drawn as simple flat shapes. A shader then weaves them, thread by thread, while the game runs. The same shader can be written for Godot.</p>
+<div class="loomer"><canvas id="loomer" role="img" aria-label="An enemy ship, shown flat or woven"></canvas><div><label>Thread, from none to thick<input type="range" min="0" max="100" value="34" id="thread"></label><p class="lede" style="font-size:18px">This keeps every new picture in the same style. It also means damage, locked things and the prize are changes to the cloth, not new drawings.</p></div></div></section>
+
+<section class="wrap"><h2>Colours</h2><p class="lede">Dyes a Viking weaver could make, and one that nobody could.</p><div class="dyes" id="dyes"></div><div class="skies" id="skies"></div><p class="lede">Cold morning and night belong to the sea. Dusk and firelight belong to home.</p></section>
+
+<section class="wrap"><h2>Lettering</h2><div class="type"><div><div class="a">Bring it home<br>0123456789</div><small>Stave, drawn for this game. Straight strokes, as if cut with a knife. For names, headings and numbers.</small></div><div><p class="b">Haul them close, then break the hull. What you build with, you cannot mend the ship with.</p><small>Piazzolla, a free typeface. Sharp corners, easy to read when small. For everything you need to read.</small></div></div></section>
+
+<section class="wrap"><h2>What this does not settle</h2><ul class="open">
+<li>It is a proposal. Vellum &amp; Iron and Stonecut are still in the running.</li>
+<li>Card names, numbers and people come from the test fight. They are placeholders.</li>
+<li>The bell is the example from the design document. The three sagas are not designed.</li>
+<li>The village shows buildings with a cost in timber. What buildings cost is not decided.</li>
+</ul></section>
+</main>
+<script src="loom.js"></script><script src="art.js"></script><script src="scenes.js"></script><script src="parts.js"></script>
+<script>
+(function () {
+  "use strict";
+  var A = Art, S = Scenes, P = Parts, L = Loom, K = A.k, D = A.DYE, $ = function (i) { return document.getElementById(i); };
+  P.PIC.torn2 = function () { return K.svg(300, 300, '<defs><mask id="m"><rect width="900" height="900" fill="#fff"/><path transform="translate(120 56)" d="M80,60 L170,40 L200,110 L250,130 L220,220 L150,250 L120,190 L60,170Z" fill="#000"/></mask></defs><g mask="url(#m)">' + S.mySail() + "</g>", "130 60 300 300"); };
+  P.PIC.crop = function (q) { var v = q.split("@"); return K.svg(300, 300, v[0] === "sail" ? K.r(0, 0, 900, 900, "#6697A6") + S.mySail() : v[0] === "foe" ? K.r(-400, -400, 1600, 1600, "#8DB2BE") + S.waves(1000, 330, 300, "#4F8799", "#DCE7E0", 60) + A.ship(A.SHIPS.reavers) : K.r(0, 0, 200, 200, "#33212A") + S.bell(0), v[1]); };
+  P.PIC.sky = function (t) { return K.svg(380, 150, S.sky(t, 380, 110, 270, t === "night") + S.waves(380, 104, 60, S.SKY[t].sea[1], S.SKY[t].crest, 34)); };
+  $("rules").innerHTML = [["crop:sail@130 60 300 300", "Red is you", "Your sail, your route, your health, the button that moves things on. Nobody else gets to wear it."], ["crop:foe@60 20 440 440", "Black is them", "Their ships, their plans, and the cloth that follows you home after the raid."], ["torn2:x", "Bare threads are missing", "Damaged, locked, empty or lost. If it is not woven, you do not have it."], ["crop:bell@20 10 170 170", "One colour is wrong", "No dye makes it. It arrives with the prize, and it spreads."]].map(function (r) { return "<div>" + P.pic(r[0], 270, 270, { thread: 2.4 }) + "<h3>" + r[1] + "</h3><p>" + r[2] + "</p></div>"; }).join("");
+  $("trio").innerHTML = ["thorgrim", "thora", "eirikur"].map(function (c) { var k = P.CAPS[c]; return "<div>" + P.pic("cap:" + c, 370, 518, { thread: 2.4, alt: k.n }) + "<h3>" + k.n + "</h3><p>" + k.role + ". " + k.how + "</p></div>"; }).join("");
+  $("bands").innerHTML = [["str", "#8A3F1C"], ["dex", "#265C49"], ["con", "#25536F"], ["cha", "#66305D"], ["luk", "#7A5A12"]].map(function (q) { var b = L.band(q[0], { across: 1, size: 54 / 8, ground: q[1], figure: "#ECE8DC", accent: "#E0B23C", edge: "#ECE8DC" }); return "<div><b>" + P.STAT[q[0]] + '</b><i style="background:' + b.url + " 0 0/" + b.w + "px " + b.h + 'px"></i></div>'; }).join("");
+  var m = function (a, s, f) { return P.mark(a, s, f, {}); };
+  $("hud").innerHTML = [[P.hem(15), "Odds you can count", "Twenty stitches, one for each face of the die. Gold ones land the bonus. The roll lights up one stitch."], ['<div class="beads"><span class="bead">2</span><span class="bead"></span><span class="bead"></span><span class="bead off"></span></div>', "Glass beads are energy", "A card’s cost is a bead. Your turn is a string of them."], [P.bar(31, 40, 0, 250), "Health comes undone", "A woven band that unravels from the end. Red for you, black for them."], [m("hull") + m("sail", "hurt") + m("crew", "out"), "Whole, damaged, disabled", "The mark frays, then falls apart. You can tell without seeing colour."], ['<span class="tag">' + S.icon("raven", 22) + "<b>Axes Over the Rail</b> 6 to your Hull</span>", "What they will do", "Always a black label with a raven. A dashed line runs to the part of your ship it will hit."], ['<button class="btn go" type="button">End turn</button><button class="btn" type="button">Look at the deck</button>', "One red button", "Every screen has one step that moves the game on. It is the red one."]].map(function (h) { return '<div><div class="see">' + h[0] + "</div><h3>" + h[1] + "</h3><p>" + h[2] + "</p></div>"; }).join("");
+  $("dyes").innerHTML = [["Madder", "You", "#E2432F", "#12181C"], ["Raven wool", "Them", "#12181C", "#ECE8DC"], ["Undyed fleece", "Text, sails", "#ECE8DC", "#12181C"], ["Woad", "Sea, sky", "#2F6283", "#ECE8DC"], ["Weld", "Bonus rolls", "#E0B23C", "#12181C"], ["Rust", "Strength", "#8A3F1C", "#ECE8DC"], ["Pine", "Dexterity", "#265C49", "#ECE8DC"], ["Slate", "Constitution", "#25536F", "#ECE8DC"], ["Lichen", "Charisma", "#66305D", "#ECE8DC"], ["No name", "The prize", "#8FF2CC", "#12181C"]].map(function (d) { return '<div style="background:' + L.cloth(d[2]) + "," + d[2] + ";color:" + d[3] + '"><b>' + d[0] + "</b>" + d[1] + "</div>"; }).join("");
+  $("skies").innerHTML = ["morning", "dusk", "night"].map(function (t) { return P.pic("sky:" + t, 390, 154, { thread: 2.2 }); }).join("");
+  P.weave();
+
+  /* flat to woven */
+  var lm = new L.Live($("loomer")), ship;
+  function thread() { if (ship) lm.draw(ship, { scale: 1.4 * Math.min(2, L.dpr()), thread: .8 + Math.pow($("thread").value / 100, 1.5) * 9, bare: "#A9A392" }); }
+  L.flat(K.svg(640, 460, K.r(0, 0, 640, 460, "#8DB2BE") + K.o(500, 120, 46, 46, "#F4E3B4") + S.waves(640, 330, 140, "#4F8799", "#DCE7E0", 52) + A.ship(A.SHIPS.reavers)), 640, 460).then(function (c) { ship = c; thread(); }); $("thread").oninput = thread;
+
+  /* the ship at the top, moving a little */
+  var W = 1000, H = 440, f = document.createElement("canvas"), x, hero = new L.Live($("hero")), quiet = matchMedia("(prefers-reduced-motion:reduce)").matches, last = 0, seen = true; f.width = W; f.height = H; x = f.getContext("2d");
+  new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe($("hero"));
+  Promise.all([L.flat(K.svg(2000, 520, S.sky("dusk", 2000, 520, 1330)), W, 260), L.flat(K.svg(640, 460, A.ship(A.SHIPS.you)), 640, 460)]).then(function (p) {
+    function draw(t) {
+      var c = S.SKY.dusk, i, k; x.drawImage(p[0], 0, 0);
+      function row(i) { var y = 250 + i * 27, l = 30 + i * 9, o = ((t * (4 + i * 3) * (i % 2 ? 1 : -1)) % l + l) % l - l; x.fillStyle = c.sea[Math.min(5, i)]; x.beginPath(); x.moveTo(o, 460); x.lineTo(o, y); for (k = 0; o + k * l < W + l; k++) x.quadraticCurveTo(o + (k + .5) * l, y + 5 + i * 1.6, o + (k + 1) * l, y); x.lineTo(o + k * l, 460); x.fill(); }
+      for (i = 0; i < 4; i++) row(i);
+      x.save(); x.translate(735, 368 + Math.sin(t * 1.2) * 3); x.rotate(Math.sin(t * .9) * .022); x.drawImage(p[1], -215, -300, 430, 309); x.restore();
+      for (i = 4; i < 7; i++) row(i);
+      x.strokeStyle = D.red; x.lineWidth = 5; x.beginPath(); for (i = 0; i <= 50; i++) { var u = i / 50; x.lineTo(-10 + u * 580, 398 - 40 * u + Math.sin(u * 10 - t * 1.4) * 10 * (1 - u * .8)); } x.stroke();
+      hero.draw(f, { scale: Math.min(2, $("hero").clientWidth * L.dpr() / W, 2400 / W), thread: 2.3, tick: t });
+    }
+    draw(1); if (!quiet) requestAnimationFrame(function go(n) { requestAnimationFrame(go); if (n - last < 45 || !seen || document.hidden) return; last = n; draw(n / 1000); });
+  });
+})();
+</script>
+</body>
+</html>

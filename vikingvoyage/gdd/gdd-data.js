@@ -26,7 +26,7 @@ window.GDD = {
   meta: {
     title: "Viking Voyage",
     kind: "Game design document",
-    revised: "2026-12-23",
+    revised: "2026-12-24",
     pitch: "Captain a longship. Steal a saga's prize. Carry it home. Then decide whether to set out again with everything you now carry.",
     facts: [
       ["Genre", "Viking naval roguelite"],
@@ -877,9 +877,9 @@ window.GDD = {
         { s: "decided", t: "Teaching happens by drip inside the first voyage's real fights: cards and energy, then range, then targeting, then crew stations. Whichever saga is chosen." },
         { s: "risk", t: "Any view that looks like a simulation promises freedoms the rules will refuse." },
         { s: "risk", t: "Every enemy now shows its damage and its target. With several ships, that is a lot to read at once.", see: ["enemies"] },
-        { s: "open", t: "Art direction: Vellum & Iron or Stonecut." },
+        { s: "open", t: "Art direction: Vellum & Iron, Stonecut or Red Thread.", rec: "Red Thread. The whole game is one woven wall hanging, and the red thread in it is you." },
         { s: "open", t: "The renderer: 3D meshes on a fixed camera rail, or 2D. Settle it before ship art is made." },
-        { s: "open", t: "The meta screens have no direction yet: pre-expedition flow, homecoming, map, port, events, rewards, summaries." },
+        { s: "open", t: "The meta screens have no settled direction: pre-expedition flow, homecoming, map, port, events, rewards, summaries.", rec: "Red Thread has a first version of each." },
         { s: "open", t: "How much the first voyage teaches beyond combat." },
         { s: "open", t: "Audio direction. Nothing is written yet." }
       ]

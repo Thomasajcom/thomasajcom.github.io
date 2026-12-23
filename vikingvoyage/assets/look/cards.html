@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Thread — cards and captains</title>
+<meta name="description" content="Every kind of card in the Red Thread look: captains, hand cards, full cards, cards you cannot play, and consumables.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Piazzolla:ital,opsz,wght@0,8..30,400..800;1,8..30,400..700&display=swap">
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="page.css">
+<style>
+.caps{display:grid;grid-template-columns:repeat(3,378px);gap:22px;margin-top:28px}
+.caps .rail{height:263px;display:flex;align-items:flex-start}
+.swap{border:0;padding:0;background:none;color:inherit;text-align:left;cursor:pointer}
+#dead .fig{width:188px}#dead figcaption{margin-top:24px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px}
+.seg button{border:0;cursor:pointer;padding:11px 16px;font:600 17px/1 var(--text);color:var(--fleece);background:#22343E}
+.seg button[aria-pressed=true]{background:var(--fleece);color:var(--raven)}
+#full{min-height:526px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Red Thread"><div class="wrap"><b>Red Thread</b><a href="index.html">The look</a><a href="screens.html#battle">Battle</a><a href="cards.html" aria-current="page">Cards and captains</a><a href="screens.html#title">Every screen</a><a href="../../gdd/index.html">Design document</a></div></nav>
+<main>
+<section class="wrap"><h1 style="font-size:clamp(40px,6vw,68px)">Cards and captains</h1><p class="lede">A card is a strip of cloth: a picture, a patterned edge for its statistic, and a hem that shows the odds. Names and numbers come from the test fight and are placeholders.</p></section>
+<section class="wrap"><h2>Captains</h2><p class="lede">At rest you see the face, the name and the ability. Point at the card in play and it opens to show the rest.</p><div class="scroll"><div class="caps" id="caps"></div></div></section>
+<section class="wrap"><h2>In your hand</h2><p class="lede">Pick a captain and a range. The odds and the crossed-out cards change with them. Click a card to see all of it.</p>
+<div class="seg" id="who" role="group" aria-label="Captain"></div><div class="seg" id="at" role="group" aria-label="Range" style="margin-top:8px"></div><div class="row" id="hand"></div></section>
+<section class="wrap"><h2>All of it</h2><p class="lede" id="fulltext">The full card is laid out on its own, not a bigger copy of the small one. It adds the second roll and what decides it.</p><div class="scroll"><div class="row" id="full" style="flex-wrap:nowrap"></div></div></section>
+<section class="wrap"><h2>When you cannot play it</h2><p class="lede">Each reason looks different, so you never have to guess.</p><div class="row" id="dead"></div></section>
+<section class="wrap"><h2>Consumables, and the back of a card</h2><div class="row" id="items"></div></section>
+</main>
+<script src="loom.js"></script><script src="art.js"></script><script src="scenes.js"></script><script src="parts.js"></script>
+<script>
+(function () {
+  "use strict";
+  var P = Parts, $ = function (i) { return document.getElementById(i); }, cap = "thorgrim", at = "close", ids = Object.keys(P.C).filter(function (i) { return i !== "junk"; });
+  var fig = function (h, b, t) { return '<figure class="fig">' + h + "<figcaption><b>" + b + "</b> " + t + "</figcaption></figure>"; };
+  var names = { thorgrim: "Thorgrim", thora: "Thora", eirikur: "Eirikur" };
+  $("caps").innerHTML = Object.keys(names).map(function (c, i) { return '<div><div class="rail">' + P.captain(c, i === 1 ? { curse: "Dexterity dulled" } : i === 2 ? { spent: 1 } : {}) + '</div><p style="margin:12px 0 22px;font-size:16px;color:#C2C9C4">' + ["At rest.", "At rest, with a curse.", "Ability used this turn."][i] + "</p>" + P.captain(c, { open: 1 }) + "</div>"; }).join("");
+  function seg(id, opts, now, set) { $(id).innerHTML = Object.keys(opts).map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === now) + '">' + opts[k] + "</button>"; }).join(""); [].forEach.call($(id).children, function (b) { b.onclick = function () { set(b.dataset.k); hand(); }; }); }
+  function hand() {
+    seg("who", names, cap, function (k) { cap = k; }); seg("at", { close: "At Close", far: "At Far" }, at, function (k) { at = k; });
+    $("hand").innerHTML = ids.map(function (i) { var k = P.C[i]; return P.card(i, { cap: cap, at: at, tag: "button", dead: k.only && k.only !== at ? "range" : "" }); }).join("");
+    [].forEach.call($("hand").querySelectorAll("[data-card]"), function (b) { b.onclick = function () { full([b.dataset.card]); $("full").scrollIntoView({ block: "center" }); }; }); P.weave($("hand"));
+  }
+  function full(l) { $("full").innerHTML = l.map(function (i) { return P.card(i, { full: 1, cap: cap, at: at }); }).join(""); P.weave($("full")); }
+  $("dead").innerHTML = fig(P.card("hew", { dead: "range", at: "far" }), "Wrong range.", "A strip of wind says where it works.") + fig(P.card("volley", { dead: "hurt" }), "Hurt.", "The crew member is bandaged and half unpicked.") + fig(P.card("caulk", { dead: "timber" }), "No timber.", "A plank is nailed over it.") + fig(P.card("junk"), "A negative card.", "Ragged sackcloth. It was never yours.");
+  $("items").innerHTML = ["pitch", "draught", "tallow"].map(P.item).join("") + '<div class="cardback">' + P.pic("back:x", 188, 263) + "</div>";
+  hand(); full(["rake", "volley", "terms"]); P.weave($("caps")); P.weave($("dead")); P.weave($("items"));
+})();
+</script>
+</body>
+</html>

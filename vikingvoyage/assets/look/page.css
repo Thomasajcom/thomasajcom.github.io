@@ -1,0 +1,25 @@
+/* The two reading pages of the look: index.html and cards.html. */
+html{background:#101A20;color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;color:var(--fleece);font:500 18px/1.5 var(--text)}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+.top{position:sticky;top:0;z-index:20;background:#101A20;border-bottom:3px solid var(--red)}
+.top .wrap{display:flex;gap:6px 22px;align-items:center;flex-wrap:wrap;padding:12px 0}
+.top b{font:400 23px/1 var(--head);margin-right:auto}
+.top a{text-decoration:none;padding:6px 0;font-size:16px;border-bottom:2px solid transparent}
+.top a:hover{border-color:var(--weld)}.top a[aria-current]{border-color:var(--red)}
+main section{padding:64px 0 0}
+main>section:last-of-type{padding-bottom:80px}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,8vw,92px)}
+h2{font-size:clamp(30px,4.4vw,46px)}
+h3{font-size:24px}
+.lede{max-width:62ch;margin:12px 0 0;color:#D3D6CE;font-size:19px}
+.row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;margin-top:28px}
+.fig{margin:0}.fig figcaption{margin-top:10px;font-size:16px;line-height:1.4;color:#C2C9C4;max-width:36ch}
+.fig figcaption b{color:var(--fleece)}
+.scroll{overflow-x:auto;margin:0 -20px;padding:16px 20px 24px}.scroll>:first-child{margin-top:12px}
+canvas{max-width:100%}
+.go-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.go-row .btn{text-decoration:none}
+@media (max-width:620px){main section{padding-top:48px}.top b{width:100%}}
