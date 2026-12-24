@@ -41,9 +41,9 @@ window.GDD = {
   /* The voyage, drawn as a route across the top of the page. */
   route: [
     { label: "Choose a saga", sub: "Captain fixed for the expedition", to: "endings", kind: "port" },
-    { label: "Act I: outward", sub: "About 8 nodes", to: "map", kind: "leg", dots: 8 },
-    { label: "The raid", sub: "Steal the prize", to: "voyage", kind: "peak" },
-    { label: "Act II: sprint home", sub: "4–5 nodes, pursuit closing", to: "prize", kind: "leg", dots: 5 },
+    { label: "Act I: the voyage out", sub: "About 8 nodes", to: "map", kind: "leg", dots: 8 },
+    { label: "Act II: the raid", sub: "Beat the boss, take the prize", to: "voyage", kind: "peak" },
+    { label: "Act III: the chase home", sub: "4–5 nodes, pursuit closing", to: "prize", kind: "leg", dots: 5 },
     { label: "Final battle", sub: "Saga-specific", to: "enemies", kind: "peak" },
     { label: "Homecoming", sub: "Set out again, or conclude", to: "expedition", kind: "port" }
   ],
@@ -90,25 +90,25 @@ window.GDD = {
 
     {
       id: "voyage", part: "game", title: "The voyage",
-      sum: "One saga, 45–60 minutes: out, raid, sprint home.",
+      sum: "One saga, 45–60 minutes: out, raid, chase home.",
       items: [
         { s: "decided", t: "A voyage is one saga played out. It is the unit of play." },
         { s: "decided", t: "Target length: 45–60 minutes for a full successful voyage.", why: "A loss at minute 50 stings less than one at minute 85, and fewer nodes means less to author." },
-        { s: "decided", t: "Four beats, always in this order.",
-          list: ["Act I: the outward leg, about 8 nodes", "The midpoint raid", "Act II: the sprint home, 4–5 nodes", "The saga's final battle"] },
+        { s: "decided", t: "Every saga has the same three acts.",
+          list: ["Act I: the voyage out, about 8 nodes", "Act II: the raid", "Act III: the chase home, 4–5 nodes, ending in the final battle"] },
         { s: "decided", t: "Act I is for building enough ship, crew and knowledge to attempt a raid you know is coming." },
-        { s: "decided", t: "Act II is short on purpose. It is a chase, not a second journey.", why: "The emotional peak is the theft. A long, burdened return could only feel like a comedown." },
-        { s: "decided", t: "7–8 ordinary fights per voyage, plus the raid and the finale. Storm fights count.", see: ["combat"] },
-        { s: "decided", t: "That leaves only 4–6 nodes without a fight, so ports and events are scarce and precious." },
-        { s: "decided", t: "Each saga's raid has its own form: a blend of bespoke naval battle and event beats.", why: "One may be nearly all battle. Another may be a heist told mostly through events around a short fight." },
+        { s: "decided", t: "Act III is short on purpose. It is a chase, not a second journey.", why: "The emotional peak is the theft. A long, burdened return could only feel like a comedown." },
+        { s: "decided", t: "6–7 ordinary fights per voyage, plus the raid and the finale.", see: ["combat"] },
+        { s: "decided", t: "That leaves only 5–7 nodes without a fight. Ports, storms and events share them, so each one is scarce and precious." },
+        { s: "decided", t: "Every raid has the same shape: an approach, then the boss, then the prize.", why: "Players know what to prepare for. The approach, the place and the boss are what differ.", see: ["sagas"] },
         { s: "decided", t: "Winning the raid does not complete a saga. Only bringing the prize home does." },
         { s: "decided", t: "A saga ends in its own final naval battle, not at a map exit." },
         { s: "decided", t: "The voyage ends at a homecoming, which is a junction, not an ending.", see: ["expedition"] },
         { s: "decided", t: "A voyage can be cancelled to defend the village from a strong foe.", see: ["village"] },
-        { s: "risk", t: "Act II must not be 'Act I but harder with a debuff'. Its novelty has to come from the drawback and the pursuit, with new node content." },
-        { s: "risk", t: "The two-act heist has no genre precedent. Expect it to need more rework than anything else here." },
-        { s: "risk", t: "The time budget barely closes. Fighting alone takes 30–44 of the 45–60 minutes.", see: ["combat"] },
-        { s: "open", t: "Do elite fights count among the 7–8 ordinary fights, or come on top of them?" }
+        { s: "risk", t: "Act III must not be 'Act I but harder with a debuff'. Its novelty has to come from the drawback and the pursuit, with new node content." },
+        { s: "risk", t: "The heist structure has no genre precedent. Expect it to need more rework than anything else here." },
+        { s: "risk", t: "The time budget barely closes. Fighting alone takes 28–41 of the 45–60 minutes.", see: ["combat"] },
+        { s: "open", t: "Do elite fights count among the 6–7 ordinary fights, or come on top of them?" }
       ],
       numbers: ["Exact node counts by act and by branch"]
     },
@@ -141,6 +141,7 @@ window.GDD = {
         { s: "risk", t: "A later voyage starts already haunted, so its Act I is no longer clean exploration. That is intended." },
         { s: "risk", t: "A player who stores every prize sails with no drawbacks, and the chain stops getting harder. Attacks on the village have to be the price of that.", see: ["village"] },
         { s: "risk", t: "A chained ship may outgrow the sagas. There is a warning sign for a chain that is too hard, but none yet for one that is too easy.", see: ["stakes"] },
+        { s: "risk", t: "One drawback is mild on purpose. Three together must still be heavy, because nothing else makes a long chain harder.", see: ["prize"] },
         { s: "open", t: "After the third saga, is there a homecoming with repairs and the choice to conclude before the convergence begins?" },
       ],
       numbers: ["Home repair and refit prices between voyages"]
@@ -150,8 +151,8 @@ window.GDD = {
       id: "endings", part: "game", title: "Sagas, convergence, endings",
       sum: "Three sagas in any order unlock a fourth. One unbroken expedition earns the true ending.",
       items: [
-        { s: "decided", t: "Three deeply different raid sagas, plus a fourth: the convergence." },
-        { s: "decided", t: "Each saga sets its own prize, raid, enemy and weather palette, boon, drawback and final battle." },
+        { s: "decided", t: "Three sagas, each with its own prize and raid, plus a fourth: the convergence." },
+        { s: "decided", t: "Each saga sets its own prize, boon, drawback, raid and final battle. The sea around them is the same.", see: ["places"] },
         { s: "decided", t: "The three can be attempted in any order. Completed sagas stay replayable." },
         { s: "decided", t: "The sagas are deliberately unequal. Each has its own flat difficulty, shown at saga selection.", why: "A newcomer is steered without being gated." },
         { s: "decided", t: "Difficulty never ramps with the order you play them." },
@@ -165,12 +166,42 @@ window.GDD = {
         { s: "decided", t: "The chain gates only that finale and epilogue. Every saga and the convergence itself can be reached without chaining." },
         { s: "risk", t: "The convergence couples the sagas: three boons must combine and three drawbacks must stack fairly. It cannot be judged until all three exist. This is the highest-risk system." },
         { s: "risk", t: "Design each prize asking how it reads next to the other two, from the start." },
-        { s: "open", t: "The content of all three sagas and the convergence: prizes, targets, raids, palettes, final battles." },
+        { s: "open", t: "The content of all three sagas and the convergence: prizes, targets, raids, final battles.", see: ["sagas"] },
         { s: "open", t: "How the three boons combine and the three drawbacks stack." },
-        { s: "open", t: "Does the convergence follow the same two-act shape as a saga?" },
+        { s: "open", t: "Does the convergence follow the same three-act shape as a saga?" },
         { s: "open", t: "Does the true ending demand that every prize is carried, never stored?", rec: "Yes. Storing is the safe way to play. The true ending belongs to the captain who carried them all.", see: ["expedition"] },
         { s: "open", t: "Do final-battle allies exist at all?" }
       ]
+    },
+
+    {
+      id: "sagas", part: "game", title: "Saga by saga",
+      sum: "The Bell comes first. The other two are not designed yet.",
+      profiles: [
+        { name: "The Bell", role: "The first saga", fields: [
+          ["Stolen from", "A monastery up a river, guarded by a watchtower."],
+          ["Always on", "The enemy's first action in a fight never happens."],
+          ["When you ring it", "The enemy's next action is cancelled."],
+          ["Drawback", "It is heavy, so enemies act more often. Your hand and energy stay the same."],
+          ["The approach", "Fight the watchtower. Then go straight for the bell, or loot the storehouse first and face a boss who is ready for you."],
+          ["The boss", "A Viking captain the monks pay to keep other Vikings out."],
+          ["If he yields", "He hands over the bell."]
+        ] }
+      ],
+      items: [
+        { s: "decided", t: "The Bell is the first saga to be designed and built.", why: "You always see an enemy's next action. Cancelling it is easy to understand, and it helps all three captains.", see: ["enemies", "prize"] },
+        { s: "decided", t: "The boss of the Bell's raid is a hired Viking captain.", why: "It is a proper ship fight, and he can believably give up. He is only there for the silver.", see: ["enemies"] },
+        { s: "decided", t: "The watchtower has to be fought. The choice comes after it.", why: "It is the one fight against something on shore, so nobody should miss it.", see: ["places"] },
+        { s: "decided", t: "The bell's drawback is its weight.", why: "It only uses Speed, so it needs no new rules.", see: ["turn"] },
+        { s: "risk", t: "The boon takes enemy actions away and the weight gives them back. If the two cancel out, the prize feels like nothing." },
+        { s: "risk", t: "The bell removes enemy actions for free, and ordinary fights are short. They must still be dangerous with it aboard.", see: ["combat"] },
+        { s: "open", t: "What does it mean that the boss is ready for you?", rec: "He starts the fight with his shields up, so your first blows do less. More Hull would only make the fight longer.", see: ["areas"] },
+        { s: "open", t: "What is in the storehouse?", rec: "Silver and timber. Both are useful at once, and both are lost if you sink.", see: ["resources"] },
+        { s: "open", t: "The hired captain's name, and the one thing his ship does that no other ship does.", see: ["enemies"] },
+        { s: "open", t: "Who chases you home with the bell, and what is its final battle?", see: ["resources"], tag: "Act III" },
+        { s: "open", t: "The other two prizes, with their boons and drawbacks.", rec: "A banner from a king's fleet, which helps your dice. A sword from a burial mound, which hits the Hull harder. Neither drawback may close off a captain's way to win.", see: ["roster"] }
+      ],
+      numbers: ["How much the bell slows the ship, at each stage", "How much the storehouse holds"]
     },
 
     {
@@ -228,6 +259,9 @@ window.GDD = {
         { s: "decided", t: "Winning a small game gives a small bonus. Losing it or skipping it costs nothing." },
         { s: "decided", t: "You can only play a few of the games each visit, and every one of them can win you a bonus.", why: "Nobody can tick off the whole village, so you go where you want to." },
         { s: "decided", t: "After your one try you can keep playing that game just for fun, with no more bonus.", why: "Nobody should be sent away from their favourite." },
+        { s: "decided", t: "When your games for the visit are used up, the others still open, for fun only.", why: "The limit is there to stop chores, and playing for fun is not a chore." },
+        { s: "decided", t: "Each bonus belongs to its building. Help the healer, and you get something from the healer.", why: "The reward makes sense without explaining it." },
+        { s: "decided", t: "Every small game counts a lot of things: your best result, how often you played, and silly ones such as patients who walked out.", why: "It gives players a reason to come back that is not a bonus." },
         { s: "decided", t: "The mead hall is one of the small games. How loudly you tell the tale stays a quick choice at the feast.", why: "If a loud tale needed the game, everybody would have to play it." },
         { s: "decided", t: "None of the games at home is the main one. Players find favourites and go back to those.", why: "A game you pick is fun. A game you are sent to is a chore." },
         { s: "decided", t: "You can fish from a jetty for as long as you like, as often as you like. It never helps the voyage.", why: "If fishing paid, players would feel they had to do it." },
@@ -281,8 +315,8 @@ window.GDD = {
         { s: "risk", t: "A rough voyage can bring home no timber, and then nothing can be built or defended. The lumber yard has to come early." },
         { s: "risk", t: "A careful player may spend everything on defences, sail with no timber, and sink." },
         { s: "risk", t: "The small games can turn a visit into a list of chores. If players feel they must use up every game before they sail, the limit is too high or the bonuses are too good." },
-        { s: "open", t: "Is each bonus tied to its own game?", rec: "No. Win any game, then choose from the bonuses your buildings offer. You play what you like and still get what you need." },
-        { s: "open", t: "When your games for the visit are used up, can you still open the others for fun?", rec: "Yes, with no bonus. The limit is there to stop chores, and playing for fun is not a chore." },
+        { s: "risk", t: "With only a few games each visit, players may pick the best bonus and not the game they like. The bonuses have to be worth about the same." },
+        { s: "open", t: "Is there a leaderboard with your friends for each small game?", rec: "Yes, friends only, and games played for fun count too. It gives nothing but bragging rights. Villagers fill the board, so it is never empty." },
         { s: "open", t: "Which small games stay?", rec: "Play them all on the village page, and keep the ones you go back to. The page counts for you." }
       ],
       numbers: ["Plots in the village", "How often somebody turns up, how many, and how many may stay", "What each building supplies per voyage", "How often a visit brings a new want", "How much less a building gives while its want is unanswered", "Timber to build and to mend", "How strong an attack is, and how that grows with stored prizes", "How strong a foe must be to call you home", "How much your defences weaken a foe before the fjord", "How damaged the ship is after losing in the fjord", "How much each defence is worth", "How many buildings a lost attack wrecks", "How many of the games you can play each visit", "What each small game asks for, how long it lasts, and what winning gives"]
@@ -466,8 +500,8 @@ window.GDD = {
         { s: "decided", t: "Cargo holds trade goods, salvage and repair supplies. The prize and the crew take no cargo space." },
         { s: "decided", t: "Repair supplies are timber. The village's lumber yard supplies it, and more can be found at sea.", see: ["village"] },
         { s: "decided", t: "Repair supplies are a material, not upkeep.", why: "They mend the ship and build the village. Running out ends nothing.", see: ["areas", "village"] },
-        { s: "decided", t: "Pursuit is a visible track that starts after the raid. Act II only." },
-        { s: "decided", t: "Pursuit advances every node, and Act II choices add to it or shed it." },
+        { s: "decided", t: "Pursuit is a visible track that starts after the raid. Act III only." },
+        { s: "decided", t: "Pursuit advances every node, and Act III choices add to it or shed it." },
         { s: "decided", t: "The pursuit level you arrive with decides how strong the final battle is, from a few hand-built versions.", why: "A track you can only watch tick is tension without agency." },
         { s: "decided", t: "No reputation, no food, no hunger.", see: ["rejected"] },
         { s: "risk", t: "Pursuit is close to FTL's rebel fleet. Give it saga flavour: a named pursuer, the drawback feeding the chase." },
@@ -490,7 +524,7 @@ window.GDD = {
           list: [
             "Naval combat",
             "Port or trader: repairs, card removal, hiring, trade",
-            "Storm or dangerous passage: a fight with weather, or a choice with hull and cargo at stake",
+            "Storm or dangerous passage: an encounter with hull and cargo at stake",
             "Story event",
             "Salvage or wreck",
             "Rival Viking crew",
@@ -498,13 +532,13 @@ window.GDD = {
             "Small coastal raid: optional, lucrative, hull-risking"
           ] },
         { s: "decided", t: "Common: combat, events, ports, storms. Rare and exciting: salvage, rivals, mythic encounters, small raids." },
-        { s: "decided", t: "Node type sets the weather and terrain a fight carries.", see: ["enemies"] },
+        { s: "decided", t: "Node type sets the place and the sky of a fight.", see: ["places"] },
         { s: "decided", t: "Act I: about 8 nodes. Difficulty rises with depth. Safe ports are guaranteed. Dangerous optional branches trade risk for reward." },
-        { s: "decided", t: "Act II: 4–5 nodes, more mythic, shaped by the saga's prize. Slightly harder, while good preparation feels powerful." },
-        { s: "decided", t: "Act II has exactly one haven. It repairs and refits, but cannot lift curses." },
+        { s: "decided", t: "Act III: 4–5 nodes, more mythic, shaped by the saga's prize. Slightly harder, while good preparation feels powerful." },
+        { s: "decided", t: "Act III has exactly one haven. It repairs and refits, but cannot lift curses." },
         { s: "decided", t: "The prize cannot be abandoned or destroyed." },
         { s: "risk", t: "Eight node types is a lot for one person. Four need depth early; the rare four can each start as one strong example." },
-        { s: "risk", t: "Every Act II node must land. It should be the most saga-distinct content in the game, not recycled Act I fights." },
+        { s: "risk", t: "Every Act III node must land. It must not feel like recycled Act I fights." },
         { s: "risk", t: "Most nodes are fights and most choices offer two routes, so the map often decides which fight, not whether to fight." },
         { s: "open", t: "Generation rules: spacing of ports, elites and events; duplicate prevention; rarity of mythic nodes and small raids." },
         { s: "open", t: "What exactly a navigator reveals. Deliberately modest." },
@@ -540,6 +574,32 @@ window.GDD = {
     },
 
     {
+      id: "places", part: "ship", title: "Places and encounters",
+      sum: "A few places, each used for both fights and encounters.",
+      items: [
+        { s: "decided", t: "Most encounters happen in the same places as fights, seen from your own deck.", why: "Each place is built once and used twice, and your damaged ship stays in view.", see: ["events", "interface"] },
+        { s: "decided", t: "Mythic encounters get an illustrated page instead.", why: "They should feel special, and they are rare enough for each to have its own picture.", see: ["map"] },
+        { s: "decided", t: "Most encounters are one choice. A few take several steps, and each choice changes the next.", why: "The long ones need more writing, but no new controls.", see: ["events"] },
+        { s: "decided", t: "An encounter can turn into a fight only if the choice warned you.", why: "You cannot flee, so a fight must never be a surprise.", see: ["stakes"] },
+        { s: "decided", t: "A battlefield is a place and a sky.", why: "A few places and a few skies combine into many battlefields." },
+        { s: "decided", t: "Every saga sails the same sea: the same six places, the same colours. Only the raid gets a place of its own.", why: "Two sagas then need eight places, and a new saga adds only one.",
+          list: ["Open sea", "Skerries", "Fjord", "River mouth", "Harbour", "Long beach"], see: ["endings", "voyage"] },
+        { s: "decided", t: "The fjord is also home. A fight at the village happens there.", see: ["village"] },
+        { s: "decided", t: "A saga's final battle happens in one of the six.", see: ["voyage"] },
+        { s: "decided", t: "All sagas share the same enemies and encounters. Only the raid and the final battle bring their own enemy.", why: "Everything made for one saga then serves all of them.", see: ["enemies", "events"] },
+        { s: "decided", t: "The sky shows both the weather and the time of day.", why: "Dawn and dusk are the same drawings in other colours, so they cost little." },
+        { s: "decided", t: "Places and skies are scenery. Fog or rough water never changes the rules of a fight.", why: "Combat is complex enough as it is.", see: ["enemies", "rejected"] },
+        { s: "decided", t: "Ports have their own screen, the same in every saga.", why: "Repairs, hiring, trade and card removal need the room." },
+        { s: "decided", t: "In raids only, the enemy can be something on shore: a fort or a watchtower.", why: "It makes a raid feel different without a land combat system.", see: ["voyage", "combat"] },
+        { s: "decided", t: "A shore enemy works like a ship with no Sail. It cannot move, and you break its walls instead of its Hull.", see: ["enemies", "areas"] },
+        { s: "risk", t: "One expedition can sail this sea four times. There must be enough fights and encounters to keep it fresh.", see: ["expedition", "events"] },
+        { s: "risk", t: "The view from the deck may feel the same after many encounters. What lies ahead has to change each time." },
+        { s: "open", t: "What does Cold Iron do to a fort, which cannot be hauled?", rec: "It hauls your own ship in to Close.", see: ["roster"], tag: "Later" }
+      ],
+      numbers: ["How many skies", "How many encounters take several steps"]
+    },
+
+    {
       id: "prize", part: "ship", title: "The prize",
       sum: "A boon you chose and a drawback you did not.",
       items: [
@@ -552,20 +612,19 @@ window.GDD = {
         { s: "decided", t: "Every prize has a drawback. Some are curses. Others are purely physical: a heavy bell makes a slow ship.", why: "A physical drawback reuses ship statistics, so it is far cheaper to build. Not every prize needs to be haunted." },
         { s: "decided", t: "The prize sits in its own protected slot. It takes no cargo space and cannot be damaged, destroyed or stolen." },
         { s: "decided", t: "The boon has a passive part that is always on." },
-        { s: "decided", t: "The player can also activate the prize for a strong effect, at a price.", why: "The prize is the heart of the game, so it needs a decision and not only a modifier." },
+        { s: "decided", t: "The player can also activate the prize for a strong effect.", why: "The prize is the heart of the game, so it needs a decision and not only a modifier." },
+        { s: "decided", t: "A prize can be activated once per fight.", why: "Choosing the right moment is the fun of it.", see: ["turn"] },
+        { s: "decided", t: "Activating a prize costs nothing.", why: "Its drawback is already the price of carrying it." },
+        { s: "decided", t: "A drawback must never be too strong or too limiting.", see: ["expedition"] },
         { s: "decided", t: "You see the boon when choosing the saga. The drawback is unknown until it emerges.", why: "An informed temptation that still keeps a discovery." },
-        { s: "decided", t: "The drawback creeps in over Act II: a small wrongness first, then escalating." },
+        { s: "decided", t: "The drawback creeps in over Act III: a small wrongness first, then escalating." },
         { s: "decided", t: "On a continuing expedition the drawback stays at full strength for every later voyage.", see: ["expedition"] },
         { s: "decided", t: "One fixed drawback per prize. It is part of the saga's identity." },
         { s: "decided", t: "Nothing cures a drawback. Not consumables, not ports, not the haven." },
         { s: "decided", t: "The prize adds no cards to the deck." },
         { s: "decided", t: "The boon is the most important balance lever in the game.", why: "A wounded, cursed ship must still feel formidable on the way home.", see: ["stakes"] },
         { s: "risk", t: "A passive-only boon can feel flat. The boon or the drawback must change how the voyage is played, not only its numbers." },
-        { s: "risk", t: "Before building a prize, work one through on paper: the exact boon, the exact drawback, and the three Act II nodes it changes." },
-        { s: "open", t: "The three prizes, their boons and their drawbacks." },
-        { s: "open", t: "What does activating the prize cost?", rec: "It wakes the drawback one step, for the rest of the expedition. The drawback still creeps in slowly by itself." },
-        { s: "open", t: "How often can the prize be activated?", rec: "Once per fight, for no energy. The price is the limit.", see: ["turn"] },
-        { s: "open", t: "What stops a player activating it freely in the last fight before concluding?", rec: "The prize stays as awake as you left it, for the next time anyone carries it.", see: ["expedition"] }
+        { s: "risk", t: "Before building a prize, work one through on paper: the exact boon, the exact drawback, and the three Act III nodes it changes." },
       ]
     },
 
@@ -618,7 +677,7 @@ window.GDD = {
             "Luck: escalation only"
           ], see: ["captains"] },
         { s: "decided", t: "No card can be Luck-primary." },
-        { s: "risk", t: "All pressure comes from the enemy and the environment, because dice never punish. Design them accordingly." },
+        { s: "risk", t: "All pressure comes from the enemy, because dice never punish. Design them accordingly." },
         { s: "risk", t: "Luck must be worth having without becoming the stat everyone needs." },
         { s: "risk", t: "A second die on every landed bonus adds waiting to fights that must take 2–3 minutes. Keep that roll fast." },
         { s: "open", t: "Do all cards share the target of 16, or does each card set its own?" },
@@ -777,6 +836,7 @@ window.GDD = {
         { s: "decided", t: "Neutralised means Weapons fully disabled. All of an enemy's offence lives there, card-jamming included." },
         { s: "decided", t: "A neutralised merchant or raider withdraws after a few turns and takes its loot. With its sail wrecked, it cannot leave." },
         { s: "decided", t: "Zealots, elites and bosses never withdraw. They repair and re-arm, so neutralising them buys tempo only." },
+        { s: "decided", t: "Disabling areas never beats an enemy that does not leave.", why: "If it will not go away, you have to finish it: sink it, or make it yield.", see: ["places"] },
         { s: "decided", t: "Ship class shows which enemies flee. Scouting confirms it." },
         { s: "decided", t: "Only elites and bosses have crewed stations. Wreck a station and they lose the ability it gave." },
         { s: "decided", t: "Each elite has one signature mechanic: a ram that punishes closing, a shieldwall that blunts area hits, archers that punish distance." },
@@ -785,24 +845,23 @@ window.GDD = {
         { s: "decided", t: "Damaged enough means the Crew area is disabled, or the Hull is nearly gone." },
         { s: "decided", t: "Charisma effects deal damage too, to the enemy's Crew area.", why: "Taunts, threats and verses hit their people. The Crew area is the enemy's nerve, with no extra bar on screen.", see: ["areas"] },
         { s: "decided", t: "Any captain can demand surrender, through Charisma cards.", why: "It keeps all three ways to win open to everyone. The Skald simply always has a demand to hand.", see: ["roster"] },
+        { s: "decided", t: "Elites, bosses and forts can be made to yield, even though they never leave.", why: "Surrender is Eirikur's way to win, and he needs it most in the biggest fights.", see: ["roster", "places"] },
         { s: "decided", t: "A boss fought alone can be made to yield, at a tougher threshold. In a raid, that means they hand over the prize." },
         { s: "decided", t: "No surrender in multi-ship fights." },
-        { s: "decided", t: "Some fights carry weather or terrain, set by node type. The effects hit both ships equally.", why: "One-sided weather would read as the game targeting your build." },
-        { s: "decided", t: "In those fights, conditions escalate the longer the battle lasts." },
-        { s: "decided", t: "There is no universal fight clock. Open-water duels rely on a tuning contract.",
+        { s: "decided", t: "Weather and terrain have no effect in a fight.", see: ["places"] },
+        { s: "decided", t: "There is no fight clock. Fights rely on a tuning contract.",
           list: ["Offence must outpace repair, for both sides", "Enemy repair is finite", "The fight over range must never be a stable stalemate"] },
         { s: "risk", t: "The withdraw rule makes the best fork in a fight: wreck the rigging to trap them and keep the loot, or the weapons to stop the bleeding. Protect it." },
         { s: "risk", t: "An unbounded enemy count is an interface constraint, not only an encounter freedom.", see: ["interface"] },
-        { s: "risk", t: "A normal fight lasting half again its target length means the tuning contract is broken. The cheapest fix is escalating conditions on every fight." },
+        { s: "risk", t: "A normal fight lasting half again its target length means the tuning contract is broken. The cheapest fix is an effect that worsens the longer a fight lasts." },
         { s: "risk", t: "Surrender is Charisma's way to win, and it is unavailable in multi-ship fights." },
         { s: "risk", t: "The Crew area must be tough enough that breaking it is not the fastest win every time." },
         { s: "risk", t: "Each raid needs a surrender ending written, and tuning so that it is not the easy route." },
-        { s: "risk", t: "Zealots, elites and bosses never withdraw, so stripping them is not a win. Thora has no win of her own in the biggest fights.", see: ["roster"] },
-        { s: "open", t: "How does Thora win against a ship that never withdraws?", rec: "A ship with Sail and Weapons disabled at the same time is beaten, bosses included. It can neither fight nor leave.", see: ["roster"] },
+        { s: "risk", t: "Zealots, elites and bosses never withdraw, so stripping them is not a win. Thora is worst at Strength, so she needs Dexterity cards that damage the Hull.", see: ["roster", "deck"] },
         { s: "open", t: "Can ships surrender in multi-ship fights after all?", rec: "Yes, one at a time. A ship that surrenders drops out of the fight.", see: ["roster"] },
         { s: "open", t: "The enemy roster, archetypes, preferred ranges and targeting logic." }
       ],
-      numbers: ["How low Hull must be before a demand can be made", "The tougher surrender threshold for a boss", "Turns before a neutralised ship withdraws", "How fast conditions escalate"]
+      numbers: ["How low Hull must be before a demand can be made", "The tougher surrender threshold for a boss", "Turns before a neutralised ship withdraws"]
     },
 
     {
@@ -842,28 +901,28 @@ window.GDD = {
             "Cargo damage destroys your loot and your repair supplies",
             "Crew are lost with disabled stations",
             "No escape, and a loss ends the expedition",
-            "Open-water duels have no clock",
+            "Fights have no clock",
             "Prize drawbacks can never be lifted"
           ] },
         { s: "decided", t: "Five counterweights.",
           list: [
             "Energy is never reduced",
             "Only the player has dice",
-            "The Act II haven",
+            "The Act III haven",
             "The prize's boon",
             "Everything banked at a homecoming is safe"
           ] },
-        { s: "decided", t: "The boon carries the load. Act II must make good preparation feel powerful, not punish relentlessly.", see: ["prize"] },
+        { s: "decided", t: "The boon carries the load. Act III must make good preparation feel powerful, not punish relentlessly.", see: ["prize"] },
         { s: "decided", t: "No rollback plan. Difficulty is tuned inside these rules, not by softening them." },
         { s: "risk", t: "Warning signs to watch for in playtests.",
           list: [
             "A voyage lost to a string of fights that were unwinnable after the first",
             "Fights passing the time budget because neither side can finish",
             "A loss decided several nodes earlier, with no agency in between",
-            "Act II reading as attrition, not a powerful, hunted homecoming",
+            "Act III reading as attrition, not a powerful, hunted homecoming",
             "Nobody ever sets out again, because the chain's loss reads as unpayable"
           ] },
-        { s: "risk", t: "If a warning sign fires, the only levers are the boon's strength and enemy numbers. The cheapest reversals: one Act II purge, then a costly retreat, in that order." }
+        { s: "risk", t: "If a warning sign fires, the only levers are the boon's strength and enemy numbers. The cheapest reversals: one Act III purge, then a costly retreat, in that order." }
       ]
     },
 
@@ -919,9 +978,9 @@ window.GDD = {
         { s: "decided", t: "The finished game is everything in this document. Nothing is optional." },
         { s: "decided", t: "It reaches players in stages, through Steam Early Access.", why: "Early Access changes the order players receive the game, not what the game is." },
         { s: "decided", t: "The first version.",
-          list: ["Three captains", "The village", "A couple of sagas", "Act I", "The raid"], see: ["roster", "voyage"] },
-        { s: "decided", t: "Features still to come, such as Act II, are described clearly to players." },
-        { s: "decided", t: "After a won raid in the first version, the prize comes home and you can set out again. The sail home is skipped.", why: "Sail, raid, come home, build and set out again is a whole game, even before Act II exists.", see: ["expedition"] },
+          list: ["Three captains", "The village", "A couple of sagas", "Act I: the voyage out", "Act II: the raid"], see: ["roster", "voyage"] },
+        { s: "decided", t: "Features still to come, such as Act III, are described clearly to players." },
+        { s: "decided", t: "After a won raid in the first version, the prize comes home and you can set out again. The sail home is skipped.", why: "Sail, raid, come home, build and set out again is a whole game, even before Act III exists.", see: ["expedition"] },
         { s: "decided", t: "In the first version, a prize's boon and drawback start on your next voyage, if you carry it. A stored prize gives neither.", why: "It gives players a real reason to risk carrying it.", see: ["prize"] },
         { s: "decided", t: "The first version has the whole village except rivals to hunt, with only a few buildings. The fjord fight is in.", why: "The fjord fight reuses the normal combat, so it costs little.", see: ["village"] },
         { s: "decided", t: "The first version has six buildings.",
@@ -943,7 +1002,7 @@ window.GDD = {
         { s: "decided", t: "Build order for the voyage.",
           list: [
             "One ship, the combat core, one captain, a generated Act I",
-            "The raid, Act II with pursuit and haven, one finale",
+            "The raid, Act III with pursuit and haven, one finale",
             "One full saga: prize, resources, specialists, modules, artifacts",
             "Persistence, save and resume, result screens",
             "Sagas two and three, rare node types, rivals, the chain and true ending, the convergence"
@@ -953,7 +1012,7 @@ window.GDD = {
             "The core loop: deck, hand, energy, Speed, range, targeting, intent, ability, one against one",
             "Ship statistics and upgrades",
             "Crew stations, injury, rescue",
-            "Environment, elites, surrender, withdrawal",
+            "Elites, surrender, withdrawal",
             "Curses, junk cards, multi-ship, the voyage economy"
           ] },
         { s: "decided", t: "The order follows dependencies. No stage is a gate, and early stages are expected to change." },
@@ -970,9 +1029,9 @@ window.GDD = {
           ] },
         { s: "decided", t: "Having no reputation system is the largest single scope saving.", see: ["rejected"] },
         { s: "risk", t: "A solo build of this size is a multi-year effort." },
-        { s: "risk", t: "The first version stops at the raid. It leaves out Act II, the most original and least proven idea, so players first judge the more familiar half." },
-        { s: "open", t: "Which sagas are in the first version." },
-        { s: "open", t: "The first saga, captain and prize to build against." },
+        { s: "risk", t: "The first version stops at the raid. It leaves out Act III, the most original and least proven idea, so players first judge the more familiar half." },
+        { s: "open", t: "Which sagas are in the first version, besides the Bell?", see: ["sagas"] },
+        { s: "open", t: "The first captain to build against. The first saga is the Bell.", see: ["sagas"] },
         { s: "open", t: "A per-saga content checklist: event counts, enemy counts, boss definitions." }
       ]
     },
@@ -990,7 +1049,9 @@ window.GDD = {
         { s: "rejected", t: "Difficulty tiers.", why: "A dial exists only to offset persistent stat growth, which the game does not have." },
         { s: "rejected", t: "Renown: a meta-currency earned every voyage, building into ranks.", why: "Crew levelling does its job better: it accrues in defeat and is concrete. If ever revived: only as a currency spent on crew training, never a parallel ladder." },
         { s: "rejected", t: "Leader scars: captains gathering scars and a visible history.", why: "Unnecessary. The captain always survives, and that is the whole story." },
-        { s: "rejected", t: "Shared tactical objects to contest in combat.", why: "Weather and terrain cover the need." },
+        { s: "rejected", t: "Shared tactical objects to contest in combat.", why: "Combat is complex enough without them." },
+        { s: "rejected", t: "Different places, colours or weather for each saga.", why: "It is the same sea. The raid is what makes a saga different." },
+        { s: "rejected", t: "Special rules for places and weather, such as fog that weakens attacks from Far.", why: "Combat is complex enough for now.", tag: "Deferred" },
         { s: "rejected", t: "Building the village out of the ships you beat, with walls, roofs or people depending on how you won.", why: "How you win at sea makes no difference to the village. The people who arrive decide what you can build.", see: ["village"] },
         { s: "rejected", t: "Runestones for lost specialists, and your own wreck on the beach.", why: "The village grows through the people who arrive, not through losses at sea.", see: ["village"] },
         { s: "rejected", t: "Raiders showing their path into the village, with buildings moved to bend it.", why: "Defence is about what you build. The hard choice is where the timber goes.", see: ["village"] },

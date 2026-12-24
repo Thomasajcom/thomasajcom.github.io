@@ -175,6 +175,15 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 .hallctl .mute[aria-pressed=true]{background:transparent;border-color:var(--line);color:inherit}
 .tile{align-content:start}
 .topbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px;margin-top:26px;max-width:1000px}
+.nums h3{margin:0 0 6px}
+.nums dl,.nums ol{margin:0;padding:0;list-style:none;font-size:15px}
+.nums dl div,.nums li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid var(--line)}
+.nums dt{color:var(--ink2)}
+.nums dd{margin:0;font-weight:600;text-align:right}
+.nums li b{font-weight:600}
+.nums li.you{color:var(--sea);font-weight:600}
+.nums .aside{margin:8px 0 0}
 .visit{border:0;padding:0;margin:18px 0 0}
 .visit legend{padding:0;font-weight:600}
 .visit .opts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px}
@@ -232,6 +241,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   .feast{padding:16px}
   .adds{grid-template-columns:minmax(0,1fr)}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .nums{grid-template-columns:minmax(0,1fr);gap:24px}
   .hear{gap:16px}
 }
 @media (prefers-reduced-motion:reduce){.piece .body,.hear g>*{transition:none}}
@@ -278,6 +288,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     <div class="opts"><label><input type="radio" name="limit" value="0">No limit</label><label><input type="radio" name="limit" value="2">2 games a visit</label><label><input type="radio" name="limit" value="3">3 games</label><label><input type="radio" name="limit" value="4">4 games</label></div>
     <div class="tally"><p id="tally" aria-live="polite"></p><button class="btn" type="button" id="again" hidden>Start a new visit</button></div>
   </fieldset>
+  <div class="nums" id="nums"></div>
   <ul class="points">
     <li>One building, one game, one thing to do with your hands.</li>
     <li>The first six are the buildings in the first version. The other five are ideas for new ones.</li>
@@ -285,8 +296,11 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     <li class="set">No game is the main one. A game you pick is fun, and a game you are sent to is a chore.</li>
     <li class="set">You can only play a few of them each visit, and every one can win you a bonus.</li>
     <li class="set">After your one try you can keep playing that game, just for fun.</li>
-    <li>Win any game, then choose from the bonuses your buildings offer. If each game had its own, players would pick the bonus and not the game.</li>
-    <li>When your games are used up, the others still open for fun.</li>
+    <li class="set">Each bonus belongs to its building. Help the healer, and you get something from the healer.</li>
+    <li class="set">When your games are used up, the others still open, for fun only.</li>
+    <li class="set">Every game counts a lot of things, the silly ones too.</li>
+    <li>Each game has a board with your friends on it. It gives nothing but bragging rights, and games played for fun count too.</li>
+    <li>Villagers are on the board as well, so it is never empty.</li>
     <li>The bonus is easy to reach. The village record is there for players who want to be good at it.</li>
     <li class="set">The jetty is the exception. Fish as long as you like, as often as you like.</li>
     <li class="set">Fishing never helps the voyage. If it did, you would feel you had to do it.</li>
@@ -519,7 +533,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   <h2>What could go wrong</h2>
   <ul class="points">
     <li>The small games turn into a list to tick off. Playing one favourite, or none, has to feel like enough.</li>
-    <li>With only a few games per visit, players may pick the best bonus and not the game they like. The bonuses must never decide it.</li>
+    <li>With only a few games per visit, players may pick the best bonus and not the game they like. The bonuses have to be worth about the same.</li>
     <li>A game gets dull once your hands have learned it. The good ones have to stay funny the tenth time.</li>
     <li>The village steals the show. A visit that takes longer than a few fights has grown too big.</li>
     <li>Ignored wants pile up until the village is weak and the player stops caring.</li>
@@ -1477,7 +1491,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
         if (o.big && --o.big > 0) { pop(pick(["Baa?", "Ow! I mean, baa."]), o.x, o.y - 60, INK, 24); SND.slap(); burst(o.x, o.y, CREAM, 14, 220); shake(5); o.y -= 14; return; }
         if (o.big === 0) { g.all.splice(g.all.indexOf(o), 1); g.score += 3; for (var i = -1; i < 2; i++) g.flee.push({ x: o.x + i * 30, y: o.y + (i ? 10 : -10), s: i || .2, t: 0 }); pop("THREE OF THEM! +3", o.x, o.y - 60, RED, 32); SND.win(); burst(o.x, o.y, CREAM, 34, 320); shake(12); return; }
         if (o.fake) { g.all.splice(g.all.indexOf(o), 1); g.score++; g.flee.push({ x: o.x, y: o.y, s: pick([-1, 1]), t: 0, k: o.k }); pop(pick(["Got you!", "Aha!", "Nice boots!", "Sheep don’t sneak!"]), o.x, o.y - 30, INK, 24); SND.pop(); SND.note(g.score); burst(o.x, o.y, CREAM, 10, 190); shake(3); }
-        else { g.out = 1; pop({ sheep: "BAAA!", bush: "A real bush.", barrel: "Just herring.", rock: "Ow. A rock." }[o.k], o.x, o.y - 30, INK, 26); if (o.k === "sheep") SND.baa(); else SND.thunk(); shake(5); o.ph += 1; }
+        else { g.out = 1; g.wrong = (g.wrong || 0) + 1; pop({ sheep: "BAAA!", bush: "A real bush.", barrel: "Just herring.", rock: "Ow. A rock." }[o.k], o.x, o.y - 30, INK, 26); if (o.k === "sheep") SND.baa(); else SND.thunk(); shake(5); o.ph += 1; }
       }
       function prop(o, x, y, wob) { at(x, y, wob, o.big ? 2.1 : 1, function () {
         if (o.big) [-19, -8, 8, 19].forEach(function (s, i) { var st = o.go ? Math.sin(o.st * 14 + i * 1.6) * 4 : 0; line([[s * .7, 12], [s * .7, 21 + st]], 4, "#A9764A"); line([[s * .7, 22 + st], [s * .7 + 5, 22 + st]], 5, "#4A2E1E"); });
@@ -1538,7 +1552,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
         if (hit.k === "troll") { hit.hp--; hit.d += 22; hit.red = 1; hit.sore = .15; SND.slap(); SND.thunk(); shake(9); burst(x, y, "#fff", 14, 280); g.score += 1; if (hit.hp > 0) { pop(pick(["Ow.", "Hrm.", "Troll sad."]), x, y - 30, INK, 26); return; } hit.back = 2; g.score += 9; pop("BYE, TROLL! +10", W / 2, H * .3, "#FFE28A", 42); SND.win(); return; }
         hit.back = 2; hit.red = 1; SND.slap(); burst(x, y, "#fff", 8, 230); shake(4);
         if (hit.k === "grab" || hit.k === "lick") { var close = hit.d < near + 46, n = close ? 3 : 1; g.row++; if (g.row % 5 === 0) { n += 3; pop(g.row + " IN A ROW! +3", g.cx, g.cy - 86, "#FFE28A", 28); SND.win(); } g.score += n; pop((close ? "Just in time! +" : pick(["Ow! +", "Hey! +", "No! +"])) + n, x, y - 26, close ? RED : INK, close ? 26 : 20); if (close) SND.note(12); }
-        else { g.row = 0; var lost = Math.min(3, g.score); g.score -= lost; if (lost) pop("-" + lost, x, y + 14, INK, 24); pop(hit.k === "cat" ? "HISSS!" : pick(["How rude!", "It was a gift!", "My mother made that!"]), x, y - 26, RED, 26); SND.yell(); }
+        else { g.row = 0; g.rude = (g.rude || 0) + 1; var lost = Math.min(3, g.score); g.score -= lost; if (lost) pop("-" + lost, x, y + 14, INK, 24); pop(hit.k === "cat" ? "HISSS!" : pick(["How rude!", "It was a gift!", "My mother made that!"]), x, y - 26, RED, 26); SND.yell(); }
       };
       g.move = function () {}; /* so the keyboard gets a hand to steer */
       g.sad = function () { return g.lost ? "" : "The pilgrims go home disappointed."; };
@@ -1580,14 +1594,14 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
           var ax = Math.cos(g.t * .9 + o.w * 7) * 26, ay = Math.sin(g.t * 1.1 + o.w * 5) * 26, q = far(o.x, o.y, g.x, g.y) || 1, top = 175; o.rest = Math.max(0, o.rest - dt);
           if (o.home) { var hx = P.x + P.w / 2, hy = P.y + P.h / 2; ax += (hx - o.x) * 2; ay += (hy - o.y) * 2; top = 50; }
           else if (o.mean) { if (!o.rest && g.stun <= 0) { ax += (g.x - o.x) / q * 620; ay += (g.y - o.y) / q * 620; } top = 165;
-            if (q < 26 && !o.rest) { g.stun = 1; o.rest = 1.8; SND.honk(); pop("HONK!", g.x, g.y - 40, RED, 34); shake(8); o.vx = -o.vx; o.vy = -o.vy; g.geese.forEach(function (e) { if (!e.home && !e.mean) { var r = far(e.x, e.y, g.x, g.y) || 1; if (r < 170) { e.vx += (e.x - g.x) / r * 260; e.vy += (e.y - g.y) / r * 260; } } }); } }
+            if (q < 26 && !o.rest) { g.stun = 1; g.bit = (g.bit || 0) + 1; o.rest = 1.8; SND.honk(); pop("HONK!", g.x, g.y - 40, RED, 34); shake(8); o.vx = -o.vx; o.vy = -o.vy; g.geese.forEach(function (e) { if (!e.home && !e.mean) { var r = far(e.x, e.y, g.x, g.y) || 1; if (r < 170) { e.vx += (e.x - g.x) / r * 260; e.vy += (e.y - g.y) / r * 260; } } }); } }
           else if (q < 112) { var f = (1 - q / 112) * 1500; ax += (o.x - g.x) / q * f; ay += (o.y - g.y) / q * f; if (Math.random() < dt * .7) { SND.honk(); } }
           g.geese.forEach(function (e) { if (e === o || e.home !== o.home) return; var r = far(e.x, e.y, o.x, o.y) || 1; if (r < 27) { ax += (o.x - e.x) / r * 240; ay += (o.y - e.y) / r * 240; } else if (r < 130 && !o.mean && !o.home) { ax -= (o.x - e.x) / r * 34; ay -= (o.y - e.y) / r * 34; } });
           var m = 26; if (o.x < m) ax += (m - o.x) * 40; if (o.x > W - m) ax -= (o.x - W + m) * 40; if (o.y < m) ay += (m - o.y) * 40; if (o.y > H - m) ay -= (o.y - H + m) * 40;
           o.vx = (o.vx + ax * dt) * (1 - 2.6 * dt); o.vy = (o.vy + ay * dt) * (1 - 2.6 * dt); var v = far(0, 0, o.vx, o.vy); if (v > top) { o.vx *= top / v; o.vy *= top / v; }
           o.x = lim(o.x + o.vx * dt, 14, W - 14); o.y = lim(o.y + o.vy * dt, 14, H - 14); if (Math.abs(o.vx) > 8) o.dir = o.vx > 0 ? 1 : -1;
           walls.forEach(function (w) { var lx = w[2] - w[0], ly = w[3] - w[1], u = lim(((o.x - w[0]) * lx + (o.y - w[1]) * ly) / (lx * lx + ly * ly), 0, 1), px = w[0] + lx * u, py = w[1] + ly * u, r = far(o.x, o.y, px, py) || .01; if (r < 13) { o.x = px + (o.x - px) / r * 13; o.y = py + (o.y - py) / r * 13; } });
-          if (!o.home && o.x > P.x + 20 && o.x < P.x + P.w - 4 && o.y > P.y + 4 && o.y < P.y + P.h - (tall ? 20 : 4)) { o.home = true; g.line = g.t - (g.lineT || -9) < 1.2 ? g.line + 1 : 1; g.lineT = g.t; var n = Math.min(5, g.line) + (o.mean ? 3 : 0); g.score += n; pop((o.mean ? "Gunnhild! +" : "+") + n, o.x, o.y - 26, o.mean || n > 2 ? RED : GREEN, o.mean ? 28 : 18 + n * 4); SND.note(Math.min(20, g.line * 3)); if (n > 4) shake(4); if (o.mean) SND.win(); }
+          if (!o.home && o.x > P.x + 20 && o.x < P.x + P.w - 4 && o.y > P.y + 4 && o.y < P.y + P.h - (tall ? 20 : 4)) { o.home = true; g.penned = (g.penned || 0) + 1; g.line = g.t - (g.lineT || -9) < 1.2 ? g.line + 1 : 1; g.lineT = g.t; var n = Math.min(5, g.line) + (o.mean ? 3 : 0); g.score += n; pop((o.mean ? "Gunnhild! +" : "+") + n, o.x, o.y - 26, o.mean || n > 2 ? RED : GREEN, o.mean ? 28 : 18 + n * 4); SND.note(Math.min(20, g.line * 3)); if (n > 4) shake(4); if (o.mean) SND.win(); }
         });
         if (g.wave === 1 && !g.met && g.t > 12) { g.met = 1; g.geese.push({ x: tall ? W / 2 : 30, y: tall ? H - 30 : H / 2, vx: 0, vy: 0, dir: 1, home: false, w: 1, mean: true, rest: 1 }); pop("Gunnhild is here!", W / 2, H / 2, RED, 30); SND.honk(); }
         if (g.geese.filter(function (o) { return !o.home; }).length < 2) { g.idle += dt; if (g.idle > .5) { g.idle = 0; SND.win(); if (g.t < 75) { g.left = Math.min(g.dur, g.left + 5); pop("+5 seconds", W / 2, H / 2 + 40, GREEN, 22); } flock(); } }
@@ -1757,11 +1771,11 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
           g.gulls.forEach(function (o) { if (b.gone || o.m === "hit" || Math.abs(o.x - b.x) > 21 * o.s || Math.abs(o.y - b.y) > 17 * o.s) return; b.gone = 1; SND.pop(); burst(o.x, o.y, "#fff", 12, 210); if (--o.hp > 0) { o.y -= 12; pop("Hey!", o.x, o.y - 40, INK, 22); return; }
             var was = many2(); g.row++; var x = many2(), n = (o.big ? 5 : o.m === "dive" ? 3 : 1) * x; g.score += n; SND.note(Math.min(18, g.row)); pop("+" + n, o.x, o.y - 10, n > 2 ? RED : INK, 20 + Math.min(12, n)); if (x > was) pop("x" + x + "!", g.x, py - 60, RED, 34); if (o.big) { shake(9); SND.win(); }
             o.load.forEach(function (s, i) { g.falls.push({ x: o.x + i * 40 - (o.load.length - 1) * 20, y: o.y + 16, v: -90, slot: s, lie: 0 }); }); o.load = []; o.m = "hit"; o.vy = -160; });
-          if (g.puffin && !b.gone && Math.abs(g.puffin.x - b.x) < 26 && b.y < 46) { b.gone = 1; g.score += 8; pop("PUFFIN! +8", g.puffin.x, 50, RED, 32); SND.win(); burst(g.puffin.x, 28, GOLD, 24, 280); g.puffin = null; }
+          if (g.puffin && !b.gone && Math.abs(g.puffin.x - b.x) < 26 && b.y < 46) { b.gone = 1; g.score += 8; g.puffs = (g.puffs || 0) + 1; pop("PUFFIN! +8", g.puffin.x, 50, RED, 32); SND.win(); burst(g.puffin.x, 28, GOLD, 24, 280); g.puffin = null; }
         });
         g.falls.forEach(function (f) { if (!f.lie) { f.v += 430 * dt; f.y += f.v * dt; if (f.y > H - 62) { f.y = H - 62; f.lie = 3.2; SND.thunk(); } } else if ((f.lie -= dt) <= 0) { f.gone = 1; pop("The cat got it.", f.x, f.y - 24, RED, 20); SND.purr(); return; }
           if (Math.abs(f.x - g.x) < 36 && f.y > py - 40) { f.gone = 1; g.rack[f.slot] = 1; var n = f.lie ? 1 : 3 * many2(); g.score += n; pop(f.lie ? "Saved! +1" : "CAUGHT! +" + n, g.x, py - 54, f.lie ? GREEN : RED, f.lie ? 22 : 30); if (!f.lie) SND.win(); else SND.note(7); } });
-        g.poo.forEach(function (p) { p.y += p.v * dt; if (g.splat <= 0 && Math.abs(p.x - g.x) < 19 && p.y > py - 24 && p.y < py + 22) { p.gone = 1; g.splat = .8; g.row = 0; SND.splat(); pop(pick(["SPLAT!", "In my beard!", "Eww!"]), g.x, py - 50, RED, 30); burst(g.x, py - 14, "#fff", 18, 160); shake(7); } if (p.y > H) p.gone = 1; });
+        g.poo.forEach(function (p) { p.y += p.v * dt; if (g.splat <= 0 && Math.abs(p.x - g.x) < 19 && p.y > py - 24 && p.y < py + 22) { p.gone = 1; g.splat = .8; g.hit = (g.hit || 0) + 1; g.row = 0; SND.splat(); pop(pick(["SPLAT!", "In my beard!", "Eww!"]), g.x, py - 50, RED, 30); burst(g.x, py - 14, "#fff", 18, 160); shake(7); } if (p.y > H) p.gone = 1; });
         var stay = function (o) { return !o.gone; }; g.balls = g.balls.filter(stay); g.gulls = g.gulls.filter(stay); g.poo = g.poo.filter(stay); g.falls = g.falls.filter(stay);
         if (g.pt <= 0 && !g.puffin) { g.puffin = { x: -30 }; g.pt = 12; } if (g.puffin) { g.puffin.x += 150 * dt; if (g.puffin.x > W + 40) g.puffin = null; }
         if (!g.fish() && !g.falls.length && !g.gulls.some(function (o) { return o.load.length; })) g.over = true;
@@ -1807,7 +1821,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
         return Math.round(100 * lim(1 - (best - .02) / .2, 0, 1));
       };
       g.step = function (dt) { g.t += dt; if (g.mode === "look" && g.t > time()) { g.mode = "carve"; g.t = 0; } else if (g.mode === "carve" && !g.cut && g.t > 7) judge(); else if (g.mode === "see" && g.t > 1.1) { g.n++; g.t = 0; g.ink = []; if (g.n > 5) { g.n = 5; g.mode = "end"; g.over = true; } else g.mode = "look"; } g.part = (g.n + (g.mode === "see" ? 1 : 0)) / 6; };
-      function judge() { var L = 0; for (var i = 1; i < g.ink.length; i++) L += far(g.ink[i][0], g.ink[i][1], g.ink[i - 1][0], g.ink[i - 1][1]); g.cut = false; var p = g.pct = L < 60 ? 0 : g.grade(g.ink, g.rune()); g.score += p; g.mode = "see"; g.t = 0; var ok = p >= 60, quick = ok ? g.quick || 0 : 0; g.score += quick; g.quick = 0; g.good = g.good || []; g.good.push(ok); g.said.push(SAY[g.n][p > 92 ? 2 : ok ? 0 : 1]); if (quick) pop("Quick! +" + quick, bx + S / 2, by + S / 2, RED, 26); pop(p + (p > 92 ? " Perfect!" : p >= 60 ? " Good" : " Hm…"), bx + S / 2, by - 26, p >= 60 ? GREEN : RED, 30); if (ok) { SND.note(p / 6); SND.ting(p > 92); if (p > 92) burst(bx + S / 2, by + S / 2, GOLD, 24, 280); } else SND.boo(); }
+      function judge() { var L = 0; for (var i = 1; i < g.ink.length; i++) L += far(g.ink[i][0], g.ink[i][1], g.ink[i - 1][0], g.ink[i - 1][1]); g.cut = false; var p = g.pct = L < 60 ? 0 : g.grade(g.ink, g.rune()); g.score += p; g.mode = "see"; g.t = 0; var ok = p >= 60, quick = ok ? g.quick || 0 : 0; g.score += quick; g.quick = 0; g.good = g.good || []; g.good.push(ok); if (p > 92) g.fine = (g.fine || 0) + 1; g.said.push(SAY[g.n][p > 92 ? 2 : ok ? 0 : 1]); if (quick) pop("Quick! +" + quick, bx + S / 2, by + S / 2, RED, 26); pop(p + (p > 92 ? " Perfect!" : p >= 60 ? " Good" : " Hm…"), bx + S / 2, by - 26, p >= 60 ? GREEN : RED, 30); if (ok) { SND.note(p / 6); SND.ting(p > 92); if (p > 92) burst(bx + S / 2, by + S / 2, GOLD, 24, 280); } else SND.boo(); }
       g.down = function (x, y) { if (g.mode === "look" && g.t > .2) { g.quick = Math.round(20 * lim(1 - g.t / time(), 0, 1)); g.mode = "carve"; g.t = 0; } if (g.mode !== "carve") return; g.cut = true; g.ink = [[x, y]]; };
       g.move = function (x, y) { if (!g.cut) return; var q = g.ink[g.ink.length - 1]; if (far(x, y, q[0], q[1]) < 3) return; g.ink.push([x, y]); if (Math.random() < .4) { burst(x, y, "#E3E7E4", 1, 70); if (Math.random() < .3) SND.tick(); } };
       g.up = function () { if (!g.cut) return; var L = 0; for (var i = 1; i < g.ink.length; i++) L += far(g.ink[i][0], g.ink[i][1], g.ink[i - 1][0], g.ink[i - 1][1]); if (L < 60) { g.cut = false; g.ink = []; return; } judge(); };
@@ -1957,8 +1971,38 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   var VISIT = saved("vv-village-visit"); VISIT = { limit: [2, 3, 4].indexOf(+VISIT.limit) > -1 ? +VISIT.limit : 0, used: Array.isArray(VISIT.used) ? VISIT.used.filter(function (id) { return ORDER.indexOf(id) > -1; }) : [] };
   function keep() { store.set("vv-village-visit", JSON.stringify(VISIT)); store.set("vv-village-won", JSON.stringify(WON)); }
   var paid = function (id) { return !VISIT.limit || (VISIT.used.indexOf(id) < 0 && VISIT.used.length < VISIT.limit); };
-  function count() { PLAYS[S.id] = (+PLAYS[S.id] || 0) + 1; store.set("vv-village-plays", JSON.stringify(PLAYS)); document.dispatchEvent(new Event("vv-played")); }
-  function start() { stop(); fit(); S.g = fresh(S.id); S.mode = "verb"; S.t = 0; S.won = false; S.paid = paid(S.id); S.banner = 0; S.cur = null; S.pid = null; S.pend = S.hover = null; S.keys = {}; S.ticks = 5; SND.thunk(); card(); hud(); cv.focus({ preventScroll: true }); go(); }
+  /* what each game counts: a label, how to read it, and "top" when the highest one matters and not the sum */
+  var of = function (k) { return function (g) { return +g[k] || 0; }; };
+  var ODD = {
+    lumber: [["Hens hit", of("hens")]], smithy: [["Thumbs hit", of("bend")]],
+    healer: [["Patients helped", of("score")], ["Screams", of("ouch")], ["Patients who walked out", of("quit")]],
+    palisade: [["Logs stacked", of("score")], ["Perfect drops in a row", of("streak"), "top"]],
+    watch: [["Cheeses stolen", of("lost")], ["Innocent sheep and bushes accused", of("wrong")]],
+    prize: [["Sticky fingers on the prize", of("lost")], ["Gifts and cats slapped away", of("rude")]],
+    geese: [["Geese brought home", of("penned")], ["Times Gunnhild caught you", of("bit")]],
+    bees: [["Stings", of("stings")], ["Biggest load of honey", of("carry"), "top"]],
+    bath: [["Perfect skips in a row", of("row"), "top"], ["Belly flops", of("flops")]],
+    gulls: [["Puffins hit", of("puffs")], ["Hits to the beard", of("hit")], ["Fish lost", function (g) { return 6 - g.fish(); }]],
+    runes: [["Perfect runes", of("fine")], ["Runes Olaf laughed at", function (g) { return (g.good || []).filter(function (x) { return !x; }).length; }]],
+    jetty: [["Things caught", of("score")]]
+  };
+  var STATS = saved("vv-village-stats"); Object.keys(STATS).forEach(function (id) { if (!STATS[id] || typeof STATS[id] !== "object") delete STATS[id]; });
+  function note() {
+    var s = STATS[S.id] = STATS[S.id] || {}; if (S.won) s.wins = (+s.wins || 0) + 1;
+    ODD[S.id].forEach(function (o) { var n = o[2] ? S.top[o[0]] || 0 : o[1](S.g), was = +s[o[0]] || 0; s[o[0]] = o[2] ? Math.max(was, n) : was + n; });
+    store.set("vv-village-stats", JSON.stringify(STATS));
+  }
+  function nums() {
+    var id = S.id, d = GAMES[id], s = STATS[id] || {}, n = +PLAYS[id] || 0, best = BEST[id] || 0, rows = [["Times played", n]];
+    if (!d.calm) rows.push(["Best", best ? unit(d, best) : "–"], ["Times you reached the goal", +s.wins || 0]);
+    ODD[id].forEach(function (o) { rows.push([o[0], +s[o[0]] || 0]); });
+    var kinds = d.calm && S.g ? S.g.names.filter(function (k) { return S.g.seen[k]; }).length : 0, top = d.calm ? 17 : d.best, mine = d.calm ? kinds : best;
+    var who = [["Gunnhild the goose", 1], ["Big Bjarne", .72], ["Olaf", .46], ["Halfdan, asleep", 0]].map(function (w) { return { n: w[0], v: Math.round(top * w[1]) }; }).concat({ n: "You", v: mine, you: 1 }).sort(function (a, b) { return b.v - a.v || (b.you ? 1 : -1); });
+    $("#nums").innerHTML = "<div><h3>" + esc(d.b) + ": your numbers</h3><dl>" + rows.map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(String(r[1])) + "</dd></div>"; }).join("") + "</dl></div>" +
+      "<div><h3>" + (d.calm ? "Kinds in the catch book" : "Best among friends") + "</h3><ol>" + who.map(function (w, i) { return "<li" + (w.you ? ' class="you"' : "") + "><span>" + (i + 1) + ". " + esc(w.n) + "</span><b>" + w.v + "</b></li>"; }).join("") + '</ol><p class="aside">A sketch, with villagers standing in for your friends.</p></div>';
+  }
+  function count() { note(); PLAYS[S.id] = (+PLAYS[S.id] || 0) + 1; store.set("vv-village-plays", JSON.stringify(PLAYS)); document.dispatchEvent(new Event("vv-played")); }
+  function start() { stop(); fit(); S.g = fresh(S.id); S.mode = "verb"; S.t = 0; S.won = false; S.paid = paid(S.id); S.top = {}; S.banner = 0; S.cur = null; S.pid = null; S.pend = S.hover = null; S.keys = {}; S.ticks = 5; SND.thunk(); card(); hud(); cv.focus({ preventScroll: true }); go(); }
   function finish() {
     var g = S.g, d = GAMES[S.id]; S.mode = "end"; S.keys = {}; count(); if (VISIT.limit && S.paid) { VISIT.used.push(S.id); keep(); }
     if (!d.calm) { S.record = g.score > (BEST[S.id] || 0); if (S.record) { S.old = BEST[S.id] || 0; BEST[S.id] = g.score; store.set("vv-village-best", JSON.stringify(BEST)); } if (S.won) SND.win(); else SND.done(); }
@@ -1991,7 +2035,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     var k = S.keys, vx = (k.ArrowRight ? 1 : 0) - (k.ArrowLeft ? 1 : 0), vy = (k.ArrowDown ? 1 : 0) - (k.ArrowUp ? 1 : 0);
     if ((vx || vy) && S.id === "healer") { if (g.hold) g.move(g.lx + vx * 150 * dt, g.ly + vy * 150 * dt); }
     else if ((vx || vy) && g.move) { S.cur = S.cur || { x: g.x && !d.tap ? g.x : W / 2, y: g.y && !d.tap ? g.y : H / 2 }; var sp = 480; S.cur.x = lim(S.cur.x + vx * sp * dt, 0, W); S.cur.y = lim(S.cur.y + vy * sp * dt, 0, H); g.move(S.cur.x, S.cur.y); }
-    g.step(dt);
+    g.step(dt); ODD[S.id].forEach(function (o) { if (o[2]) S.top[o[0]] = Math.max(S.top[o[0]] || 0, o[1](g)); });
     if (g.changed) { g.changed = false; book(); }
     if (!d.calm) {
       if (!S.won && g.score >= d.goal) { S.won = true; S.banner = 1.5; SND.win(); burst(W / 2, H * .3, GOLD, 30, 320); if (S.paid) { WON[S.id] = 1; keep(); } }
@@ -2060,6 +2104,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   $("#tiles").innerHTML = ORDER.concat("jetty").map(function (id) { var d = GAMES[id]; return '<button type="button" class="tile" data-g="' + id + '"><canvas aria-hidden="true"></canvas><b>' + esc(d.b) + "</b><span>" + esc(d.calm ? "Fish for as long as you like" : "Like " + d.kin) + '</span><em></em></button>'; }).join("");
   $("#tiles").addEventListener("click", function (e) { var b = e.target.closest(".tile"); if (b) { choose(b.dataset.g, true); $("#playOver button").focus({ preventScroll: true }); } });
   function tiles() {
+    nums();
     document.querySelectorAll("#tiles .tile").forEach(function (b) { var id = b.dataset.g; b.setAttribute("aria-pressed", String(id === S.id)); b.querySelector("em").textContent = GAMES[id].calm ? "" : WON[id] ? "Bonus won" : VISIT.limit && VISIT.used.indexOf(id) > -1 ? "Played" : ""; b.classList.toggle("fun", !GAMES[id].calm && !WON[id] && !paid(id)); });
     var top = ORDER.concat("jetty").filter(function (id) { return +PLAYS[id] > 0; }).sort(function (a, b) { return PLAYS[b] - PLAYS[a]; });
     var left = VISIT.limit - VISIT.used.length;
