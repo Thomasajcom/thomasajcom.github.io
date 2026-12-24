@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T09:09:21+00:00",
+ "generatedAt": "2026-12-24T09:11:44+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3599,7 +3599,18 @@
     "releasedAt": "2026-05-22T04:31:03+00:00"
    },
    "pipeline": null,
-   "inDevelopment": null,
+   "inDevelopment": {
+    "version": "1.1.7",
+    "where": "main",
+    "notes": [
+     "• PICK UP WHERE YOU LEFT OFF. If Tenfall closes in the middle of a run, the run is saved. Tap Resume on the menu to go on.",
+     "• START FASTER. Hold the Tenfall icon on the Home Screen to go straight to a run or the Daily Challenge.",
+     "• A BETTER REMINDER. The 7 AM reminder now skips a Daily Challenge you have already played.",
+     "• HAPTICS OFF IS OFF. Turn off Haptics in Settings and every vibration stops.",
+     "• EASIER TO SEE AND HEAR. Clearer text in the dark theme, room for larger text, less movement with Reduce Motion, and VoiceOver reads the board and its buttons.",
+     "• CLEARER PURCHASES. Settings tells you how a purchase or restore went, and where to ask for a refund."
+    ]
+   },
    "latestBuild": {
     "version": "1.1.6",
     "number": "918",
@@ -3618,9 +3629,15 @@
     "workRef": "origin/main",
     "url": "https://github.com/Thomasajcom/Tens",
     "base": "main",
-    "version": "1.1.6",
-    "lastCommitAt": "2026-12-24T09:07:41+00:00",
+    "version": "1.1.7",
+    "lastCommitAt": "2026-12-24T09:11:15+00:00",
     "merged": [
+     {
+      "number": 70,
+      "title": "Tenfall is now 1.1.7, and the menu shows its new patch notes",
+      "mergedAt": "2026-12-24T09:11:15+00:00",
+      "base": "main"
+     },
      {
       "number": 69,
       "title": "Your run is saved when the app closes, plus clearer purchases, reminders and accessibility",
@@ -3637,7 +3654,7 @@
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
-     "version": "1.1.6",
+     "version": "1.1.7",
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
@@ -3647,15 +3664,15 @@
    "readiness": null,
    "status": {
     "level": "progress",
-    "label": "Unreleased changes",
-    "step": "Since 1.1.6: 1 pull request merged. No new version started.",
+    "label": "In development",
+    "step": "1.1.7 is being built on main.",
     "onStore": true
    },
    "attention": [
     {
      "level": "info",
      "kind": "release",
-     "text": "1 pull request merged since 1.1.6, with no new version started."
+     "text": "1.1.7 is in progress on main, not yet on App Store Connect."
     }
    ],
    "errors": [],
@@ -3796,21 +3813,21 @@
      "key": "version-set",
      "group": "Release",
      "title": "The next version number is set once work has merged",
-     "state": "fail",
-     "detail": "1 pull request merged since 1.1.6, and the version is still 1.1.6."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "release-notes",
      "group": "Release",
      "title": "The next version has release notes in the repo",
-     "state": "na",
+     "state": "pass",
      "detail": ""
     },
     {
      "key": "test-notes",
      "group": "Release",
      "title": "The next version has test notes in the repo",
-     "state": "na",
+     "state": "pass",
      "detail": ""
     },
     {
@@ -3821,13 +3838,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 6,
-     "title": "Set the next version number in Tenfall",
-     "why": "1 pull request merged since 1.1.6, and the version is still 1.1.6."
-    }
-   ],
+   "recommendations": [],
    "numbers": {
     "currency": "NOK",
     "asOf": "2026-12-22",
