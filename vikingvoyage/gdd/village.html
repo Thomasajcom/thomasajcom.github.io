@@ -264,7 +264,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     <li><a href="#feast"><i></i><b>The feast</b><small>Tell the tale, quietly or loudly</small></a></li>
     <li><a href="#people"><i></i><b>The people</b><small>See who came, and what they want</small></a></li>
     <li><a href="#timber"><i></i><b>The timber</b><small>Build, defend, or keep it for the ship</small></a></li>
-    <li class="far"><a href="#beacons"><i></i><b>The beacons</b><small>At sea: a strong foe calls you home</small></a></li>
+    <li class="far"><a href="#beacons"><i></i><b>The beacons</b><small>At sea: an elite calls you home</small></a></li>
   </ol>
 </header>
 
@@ -447,14 +447,15 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     <li class="set">Defences work by themselves. You never fight here.</li>
     <li class="set">All your defences together decide whether the raiders are stopped.</li>
     <li class="set">If they are not, each defence still protects the people beside it. That is the shaded ground in the drawing.</li>
+    <li class="set">Ordinary raiders burn buildings and take people. Only an elite can take a prize.</li>
     <li class="set">Timber mends a burnt building, for less than it cost to build.</li>
     <li>Moving a building is free.</li>
   </ul>
 </section>
 
 <section id="beacons">
-  <h2>The beacons: a strong foe calls you home</h2>
-  <p class="lead">Nobody attacks a harbour with a longship in it, so raiders wait until you have sailed. Ordinary ones are left to your defences. A strong one lights the beacons, and you see the fire on the horizon between two nodes.</p>
+  <h2>The beacons: an elite calls you home</h2>
+  <p class="lead">Nobody attacks a harbour with a longship in it, so raiders wait until you have sailed. Ordinary ones are left to your defences. An elite lights the beacons, and you see the fire on the horizon between two nodes.</p>
   <div class="fork">
     <div>
       <h3>Turn back</h3>
@@ -472,8 +473,8 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
       <ul>
         <li>The voyage continues as if nothing happened.</li>
         <li>Your defences fight alone.</li>
-        <li>The foe takes what they cannot hold, but never more than one prize.</li>
-        <li>A foe who gets away with it becomes a rival. Hunt them down to win it back, even in a later expedition.</li>
+        <li>The elite takes what they cannot hold, but never more than one prize.</li>
+        <li>An elite who gets away with it becomes a rival. Hunt them down to win it back, even in a later expedition.</li>
       </ul>
     </div>
   </div>
@@ -512,7 +513,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
         <div><dt>Watchtower</dt><dd>Costs more, stops more.</dd></div>
         <div><dt>Goose pen</dt><dd>Wakes everybody in time. A small band turns back.</dd></div>
         <div><dt>Harbour chain</dt><dd>In the fjord, you choose the range the fight starts at.</dd></div>
-        <div><dt>Prize hall</dt><dd>Holds the prizes you store. Pilgrims come to see them, and raiders come to take them.</dd></div>
+        <div><dt>Prize hall</dt><dd>Holds the prizes you store. Pilgrims come to see them, and elites come to take them.</dd></div>
       </dl>
     </div>
   </div>
@@ -744,7 +745,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
           else {
             var loud = G.size / 3, k = loud < 1.7 ? 0 : loud < 2.9 ? 1 : 2;
             G.mode = "told"; show();
-            over(G.cheers + " of 15 cheers", ["It stays a story by the fire. A few people hear it, and so does a small band.", "They repeat it in every hall. More people will come, and so will proper raiders.", "They repeat it in every harbour. A crowd will come, and so will a strong foe."][k] + " They left you " + many(G.gifts, "gift") + ".", "Another evening", function () { G = { mode: "idle" }; open(); });
+            over(G.cheers + " of 15 cheers", ["It stays a story by the fire. A few people hear it, and so does a small band.", "They repeat it in every hall. More people will come, and so will proper raiders.", "They repeat it in every harbour. A crowd will come, and so will an elite."][k] + " They left you " + many(G.gifts, "gift") + ".", "Another evening", function () { G = { mode: "idle" }; open(); });
             say("Add a building below, and the next evening has something new in it.");
           }
         }
@@ -911,7 +912,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   var TALES = [
     { name: "By the fire", who: "A small band comes", n: 3 },
     { name: "In the hall", who: "Proper raiders come", n: 6 },
-    { name: "In every harbour", who: "A strong foe comes", n: 14 }
+    { name: "In every harbour", who: "An elite comes", n: 14 }
   ];
   /* what can be built: cost in planks, raiders stopped, and where it first lands */
   var KINDS = {
@@ -968,8 +969,8 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     out.push(foe.n + " raiders are coming. Your defences stop " + (stops ? stops : "none") + ".");
     if (!held) {
       var open = roofs.filter(function (r) { return !guards.some(function (g) { return Math.max(Math.abs(g.x - r.x), Math.abs(g.y - r.y)) <= 1; }); })[0];
-      out.push(open ? "They take the prize, and they take " + open.owner + "." : "They take the prize. Every roof is protected, so nobody is taken.");
-      if (tale === 2) out.push("A foe this strong lights the beacons. You could come home and fight.");
+      if (tale === 2) out.push("The elite takes the prize." + (open ? " They take " + open.owner + " too." : " Every roof is protected, so nobody is taken."), "The beacons are lit, though. You could come home and fight.");
+      else out.push(open ? "They burn what they can, and they take " + open.owner + "." : "Every roof is protected, so nobody is taken.", "Only an elite can take the prize.");
     }
     if (pieces.some(function (p) { return p.k === "smithy"; })) out.push("The smithy gives you fire pots for the voyage.");
     if (!left) out.push("You sail with no timber. One bad fight and nothing can be mended.");
@@ -1030,7 +1031,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   var TALE = [
     [1, "Perhaps somebody comes. Perhaps nobody does.", 1, "Somebody always hears about a prize. A small band comes."],
     [5, "More people come, so you have more to choose from.", 2, "Proper raiders hear too. Good defences can settle it."],
-    [9, "A crowd comes, with trades you have never had.", 3, "A strong foe hears. You may have to come home."]
+    [9, "A crowd comes, with trades you have never had.", 3, "An elite hears. You may have to come home."]
   ];
   var feast = function (i) { var t = TALE[i]; $("#come").innerHTML = folk(t[0]); $("#comeT").textContent = t[1]; $("#foe").innerHTML = ships(t[2]); $("#foeT").textContent = t[3]; };
   $("#loud").addEventListener("change", function (e) { feast(+e.target.value); });
@@ -1057,12 +1058,12 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
       ["The chieftain’s chair", "Settle your people’s quarrels and catch the liar.", "It gives the village the most character, but each case is only new once.", "Expensive. It is all writing."]
     ]],
     ["Suggested for the village", [
-      ["The beacons", "A strong foe lights fires you can see at sea.", "It turns a rule into a moment players will talk about.", "Cheap. The fight uses the normal rules."],
+      ["The beacons", "An elite lights fires you can see at sea.", "It turns a rule into a moment players will talk about.", "Cheap. The fight uses the normal rules."],
       ["A village that answers", "Click the geese and they scatter. Click a roof and somebody shouts.", "Charm, for the price of a few small animations.", "Cheap."]
     ]],
     ["Good, but later", [
       ["The oath cup", "At the feast you swear to do one thing on the next voyage. Keep the oath and it is carved into the hall. Break it and nothing happens.", "It makes you play a voyage differently.", "Medium. It needs a list of good oaths."],
-      ["The insult match", "Before a strong foe comes, their envoy insults you at your own table. You answer with things that happened on your voyages.", "It is funny, very Norse, and it suits the Skald.", "Expensive. It is all writing."],
+      ["The insult match", "Before an elite comes, their envoy insults you at your own table. You answer with things that happened on your voyages.", "It is funny, very Norse, and it suits the Skald.", "Expensive. It is all writing."],
       ["Two wants, one gift", "Two owners want the same thing and you have only one.", "A small, funny, painful choice.", "Cheap, once wants exist."]
     ]],
     ["Suggested to leave out", [

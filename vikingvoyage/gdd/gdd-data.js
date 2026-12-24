@@ -70,7 +70,11 @@ window.GDD = {
         { s: "decided", t: "Solo project. PC first, on Steam. Built in Godot.", why: "It is a portfolio piece. Finishing something excellent matters more than revenue." },
         { s: "decided", t: "It shares no code, art or systems with any other project." },
         { s: "decided", t: "Tone: grounded historical survival first, heroic saga second. Myth is real but grows after the raid." },
-        { s: "open", t: "How serious is the game? A darker turn, in the spirit of Elden Ring and Dark Souls, is being considered.", rec: "A dark sea and a warm home, so each makes the other stronger. Dry humour stays, in small doses.", see: ["interface", "village"] },
+        { s: "decided", t: "The game is serious, with a dry edge.", why: "Nobody winks at the player, but the people in this world still have a sense of humour." },
+        { s: "decided", t: "Voyages are gruelling, tough and dark." },
+        { s: "decided", t: "Home is warm and more joyful.", why: "Each makes the other stronger. The dark sea makes home worth coming back to.", see: ["village"] },
+        { s: "decided", t: "Now and then, a voyage has a light moment.", why: "One laugh in the dark is remembered.", see: ["events"] },
+        { s: "decided", t: "The sea and the village must feel like one world.", why: "People at home know what the sea costs, and crews at sea still joke." },
         { s: "decided", t: "The structure borrows from FTL (ship health, scarce resources, a pursuer) and Slay the Spire (a branching route map). All content is original." },
         { s: "decided", t: "Between voyages, a village grows on what you bring home. It supplies the next voyage and guards your prizes.", see: ["village"] },
         { s: "decided", t: "The originality lives in four things.", why: "Mechanics are not the moat. These four are what to pitch.",
@@ -110,7 +114,7 @@ window.GDD = {
         { s: "decided", t: "Winning the raid does not complete a saga. Only bringing the prize home does." },
         { s: "decided", t: "A saga ends in its own final naval battle, not at a map exit." },
         { s: "decided", t: "The voyage ends at a homecoming, which is a junction, not an ending.", see: ["expedition"] },
-        { s: "decided", t: "A voyage can be cancelled to defend the village from a strong foe.", see: ["village"] },
+        { s: "decided", t: "A voyage can be cancelled to defend the village from an elite.", see: ["village"] },
         { s: "risk", t: "Act III must not be 'Act I but harder with a debuff'. Its novelty has to come from the drawback and the pursuit, with new node content." },
         { s: "risk", t: "The heist structure has no genre precedent. Expect it to need more rework than anything else here." },
         { s: "risk", t: "The time budget barely closes. Fighting alone takes 24–41 of the 45–60 minutes.", see: ["combat"] }
@@ -196,7 +200,10 @@ window.GDD = {
           ["Stolen from", "A king's fleet."],
           ["Always on", "A roll of 19 counts as a 20 too."],
           ["When you raise it", "Your next card counts as a 20, so it happens twice."],
-          ["Drawback", "One of your specialists has to hold it. Any hit on the area where they stand injures them, even if the area still works."]
+          ["Drawback", "One of your specialists has to hold it. Any hit on the area where they stand injures them, even if the area still works."],
+          ["The approach", "Fight the guard ship. Then stop one of two ships from helping the king: the archers or the supply ship."],
+          ["The boss", "The king himself."],
+          ["If he yields", "He hands over the banner."]
         ] }
       ],
       items: [
@@ -205,6 +212,11 @@ window.GDD = {
         { s: "decided", t: "With the banner aboard, a roll of 19 counts as a 20 too.", why: "Twice as many cards happen a second time, and that is the best moment in a fight.", see: ["dice"] },
         { s: "decided", t: "Raise the banner, and your next card counts as a 20.", why: "Once per fight, you choose which card happens twice.", see: ["prize"] },
         { s: "decided", t: "One of your specialists has to hold the banner. Any hit on the area where they stand injures them, even if the area still works.", why: "It puts somebody you chose in danger, and leaves every captain's way to win alone.", see: ["crew"] },
+        { s: "decided", t: "Whoever is hurt holding the banner is out until the fight ends, then fine again. The banner alone never costs you a specialist.", why: "A drawback must never be too strong. If their area is disabled too, the normal rules apply.", see: ["crew", "prize"] },
+        { s: "decided", t: "The Banner's raid starts with a fight against the guard ship. Then you have time to stop one of two ships from helping the king.", why: "At the Bell the choice is about greed. Here you pick which trouble you would rather have.",
+          list: ["Leave the archers: arrows hit you during the fight with the king", "Leave the supply ship: the king gets repairs"], see: ["voyage"] },
+        { s: "decided", t: "You only ever fight the king's own ship. The ship you leave adds its effect and nothing more.", why: "It feels like a fleet, and still plays as one ship against one.", see: ["enemies"] },
+        { s: "decided", t: "The boss of the Banner's raid is the king himself.", why: "Stealing a king's banner from under his nose is a story worth telling at the feast.", see: ["village"] },
         { s: "decided", t: "The boss of the Bell's raid is a hired Viking captain.", why: "It is a proper ship fight, and he can believably give up. He is only there for the silver.", see: ["enemies"] },
         { s: "decided", t: "The watchtower has to be fought. The choice comes after it.", why: "It is the one fight against something on shore, so nobody should miss it.", see: ["places"] },
         { s: "decided", t: "The storehouse holds silver, timber, and a choice between a few cards or items.", why: "Timber mends the ship and builds the village, so it is always tempting.", see: ["resources", "events"] },
@@ -213,17 +225,16 @@ window.GDD = {
         { s: "risk", t: "The storehouse is rich. If raised shields cost less than it gives, everybody loots it and there is no choice left." },
         { s: "risk", t: "The boon takes enemy actions away and the weight gives them back. If the two cancel out, the prize feels like nothing." },
         { s: "risk", t: "The bell removes enemy actions for free, and ordinary fights are short. They must still be dangerous with it aboard.", see: ["combat"] },
-        { s: "risk", t: "A raid on a fleet suggests several ships in one fight, and that is the last part of combat to be built.", see: ["production", "enemies"] },
+        { s: "risk", t: "If one of the king's two helpers is always worse, there is no choice. Repairs hurt Thora most, because she takes ships apart.", see: ["roster"] },
+        { s: "risk", t: "A king is hard to top. The third saga's boss has to feel just as big." },
         { s: "risk", t: "With the banner aboard, a 20 could stop feeling rare.", see: ["dice"] },
         { s: "risk", t: "With no specialists aboard, the banner costs nothing to carry." },
         { s: "risk", t: "Players will raise the banner for their strongest card. That must not end a boss fight by itself.", see: ["deck"] },
-        { s: "open", t: "When does the specialist holding the banner recover, and can they be lost for good?", why: "Normally people recover when their area works again. Here the area may never have stopped working.", rec: "They are hurt until the fight ends, then fine again. The banner alone never costs you a specialist.", see: ["crew"] },
-        { s: "open", t: "The Banner's raid: the fight on the way in, the choice after it, and the boss.", rec: "Fight the guard ship. Then stop one of two ships from helping the king: the archers or the supply ship. The king himself is the boss.", see: ["places", "enemies"] },
         { s: "open", t: "The hired captain's name, and the one thing his ship does that no other ship does.", rec: "Tie it to the prize he guards. The monks ring the bell for him, and he acts twice on his next turn.", see: ["enemies"], tag: "Later" },
         { s: "open", t: "Who chases you home with the bell, and what is its final battle?", see: ["resources"], tag: "Act III" },
         { s: "open", t: "The third prize, with its boon and drawback.", why: "This can wait. The first version has only two sagas.", rec: "A sword from a burial mound, which hits the Hull harder. Its drawback may not close off a captain's way to win.", see: ["roster"], tag: "Later" }
       ],
-      numbers: ["How much the bell slows the ship, at each stage", "How much the storehouse holds", "How much the boss's raised shields take off your blows"]
+      numbers: ["How much the bell slows the ship, at each stage", "How much the storehouse holds", "How much the boss's raised shields take off your blows", "How often the archers' arrows hit, and how hard", "How much the supply ship repairs"]
     },
 
     {
@@ -323,16 +334,17 @@ window.GDD = {
         { s: "decided", t: "If they are not, each defence still protects the people beside it.", why: "Where you put a wall has to matter, and this is the whole rule." },
         { s: "decided", t: "You never control the defence. Building it is your part.", why: "The village needs no second battle system." },
         { s: "decided", t: "Your defences always settle an ordinary attack, even when they fall short. You see how it went when you come home." },
-        { s: "decided", t: "When a particularly strong foe attacks, you can cancel your voyage and come home to fight it.", see: ["voyage"] },
+        { s: "decided", t: "Ordinary raiders can burn buildings and take people. Only an elite can take a prize.", why: "You only lose a prize to somebody you had the chance to fight yourself.", see: ["elites"] },
+        { s: "decided", t: "When an elite attacks, you can cancel your voyage and come home to fight them.", why: "You know how they fight, and a thief with a name is worth chasing.", see: ["voyage", "elites"] },
         { s: "decided", t: "The call home can come at any point in Act I, before the raid.", see: ["voyage"] },
         { s: "decided", t: "Cancelling costs only the voyage. You keep the ship, crew, deck and cargo.", why: "If it cost more, nobody would turn back late in Act I." },
         { s: "decided", t: "The saga of a cancelled voyage can be tried again in the same expedition.", see: ["expedition"] },
         { s: "decided", t: "Win in the fjord and it counts as a homecoming, so your silver is safe. Lose and the silver stays at risk.", see: ["defeat"] },
-        { s: "decided", t: "If you sail on instead, your defences fight alone and the foe takes what they cannot hold." },
-        { s: "decided", t: "A foe who gets away with a prize becomes a rival. Hunt them down to win it back.", see: ["events"] },
+        { s: "decided", t: "If you sail on instead, your defences fight alone and the elite takes what they cannot hold." },
+        { s: "decided", t: "An elite who gets away with a prize becomes a rival. Hunt them down to win it back.", see: ["events"] },
         { s: "decided", t: "That rival stays until you beat them, even in a later expedition.", why: "Otherwise a stolen prize would disappear when the expedition ends.", see: ["events"] },
         { s: "decided", t: "That fight is a naval battle in the fjord, with your own ship and the normal combat rules.", see: ["combat"] },
-        { s: "decided", t: "Your defences weaken the foe before that fight begins.", why: "The timber you spent still counts when you come home to fight.", see: ["combat"] },
+        { s: "decided", t: "Your defences weaken the elite before that fight begins.", why: "The timber you spent still counts when you come home to fight.", see: ["combat"] },
         { s: "decided", t: "Lose in the fjord and your ship is badly damaged, but no crew are lost. You mend it before you sail again.", see: ["areas"] },
         { s: "decided", t: "Losing the fight in the fjord costs the prize and some buildings. It never ends the expedition.", why: "Storing a prize is the careful choice. It must not be able to cost you everything.", see: ["defeat"] },
         { s: "decided", t: "When the defences fail, raiders can take people from the village." },
@@ -569,7 +581,7 @@ window.GDD = {
             "Storm or dangerous passage: an encounter with hull and cargo at stake",
             "Story event",
             "Salvage or wreck",
-            "Rival Viking crew",
+            "Rival: an elite you have history with",
             "Mythic encounter",
             "Small coastal raid: optional, lucrative, hull-risking"
           ] },
@@ -580,6 +592,7 @@ window.GDD = {
         { s: "decided", t: "No route has more than two fights in a row.", why: "You always get a break to repair, trade or read something." },
         { s: "decided", t: "You never fight the same type of enemy twice in a row, even with other stops in between.", why: "Fights stay varied with only a handful of enemy types.", see: ["enemies"] },
         { s: "decided", t: "The map never forces an elite on you. There is always another route.", why: "You cannot flee a fight, so an elite must be a gamble you chose.", see: ["enemies"] },
+        { s: "decided", t: "The map shows when somebody you know is waiting.", why: "You cannot flee, so you should know that a rival is there.", see: ["events", "elites"] },
         { s: "decided", t: "On the voyage out, elites only appear after the middle port.", why: "By then you have a few new cards and a chance to repair, so the gamble is a fair one.", see: ["enemies"] },
         { s: "decided", t: "A scout adds two things to the map: an elite's special trick, and where wanted things and taken people are. Nothing more.", why: "The scout already helps in every fight. More would make them impossible to leave at home.", see: ["ship", "village", "enemies"] },
         { s: "decided", t: "The voyage out never has more than one mythic encounter, and many voyages have none.", why: "There are only a few, and they should stay special.", see: ["events"] },
@@ -590,15 +603,15 @@ window.GDD = {
         { s: "risk", t: "Every Act III node must land. It must not feel like recycled Act I fights." },
         { s: "risk", t: "About half the stops are fights and most choices offer two routes. The map must not end up offering only fights." },
         { s: "risk", t: "Careful players may never fight an elite and so miss the best upgrades. The reward must be shown clearly enough to tempt them." },
-        { s: "open", t: "How rare are small coastal raids?" },
-        { s: "open", t: "What happens at a rival stop, and in a small coastal raid. Each is one line so far." },
-        { s: "open", t: "Seed display and sharing." }
+        { s: "decided", t: "The first version has no small coastal raids.", why: "It has plenty of other stops, and a mini raid could make the real raid feel less special.", see: ["production"] },
+        { s: "open", t: "How rare are small coastal raids?", tag: "Later" },
+        { s: "open", t: "What happens in a small coastal raid?", tag: "Later" }
       ]
     },
 
     {
       id: "events", part: "ship", title: "Events, rewards, rivals",
-      sum: "Many events, card rewards after every fight, rivals that last one expedition.",
+      sum: "Many events, card rewards after every fight, rivals who remember you.",
       items: [
         { s: "decided", t: "Events are a headline feature, and there will be many. They carry flavour, lore and much of the loot." },
         { s: "decided", t: "Two shapes: choice events with uncertain outcomes, and pure reward events." },
@@ -610,20 +623,19 @@ window.GDD = {
         { s: "decided", t: "Cards are the main reward. Nearly every source grants one.", see: ["deck"] },
         { s: "decided", t: "Hull is never handed back for free after a fight. It is patched with supplies, or mended at a port for silver." },
         { s: "decided", t: "Elites offer a choice among major modules, rare artifacts and exceptional specialists." },
-        { s: "decided", t: "Most enemies are disposable. Named rivals recur within one expedition only, unless they hold a prize stolen from your village.", why: "Elites are the ones who remember you from one expedition to the next.", see: ["elites", "village"] },
-        { s: "decided", t: "A rival appears when a named enemy escaped an earlier fight, or a named character from an event returns as a fight." },
+        { s: "decided", t: "Ordinary enemies have no names and no memory. Only elites come back.", see: ["elites"] },
+        { s: "decided", t: "A rival is an elite you have history with. You beat them, they sank you, or they stole a prize from your village.", why: "One idea covers every enemy who knows you.", see: ["elites", "village"] },
         { s: "decided", t: "Sparing a surrendered enemy yields intact cargo. Finishing them yields salvage. Different loot, not less, and no lasting consequence." },
         { s: "risk", t: "Events are the largest content commitment. Budget for rewrites once playtests show which ones read as arbitrary." },
         { s: "risk", t: "With flat card power and full slots, the later voyages of a chain may offer few rewards worth wanting." },
-        { s: "open", t: "Is a rival simply an elite who has met you before?", rec: "Yes. Ordinary enemies have no names and elites never escape, so nobody else is left to become a rival. One idea replaces two.", see: ["elites", "map"] },
-        { s: "open", t: "How many rivals may recur in one expedition, and whether a rival can become an ally." },
+        { s: "open", t: "Can a rival become an ally?", rec: "Settle it together with final-battle allies.", see: ["endings"] },
         { s: "decided", t: "The finished game has at least 100 encounters.", why: "Players should almost never meet the same one twice.", see: ["places"] },
         { s: "decided", t: "Some encounters have a choice that only one captain gets. It can go wrong too.", why: "It is a new way to try, not a safe one. The fairness rule still applies.", see: ["roster"] },
         { s: "decided", t: "Encounters with a choice for your captain may come back more often than the rest.", why: "They belong to that captain, so meeting them again feels right.", see: ["roster"] },
         { s: "decided", t: "An encounter can never sink the ship. It always leaves you barely afloat.", why: "Losing a whole expedition to a few lines of text would feel cheap.", see: ["defeat"] },
         { s: "decided", t: "When an encounter goes badly, it usually costs something other than Hull.", why: "Silver, goods, timber or a negative card each hurt in their own way. Hull damage stays mostly for fights and storms.", see: ["resources"] },
         { s: "risk", t: "A ship that is nearly sunk can take dangerous choices for free, because an encounter cannot sink it." },
-        { s: "decided", t: "Encounters mix dry humour with grit.", why: "The joke comes first and the danger sits under it, so the dark moments hit harder." },
+        { s: "decided", t: "Encounters are dark first, with dry humour in them. A few are light.", why: "The dark ones land harder when somebody aboard can still joke.", see: ["pitch"] },
         { s: "decided", t: "The game remembers which encounters you have met, even in earlier expeditions, and picks new ones first.", why: "With pure chance, even 100 would soon repeat.", see: ["map"] },
         { s: "decided", t: "The first version starts with about 40 encounters.", why: "It gets the game to players sooner. The rest arrive on the way to the finished game.", see: ["production"] },
         { s: "decided", t: "The mix for the first version.",
@@ -656,7 +668,7 @@ window.GDD = {
         { s: "risk", t: "The view from the deck may feel the same after many encounters. What lies ahead has to change each time." },
         { s: "open", t: "What does Cold Iron do to a fort, which cannot be hauled?", rec: "It hauls your own ship in to Close.", see: ["roster"], tag: "Later" }
       ],
-      numbers: ["How many skies", "How many encounters take several steps"]
+      numbers: ["How many skies", "How many encounters take several steps", "How many encounters are light"]
     },
 
     {
@@ -983,7 +995,7 @@ window.GDD = {
         { s: "decided", t: "Wreckers start at Close and leave when beaten back. They aim for whatever is already damaged.", why: "They punish putting off repairs.",
           list: ["Crowbars: small hits on two areas, never the Hull", "Crowbars: two more areas", "Pry it loose: one hard hit on one area"] },
         { s: "decided", t: "Outlaws start at Far and leave when beaten back. They aim for the Cargo.", why: "They punish slow ships. They act more often than you do, until you wreck their Sail.", see: ["turn"],
-          list: ["Dart in: a light hit, now at Close", "Dart out: a light hit, back at Far", "Rude gestures and arrows: a light hit"] },
+          list: ["Dart in: a light hit, now at Close", "Dart out: a light hit, back at Far", "Arrows in passing: a light hit"] },
         { s: "decided", t: "The whalers can haul you in even when their Sail is disabled. Disable their Weapons to stop it.", why: "The rope does the work, not the sail. Thorgrim's harpoon follows the same rule.", see: ["range", "roster"] },
         { s: "risk", t: "With ten types you meet each one less often, so they take longer to learn. Each must be easy to recognise at a glance." },
         { s: "risk", t: "Archers can cost you your captain's ability, because they aim for the Crew. They must not be the nastiest fight for a deck that is slow to close in.", see: ["areas"] }
@@ -1010,15 +1022,16 @@ window.GDD = {
           ] },
         { s: "decided", t: "The other five types get their elites later.", tag: "Later" },
         { s: "decided", t: "You never meet the same elite twice in one expedition.", why: "Beating somebody with a name should mean something." },
+        { s: "decided", t: "The one exception is an elite who stole a prize from your village. You can hunt them down in the same expedition.", see: ["village"] },
         { s: "decided", t: "An elite you have beaten can return in a later expedition, against the same captain." },
         { s: "decided", t: "A returning elite carries a new title that shows how you beat them. One if you sank them, another if they yielded.", why: "Your captain's past wins stay visible in the world. Elites never leave, so there is no third way to beat one." },
         { s: "decided", t: "A returning elite is no harder to beat. Only the title and the words change.", why: "Winning should not be punished." },
         { s: "decided", t: "A returning elite remembers you, and says so when the fight starts.", see: ["enemies"] },
         { s: "decided", t: "An elite who sank you remembers it too. They return with a prouder title, and they gloat.", why: "It gives you somebody to pay back, and makes a defeat part of the story.", see: ["defeat"] },
-        { s: "open", t: "What are the elites and their titles called?", rec: "Settle how serious the game is first. The Drowned and the Humbled are examples of the kind of title.", see: ["pitch"] },
+        { s: "open", t: "What are the elites and their titles called?", rec: "Serious names with a dry edge. The Drowned and the Humbled are examples of the kind of title.", see: ["pitch"] },
         { s: "open", t: "What are the other five elites' tricks?", tag: "Later",
           rec: "Raider: hits harder every turn. Archer: whatever it hits burns until you repair it. Berserker: skips the howling. Fire ship: takes a piece of you along if it sinks at Close. Wrecker: bolts what it breaks off you onto its own ship." },
-        { s: "risk", t: "A long expedition can use up all five elites. Later voyages would then have none, and no elite rewards.", see: ["events"] }
+        { s: "risk", t: "A long expedition can use up all five elites, and attacks on the village use them faster. Later voyages would then have none, and no elite rewards.", see: ["events", "village"] }
       ],
       numbers: ["How much harder an elite is than its type", "How many cards you can play before the outlaw answers"]
     },
@@ -1143,14 +1156,14 @@ window.GDD = {
         { s: "decided", t: "Features still to come, such as Act III, are described clearly to players." },
         { s: "decided", t: "After a won raid in the first version, the prize comes home and you can set out again. The sail home is skipped.", why: "Sail, raid, come home, build and set out again is a whole game, even before Act III exists.", see: ["expedition"] },
         { s: "decided", t: "In the first version, a prize's boon and drawback start on your next voyage, if you carry it. A stored prize gives neither.", why: "It gives players a real reason to risk carrying it.", see: ["prize"] },
-        { s: "decided", t: "The first version has the whole village except rivals to hunt, with only a few buildings. The fjord fight is in.", why: "The fjord fight reuses the normal combat, so it costs little.", see: ["village"] },
+        { s: "decided", t: "The first version has the whole village except hunting down whoever stole a prize, with only a few buildings. The fjord fight is in.", why: "The fjord fight reuses the normal combat, so it costs little.", see: ["village"] },
         { s: "decided", t: "The first version has the small games, the mead hall and the jetty, with their numbers and the leaderboards.", see: ["village"] },
         { s: "decided", t: "The first version has one ship, the longship. The other ship classes come later.", why: "Three captains already make it play three ways, and every fight can be balanced around one ship.", see: ["ship", "progression"] },
         { s: "decided", t: "The first version has six buildings.",
           list: ["Lumber yard", "Healer", "Smithy", "Palisade", "Watchtower", "Prize hall"], why: "They cover timber, healing, damage, two ways to defend, and a home for the prize.", see: ["village"] },
         { s: "decided", t: "The first version's two sagas are the Bell and the Banner.", see: ["sagas"] },
         { s: "decided", t: "The game is built around Thorgrim first, sailing for the Bell.", why: "Sinking ships is the simplest way to win. The basic fight can be played before anything else is ready.", see: ["roster", "sagas"] },
-        { s: "decided", t: "Until rivals arrive, a stolen prize is won back by playing its saga again, even in the same expedition.", why: "With only two sagas, there may be nothing else left to sail for.", see: ["expedition"] },
+        { s: "decided", t: "Until that hunt arrives, a stolen prize is won back by playing its saga again, even in the same expedition.", why: "With only two sagas, there may be nothing else left to sail for.", see: ["expedition"] },
         { s: "decided", t: "Whether to build more before the Early Access release is decided once the first version is playable." },
         { s: "decided", t: "No cut order and no fallback scope. Everything ships by the full release." },
         { s: "decided", t: "No testing until the design is locked." },
@@ -1170,7 +1183,7 @@ window.GDD = {
             "The raid, Act III with pursuit and haven, one finale",
             "One full saga: prize, resources, specialists, modules, artifacts",
             "Persistence, save and resume, result screens",
-            "Sagas two and three, rare node types, rivals, the chain and true ending, the convergence"
+            "Sagas two and three, rare node types, hunting down stolen prizes, the chain and true ending, the convergence"
           ] },
         { s: "decided", t: "Build order for combat.",
           list: [
@@ -1221,6 +1234,7 @@ window.GDD = {
         { s: "rejected", t: "Building the village out of the ships you beat, with walls, roofs or people depending on how you won.", why: "How you win at sea makes no difference to the village. The people who arrive decide what you can build.", see: ["village"] },
         { s: "rejected", t: "Runestones for lost specialists, and your own wreck on the beach.", why: "The village grows through the people who arrive, not through losses at sea.", see: ["village"] },
         { s: "rejected", t: "Raiders showing their path into the village, with buildings moved to bend it.", why: "Defence is about what you build. The hard choice is where the timber goes.", see: ["village"] },
+        { s: "rejected", t: "A code for sharing a voyage's map with a friend.", why: "One less thing to build, and every voyage stays your own.", see: ["map"] },
         { s: "rejected", t: "Buildings that help the buildings beside them.", why: "It complicates the village too much for what it adds.", see: ["village"] },
         { s: "rejected", t: "Passive items.", why: "Consumables are one-use and active. The starting loadout covers the passive niche." },
         { s: "rejected", t: "Flooding as a combat state.", why: "Too complex for what it adds.", tag: "Deferred" },
