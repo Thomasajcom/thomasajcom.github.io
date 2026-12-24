@@ -46,12 +46,12 @@
 <script src="parts.js"></script>
 <script>
 (function(){var P=Parts,$=function(i){return document.getElementById(i)},fig=function(h,c){return "<figure>"+h+(c?"<figcaption>"+c+"</figcaption>":"")+"</figure>"};
-$("hand").innerHTML=["ram","hew","stones","arrows","rigging","volley","shieldwall","caulk","warcry","terms","rouse","water","junk"].map(function(c){return P.card(c,{cap:"thora"})}).join("");
-$("full").innerHTML=["volley","shieldwall","terms","ram","water","junk"].map(function(c){return P.card(c,{cap:"thora",open:1})}).join("");
+$("hand").innerHTML=["ram","hew","stones","arrows","rigging","volley","brace","shieldwall","scout","caulk","warcry","terms","rouse","water","junk"].map(function(c){return P.card(c,{cap:"thora"})}).join("");
+$("full").innerHTML=["volley","brace","scout","ram","terms","junk"].map(function(c){return P.card(c,{cap:"thora",open:1})}).join("");
 $("dead").innerHTML=fig(P.card("hew",{dead:"range"}),"Only works at Close.")+fig(P.card("volley",{dead:"hurt"}),"The crew member is hurt.")+fig(P.card("caulk",{dead:"timber"}),"It needs timber.");
 $("caps").innerHTML=fig(P.captain("thorgrim"),"In a fight.")+fig(P.captain("thora",{spent:1}),"Ability used. Only the ability is struck out.")+fig(P.captain("eirikur",{curse:"Hoarse"}),"Under a curse.")+["thorgrim","thora","eirikur"].map(function(c){return P.captain(c,{open:1,curse:c==="eirikur"?"Hoarse":""})}).join("");
 $("items").innerHTML=Object.keys(P.ITEMS).map(function(i){return fig(P.item(i,"tabindex=-1"),P.ITEMS[i][1])}).join("");
-$("marks").innerHTML=fig(P.mark("crew",28,28),"<b>Whole.</b> Round.")+fig(P.mark("crew",11,28),"<b>Damaged.</b> A bite is gone.")+fig(P.mark("crew",0,28),"<b>Out.</b> Broken in two.")+fig(P.mark("crew",28,28,{cls:"aim"}),"<b>You can aim here.</b>")+fig(P.mark("crew",28,28,{cls:"next"}),"<b>They hit this next.</b>");
+$("marks").innerHTML=fig(P.mark("crew",28,28),"<b>Whole.</b> Round.")+fig(P.mark("crew",11,28),"<b>Damaged.</b> A bite is gone.")+fig(P.mark("crew",0,28),"<b>Out.</b> Broken in two.")+fig(P.mark("crew",28,28,{cls:"aim"}),"<b>You can aim here.</b>")+fig(P.mark("crew",28,28,{cls:"next"}),"<b>They hit this next.</b> You need a scout to know.");
 document.documentElement.dataset.ready=1})();
 </script>
 </body>
