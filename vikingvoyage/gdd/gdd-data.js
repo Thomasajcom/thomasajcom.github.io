@@ -196,7 +196,7 @@ window.GDD = {
     {
       id: "village", part: "game", title: "The village",
       sum: "The home your voyages build, and the place your prizes have to be defended.",
-      page: { href: "village.html", label: "Open the village page", note: "ideas, with a mead hall to play" },
+      page: { href: "village.html", label: "Open the village page", note: "ideas, with games to play" },
       items: [
         { s: "decided", t: "Your home settlement is a village that grows between voyages.", why: "It turns what you bring home into something you can see.", see: ["roster"] },
         { s: "decided", t: "The voyage stays the main game. A visit to the village takes 10–15 minutes at most, and often no time at all.", why: "It is the breath between voyages." },
@@ -273,9 +273,12 @@ window.GDD = {
         { s: "risk", t: "Unanswered wants weaken a village that is already struggling. The least a building gives must still be worth having.", see: ["rejected"] },
         { s: "risk", t: "A rough voyage can bring home no timber, and then nothing can be built or defended. The lumber yard has to come early." },
         { s: "risk", t: "A careful player may spend everything on defences, sail with no timber, and sink." },
-        { s: "open", t: "What is the game you play at home?", rec: "Hosting the mead hall. Slide drinks to shouting guests, then tell the tale as big as you dare. There is one to try on the village page." }
+        { s: "risk", t: "A small game in every building can turn a visit into a list of chores. Each one has to be worth playing without its bonus." },
+        { s: "open", t: "What is the game you play at home?", rec: "Hosting the mead hall. Slide drinks to shouting guests, then tell the tale as big as you dare. There is one to try on the village page." },
+        { s: "open", t: "Does every building get its own small game?", rec: "Yes. Each takes under a minute, with one try per visit. Winning gives a small bonus. Losing or skipping costs nothing. Eleven are on the village page to try." },
+        { s: "open", t: "Can you go fishing for as long as you like?", rec: "Yes, from a jetty with no clock and no goal. It fills a catch book and never helps the voyage. If fishing paid, players would feel they had to do it." }
       ],
-      numbers: ["Plots in the village", "How often somebody turns up, how many, and how many may stay", "What each building supplies per voyage", "How often a visit brings a new want", "How much less a building gives while its want is unanswered", "Timber to build and to mend", "How strong an attack is, and how that grows with stored prizes", "How strong a foe must be to call you home", "How much your defences weaken a foe before the fjord", "How damaged the ship is after losing in the fjord", "How much each defence is worth", "How many buildings a lost attack wrecks"]
+      numbers: ["Plots in the village", "How often somebody turns up, how many, and how many may stay", "What each building supplies per voyage", "How often a visit brings a new want", "How much less a building gives while its want is unanswered", "Timber to build and to mend", "How strong an attack is, and how that grows with stored prizes", "How strong a foe must be to call you home", "How much your defences weaken a foe before the fjord", "How damaged the ship is after losing in the fjord", "How much each defence is worth", "How many buildings a lost attack wrecks", "What each small game asks for, how long it lasts, and what winning gives"]
     },
 
     /* ─────────────────────── CAPTAINS AND PROGRESSION ─────────────────────── */

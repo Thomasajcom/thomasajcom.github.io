@@ -144,6 +144,40 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 .adds b{font-weight:600}
 .adds small{grid-column:2;font-size:14px;line-height:1.4;color:var(--ink2)}
 
+/* the small games */
+.hallbox.small{aspect-ratio:16/9;background:#2B4A52}
+.hallbox.small.tall{aspect-ratio:7/10}
+.hallbox.small:not(.tall){max-width:max(320px,calc((100vh - 120px)*16/9))}
+.small .over{max-height:calc(100% - 12px);overflow:auto}
+@media (max-height:520px){.small .over{padding:12px 18px}.small .over p{margin:4px 0 10px}}
+@media (hover:none){.keys{display:none}}
+.small .over p.small,.over .small{color:var(--ink2);font-size:15px;margin-top:-6px}
+.over .btns .btn{flex:0 1 auto}
+.candle.late i{background:var(--risk)}
+.fishing .candle{display:none}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px;max-width:1000px}
+.tile{position:relative;display:grid;gap:0;padding:0 0 10px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:inherit;overflow:hidden;cursor:pointer;touch-action:manipulation}
+.tile canvas{display:block;width:100%;aspect-ratio:16/9;margin-bottom:8px;background:var(--line2)}
+.tile b{font:700 1rem/1.25 var(--display);padding:0 12px}
+.tile span{font-size:14px;line-height:1.35;color:var(--ink2);padding:0 12px}
+.tile em{position:absolute;right:8px;top:8px;font:600 12.5px/1 var(--body);background:var(--open);color:var(--bg);border-radius:5px;padding:5px 7px}
+.tile em:empty{display:none}
+.tile:hover{border-color:var(--ink3)}
+.tile[aria-pressed=true]{border-color:var(--sea);box-shadow:0 0 0 1px var(--sea)}
+.tile:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.tally{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:14px;min-height:44px}
+.tally p{margin:0;font-size:15px;color:var(--ink2);max-width:44em}
+.book{margin-top:16px;max-width:1000px}
+.book ul{list-style:none;margin:8px 0 0;padding:0;columns:4 190px;column-gap:24px;font-size:15px}
+.book li{padding:4px 0;break-inside:avoid}
+.book li b{font-weight:600}
+.book .no{color:var(--ink3)}
+.hallctl .mute[aria-pressed=true]{background:transparent;border-color:var(--line);color:inherit}
+.tile{align-content:start}
+.topbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hall{position:relative}
+
 /* the beacons */
 .fork{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:26px;max-width:860px}
 .fork>div{border-top:3px solid var(--sea);padding-top:14px}
@@ -191,6 +225,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   .pick{justify-self:start}
   .feast{padding:16px}
   .adds{grid-template-columns:minmax(0,1fr)}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .hear{gap:16px}
 }
 @media (prefers-reduced-motion:reduce){.piece .body,.hear g>*{transition:none}}
@@ -201,11 +236,12 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 <header class="top wrap">
   <div class="top-row">
     <a href="index.html#village">← The design document</a>
-    <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">Dark</button>
+    <div class="topbtns"><button class="theme mute" type="button"></button><button class="theme" id="theme" type="button" aria-label="Switch between light and dark">Dark</button></div>
   </div>
   <h1>The village</h1>
   <p class="pitch">People hear what you did at sea, and they come. Each one brings a trade, and you choose where to build for them. Raiders hear about it too.</p>
   <p class="aside">Lines marked “Settled” are decided. The rest are ideas to argue about. The full lists of what is <a href="#settled">settled</a> and what still <a href="#questions">needs an answer</a> are at the bottom.</p>
+  <p class="aside">Want to play first? Host <a href="#evening">the mead hall</a>, try <a href="#games">the building games</a>, or <a href="#games" id="goFish">just go fishing</a>.</p>
 
   <ol class="steps" aria-label="One visit">
     <li><a href="#feast"><i></i><b>The feast</b><small>Tell the tale, quietly or loudly</small></a></li>
@@ -246,12 +282,37 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     <li>It takes a few minutes. Skip it, and the quiet tale is told for you.</li>
   </ul>
 
-  <h3 class="group">Three other games it could be</h3>
+  <h3 class="group">Two other games it could be</h3>
   <dl class="ways">
-    <div><dt>The ice game</dt><dd>Your village plays the next one at a rough Viking ball game on the frozen fjord. Pull back and fling your people across the ice. The smith is heavy, the child is quick, and the goose obeys nobody. Each building adds a player.</dd></div>
-    <div><dt>The workshops</dt><dd>You make everything yourself. Hammer the hot iron before it cools, or brew the draught before it boils over. Each building is its own small game, and good work makes a better item.</dd></div>
+    <div><dt>The ice game</dt><dd>Your village plays the next one at a rough Viking ball game on the frozen fjord. Pull back and fling your people across the ice. The smith is heavy, the child is quick, and the goose does as it likes.</dd></div>
     <div><dt>The chieftain’s chair</dt><dd>Your people bring you their quarrels. Whose goose is it? Question them, look at what they brought, catch the liar, and decide. Each building brings new trouble.</dd></div>
   </dl>
+</section>
+
+<section id="games">
+  <h2>A small game in every building</h2>
+  <p class="lead">Each building has one quick game, over in under a minute. Win, and the next voyage gets a small bonus. Lose, and you lose nothing. Pick a building and try it.</p>
+  <div class="hall" id="stage">
+    <div class="hud"><span class="candle" id="playTime" aria-hidden="true"><i></i></span><span id="playScore"></span></div>
+    <div class="hallbox small" id="playBox">
+      <canvas id="play" tabindex="0" role="application" aria-label="A small game. Use the arrow keys to move your hand, and Space to press. Escape stops the game."></canvas>
+      <div class="over" id="playOver"></div>
+    </div>
+    <p class="unseen" id="playSay" aria-live="polite"></p>
+    <div class="hallctl"><button class="btn mute" type="button"></button><button class="btn" type="button" id="playStop" style="visibility:hidden">Stop</button><p class="keys">Keyboard: arrows move your hand, Space presses, Esc stops.</p></div>
+  </div>
+  <div class="book" id="book" hidden></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="tally"><p id="tally"></p><button class="btn" type="button" id="again" hidden>Start a new visit</button></div>
+  <ul class="points">
+    <li>One building, one game, one thing to do with your hands.</li>
+    <li>The first six are the buildings in the first version. The other five are ideas for new ones.</li>
+    <li>You get one try per building each visit. Winning gives a small bonus. Losing or skipping costs nothing.</li>
+    <li>The bonus is easy to reach. The village record is there for players who want to be good at it.</li>
+    <li>The jetty is the exception. Fish as long as you like, as often as you like.</li>
+    <li>Fishing never helps the voyage. If it did, you would feel you had to do it.</li>
+  </ul>
+  <p class="aside">These are sketches to see which games are fun. Every target, time and bonus is a placeholder.</p>
 </section>
 
 <section id="feast">
@@ -493,6 +554,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
      Two halves of one evening. Serving: slide wares along a table (u is along it,
      v is across it, so a phone can stand the table on end). Then the boast. */
   (function () {
+    var hear = function (n, v) { if (window.villageSound) window.villageSound[n](v); };
     var cv = $("#hall"), ctx = cv.getContext("2d"), box = $("#hallBox");
     var T = 60, OFF = 78, SEATS = [215, 335, 455, 575], TOP = 720, PULL = 130, EVENING = 60;
     var WARE = {
@@ -513,7 +575,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
       { name: "The fisherman", lo: .8, hi: 3.1, skin: "#E6B48E", hair: "#C9CDCB", cloak: "#4A6272", beard: 1 },
       { name: "The stranger", lo: 2.2, hi: 4.9, skin: "#B97F5B", hair: "#1F2426", cloak: "#6B5A86" }
     ];
-    var G = { mode: "idle" }, W, H, tall, C = {}, last = 0, going = false, held = {};
+    var G = { mode: "idle" }, W, H, tall, C = {}, last = 0, going = false, inView = true, held = {};
     var rnd = function (a, b) { return a + Math.random() * (b - a); };
     var mix = function (a, b, t) { return a + (b - a) * Math.min(1, t); };
     var has = function (k) { return $('#hallB [value="' + k + '"]').checked; };
@@ -534,7 +596,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
       if (G.mode !== "serve" || G.wait > 0 || du <= 0) return;
       var d = Math.sqrt(du * du + dv * dv), s = TOP * Math.min(1, p);
       G.items.push({ k: G.ware, u: 40, v: 0, du: du / d * s, dv: dv / d * s, r: WARE[G.ware].r });
-      G.wait = .3;
+      G.wait = .3; hear("swish");
     }
     function serve(dt) {
       var L = len(); G.t += dt; G.wait -= dt; G.next -= dt;
@@ -555,9 +617,10 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
           i.gone = .35;
           var lap = G.seats.filter(function (s) { return s.g && s.g.want && i.u < L && s.side * i.v > 0 && Math.abs(s.u - i.u) < 44; })[0];
           if (lap) { lap.g.left -= 3; pop("In my lap!", lap.u, lap.side * (T + 30), "risk"); } else pop("Crash!", Math.min(i.u, L), i.v);
+          hear("thunk");
         }
         var o = G.goose;
-        if (o && Math.pow(o.u - i.u, 2) + Math.pow(o.v - i.v, 2) < Math.pow(i.r + 15, 2) && sp > 20) { i.du *= -.35; i.dv = rnd(-60, 60); i.u += i.du > 0 ? 6 : -6; o.sp = 190; pop("HONK!", o.u, o.v, "risk"); }
+        if (o && Math.pow(o.u - i.u, 2) + Math.pow(o.v - i.v, 2) < Math.pow(i.r + 15, 2) && sp > 20) { i.du *= -.35; i.dv = rnd(-60, 60); i.u += i.du > 0 ? 6 : -6; o.sp = 190; hear("honk"); pop("HONK!", o.u, o.v, "risk"); }
       });
       G.items.forEach(function (a, n) { G.items.slice(n + 1).forEach(function (b) {
         if (a.gone || b.gone) return;
@@ -574,12 +637,12 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
         if (!g.want) { if (g.left <= 0) s.g = null; return; }
         var i = G.items.filter(function (i) { return !i.gone && i.k === g.want && Math.abs(i.u - s.u) < 46 && i.v * s.side > -34 && i.du * i.du + i.dv * i.dv < 22500; })[0];
         if (i) {
-          G.items.splice(G.items.indexOf(i), 1); g.has = g.want; g.want = null; g.left = 1.3; G.served++; G.gifts += WARE[i.k].gift;
+          G.items.splice(G.items.indexOf(i), 1); g.has = g.want; g.want = null; g.left = 1.3; G.served++; hear("note", G.served % 13); G.gifts += WARE[i.k].gift;
           pop("+" + WARE[i.k].gift, s.u, s.side * (T + 6), "played");
           if (i.k === "broth" && G.angry) { G.angry--; pop("Calmer", s.u, s.side * (T + 40), "played"); }
           hud();
         } else if (g.left <= 0) {
-          s.g = null; G.angry++; pop("Bah!", s.u, s.side * (T + 30), "risk"); hud();
+          s.g = null; G.angry++; hear("boo"); pop("Bah!", s.u, s.side * (T + 30), "risk"); hud();
           G.items.forEach(function (i) { i.du += rnd(-70, 70); i.dv += rnd(-70, 70); });
         }
       });
@@ -614,7 +677,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
       var out = G.folk.filter(function (p) { return p.mood === "angry"; }).length, yes = 0;
       G.hold = false; G.done = 2.4;
       G.folk.forEach(function (p) { if (out < 3 && (p.mood === "rapt" || p.mood === "doubt")) { p.mood = "cheer"; yes++; } });
-      G.cheers += yes; if (yes) G.size += G.b;
+      G.cheers += yes; if (yes) G.size += G.b; hear(out >= 3 ? "boo" : yes > 2 ? "win" : "done");
       G.verdict = out >= 3 ? "Nobody believes a word." : yes === 5 ? "The whole hall roars!" : yes ? yes + " of 5 cheer." : "They yawn.";
       say(G.verdict); hud();
     }
@@ -626,7 +689,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
         G.folk.forEach(function (p, i) {
           if (p.mood === "angry") return;
           p.mood = G.b < p.lo ? "bored" : G.b < p.hi - .6 ? "rapt" : G.b < p.hi ? "doubt" : "angry";
-          if (p.mood === "angry") G.bones.push({ i: i, t: 0, s: rnd(-9, 9) });
+          if (p.mood === "angry") hear("slap"); if (p.mood === "angry") G.bones.push({ i: i, t: 0, s: rnd(-9, 9) });
         });
         if (G.b >= 6.98 || G.folk.filter(function (p) { return p.mood === "angry"; }).length >= 3) land();
       }
@@ -763,7 +826,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     var take = function (k) { if (!k || G.mode !== "serve") return; G.ware = k; $("#wares").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.w === k); }); };
     function tick(now) {
       var dt = Math.min(.034, (now - last) / 1000 || 0); last = now;
-      step(dt); draw();
+      if (inView) { step(dt); draw(); }
       if (G.mode === "serve" || G.mode === "boast") requestAnimationFrame(tick); else going = false;
     }
     function step(dt) { G.pops.forEach(function (p) { p.a -= dt; }); G.pops = G.pops.filter(function (p) { return p.a > 0; }); if (G.mode === "serve") serve(dt); else if (G.mode === "boast") telling(dt); }
@@ -793,6 +856,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     $("#hallB").addEventListener("change", function () { if (G.mode === "idle") draw(); else if (G.mode === "serve" || G.mode === "boast") say("That counts from the next evening."); });
     $("#theme").addEventListener("click", function () { setTimeout(draw); });
     new ResizeObserver(fit).observe(box);
+    if (window.IntersectionObserver) new IntersectionObserver(function (l) { inView = l[l.length - 1].isIntersecting; }).observe(box);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
     over("Your hall is filling up", "Guests shout for a drink. Pull back, aim down the table, and let go. Too soft and it stops short. Too hard and it flies off the end.", "Open the doors", open);
     fit(); show();
@@ -934,7 +998,8 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     ["The game you play at home", [
       ["The mead hall", "Slide drinks down the table to shouting guests, then tell the tale as big as you dare.", "It is busy, funny, and every building changes it. It also turns the loud tale into something you do.", "Medium. One table, simple rules, and the fun is in the feel."],
       ["The ice game", "Fling your people across the ice in a rough ball game against another village.", "Every owner becomes a player with their own habit. It needs good opponents to stay fresh.", "Medium to expensive."],
-      ["The workshops", "Hammer, brew and saw by hand. Each building is its own small game.", "Every building gives you something new to do, but each one is small and wears out sooner.", "Expensive. It is many games, not one."],
+      ["A small game in every building", "One quick game per building, one try per visit. Winning gives a small bonus, and losing costs nothing.", "Every new building is a new toy. Every game must stay fun the tenth time, and ten of them can crowd out the voyage.", "Medium. Each game is small, but there are many."],
+      ["The jetty", "Fishing with no clock, no goal and no bonus. Fill a catch book.", "A calm corner for players who want one. It must never pay, or it becomes a chore.", "Cheap."],
       ["The chieftain’s chair", "Settle your people’s quarrels and catch the liar.", "It gives the village the most character, but each case is only new once.", "Expensive. It is all writing."]
     ]],
     ["Suggested for the village", [
@@ -993,6 +1058,982 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, show); else show();
   });
   count();
+})();
+</script>
+<script>
+/* Everything on this page you can play: the mead hall, and one small game per building.
+   All of it is a sketch. Every count, time and target here is a placeholder. */
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  var saved = function (k) { var v = null; try { v = JSON.parse(store.get(k)); } catch (e) {} return v && typeof v === "object" && !Array.isArray(v) ? v : {}; };
+  var rnd = function (a, b) { return a + Math.random() * (b - a); };
+  var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+  var lim = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var mix = function (a, b, t) { return a + (b - a) * lim(t, 0, 1); };
+  var far = function (ax, ay, bx, by) { return Math.sqrt((ax - bx) * (ax - bx) + (ay - by) * (ay - by)); };
+  var times = function (n) { return n === 1 ? "once" : n === 2 ? "twice" : n + " times"; };
+  var many = function (n, w) { return n + " " + w + (n === 1 ? "" : "s"); };
+
+  /* ═════════════ SOUND ═════════════ made from scratch, so there are no files to load */
+  var SND = (function () {
+    var ac = null, off = store.get("vv-village-quiet") === "1", hush = 0, born = 0;
+    function on(f) {
+      if (off || hush) return;
+      try { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); born = Date.now(); } if (ac.state !== "running") { ac.resume(); if (Date.now() - born > 600) return; } f(ac.currentTime); } catch (e) {}
+    }
+    function tone(f, d, type, v, to, wait) { on(function (t) {
+      t += wait || 0; var o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || "sine"; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + d);
+      g.gain.setValueAtTime(v || .1, t); g.gain.exponentialRampToValueAtTime(.0006, t + d);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + .02);
+    }); }
+    function hiss(d, f, v, wait) { on(function (t) {
+      t += wait || 0; var n = Math.floor(ac.sampleRate * d), b = ac.createBuffer(1, n, ac.sampleRate), a = b.getChannelData(0), i;
+      for (i = 0; i < n; i++) a[i] = (Math.random() * 2 - 1) * (1 - i / n);
+      var s = ac.createBufferSource(), q = ac.createBiquadFilter(), g = ac.createGain();
+      s.buffer = b; q.type = "bandpass"; q.frequency.value = f; q.Q.value = .8; g.gain.value = v || .15;
+      s.connect(q); q.connect(g); g.connect(ac.destination); s.start(t);
+    }); }
+    return {
+      ting: function (hi) { tone(hi ? 2100 : 1500, .3, "triangle", .11); tone(hi ? 3150 : 2260, .2, "sine", .05); hiss(.03, 3000, .2); },
+      tick: function () { tone(900, .03, "square", .012); },
+      thunk: function () { tone(170, .13, "square", .07, 60); hiss(.06, 700, .25); },
+      chop: function () { hiss(.07, 1900, .35); tone(260, .08, "triangle", .12, 120); },
+      note: function (n) { tone(392 * Math.pow(2, n / 12), .16, "triangle", .12); },
+      win: function () { [0, 4, 7, 12].forEach(function (n, i) { tone(523 * Math.pow(2, n / 12), .22, "triangle", .12, 0, i * .08); }); },
+      done: function () { tone(392, .16, "triangle", .1); tone(330, .3, "triangle", .1, 0, .14); },
+      honk: function () { tone(330, .11, "sawtooth", .07, 250); tone(300, .2, "sawtooth", .08, 210, .12); },
+      baa: function () { for (var i = 0; i < 6; i++) tone(430 - i * 12, .06, "sawtooth", .05, 400 - i * 12, i * .06); },
+      splash: function () { hiss(.35, 800, .35); },
+      slap: function () { hiss(.05, 1700, .7); tone(320, .05, "square", .05, 120); },
+      zap: function () { tone(120, .28, "sawtooth", .1, 90); },
+      yell: function () { tone(520, .35, "sawtooth", .07, 260); },
+      bell: function () { tone(660, 1.3, "sine", .12); tone(1330, .9, "sine", .05); tone(1990, .5, "sine", .03); },
+      toot: function () { tone(196, .16, "sawtooth", .06, 220); },
+      sneeze: function () { hiss(.1, 900, .2); hiss(.28, 2200, .6, .16); },
+      pop: function () { tone(420, .09, "sine", .16, 980); },
+      hush: function () { hiss(2.4, 420, .035); },
+      swish: function () { hiss(.12, 1300, .12); },
+      splat: function () { hiss(.12, 420, .5); tone(180, .1, "sine", .12, 80); },
+      boo: function () { tone(180, .5, "sawtooth", .05, 130); tone(150, .5, "sawtooth", .05, 110); },
+      purr: function () { for (var i = 0; i < 8; i++) tone(70, .03, "sawtooth", .08, 60, i * .045); },
+      quiet: function (f) { hush++; try { f(); } finally { hush--; } },
+      isOff: function () { return off; },
+      set: function (v) { off = v; store.set("vv-village-quiet", v ? "1" : "0"); }
+    };
+  })();
+
+  /* ═════════════ DRAWING KIT ═════════════ c is whichever picture is being drawn right now */
+  var c = null, W = 800, H = 450, tall = false, FONT = getComputedStyle(document.documentElement).getPropertyValue("--display") || "sans-serif";
+  var INK = "#1D2A2D", CREAM = "#F6F1E4", WOOD = "#8B6A45", DARK = "#6D5133", RED = "#C0432F", GOLD = "#E2A93B", SEA = "#2F7C8A", GREEN = "#5E9A62";
+  var disc = function (x, y, r, col) { c.fillStyle = col; c.beginPath(); c.arc(x, y, Math.max(0, r), 0, 7); c.fill(); };
+  var oval = function (x, y, a, b, col, rot) { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, Math.max(0, a), Math.max(0, b), rot || 0, 0, 7); c.fill(); };
+  var block = function (x, y, w, h, r, col) { c.fillStyle = col; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
+  var line = function (pts, w, col) { c.strokeStyle = col; c.lineWidth = w; c.lineCap = c.lineJoin = "round"; c.beginPath(); pts.forEach(function (p, i) { if (i) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); c.stroke(); };
+  var shape = function (pts, col) { c.fillStyle = col; c.beginPath(); pts.forEach(function (p, i) { if (i) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); c.closePath(); c.fill(); };
+  var text = function (t, x, y, px, col, edge, align) { c.font = "800 " + px + "px " + FONT; c.textAlign = align || "center"; c.textBaseline = "middle"; if (edge) { c.lineWidth = Math.max(4, px * .22); c.strokeStyle = edge; c.lineJoin = "round"; c.strokeText(t, x, y); } c.fillStyle = col; c.fillText(t, x, y); };
+  var at = function (x, y, rot, s, f) { c.save(); c.translate(x, y); if (rot) c.rotate(rot); if (s !== 1) c.scale(s, s); f(); c.restore(); };
+  var wrap = function (t, w, px) { c.font = "800 " + px + "px " + FONT; var rows = [""]; t.split(" ").forEach(function (q) { var l = rows.length - 1, n = (rows[l] + " " + q).trim(); if (rows[l] && c.measureText(n).width > w) rows.push(q); else rows[l] = n; }); return rows; };
+  var bubble = function (t, x, y, w, px, tipX, tipY) { var rows = wrap(t, w - 28, px), h = rows.length * px * 1.2 + 20; if (tipX !== undefined) shape([[x + (tipX > x ? 6 : -22), y], [x + (tipX > x ? 22 : -6), y], [tipX, tipY]], CREAM); block(x - w / 2, y - h / 2, w, h, 12, CREAM); rows.forEach(function (r, i) { text(r, x, y + (i - (rows.length - 1) / 2) * px * 1.2, px, INK); }); };
+
+  /* the people of the village */
+  var FOLK = [
+    { name: "The child", lo: 3.3, hi: 6.6, skin: "#F0C9A4", hair: "#D9A441", cloak: "#5B8C6E", small: 1 },
+    { name: "The smith", lo: .9, hi: 2.9, skin: "#D9A27C", hair: "#3A2A22", cloak: "#7A4B3A", beard: 1, lip: "#EDB39A" },
+    { name: "The healer", lo: 1.4, hi: 4, skin: "#C98F68", hair: "#A33F2B", cloak: "#3F7C86" },
+    { name: "The fisherman", lo: .8, hi: 3.1, skin: "#E6B48E", hair: "#C9CDCB", cloak: "#4A6272", beard: 1 },
+    { name: "The stranger", lo: 2.2, hi: 4.9, skin: "#B97F5B", hair: "#1F2426", cloak: "#6B5A86" }
+  ];
+  /* one head. moods: bored, rapt, doubt, angry, cheer, yell */
+  function head(x, y, r, f, m) {
+    var k = r / 44, dark = INK;
+    disc(x, y - 5 * k, r + 4 * k, f.hair); disc(x, y, r, f.skin);
+    if (f.beard) { c.fillStyle = f.hair; c.beginPath(); c.arc(x, y + 5 * k, r, .25, Math.PI - .25); c.fill(); }
+    c.fillStyle = f.hair; c.beginPath(); c.arc(x, y - 3 * k, r, Math.PI + .64, -.64); c.fill();
+    var wide = (m === "rapt" || m === "cheer" ? 8 : m === "yell" ? 10 : 6) * k, ey = y - 2 * k;
+    [-1, 1].forEach(function (s) {
+      var ex = x + s * r * .36; disc(ex, ey, wide, "#fff"); disc(ex, ey, wide * (m === "yell" ? .3 : .5), dark);
+      if (m === "bored") { c.fillStyle = f.skin; c.fillRect(ex - 8 * k, ey - 8 * k, 16 * k, 8 * k); }
+      var up = (m === "doubt" && s === 1 ? -20 : m === "rapt" || m === "cheer" ? -16 : m === "yell" ? -19 : -11) * k, slant = (m === "angry" ? 4 * s : m === "yell" ? -4 * s : 0) * k;
+      line([[ex - 8 * k, ey + up + slant], [ex + 8 * k, ey + up - slant]], 3.4 * k, dark);
+    });
+    var my = y + r * .5; c.strokeStyle = f.lip || dark; c.lineWidth = 3.4 * k; c.lineCap = "round"; c.beginPath();
+    if (m === "rapt" || m === "cheer") { c.fillStyle = "#5B1F1A"; c.arc(x, my - 4 * k, (m === "cheer" ? 13 : 9) * k, 0, Math.PI); c.closePath(); c.fill(); }
+    else if (m === "yell") { c.fillStyle = "#5B1F1A"; c.ellipse(x, my + 2 * k, 11 * k, 14 * k, 0, 0, 7); c.fill(); }
+    else if (m === "doubt") { c.moveTo(x - 10 * k, my + 3 * k); c.quadraticCurveTo(x, my + 2 * k, x + 11 * k, my - 5 * k); c.stroke(); }
+    else if (m === "angry") { c.arc(x, my + 8 * k, 10 * k, Math.PI + .3, -.3); c.stroke(); }
+    else { c.moveTo(x - 9 * k, my); c.lineTo(x + 9 * k, my); c.stroke(); }
+  }
+  var goose = function (x, y, dir, s, wob, mean) { at(x, y, 0, s, function () { c.scale(dir < 0 ? -1 : 1, 1); line([[-5, 8], [-7 + (wob || 0), 16]], 3, "#E08A2B"); line([[4, 8], [5 - (wob || 0), 16]], 3, "#E08A2B"); oval(-2, 0, 15, 10, "#F7F5EE"); shape([[-14, -4], [-23, -9], [-13, 4]], "#F7F5EE"); line([[9, -4], [13, -18]], 7, "#F7F5EE"); disc(14, -20, 6, "#F7F5EE"); shape([[18, -23], [29, -19], [18, -16]], "#E08A2B"); disc(16, -21, 1.7, INK); oval(-3, 0, 8, 5, "#DDD9CC"); if (mean) line([[11, -27], [19, -23]], 2.6, RED); }); };
+
+  /* small bits of theatre every game can use */
+  var FX = { bits: [], pops: [], shake: 0 };
+  var burst = function (x, y, col, n, sp) { for (var i = 0; i < (n || 10); i++) { var a = rnd(0, 6.3), v = rnd(.3, 1) * (sp || 180); FX.bits.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, a: 1, r: rnd(2, 5), col: col }); } };
+  var pop = function (t, x, y, col, px) { FX.pops.push({ t: t, x: x, y: Math.max(26, y), a: 1.1, col: col || INK, px: px || 22 }); };
+  var shake = function (n) { FX.shake = Math.max(FX.shake, n); };
+  function fxStep(dt) {
+    FX.bits.forEach(function (b) { b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 420 * dt; b.a -= dt * 1.5; }); FX.bits = FX.bits.filter(function (b) { return b.a > 0; });
+    FX.pops.forEach(function (p) { p.a -= dt; }); FX.pops = FX.pops.filter(function (p) { return p.a > 0; }); FX.shake = Math.max(0, FX.shake - dt * 40);
+  }
+  function fxDraw() {
+    FX.bits.forEach(function (b) { c.globalAlpha = lim(b.a, 0, 1); disc(b.x, b.y, b.r, b.col); });
+    FX.pops.forEach(function (p) { c.globalAlpha = lim(p.a * 1.6, 0, 1); var k = p.a > .98 ? 1 + (p.a - .98) * 4 : 1; c.font = "800 " + p.px + "px " + FONT; var hw = Math.min(W / 2, c.measureText(p.t).width / 2 + 10); text(p.t, lim(p.x, hw, W - hw), p.y - (1.1 - p.a) * 34, p.px * k, p.col, CREAM); }); c.globalAlpha = 1;
+  }
+  var stop = function () { FX.bits = []; FX.pops = []; FX.shake = 0; };
+  /* ═════════════ THE SMALL GAMES ═════════════
+     Each entry makes a fresh game: step(dt) moves it, draw() paints it, down/move/up are your hand.
+     goal wins the small bonus. best is the owner's own record, there for pride only. */
+  var GAMES = {};
+
+  /* ── Lumber yard ── slash */
+  GAMES.lumber = { b: "Lumber yard", verb: "SPLIT!", kin: "Fruit Ninja", unit: "point",
+    how: "Press and slash through the logs. Two or more in one stroke count for much more. Do not hit the hen.",
+    bonus: "one extra plank of timber", goal: 50, best: 320,
+    win: "The lumberman nods. That is a speech, for him.", lose: "The lumberman says the logs won today.",
+    make: function () {
+      var g = { dur: 35, left: 35, score: 0, logs: [], next: .1, cut: null, trail: [], hens: 0, blind: 0, sid: 0, stun: 0, t: 0, G: tall ? 760 : 640, plume: [] };
+      var toss = function (k) { var x = rnd(W * .16, W * .84), up = tall ? rnd(.5, .8) : rnd(.58, .84); g.logs.push({ k: k, x: x, y: H + 46, vx: (W / 2 - x) * rnd(.1, .4) + rnd(-25, 25), vy: -Math.sqrt(2 * g.G * (H * up + 46)), a: rnd(0, 3), va: rnd(-2.4, 2.4), len: k === "hen" ? 30 : 100, r: k === "hen" ? 19 : 21, gen: 0, sid: 0 }); };
+      var end = function () { if (g.cut && g.cut.n > 2) { pop(g.cut.n + " IN ONE STROKE!", W / 2, 60, RED, 30); SND.win(); } g.cut = null; };
+      var near = function (px, py, l) { var ca = Math.cos(l.a), sa = Math.sin(l.a), u = lim((px - l.x) * ca + (py - l.y) * sa, -l.len / 2 + 8, l.len / 2 - 8); return far(px, py, l.x + ca * u, l.y + sa * u); };
+      g.step = function (dt) {
+        g.left -= dt; g.next -= dt; g.blind -= dt; g.stun -= dt; g.t += dt;
+        if (g.left < 9.5 && !g.trunk) { g.trunk = 1; g.next = 5; g.logs.push({ k: "log", big: 9, x: W / 2, y: -90, vx: 0, vy: 0, a: .2, va: 0, len: Math.min(W * .8, 400), r: 46, gen: 0, sid: 0, hit: 0 }); pop("THE BIG ONE!", W / 2, H * .3, RED, 40); SND.thunk(); shake(8); }
+        if (g.next <= 0 && g.left > 1.7) {
+          var rush = g.left < 8, n = rush ? 3 : g.left > 31 ? 2 : pick([1, 2, 2, 3]);
+          for (var i = 0; i < n; i++) toss("log");
+          if (g.left < 29 && Math.random() < (rush ? .25 : .45)) toss("hen");
+          g.next = rush ? .75 : mix(1.35, 1.05, 1 - g.left / 35);
+        }
+        g.logs.forEach(function (l) { if (l.big) { l.y += (H * .42 + Math.sin(g.t * 2) * 14 - l.y) * Math.min(1, dt * 2.4); l.a += Math.sin(g.t * 1.6) * .5 * dt; return; } l.vy += g.G * dt; l.x += l.vx * dt; l.y += l.vy * dt; l.a += l.va * dt; });
+        g.logs = g.logs.filter(function (l) { return l.y < H + 60 || l.vy < 0; });
+        if (g.cut) { g.cut.t += dt; if (g.cut.t > .45) end(); }
+        g.trail.forEach(function (p) { p[2] -= dt * 5; }); g.trail = g.trail.filter(function (p) { return p[2] > 0; });
+        g.plume.forEach(function (p) { p.y += p.v * dt; p.a += dt * p.w; p.x += Math.sin(p.a * 2) * 40 * dt; });
+      };
+      g.down = function (x, y) { g.held = true; g.cut = { t: 0, n: 0, x: x, y: y, id: ++g.sid }; g.trail = [[x, y, 1]]; SND.swish(); };
+      g.up = function () { g.held = false; end(); };
+      g.move = function (x, y) {
+        if (!g.cut) { if (g.held && g.stun <= 0) g.down(x, y); return; }
+        var q = g.cut, d = far(x, y, q.x, q.y), n = Math.ceil(d / 9), i;
+        for (i = 1; i <= n && g.cut; i++) {
+          var px = q.x + (x - q.x) * i / n, py = q.y + (y - q.y) * i / n;
+          g.logs.slice().forEach(function (l) {
+            if (!g.cut || l.sid === q.id || l.gen > 1 || near(px, py, l) > l.r) return;
+            if (l.big) { if (g.t - l.hit < .11) return; l.hit = g.t; l.big--; g.score += 2; pop("+2", px, py - 20, RED, 24); SND.chop(); SND.note(18 - l.big * 2); burst(px, py, "#E9CFA0", 12, 260); shake(7); l.cuts = (l.cuts || []).concat([[lim((px - l.x) * Math.cos(l.a) + (py - l.y) * Math.sin(l.a), -l.len / 2 + 10, l.len / 2 - 30)]]);
+              if (!l.big) { g.logs.splice(g.logs.indexOf(l), 1); g.score += 10; pop("TIMBER! +10", W / 2, H * .3, RED, 44); SND.win(); shake(16); g.next = .9; for (var z = 0; z < 7; z++) g.logs.push({ k: "log", x: l.x + (z - 3) * l.len / 7, y: l.y, vx: (z - 3) * 55, vy: rnd(-430, -250), a: rnd(0, 3), va: rnd(-4, 4), len: 100, r: 21, gen: 0, sid: 0 }); g.cut = null; } return; }
+            if (l.k === "hen") {
+              l.sid = q.id; g.hens++; g.blind = 1.7; g.stun = .8; var lost = Math.min(10, g.score); g.score -= lost; l.vy = -420; SND.honk(); pop(lost ? "BAWK! -" + lost : "BAWK!", l.x, l.y, RED, 34); shake(9);
+              for (var j = 0; j < 26; j++) g.plume.push({ x: rnd(0, W), y: rnd(-H * .7, H * .5), v: rnd(120, 230), a: rnd(0, 6), w: rnd(1, 3), s: rnd(1.4, 2.8) });
+              g.cut = null; return;
+            }
+            q.n++; g.score += q.n; pop("+" + q.n, l.x, l.y - 24, q.n > 1 ? RED : INK, 18 + q.n * 3); SND.chop(); if (q.n > 1) SND.note(q.n * 2); burst(l.x, l.y, "#E9CFA0", 7, 170); shake(1 + q.n);
+            g.logs.splice(g.logs.indexOf(l), 1);
+            [-1, 1].forEach(function (s) { var ca = Math.cos(l.a), sa = Math.sin(l.a); g.logs.push({ k: "log", x: l.x + ca * s * l.len / 4, y: l.y + sa * s * l.len / 4, vx: l.vx + ca * s * 95, vy: Math.min(l.vy, 40) - 70, a: l.a, va: l.va + s * 2.4, len: l.len / 2, r: l.r, gen: l.gen + 1, sid: q.id }); });
+          });
+        }
+        q.x = x; q.y = y; g.trail.push([x, y, 1]);
+      };
+      g.draw = function () {
+        c.fillStyle = "#CFE0DD"; c.fillRect(0, 0, W, H);
+        for (var i = -1; i < 9; i++) { var x = i * W / 7 + 30, h = 110 + (i * 53 % 60); shape([[x - 44, H], [x, H - h - 60], [x + 44, H]], i % 2 ? "#8FAE93" : "#9DBAA0"); }
+        block(0, H - 26, W, 40, 0, "#A98B5F");
+        [.08, .92].forEach(function (u, k) { oval(W * u, H - 2, 34, 18, FOLK[k ? 3 : 1].cloak); head(W * u, H - 26, 22, FOLK[k ? 3 : 1], g.blind > 0 ? "yell" : "rapt"); });
+        g.logs.forEach(function (l) { at(l.x, l.y, l.a, 1, function () {
+          if (l.k === "hen") { oval(0, 0, 20, 15, l.sid ? "#EBC9B2" : "#B5602F"); disc(17, -10, 9, l.sid ? "#EBC9B2" : "#B5602F"); shape([[24, -12], [34, -8], [24, -5]], GOLD); shape([[12, -18], [17, -25], [22, -18]], RED); disc(19, -12, 2, INK); shape([[-16, -4], [-32, -14], [-18, 7]], "#8E4722"); return; }
+          var h = l.len / 2; block(-h, -l.r, l.len, l.r * 2, 8, DARK); block(-h, -l.r + 4, l.len, l.r * 1.1, 6, WOOD); line([[-h * .6, 3], [h * .3, 4]], 2, DARK);
+          oval(h - 2, 0, 9, l.r, "#E9CFA0"); oval(h - 2, 0, 5, l.r * .55, "#D2AC74"); if (l.gen) oval(-h + 2, 0, 9, l.r, "#F3DFB6"); (l.cuts || []).forEach(function (u) { shape([[u[0] - 9, -l.r], [u[0] + 9, -l.r], [u[0], l.r * .5]], "#E9CFA0"); });
+        }); });
+        if (g.trail.length > 1) for (i = 1; i < g.trail.length; i++) line([g.trail[i - 1], g.trail[i]], 2 + 9 * g.trail[i][2] * i / g.trail.length, "#fff");
+        if (g.blind > 0) g.plume.forEach(function (p) { at(p.x, p.y, Math.sin(p.a), p.s, function () { oval(0, 0, 9, 30, CREAM); line([[0, -28], [0, 34]], 1.6, "#C9BFA8"); }); }); else g.plume = [];
+      };
+      return g;
+    } };
+
+  /* ── Smithy ── echo the beat */
+  GAMES.smithy = { b: "Smithy", verb: "HAMMER!", kin: "Simon", unit: "point", tap: 1,
+    how: "The smith hammers a beat. When it is your turn, tap the same beat back. A whole beat with no slips pays extra. A stray tap hits your thumb.",
+    bonus: "one extra fire pot", goal: 46, best: 98,
+    win: "The smith nods. Once.", lose: "The smith takes the hammer back. Gently.",
+    make: function () {
+      var two = function (l) { var a = pick(l), b; do { b = pick(l); } while (b === a); return [a, b]; };
+      var S4 = [[0, 2, 4, 6]].concat(two([[0, 2, 3, 4], [0, 3, 4, 6], [0, 1, 2, 4], [0, 2, 4, 7], [0, 2, 5, 6], [0, 4, 5, 6]]), two([[0, 2, 4, 5, 6], [0, 2, 3, 4, 6], [0, 2, 4, 6, 7], [0, 1, 2, 4, 6], [0, 3, 4, 6, 7], [0, 2, 3, 6, 7]]), two([[0, 1, 3, 4, 6], [0, 2, 3, 5, 6], [0, 3, 4, 5, 7], [0, 1, 4, 5, 7], [0, 3, 5, 6, 7], [0, 1, 3, 6, 7]]));
+      var R = S4.map(function (p) { return { call: p, ans: p }; }); R[5].sneeze = pick(R[5].call.slice(1));
+      R.push(pick([{ call: [0, 2, 3, 4, 6], ans: [2, 4], word: ["Shave", "and", "a", "hair", "cut…"], say: ["TWO", "PIGS!"] }, { call: [0, 1, 2, 3, 4], ans: [2, 3, 4], word: ["Who", "ate", "all", "the", "cheese?"], say: ["WAS", "THE", "GOAT!"] }, { call: [0, 2, 3, 4], ans: [0, 2, 4], word: ["What", "do", "we", "drink?"], say: ["MEAD!", "MEAD!", "MEAD!"] }])); R[7].joke = 1;
+      var g = { rounds: R, r: 0, x: 0, score: 0, hit: [], max: 0, thumb: 0, bend: 0, mine: 0, his: 0, last: -1, mark: "", over: false, part: 0 };
+      R.forEach(function (q) { g.max += q.ans.length * 2 + 4; });
+      g.dot = function (n) { var w = Math.min(W - 60, 560); return W / 2 - w / 2 + w / 8 * (n + .5); }; g.ay = H - 130;
+      var d = g.slot = function () { return 60 / mix(112, 158, g.r / 7) / 2; };
+      g.step = function (dt) {
+        var s = d(), was = Math.floor(g.x / s), q = R[g.r]; g.x += dt; g.mine = Math.max(0, g.mine - dt * 7); g.his = Math.max(0, g.his - dt * 7); g.thumb = Math.max(0, g.thumb - dt); g.snot = Math.max(0, (g.snot || 0) - dt);
+        for (var n = was + 1; n <= Math.floor(g.x / s) && n < 16; n++) { if (n % 2 === 0) SND.tick(); if (n < 8 && q.call.indexOf(n) > -1) { SND.ting(0); g.his = 1; burst(W * .5, g.ay, GOLD, 5, 150); if (q.sneeze === n) { SND.sneeze(); g.snot = .5; shake(8); pop("ACHOO!", W * .3, g.ay - 100, INK, 34); } if (q.word) pop(q.word[q.call.indexOf(n)], g.dot(n), 112, INK, 24); } }
+        if (g.x === dt || was < 0) SND.tick();
+        if (g.x >= 16.2 * s) { var got = q.ans.filter(function (a, i) { return g.hit[i]; }).length; if (got === q.ans.length && !g.slip) { g.score += 4; pop(q.joke ? "HA! +4" : "Clean! +4", W / 2, 120, GREEN, 30); SND.win(); } g.slip = 0; g.r++; g.x = -s * .001; g.hit = []; if (g.r >= R.length) { g.r = R.length - 1; g.x = 16 * s; g.over = true; } }
+        g.part = (g.r + g.x / (16 * s)) / R.length;
+      };
+      g.down = function () {
+        var s = d(), q = R[g.r], t = g.x - 8 * s, bi = -1, bd = 9; g.mine = 1;
+        if (t < -.15) { SND.tick(); if (!(g.told > g.x)) { pop("Listen first", W / 2, 200, INK, 24); g.told = g.x + .5; } return; }
+        q.ans.forEach(function (a, i) { var e = Math.abs(t - a * s); if (!g.hit[i] && e < bd) { bd = e; bi = i; } });
+        if (bd < .065) { g.hit[bi] = 2; g.score += 2; SND.ting(1); burst(W / 2, g.ay, "#FFE9A8", 16, 260); pop(q.joke ? q.say[bi] : q.sneeze === q.ans[bi] ? "ACHOO!" : "TING!", g.dot(q.ans[bi]), 112, RED, q.joke ? 38 : 26); shake(4); }
+        else if (bd < .135) { g.hit[bi] = 1; g.score += 1; SND.ting(0); burst(W / 2, g.ay, GOLD, 7, 180); pop(q.joke ? q.say[bi].toLowerCase() : t < q.ans[bi] * s ? "early" : "late", g.dot(q.ans[bi]), 112, INK, 20); shake(2); }
+        else { g.thumb = 1.2; g.bend++; g.slip = 1; g.score = Math.max(0, g.score - 2); SND.thunk(); SND.yell(); pop("My thumb!", W * .72, g.ay - 90, RED, 24); shake(6); }
+      };
+      g.made = function () { var k = g.score / 46; return k < .35 ? "a spoon" : k < .7 ? "a very long nail" : k < 1 ? "a butter knife" : k < 1.5 ? "a decent axe" : k < 2.2 ? "a proper sword" : "a sword that hums"; };
+      g.quip = function () { return "You made " + g.made() + "."; };
+      g.draw = function () {
+        var q = R[g.r], s = d(), yours = g.x > 7.5 * s, ay = g.ay = H - 130, i;
+        c.fillStyle = yours ? "#8A4B36" : "#5B4A4A"; c.fillRect(0, 0, W, H); var fire = c.createRadialGradient(W / 2, H, 20, W / 2, H, W * .6); fire.addColorStop(0, "rgba(255,150,60," + (.55 + Math.sin(g.x * 9) * .05) + ")"); fire.addColorStop(1, "rgba(255,150,60,0)"); c.fillStyle = fire; c.fillRect(0, 0, W, H); block(0, H - 60, W, 60, 0, "#241C1D");
+        oval(W / 2, H + 10, W * .5, 60, "#5B3326"); [[-1, "#8B8F86"], [1, SEA]].forEach(function (m) { oval(W / 2 + m[0] * (tall ? 158 : 176), ay + 40, tall ? 34 : 44, 52, m[1]); });
+        shape([[W / 2 - 70, ay + 6], [W / 2 + 84, ay + 6], [W / 2 + 34, ay + 34], [W / 2 + 30, ay + 70], [W / 2 - 34, ay + 70], [W / 2 - 36, ay + 34]], "#5C6B72");
+        var k = g.score / g.max, len = 40 + k * 130; line([[W / 2 - 60, ay - 1], [W / 2 - 60 + len * .5, ay - 3 - Math.min(12, g.bend)], [W / 2 - 60 + len, ay - 1]], 11, yours ? "#FFB347" : "#F08A3C");
+        head(W / 2 - (tall ? 164 : 182), ay - 34, tall ? 32 : 40, FOLK[1], g.snot > 0 ? "yell" : g.thumb > 0 ? "doubt" : g.his > .3 ? "cheer" : "bored"); head(W / 2 + (tall ? 164 : 182), ay - 34, tall ? 32 : 40, { skin: "#E6B48E", hair: "#A9762F", beard: 1 }, g.thumb > 0 ? "yell" : g.mine > .3 ? "cheer" : "rapt");
+        [[-1, g.his], [1, g.mine]].forEach(function (m) { at(W / 2 + m[0] * (tall ? 118 : 124), ay + 14, m[0] * (.02 - 1.4 * m[1]), 1, function () { line([[0, 0], [0, -74]], 8, "#A9835A"); block(-22, -92, 44, 24, 5, "#9FB0B5"); }); });
+        if (g.thumb > 0) { disc(W / 2 + (tall ? 118 : 124), ay + 12, 13 + 5 * Math.sin(g.thumb * 20), "#E0503C"); }
+        var bw = Math.min(W - 60, 560), x0 = W / 2 - bw / 2, y = 56, gap = bw / 8;
+        block(x0 - 10, y - 30, bw + 20, 60, 30, "rgba(0,0,0,.35)");
+        for (i = 0; i < 8; i++) {
+          var x = x0 + gap * (i + .5), list = yours ? q.ans : q.call, on = list.indexOf(i), lit = yours ? g.hit[on] : on > -1 && g.x > i * s, hide = yours && g.r > 3 && !lit;
+          disc(x, y, 4, "rgba(255,255,255,.28)");
+          if (on > -1 && !(hide && !q.joke)) { if (lit) disc(x, y, yours && lit === 1 ? 12 : 16, yours ? (lit === 2 ? "#FFE28A" : GOLD) : "#F08A3C"); else { c.strokeStyle = yours ? "#FFE28A" : "rgba(255,255,255,.4)"; c.lineWidth = 3; c.beginPath(); c.arc(x, y, 14, 0, 7); c.stroke(); } }
+        }
+        var u = (yours ? g.x - 8 * s : g.x) / s; if (u > -.6 && u < 8.4) disc(x0 + gap * (u + .5), y - 34 - Math.abs(Math.sin(u * Math.PI)) * 14, 8, yours ? "#fff" : "#F08A3C");
+        text(yours ? "YOUR TURN" : "LISTEN", W / 2, 152, 24, yours ? "#FFE28A" : "rgba(255,255,255,.6)");
+        if (yours && g.r > 3 && !q.joke) text("from memory!", W / 2, 178, 16, "rgba(255,255,255,.75)");
+      };
+      return g;
+    } };
+
+  /* ── Healer ── pull it out without touching the sides */
+  GAMES.healer = { b: "Healer’s hut", verb: "PULL!", kin: "Operation", unit: "patient",
+    how: "Press anywhere and drag to pull it out. Do not touch the sides. Three screams, and they walk out.",
+    bonus: "one extra healing draught", goal: 4, best: 10,
+    win: "The healer nods. You may keep the fork.", lose: "The healer says they will live. Probably.",
+    make: function () {
+      var CASES = [["arrow", "I was only holding the apple."], ["fork", "Dinner got heated."], ["crab", "We used to be friends."], ["herring", "I have no idea. None."], ["axe", "It came free with a bigger axe."], ["spoon", "The soup was very good."], ["candle", "I wanted to glow."], ["comb", "My beard fought back."], ["bone", "It is not mine."], ["horn", "I was told to toot it."]];
+      var g = { dur: 40, left: 40, sore: 0, quit: 0, score: 0, ouch: 0, beat: 0, n: 0, calm: 0, order: CASES.slice().sort(function () { return Math.random() - .5; }), t: 0 };
+      function next() {
+        var L = g.score, k = Math.min(3, 1 + L * .35), amp = Math.min(tall ? 95 : 92, 26 + L * 11), i, u; g.w = Math.max(36, 78 - L * 5); g.peep = false; g.path = []; g.k = L; g.sway = L > 3 ? Math.min(20, (L - 3) * 4) : 0;
+        var flip = Math.random() < .5 ? 1 : -1; g.amp = amp;
+        for (i = 0; i <= 60; i++) { u = i / 60; var off = Math.sin(u * Math.PI * k) * amp * flip; g.path.push(tall ? [W / 2 + off, 250 + u * (H - 250 + 10)] : [270 + u * (W - 270 + 10), H * .56 + off]); }
+        g.p = g.path[2].slice(); g.i = 2; g.hold = false; g.it = g.n % 10 === 4 ? ["goose", "It was open when it flew in."] : g.order[g.n % g.order.length]; g.f = { skin: pick(["#F0C9A4", "#E6B48E", "#D9A27C", "#C98F68", "#B97F5B"]), hair: pick(["#D9A441", "#3A2A22", "#A33F2B", "#C9CDCB", "#1F2426"]), beard: Math.random() < .6, lip: "#8A4A3A" }; g.mood = "bored"; g.calm = 0; g.near = 0; g.sore = 0; g.gone = false;
+      }
+      next();
+      var shift = function (i) { return g.sway * Math.sin(g.t * 1.7 + i * .06) * Math.min(1, i / 12); };
+      var spot = function (i) { var q = g.path[i], s = shift(i); return tall ? [q[0] + s, q[1]] : [q[0], q[1] + s]; };
+      function check() {
+        var bi = 0, bd = 1e9, i; for (i = Math.max(0, g.i - 8); i <= Math.min(60, g.i + 8); i++) { var q = spot(i), d = far(g.p[0], g.p[1], q[0], q[1]); if (d < bd) { bd = d; bi = i; } }
+        g.i = bi; g.near = bd / (g.w / 2 - (g.it[0] === "axe" && g.n > 1 ? 12 : 9));
+        if (bi >= 58) { g.score++; g.n++; pop(pick(["POP!", "Out!", "Ahhh."]), W / 2, H * .3, GREEN, 40); SND.pop(); SND.note(g.score * 2); burst(g.p[0] - (tall ? 0 : 20), g.p[1] - (tall ? 20 : 0), CREAM, 16, 220); g.beat = .75; g.hold = false; g.out = { x: lim(g.p[0], 40, W - 40), y: lim(g.p[1], 40, H - 40), vx: tall ? rnd(-90, 90) : -190, vy: -330, a: 0 }; if (g.it[0] === "goose") { SND.honk(); pop("HONK!", W / 2, H * .5, RED, 46); shake(8); } if (!g.peep && g.score < 7) { var more = g.score < 4 ? 2 : 1; g.left = Math.min(g.dur, g.left + more); pop("Not a peep! +" + (more > 1 ? "2 seconds" : "1 second"), W / 2, H * .3 + 44, INK, 22); } return true; }
+        if (g.near >= 1) { g.ouch++; g.peep = true; SND.zap(); SND.yell(); shake(12); pop(pick(["AAAH!", "OW!", "MOTHER!", "NOT THERE!"]), W / 2, H * .3, RED, 42); g.i = Math.max(2, bi - 14); g.p = spot(g.i).slice(); g.hold = false; g.near = 0; g.yell = .7; if (++g.sore > 2) { g.quit++; g.n++; g.gone = true; g.beat = 1.3; g.out = null; pop("“I’M LEAVING!”", W / 2, H * .3 + 52, INK, 28); SND.boo(); } return true; }
+        return false;
+      }
+      g.step = function (dt) { g.t += dt; g.yell = Math.max(0, (g.yell || 0) - dt); g.left -= dt; if (g.beat > 0) { var u = g.out; if (u) { u.x += u.vx * dt; u.y += u.vy * dt; u.vy += 900 * dt; u.a += dt * 9; } g.beat -= dt; if (g.beat <= 0) next(); return; } if (g.hold && g.it[0] === "crab" && g.n > 1) { g.p[tall ? 0 : 1] += Math.sin(g.t * 2.4) * 36 * dt; if (!g.sway) check(); } if (g.sway && g.hold) check(); else if (g.sway) { g.p = spot(g.i).slice(); } };
+      g.down = function (x, y) { if (g.beat > 0) return; g.hold = true; g.lx = x; g.ly = y; };
+      g.up = function () { g.hold = false; };
+      g.move = function (x, y) { if (!g.hold || g.beat > 0) return; if (g.it[0] === "horn" && (g.toot = (g.toot || 0) + Math.abs(x - g.lx) + Math.abs(y - g.ly)) > 46) { g.toot = 0; SND.toot(); pop("toot", g.p[0], g.p[1] - 34, INK, 18); } var slip = g.it[0] === "herring" && g.n > 1 ? 1.3 : 1, dx = x - g.lx, dy = y - g.ly, n = Math.max(1, Math.ceil(Math.sqrt(dx * dx + dy * dy) * slip / 5)); dx *= slip; dy *= slip; g.lx = x; g.ly = y; for (var i = 0; i < n; i++) { g.p[0] += dx / n; g.p[1] += dy / n; if (check()) return; } };
+      g.quip = function () { return g.quit ? (g.quit > 1 ? g.quit + " patients" : "One patient") + " walked out." : g.ouch ? "They screamed " + times(g.ouch) + "." : g.score ? "Nobody screamed. The healer is suspicious." : ""; };
+      function thing(k, x, y, a) { if (k === "goose") { goose(x, y + 6, -1, .95, Math.sin(g.t * 20) * 3); return; } at(x, y, a, 1, function () {
+        if (k === "arrow") { line([[-22, 0], [22, 0]], 4, DARK); shape([[-22, -7], [-32, 0], [-22, 7]], "#8FA0A6"); shape([[14, -8], [26, -8], [20, 0], [26, 8], [14, 8]], RED); }
+        else if (k === "fork") { line([[-6, 0], [26, 0]], 5, "#9FB0B5"); [-6, 0, 6].forEach(function (y2) { line([[-24, y2], [-8, y2]], 3, "#9FB0B5"); }); line([[-8, -6], [-8, 6]], 4, "#9FB0B5"); }
+        else if (k === "crab") { var o = Math.sin(g.t * 14) * 2; oval(0, 0, 13, 10, "#D9552F"); disc(-14, -8 + o, 5, "#D9552F"); disc(-14, 8 - o, 5, "#D9552F"); disc(6, -5, 3, "#fff"); disc(6, 5, 3, "#fff"); disc(7, -5, 1.5, INK); disc(7, 5, 1.5, INK); }
+        else if (k === "herring") { oval(0, 0, 20, 8, "#8FB3BF"); shape([[14, 0], [28, -9], [28, 9]], "#6F98A6"); disc(-12, -2, 2, INK); }
+        else if (k === "axe") { line([[-10, 0], [28, 0]], 5, DARK); shape([[-22, -14], [-4, -6], [-4, 6], [-22, 14]], "#9FB0B5"); }
+        else if (k === "spoon") { line([[-6, 0], [26, 0]], 5, "#B98C55"); oval(-14, 0, 11, 8, "#B98C55"); oval(-14, 0, 7, 5, "#8B6A45"); }
+        else if (k === "candle") { block(-16, -6, 36, 12, 3, CREAM); oval(-23, 0, 7, 4 + Math.sin(g.t * 20), GOLD); }
+        else if (k === "comb") { block(-18, -10, 38, 8, 3, "#D9C9A0"); for (var i = -16; i < 20; i += 5) line([[i, -3], [i, 9]], 2.4, "#D9C9A0"); }
+        else if (k === "bone") { line([[-14, 0], [16, 0]], 7, CREAM); [[-16, -5], [-16, 5], [18, -5], [18, 5]].forEach(function (q) { disc(q[0], q[1], 6, CREAM); }); }
+        else { shape([[-24, 2], [20, -10], [24, 0], [20, 10]], "#CDB68A"); oval(21, 0, 4, 10, DARK); }
+      }); }
+      g.draw = function () {
+        c.fillStyle = "#DCE8E3"; c.fillRect(0, 0, W, H); var sk = g.f.skin, i, pts = g.path.map(function (q, n) { return spot(n); });
+        if (tall) block(-20, 178, W + 40, H, 60, sk); else block(196, -20, W, H + 40, 60, sk);
+        c.globalAlpha = .25; for (i = 0; i < 16; i++) oval(tall ? 30 + (i * 97 % (W - 60)) : 230 + (i * 97 % (W - 260)), tall ? 230 + (i * 61 % (H - 250)) : 24 + (i * 61 % (H - 48)), 3, 2, g.f.hair); c.globalAlpha = 1;
+        line(pts, g.w + 12, "#A5483E"); line(pts, g.w, "#5E1F22"); c.globalAlpha = .25; line(pts, 2, "#fff"); c.globalAlpha = 1;
+        var ang = Math.atan2(spot(Math.min(60, g.i + 3))[1] - spot(Math.max(0, g.i - 1))[1], spot(Math.min(60, g.i + 3))[0] - spot(Math.max(0, g.i - 1))[0]);
+        if (g.beat > 0 && g.out) at(g.out.x, g.out.y, g.out.a, 1.4, function () { thing(g.it[0], 0, 0, 0); }); else thing(g.it[0], g.p[0], g.p[1], ang);
+        if (g.hold) { c.strokeStyle = g.near > .7 ? RED : "#fff"; c.lineWidth = 2.5; c.beginPath(); c.arc(g.p[0], g.p[1], 26, 0, 7); c.stroke(); }
+        var m = g.gone ? "angry" : g.beat > 0 ? "cheer" : g.yell > 0 ? "yell" : g.calm > 0 ? "cheer" : g.near > .72 ? "yell" : g.near > .45 ? "doubt" : g.hold ? "rapt" : "bored";
+        if (tall) { head(74, 92, 48, g.f, m); bubble(g.gone ? "Hmph!" : g.beat > 0 ? "Ahhh." : "“" + g.it[1] + "”", 276, 88, 250, 19, 136, 98); } else { head(98, H * .62, 60, g.f, m); bubble(g.gone ? "Hmph!" : g.beat > 0 ? "Ahhh." : "“" + g.it[1] + "”", 130, H * .24, 216, 19, 106, H * .43); }
+        for (i = 0; i < 3; i++) disc((tall ? 52 : 76) + i * 22, tall ? 158 : H * .62 + 88, 7, i < g.sore ? RED : "rgba(30,45,50,.22)");
+        if (!g.hold && g.n < 1 && g.beat <= 0 && !(g.yell > 0)) text("press and drag " + (tall ? "↓" : "→"), tall ? W / 2 : W * .6, tall ? 200 : 44, 21, INK);
+      };
+      return g;
+    } };
+
+  /* ── Palisade ── stack it straight */
+  GAMES.palisade = { b: "Palisade", verb: "STACK!", kin: "a crane machine", unit: "log", tap: 1,
+    how: "Tap to drop each log on the wall. What hangs over the edge falls off. Perfect drops make the wall wider.",
+    bonus: "a taller wall until your next visit", goal: 8, best: 28, fin: "BAAAA!",
+    win: "The goat has claimed the wall. Raiders fear it.", lose: "The goat is fine. The goat is always fine.",
+    make: function () {
+      var bh = 28, w0 = Math.min(W * .5, 300), g = { score: 0, logs: [{ x: W / 2, w: w0 }], bits: [], spare: 1, streak: 0, t: 0, cam: 0, over: false, fall: null, hop: 0, part: null };
+      var topY = function (n) { return H - 60 - n * bh; };
+      function fresh() { var w = g.logs[g.logs.length - 1].w; g.now = { odd: g.score % 7 === 6 ? (g.score % 14 === 6 ? "nap" : "ship") : 0, w: w, t: 0, side: g.score % 2 ? 1 : -1, sp: Math.min(3.3, 1.25 + g.score * .085) }; }
+      fresh(); var nowX = function () { var a = W / 2 - 10; return W / 2 + g.now.side * Math.cos(g.now.t * g.now.sp) * a * .86; };
+      g.x = nowX;
+      g.step = function (dt) {
+        g.t += dt; g.hop = Math.max(0, g.hop - dt * 3); g.now.t += dt; var want = Math.max(0, g.logs.length * bh - H * .42); g.cam += (want - g.cam) * Math.min(1, dt * 5);
+        g.bits.forEach(function (b) { b.vy += 900 * dt; b.y += b.vy * dt; b.x += b.vx * dt; b.a += b.va * dt; }); g.bits = g.bits.filter(function (b) { return b.y < H + 400; });
+        if (g.fall) { g.fall.vy += 900 * dt; g.fall.y += g.fall.vy * dt; g.fall.a += dt * 6; g.fall.left -= dt; if (g.fall.left <= 0) g.over = true; }
+      };
+      g.down = function () {
+        if (g.fall) return; var p = g.logs[g.logs.length - 1], x = nowX(), w = g.now.w, dx = x - p.x, y = topY(g.logs.length);
+        var good = Math.max(6, Math.min(w * .3, g.now.sp * (W / 2 - 10) * .86 * .024)), odd = g.now.odd;
+        if (Math.abs(dx) < good) { g.streak++; var nw = odd ? Math.min(w0, w + 40) : g.streak > 1 ? Math.min(w0, w + 12) : w; g.logs.push({ x: p.x, w: nw, odd: odd }); if (odd) { pop(odd === "nap" ? "He did not wake up!" : "A dry dock!", p.x, y + g.cam - 76, RED, 24); SND.win(); } g.score++; SND.note(Math.min(24, g.streak * 2)); SND.chop(); pop(g.streak > 2 ? "PERFECT x" + g.streak : "Perfect!", p.x, y + g.cam - 40, RED, 24 + Math.min(10, g.streak)); burst(p.x - w / 2, y + g.cam, GOLD, 8, 200); burst(p.x + w / 2, y + g.cam, GOLD, 8, 200); shake(3); g.hop = 1; fresh(); return; }
+        var o = w - Math.abs(dx); g.streak = 0;
+        if (o <= 4) {
+          g.bits.push({ x: x, y: y, w: w, vx: dx > 0 ? 60 : -60, vy: 0, a: 0, va: dx > 0 ? 2 : -2 }); SND.thunk(); shake(8);
+          if (g.spare) { g.spare = 0; pop("One more try!", W / 2, 90, RED, 28); fresh(); return; }
+          g.fall = { x: p.x, y: topY(g.logs.length) - 20, vy: -330, a: 0, left: 1.3 }; SND.baa(); pop("BAAA!", p.x, y + g.cam - 50, RED, 36); return;
+        }
+        var nx = p.x + dx / 2, s = dx > 0 ? 1 : -1; g.logs.push({ x: nx, w: o, odd: odd }); if (odd === "nap") pop("Ow. Zzz.", nx, y + g.cam - 34, INK, 20); g.bits.push({ x: nx + s * (o / 2 + Math.abs(dx) / 2), y: y, w: Math.abs(dx), vx: s * 70, vy: -40, a: 0, va: s * 3 }); g.score++; SND.chop(); shake(2); g.hop = 1; fresh();
+        var say = { 4: "Higher than the smithy", 8: "Higher than the hall", 12: "The geese look up", 16: "You can see Denmark", 21: "Denmark can see you", 27: "Odin waves", 34: "Odin is worried" }[g.score]; if (say) pop(say, W / 2, 70, INK, 26);
+      };
+      var log = function (x, y, w, a, odd) { at(x, y + bh / 2, a, 1, function () {
+        if (odd === "nap") { block(-w / 2, -bh / 2 + 1, w, bh - 3, 11, RED); block(-w / 2, -bh / 2 + 1, w * .3, bh - 3, 11, "#5B4632"); if (w > 44) head(w / 2 - 8, -3, 13, { skin: "#E6B48E", hair: "#C9762F", beard: 1 }, "bored"); text("z", w / 2 + 14 + Math.sin(g.t * 2) * 3, -20 - (g.t * 12 % 14), 15, INK); return; }
+        if (odd === "ship") { shape([[-w / 2, -bh / 2 + 3], [w / 2, -bh / 2 + 3], [w / 2 - Math.min(26, w * .2), bh / 2 - 1], [-w / 2 + Math.min(26, w * .2), bh / 2 - 1]], DARK); line([[-w / 2 + 3, -bh / 2 + 4], [-w / 2 - 7, -bh / 2 - 9]], 6, DARK); line([[w / 2 - 3, -bh / 2 + 4], [w / 2 + 7, -bh / 2 - 9]], 6, DARK); for (var i = -w / 2 + 20; i < w / 2 - 12; i += 24) { disc(i, -4, 8, i % 48 < 24 ? RED : GOLD); disc(i, -4, 3, CREAM); } return; }
+        block(-w / 2, -bh / 2, w, bh - 2, 9, DARK); block(-w / 2, -bh / 2 + 2, w, bh * .5, 8, WOOD); if (w > 24) { oval(w / 2 - 4, -1, 6, bh / 2 - 2, "#E9CFA0"); oval(w / 2 - 4, -1, 3, bh / 4, "#C99F66"); } }); };
+      var goat = function (x, y, a) { at(x, y, a, 1, function () { [-12, -5, 6, 12].forEach(function (q) { line([[q, 4], [q, 16]], 4, "#D8D2C2"); }); block(-18, -8, 34, 16, 8, CREAM); block(12, -20, 17, 12, 5, CREAM); line([[17, -20], [11, -31]], 4, "#A9835A"); line([[22, -20], [18, -32]], 4, "#A9835A"); disc(23, -15, 2, INK); shape([[22, -8], [27, -8], [25, 1]], "#D8D2C2"); line([[-18, -4], [-23, -11]], 4, CREAM); }); };
+      g.draw = function () {
+        var hi = lim(g.cam / 700, 0, 1), i; var sky = c.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, hi > .6 ? "#1C2B45" : hi > .3 ? "#6FA3C0" : "#BFD8DD"); sky.addColorStop(1, hi > .75 ? "#46608A" : "#DCE9E4"); c.fillStyle = sky; c.fillRect(0, 0, W, H);
+        for (i = 0; i < 9; i++) { var cy = 120 - i * 170 + g.cam * .8; if (cy > -60 && cy < H + 60) { var cx = (i * 263) % W; if (i < 5) { oval(cx, cy, 60, 16, "rgba(255,255,255,.7)"); oval(cx + 26, cy - 10, 34, 16, "rgba(255,255,255,.7)"); } else for (var k = 0; k < 6; k++) disc((cx + k * 137) % W, cy + k * 26 - 60, 1.8, "#fff"); } }
+        block(-10, H - 60 + bh + g.cam, W + 20, H, 0, "#8FAE7C"); for (i = 0; i < 5; i++) head(W * (.08 + i * .21), H - 24 + g.cam, 14, FOLK[i], g.fall ? "yell" : "rapt");
+        g.logs.forEach(function (l, n) { var y = topY(n) + g.cam; if (y < H + 40) log(l.x, y, l.w, 0, l.odd); });
+        g.bits.forEach(function (b) { log(b.x, b.y + g.cam, b.w, b.a); });
+        var n = g.logs.length, top = g.logs[n - 1];
+        if (g.fall) goat(g.fall.x, g.fall.y + g.cam, g.fall.a); else { goat(top.x, topY(n - 1) + g.cam - 17 - Math.sin(g.hop * Math.PI) * 34, 0); var x = nowX(); line([[x, -10], [x, topY(n) + g.cam - 34 - bh]], 2.5, "#7C6A55"); log(x, topY(n) + g.cam - 34 - bh / 2, g.now.w, 0, g.now.odd); }
+        text(g.spare ? "1 miss allowed" : "Last chance", W - 14, 22, 17, g.spare ? INK : RED, CREAM, "right");
+      };
+      return g;
+    } };
+
+  /* ── Watchtower ── a small light in a dark field */
+  GAMES.watch = { b: "Watchtower", verb: "FIND THEM!", kin: "hide and seek", unit: "raider",
+    how: "Raiders are sneaking in, dressed as sheep, bushes, barrels and rocks. Shine your light around. Tap anything with boots, a helmet or a moustache.",
+    bonus: "one stop on the route map, shown before you sail", goal: 9, best: 24,
+    win: "The village sleeps well. So do the real sheep.", lose: "",
+    make: function () {
+      var g = { dur: 40, left: 40, score: 0, lost: 0, all: [], x: W / 2, y: H * .45, R: tall ? 82 : 86, next: .4, out: 0, flee: [], t: 0 };
+      var KINDS = ["sheep", "bush", "barrel", "rock"], wall = H - 40;
+      for (var i = 0; i < (tall ? 9 : 11); i++) { var ok, x, y, n = 0; do { x = rnd(44, W - 44); y = rnd(84, wall - 60); ok = g.all.every(function (o) { return far(o.x, o.y, x, y) > 68; }); } while (!ok && n++ < 60); g.all.push({ k: KINDS[i % 4], x: x, y: y, fake: false, ph: rnd(0, 6) }); }
+      var lit = function (o) { return g.out <= 0 && far(o.x, o.y, g.x, g.y) < g.R + 4; };
+      g.step = function (dt) {
+        g.t += dt; g.left -= dt; g.next -= dt; g.out -= dt; var live = g.all.filter(function (o) { return o.fake; }).length;
+        if (!live) g.next = Math.min(g.next, .3);
+        if (g.left < 14 && !g.big) { g.big = 1; g.all.push({ k: "sheep", x: W / 2, y: -30, fake: true, tell: "boots", big: 3, ph: 0, sp: 34 }); pop("That is a large sheep.", W / 2, H * .4, INK, 26); SND.baa(); }
+        if (g.t > 13 && !g.roam) { g.roam = pick(g.all.filter(function (o) { return !o.fake && o.k === "sheep"; })); if (g.roam) g.roam.dir = 1; } if (g.roam) { var r = g.roam; r.x += r.dir * 24 * dt; if (r.x > W - 40 || r.x < 40) r.dir *= -1; }
+        if (g.next <= 0 && live < 5 && g.left > 3) { g.all.push({ k: pick(KINDS), x: rnd(50, W - 50), y: -14, fake: true, tell: pick(["boots", "tash", "helm"]), ph: rnd(0, 6), sp: mix(26, 50, 1 - g.left / g.dur) }); g.next = mix(2.6, .9, 1 - g.left / g.dur); }
+        g.all.forEach(function (o) { if (!o.fake) return; o.go = !lit(o) || o.y < 58; if (o.go) { o.y += o.sp * dt; o.x += Math.sin(g.t * .8 + o.ph) * 16 * dt; o.st = (o.st || 0) + dt; } if (o.y > wall - 6) { o.gone = 1; g.lost++; pop("He got a cheese!", o.x, wall - 30, RED, 22); SND.boo(); } });
+        g.all = g.all.filter(function (o) { return !o.gone; });
+        g.flee.forEach(function (r) { r.y -= 230 * dt; r.x += r.s * 60 * dt; r.t += dt; }); g.flee = g.flee.filter(function (r) { return r.y > -60; });
+      };
+      /* a finger looks by dragging, with the light held above it, and accuses with a quick tap */
+      g.move = function (x, y, touch) { if (!touch) { g.x = x; g.y = y; return; } if (g.press && far(x, y, g.press.x, g.press.y) < 10) return; g.press = null; g.x = x; g.y = y - 58; };
+      g.up = function () { var p = g.press; g.press = null; if (p && g.t - p.t < .4) accuse(p.x, p.y); };
+      g.down = function (x, y, touch) { if (touch) g.press = { x: x, y: y, t: g.t }; else accuse(x, y); };
+      g.quip = function () { return g.lost ? "They got away with " + many(g.lost, "cheese") + "." : g.score ? "Not one cheese was lost." : ""; };
+      function accuse(x, y) {
+        var was = g.all.filter(function (o) { return lit(o) && o.y > 50; }); g.x = x; g.y = y; if (g.out > 0) return;
+        var o = was.sort(function (a, b) { return far(a.x, a.y, x, y) - (a.fake ? 6 : 0) - far(b.x, b.y, x, y) + (b.fake ? 6 : 0); })[0]; if (!o || far(o.x, o.y, x, y) > (o.big ? 64 : 38)) return;
+        if (o.big && --o.big > 0) { pop(pick(["Baa?", "Ow! I mean, baa."]), o.x, o.y - 60, INK, 24); SND.slap(); burst(o.x, o.y, CREAM, 14, 220); shake(5); o.y -= 14; return; }
+        if (o.big === 0) { g.all.splice(g.all.indexOf(o), 1); g.score += 3; for (var i = -1; i < 2; i++) g.flee.push({ x: o.x + i * 30, y: o.y + (i ? 10 : -10), s: i || .2, t: 0 }); pop("THREE OF THEM! +3", o.x, o.y - 60, RED, 32); SND.win(); burst(o.x, o.y, CREAM, 34, 320); shake(12); return; }
+        if (o.fake) { g.all.splice(g.all.indexOf(o), 1); g.score++; g.flee.push({ x: o.x, y: o.y, s: pick([-1, 1]), t: 0, k: o.k }); pop(pick(["Got you!", "Aha!", "Nice boots!", "Sheep don’t sneak!"]), o.x, o.y - 30, INK, 24); SND.pop(); SND.note(g.score); burst(o.x, o.y, CREAM, 10, 190); shake(3); }
+        else { g.out = 1; pop({ sheep: "BAAA!", bush: "A real bush.", barrel: "Just herring.", rock: "Ow. A rock." }[o.k], o.x, o.y - 30, INK, 26); if (o.k === "sheep") SND.baa(); else SND.thunk(); shake(5); o.ph += 1; }
+      }
+      function prop(o, x, y, wob) { at(x, y, wob, o.big ? 2.1 : 1, function () {
+        if (o.big) [-19, -8, 8, 19].forEach(function (s, i) { var st = o.go ? Math.sin(o.st * 14 + i * 1.6) * 4 : 0; line([[s * .7, 12], [s * .7, 21 + st]], 4, "#A9764A"); line([[s * .7, 22 + st], [s * .7 + 5, 22 + st]], 5, "#4A2E1E"); });
+        if (o.tell === "boots" && !o.big) { [-8, 8].forEach(function (s) { var st = o.go ? Math.sin(o.st * 16 + s) * 4 : 0; line([[s, 12], [s, 24 + st]], 6, "#A9764A"); line([[s, 25 + st], [s + 7, 25 + st]], 7, "#4A2E1E"); }); }
+        if (o.k === "sheep") { if (o.tell !== "boots") [-9, -3, 5, 11].forEach(function (q) { line([[q, 8], [q, 20]], 3.4, INK); }); [[-10, 2], [0, 6], [10, 2], [-7, -7], [6, -7], [0, -2]].forEach(function (q) { disc(q[0], q[1], 11, "#EFECE2"); }); oval(20, -4, 8, 9, "#3A3532"); disc(22, -7, 2, "#fff"); }
+        if (o.k === "bush") { [[-13, 4], [0, 7], [13, 4], [-7, -7], [7, -7], [0, -12]].forEach(function (q, i) { disc(q[0], q[1], 12, i % 2 ? "#4F7F4E" : "#5E9159"); }); disc(-5, -2, 2.5, RED); disc(9, 3, 2.5, RED); }
+        if (o.k === "barrel") { block(-14, -19, 28, 38, 8, WOOD); line([[-14, -8], [14, -8]], 3.5, "#59666B"); line([[-14, 9], [14, 9]], 3.5, "#59666B"); }
+        if (o.k === "rock") { shape([[-19, 14], [-15, -8], [-3, -16], [12, -11], [20, 14]], "#8C979A"); shape([[-3, -16], [12, -11], [6, 2]], "#A3AEB0"); }
+        var fx = o.k === "sheep" ? 20 : 0, fy = o.k === "sheep" ? 0 : 0;
+        if (o.tell === "tash") line([[fx - 9, fy + 4], [fx - 4, fy + 1], [fx, fy + 3], [fx + 4, fy + 1], [fx + 9, fy + 4]], 5, "#C96F2B");
+        if (o.tell === "helm") { var hy = o.k === "sheep" ? -11 : o.k === "bush" ? -20 : o.k === "barrel" ? -19 : -13, hx = o.k === "sheep" ? 20 : 0; c.fillStyle = "#AEBBC0"; c.beginPath(); c.arc(hx, hy, 11, Math.PI, 0); c.fill(); line([[hx - 12, hy], [hx + 12, hy]], 3, "#6E7C82"); line([[hx, hy], [hx, hy + 8]], 3, "#6E7C82"); }
+      }); }
+      g.draw = function () {
+        c.fillStyle = "#7FA06F"; c.fillRect(0, 0, W, H); for (var i = 0; i < 40; i++) line([[(i * 97) % W, (i * 61) % H], [(i * 97) % W + 3, (i * 61) % H - 7]], 2, "#6E8F60");
+        g.all.slice().sort(function (a, b) { return a.y - b.y; }).forEach(function (o) { prop(o, o.x, o.y, o.fake && o.go ? Math.sin(o.st * 13) * .11 : 0); });
+        var dim = g.out > 0 ? .95 : .91; c.fillStyle = "rgba(8,18,30," + dim + ")"; c.beginPath(); c.rect(-20, -20, W + 40, H + 40); if (g.out <= 0) { c.moveTo(g.x + g.R, g.y); c.arc(g.x, g.y, g.R, 0, Math.PI * 2, true); c.closePath(); } c.fill("evenodd");
+        if (g.out <= 0) { var q = c.createRadialGradient(g.x, g.y, g.R * .55, g.x, g.y, g.R); q.addColorStop(0, "rgba(255,214,120,.22)"); q.addColorStop(1, "rgba(8,18,30,.6)"); disc(g.x, g.y, g.R, q); }
+        g.all.forEach(function (o) { if (o.fake && o.go && (g.t + o.ph) % 2.6 < .22) { disc(o.x - 4, o.y - 5, 2.2, "#FFE9A8"); disc(o.x + 4, o.y - 5, 2.2, "#FFE9A8"); } });
+        for (i = 0; i < W / 30 + 1; i++) { disc(i * 30, 8 + (i % 3) * 5, 24, i % 2 ? "#1F3A2C" : "#254433"); }
+        for (i = 0; i < W / 26 + 1; i++) block(i * 26 - 4, wall + (i % 2) * 4, 24, 60, 6, i % 2 ? "#5B452D" : "#6A5136");
+        g.flee.forEach(function (r) { var s = Math.sin(r.t * 24) * 6; at(r.x, r.y, 0, 1, function () { line([[-4, 12], [-6 + s, 26]], 5, "#A9764A"); line([[4, 12], [6 - s, 26]], 5, "#A9764A"); oval(0, 4, 12, 14, "#8A3B2E"); line([[-10, 0], [-22, -16 + s]], 5, "#E6B48E"); line([[10, 0], [22, -16 - s]], 5, "#E6B48E"); }); head(r.x, r.y - 16, 13, FOLK[3], "yell"); });
+        if (g.out > 0) text("The light went out!", W / 2, H / 2, 26, "#FFE9A8", INK);
+      };
+      return g;
+    } };
+
+  /* ── Prize hall ── slap the grabbers, let the gifts through */
+  GAMES.prize = { b: "Prize hall", verb: "HANDS OFF!", kin: "Whac-A-Mole", unit: "point",
+    how: "Slap the grabbing hands and tongues. Wait until they are close for more points. Let gifts and the cat through. Three touches, and the hall closes.",
+    bonus: "a one-use item left by a grateful pilgrim", goal: 40, best: 140, fin: "ALL STICKY!",
+    win: "The prize is still here. Mostly clean.", lose: "The prize is sticky now. Nobody knows why.",
+    make: function () {
+      var g = { dur: 35, left: 35, score: 0, hands: [], next: .2, lost: 0, marks: [], over: false, wob: 0, t: 0, row: 0, cx: W / 2, cy: H * .54 };
+      var near = 52, reach = Math.max(W, H) * .5 + 60;
+      var send = function () {
+        var late = 1 - g.left / g.dur, x = Math.random(), a = rnd(0, 6.283), n = 0; while (n++ < 20 && g.hands.some(function (h) { return !h.back && Math.abs(Math.atan2(Math.sin(h.a - a), Math.cos(h.a - a))) < .5; })) a = rnd(0, 6.283);
+        var k = x < .5 ? "grab" : x < .78 ? "gift" : x < .9 ? "lick" : "cat"; if (late < .15) k = g.n1 ? pick(["grab", "gift"]) : "grab"; g.n1 = 1;
+        var edge = Math.min(reach, Math.min(Math.abs((W / 2 + 30) / (Math.cos(a) || .001)), Math.abs((H / 2 + 60) / (Math.sin(a) || .001))));
+        g.hands.push({ k: k, a: a, d: edge, from: edge, v: mix(105, 215, late) * rnd(.85, 1.15) * (k === "lick" ? 1.25 : 1), trick: k === "gift" && late > .35 && Math.random() < .35, col: pick(["#5B8C6E", "#7A4B3A", "#3F7C86", "#4A6272", "#6B5A86", "#A9762F"]), skin: pick(["#F0C9A4", "#E6B48E", "#D9A27C", "#C98F68", "#B97F5B"]), g: pick(["coin", "fish", "flower", "cheese"]), t: 0 });
+      };
+      g.step = function (dt) {
+        g.t += dt; g.left -= dt; g.next -= dt; g.wob = Math.max(0, g.wob - dt * 2);
+        if (g.left < 9 && !g.troll) { g.troll = 1; g.next = 1.4; var ta = tall ? Math.PI / 2 : 0; g.hands.push({ k: "troll", hp: 6, a: ta, d: (tall ? H : W) / 2 + 60, from: 900, v: 46, col: "#4F6B4A", skin: "#8FA878", t: 0 }); pop("A TROLL!", W / 2, 70, "#FFE28A", 46); SND.boo(); shake(12); }
+        if (g.next <= 0 && g.left > 1.2) { send(); g.next = mix(1.05, .46, 1 - g.left / g.dur); }
+        g.hands.forEach(function (h) {
+          h.t += dt; if (h.back) { h.d += (h.back === 2 ? 700 : 300) * dt; return; }
+          h.d -= h.v * dt; if (h.trick && h.d < h.from * .55) { h.trick = false; h.k = "grab"; h.fell = 1; SND.swish(); pop("!", g.cx + Math.cos(h.a) * h.d, g.cy + Math.sin(h.a) * h.d - 30, RED, 34); }
+          if (h.d > near + (h.k === "troll" ? 40 : 0)) return; h.back = 1; g.wob = 1; SND.bell(); if (h.k === "lick" || h.k === "grab" || h.k === "troll") g.marks.push([rnd(-14, 14), rnd(-18, 16)]); var x = g.cx + Math.cos(h.a) * 70, y = g.cy + Math.sin(h.a) * 70;
+          if (h.k === "gift") { g.score += 2; pop("+2", x, y, GREEN, 26); SND.pop(); h.k = "open"; burst(g.cx, g.cy, GOLD, 8, 150); }
+          else if (h.k === "cat") { g.score += 4; pop("Purr +4", x, y, GREEN, 26); SND.purr(); }
+          else { g.lost++; g.row = 0; pop(h.k === "lick" ? "It licked it!" : h.k === "troll" ? "TROLL LIKE!" : "Mine!", x, y, "#FFE28A", 30); SND.boo(); shake(8); if (g.lost >= 3) { g.over = true; } }
+        });
+        g.hands = g.hands.filter(function (h) { return h.d < h.from + 40; });
+      };
+      g.down = function (x, y) {
+        var hit = null, bd = 44; g.hands.forEach(function (h) { if (h.back) return; if (h.k === "troll") { if (far(x, y, g.cx + Math.cos(h.a) * (h.d + 50), g.cy + Math.sin(h.a) * (h.d + 50)) < 118) hit = hit || h; return; } for (var u = 0; u <= 66; u += 22) { var q = far(x, y, g.cx + Math.cos(h.a) * (h.d + u), g.cy + Math.sin(h.a) * (h.d + u)); if (q < bd) { bd = q; hit = h; } } });
+        g.palm = { x: x, y: y, a: .16 }; if (!hit) { SND.swish(); return; }
+        if (hit.k === "troll") { hit.hp--; hit.d += 22; hit.red = 1; hit.sore = .15; SND.slap(); SND.thunk(); shake(9); burst(x, y, "#fff", 14, 280); g.score += 1; if (hit.hp > 0) { pop(pick(["Ow.", "Hrm.", "Troll sad."]), x, y - 30, INK, 26); return; } hit.back = 2; g.score += 9; pop("BYE, TROLL! +10", W / 2, H * .3, "#FFE28A", 42); SND.win(); return; }
+        hit.back = 2; hit.red = 1; SND.slap(); burst(x, y, "#fff", 8, 230); shake(4);
+        if (hit.k === "grab" || hit.k === "lick") { var close = hit.d < near + 46, n = close ? 3 : 1; g.row++; if (g.row % 5 === 0) { n += 3; pop(g.row + " IN A ROW! +3", g.cx, g.cy - 86, "#FFE28A", 28); SND.win(); } g.score += n; pop((close ? "Just in time! +" : pick(["Ow! +", "Hey! +", "No! +"])) + n, x, y - 26, close ? RED : INK, close ? 26 : 20); if (close) SND.note(12); }
+        else { g.row = 0; var lost = Math.min(3, g.score); g.score -= lost; if (lost) pop("-" + lost, x, y + 14, INK, 24); pop(hit.k === "cat" ? "HISSS!" : pick(["How rude!", "It was a gift!", "My mother made that!"]), x, y - 26, RED, 26); SND.yell(); }
+      };
+      g.move = function () {}; /* so the keyboard gets a hand to steer */
+      g.sad = function () { return g.lost ? "" : "The pilgrims go home disappointed."; };
+      g.quip = function () { return g.lost >= 3 ? "Too many sticky fingers. The hall closed early." : g.lost ? "" : g.score ? "Not one fingerprint." : ""; };
+      g.draw = function () {
+        c.fillStyle = "#8A3B2E"; c.fillRect(0, 0, W, H); for (var i = 0; i < 9; i++) disc(g.cx, g.cy, (9 - i) * 46, i % 2 ? "#95453A" : "#8A3B2E"); disc(g.cx, g.cy, near + 46, "#A85546"); if (g.row > 4) disc(g.cx, g.cy, near + 8 + Math.sin(g.t * 10) * 3, "#FFE28A"); disc(g.cx, g.cy, near, "#C98A4B");
+        at(g.cx, g.cy, Math.sin(g.t * 34) * .12 * g.wob, 1, function () { shape([[-25, 24], [-19, -14], [-11, -28], [11, -28], [19, -14], [25, 24]], GOLD); block(-31, 20, 62, 10, 5, "#C98A21"); disc(0, 35, 7, "#A56F16"); line([[-13, -6], [13, -6]], 4, "#C98A21"); disc(0, -32, 6, "#C98A21"); line([[-10, -18], [-13, 10]], 4, "#F6D27A"); g.marks.forEach(function (m) { oval(m[0], m[1], 5, 7, "rgba(110,70,20,.55)", .4); [-5, 0, 5].forEach(function (k) { disc(m[0] + k, m[1] - 9, 2.2, "rgba(110,70,20,.55)"); }); }); });
+        g.hands.forEach(function (h) { at(g.cx + Math.cos(h.a) * h.d, g.cy + Math.sin(h.a) * h.d, h.a, 1, function () {
+          if (h.k === "lick") { line([[4, 0], [90, Math.sin(h.t * 8) * 8], [240, 0], [700, 0]], 24, "#E8788A"); line([[10, 0], [90, Math.sin(h.t * 8) * 8]], 3, "#C9566A"); disc(4, 0, 13, "#E8788A"); return; }
+          if (h.k === "troll") { h.sore = Math.max(0, (h.sore || 0) - .016); var tc = h.sore ? "#D9705A" : h.skin; c.scale(3.1, 3.1); line([[34, 0], [400, 0]], 42, h.col); disc(14, 0, 20, tc); [-17, -6, 6, 17].forEach(function (y, i) { line([[6, y], [-11 - (i % 3 ? 6 : 0), y * 1.2], [-20 - Math.sin(h.t * 5 + i) * 3, y]], 10, tc); disc(-20 - Math.sin(h.t * 5 + i) * 3, y, 3.4, "#5B5140"); }); disc(16, -8, 3.4, "#6E8A5A"); disc(24, 6, 2.6, "#6E8A5A"); return; }
+          if (h.k === "cat") { line([[14, 0], [700, 0]], 26, "#3A3532"); disc(8, 0, 16, "#3A3532"); [[-4, -8], [-7, 0], [-4, 8]].forEach(function (q) { disc(q[0], q[1], 5, "#E8A0A0"); }); disc(8, 0, 6, "#E8A0A0"); return; }
+          line([[46, 0], [700, 0]], 40, h.col); line([[48, -17], [48, 17]], 9, CREAM); line([[16, 0], [44, 0]], 20, h.skin); disc(12, 0, 16, h.red ? "#E0503C" : h.skin);
+          var grab = h.k === "grab", o = grab ? 8 + Math.sin(h.t * 13) * 4 : 3, col = h.red ? "#E0503C" : h.skin; [-13, -5, 4, 12].forEach(function (y, i) { line([[4, y], [-12 - (i % 3 ? 4 : 0), y * (grab ? 1.35 : .8)], [-17 - o * .4, y * (grab ? 1.1 : .5)]], 7.5, col); });
+          if (h.k === "gift") { if (h.g === "coin") { disc(-16, 0, 12, GOLD); disc(-16, 0, 8, "#F6D27A"); } if (h.g === "fish") { oval(-18, 0, 9, 20, "#8FB3BF"); shape([[-18, 15], [-27, 28], [-9, 28]], "#6F98A6"); disc(-20, -11, 2, INK); } if (h.g === "flower") { line([[-6, 0], [-20, 0]], 4, GREEN); for (var i = 0; i < 6; i++) disc(-26 + Math.cos(i * 1.05) * 8, Math.sin(i * 1.05) * 8, 6, "#F2A6B8"); disc(-26, 0, 5, GOLD); } if (h.g === "cheese") { shape([[-30, 11], [-8, 11], [-8, -13]], "#F0C24B"); disc(-14, 4, 3, "#D9A62E"); disc(-20, 8, 2, "#D9A62E"); } }
+        }); });
+        if (g.palm && g.palm.a > 0) { g.palm.a -= .012; at(g.palm.x, g.palm.y, -.4, 1.2, function () { c.globalAlpha = .8; disc(0, 0, 17, "#fff"); [-12, -4, 4, 12].forEach(function (y) { line([[y, -8], [y * 1.3, -30]], 7, "#fff"); }); c.globalAlpha = 1; }); }
+        block(W - 92, 10, 84, 32, 16, "rgba(40,14,10,.7)"); for (i = 0; i < 3; i++) disc(W - 26 - i * 24, 26, 8, i < g.lost ? "#7A3B30" : GOLD);
+      };
+      return g;
+    } };
+
+  /* ── Goose pen ── shoo them home */
+  GAMES.geese = { lift: 1, b: "Goose pen", verb: "SHOO!", kin: "a sheepdog trial", unit: "point",
+    how: "Geese waddle away from you. Get behind them and push them through the gate, together for more points. Gunnhild has red brows and no fear. She chases you, so lead her in.",
+    bonus: "a goose aboard for one voyage, who bites the first foe", goal: 10, best: 90,
+    win: "The pen is full enough. Gunnhild is planning something.", lose: "The geese hold the field. Try diplomacy.",
+    make: function () {
+      var g = { dur: 50, left: 50, score: 0, x: W * .3, y: H * .5, tx: W * .3, ty: H * .5, geese: [], wave: 0, stun: 0, t: 0, idle: 0 };
+      var P = g.pen = tall ? { x: W / 2 - 105, y: 24, w: 210, h: 135 } : { x: W - 206, y: H / 2 - 105, w: 180, h: 210 }, gate = tall ? 104 : 104, walls;
+      if (tall) { var gx = W / 2 - gate / 2; walls = [[P.x, P.y, P.x + P.w, P.y], [P.x, P.y, P.x, P.y + P.h], [P.x + P.w, P.y, P.x + P.w, P.y + P.h], [P.x, P.y + P.h, gx, P.y + P.h], [gx + gate, P.y + P.h, P.x + P.w, P.y + P.h], [gx, P.y + P.h, gx - 62, P.y + P.h + 58], [gx + gate, P.y + P.h, gx + gate + 62, P.y + P.h + 58], [gx - 62, P.y + P.h + 58, P.x, P.y + P.h], [gx + gate + 62, P.y + P.h + 58, P.x + P.w, P.y + P.h]]; g.gate = [W / 2, P.y + P.h]; }
+      else { var gy = H / 2 - gate / 2; walls = [[P.x, P.y, P.x + P.w, P.y], [P.x, P.y + P.h, P.x + P.w, P.y + P.h], [P.x + P.w, P.y, P.x + P.w, P.y + P.h], [P.x, P.y, P.x, gy], [P.x, gy + gate, P.x, P.y + P.h], [P.x, gy, P.x - 66, gy - 62], [P.x, gy + gate, P.x - 66, gy + gate + 62], [P.x - 66, gy - 62, P.x, P.y], [P.x - 66, gy + gate + 62, P.x, P.y + P.h]]; g.gate = [P.x, H / 2]; }
+      function flock() { g.wave++; var n = Math.min(9, 4 + g.wave * 2), i; var she = g.geese.some(function (o) { return o.mean && !o.home; }); g.geese = g.geese.filter(function (o) { return !o.home; }); for (i = 0; i < n; i++) g.geese.push({ x: tall ? rnd(40, W - 40) : rnd(40, W * .55), y: tall ? rnd(H * .5, H - 40) : rnd(40, H - 40), vx: 0, vy: 0, dir: 1, home: false, w: rnd(0, 6), mean: g.wave > 1 && i === 0 && !she, rest: 1 }); if (g.wave > 1) pop("More geese!", W / 2, H / 2, INK, 32); }
+      flock();
+      g.move = g.down = function (x, y) { g.tx = x; g.ty = y; };
+      g.step = function (dt) {
+        g.t += dt; g.left -= dt; g.stun = Math.max(0, g.stun - dt);
+        var d = far(g.tx, g.ty, g.x, g.y), sp = Math.min(d * 9, g.stun > 0 ? 40 : 400); if (d > 1) { g.x += (g.tx - g.x) / d * sp * dt; g.y += (g.ty - g.y) / d * sp * dt; if (Math.abs(g.tx - g.x) > 4) g.dir = g.tx > g.x ? 1 : -1; }
+        g.geese.forEach(function (o) {
+          var ax = Math.cos(g.t * .9 + o.w * 7) * 26, ay = Math.sin(g.t * 1.1 + o.w * 5) * 26, q = far(o.x, o.y, g.x, g.y) || 1, top = 175; o.rest = Math.max(0, o.rest - dt);
+          if (o.home) { var hx = P.x + P.w / 2, hy = P.y + P.h / 2; ax += (hx - o.x) * 2; ay += (hy - o.y) * 2; top = 50; }
+          else if (o.mean) { if (!o.rest && g.stun <= 0) { ax += (g.x - o.x) / q * 620; ay += (g.y - o.y) / q * 620; } top = 165;
+            if (q < 26 && !o.rest) { g.stun = 1; o.rest = 1.8; SND.honk(); pop("HONK!", g.x, g.y - 40, RED, 34); shake(8); o.vx = -o.vx; o.vy = -o.vy; g.geese.forEach(function (e) { if (!e.home && !e.mean) { var r = far(e.x, e.y, g.x, g.y) || 1; if (r < 170) { e.vx += (e.x - g.x) / r * 260; e.vy += (e.y - g.y) / r * 260; } } }); } }
+          else if (q < 112) { var f = (1 - q / 112) * 1500; ax += (o.x - g.x) / q * f; ay += (o.y - g.y) / q * f; if (Math.random() < dt * .7) { SND.honk(); } }
+          g.geese.forEach(function (e) { if (e === o || e.home !== o.home) return; var r = far(e.x, e.y, o.x, o.y) || 1; if (r < 27) { ax += (o.x - e.x) / r * 240; ay += (o.y - e.y) / r * 240; } else if (r < 130 && !o.mean && !o.home) { ax -= (o.x - e.x) / r * 34; ay -= (o.y - e.y) / r * 34; } });
+          var m = 26; if (o.x < m) ax += (m - o.x) * 40; if (o.x > W - m) ax -= (o.x - W + m) * 40; if (o.y < m) ay += (m - o.y) * 40; if (o.y > H - m) ay -= (o.y - H + m) * 40;
+          o.vx = (o.vx + ax * dt) * (1 - 2.6 * dt); o.vy = (o.vy + ay * dt) * (1 - 2.6 * dt); var v = far(0, 0, o.vx, o.vy); if (v > top) { o.vx *= top / v; o.vy *= top / v; }
+          o.x = lim(o.x + o.vx * dt, 14, W - 14); o.y = lim(o.y + o.vy * dt, 14, H - 14); if (Math.abs(o.vx) > 8) o.dir = o.vx > 0 ? 1 : -1;
+          walls.forEach(function (w) { var lx = w[2] - w[0], ly = w[3] - w[1], u = lim(((o.x - w[0]) * lx + (o.y - w[1]) * ly) / (lx * lx + ly * ly), 0, 1), px = w[0] + lx * u, py = w[1] + ly * u, r = far(o.x, o.y, px, py) || .01; if (r < 13) { o.x = px + (o.x - px) / r * 13; o.y = py + (o.y - py) / r * 13; } });
+          if (!o.home && o.x > P.x + 20 && o.x < P.x + P.w - 4 && o.y > P.y + 4 && o.y < P.y + P.h - (tall ? 20 : 4)) { o.home = true; g.line = g.t - (g.lineT || -9) < 1.2 ? g.line + 1 : 1; g.lineT = g.t; var n = Math.min(5, g.line) + (o.mean ? 3 : 0); g.score += n; pop((o.mean ? "Gunnhild! +" : "+") + n, o.x, o.y - 26, o.mean || n > 2 ? RED : GREEN, o.mean ? 28 : 18 + n * 4); SND.note(Math.min(20, g.line * 3)); if (n > 4) shake(4); if (o.mean) SND.win(); }
+        });
+        if (g.wave === 1 && !g.met && g.t > 12) { g.met = 1; g.geese.push({ x: tall ? W / 2 : 30, y: tall ? H - 30 : H / 2, vx: 0, vy: 0, dir: 1, home: false, w: 1, mean: true, rest: 1 }); pop("Gunnhild is here!", W / 2, H / 2, RED, 30); SND.honk(); }
+        if (g.geese.filter(function (o) { return !o.home; }).length < 2) { g.idle += dt; if (g.idle > .5) { g.idle = 0; SND.win(); if (g.t < 75) { g.left = Math.min(g.dur, g.left + 5); pop("+5 seconds", W / 2, H / 2 + 40, GREEN, 22); } flock(); } }
+      };
+      g.draw = function () {
+        c.fillStyle = "#A6BE86"; c.fillRect(0, 0, W, H); for (var i = 0; i < 46; i++) { var gx0 = (i * i * 37 + i * 71) % W, gy0 = (i * i * 53 + i * 29) % H; line([[gx0, gy0], [gx0 + 3, gy0 - 7]], 2, "#93AC73"); }
+        block(P.x, P.y, P.w, P.h, 4, "#C9B384"); walls.forEach(function (w) { var n = Math.ceil(far(w[0], w[1], w[2], w[3]) / 15); line([[w[0], w[1]], [w[2], w[3]]], 5, WOOD); for (var i = 0; i <= n; i++) disc(mix(w[0], w[2], i / n), mix(w[1], w[3], i / n), 5, DARK); });
+        if (g.wave < 2 && !g.score) { var b = Math.sin(g.t * 5) * 6; if (tall) shape([[g.gate[0] - 14, g.gate[1] + 44 + b], [g.gate[0] + 14, g.gate[1] + 44 + b], [g.gate[0], g.gate[1] + 22 + b]], CREAM); else shape([[g.gate[0] - 46 + b, g.gate[1] - 14], [g.gate[0] - 46 + b, g.gate[1] + 14], [g.gate[0] - 24 + b, g.gate[1]]], CREAM); }
+        c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 2; c.setLineDash([4, 8]); c.beginPath(); c.arc(g.x, g.y, 112, 0, 7); c.stroke(); c.setLineDash([]);
+        var all = g.geese.map(function (o) { return { y: o.y, f: function () { goose(o.x, o.y, o.dir, o.mean ? 1.25 : 1, Math.sin(g.t * 16 + o.w) * Math.min(3, Math.abs(o.vx + o.vy) / 30), o.mean); } }; });
+        all.push({ y: g.y, f: function () { var s = g.dir || 1; at(g.x, g.y, 0, 1, function () { oval(0, 8, 15, 17, SEA); line([[s * 10, 4], [s * 34, -14 + Math.sin(g.t * 14) * 7]], 5, DARK); shape([[s * 30, -20], [s * 46, -24 + Math.sin(g.t * 14) * 7], [s * 40, -2]], "#D9B25F"); }); head(g.x, g.y - 14, 15, { skin: "#E6B48E", hair: "#A9762F", beard: 1 }, g.stun > 0 ? "yell" : "rapt"); } });
+        all.sort(function (a, b) { return a.y - b.y; }).forEach(function (a) { a.f(); });
+      };
+      return g;
+    } };
+
+  /* ── Beehives ── carry honey, then chase back */
+  GAMES.bees = { lift: 1, b: "Beehives", verb: "BUZZ OFF!", kin: "Pac-Man", unit: "point",
+    how: "Visit flowers for honey, then take it to the pot. A big load is worth much more. Three stings and you are out. Grab the smoke to chase the bees.",
+    bonus: "a jar of honey, for a small heal", goal: 20, best: 400, fin: "OUCH!",
+    win: "The bees respect you. A little.", lose: "The bees keep the honey.",
+    make: function () {
+      var g = { dur: 45, left: 45, score: 0, x: W / 2, y: H * .7, tx: W / 2, ty: H * .7, carry: 0, bees: [], drops: [], stings: 0, safe: 3, smoke: null, puff: 9, scare: 0, chain: 0, bear: null, more: 7, t: 0, over: false, px: W / 2, py: H / 2 };
+      var free = function () { var x, y, n = 0; do { x = rnd(34, W - 34); y = rnd(34, H - 34); } while (n++ < 40 && (far(x, y, g.px, g.py) < 100 || far(x, y, g.x, g.y) < 90 || g.drops.some(function (d) { return far(x, y, d.x, d.y) < 60; }))); return { x: x, y: y, t: rnd(0, 6) }; };
+      for (var i = 0; i < 7; i++) g.drops.push(free());
+      var bee = function () { var a = rnd(0, 6.28); g.bees.push({ x: g.px + Math.cos(a) * W * .45, y: g.py + Math.sin(a) * H * .45, vx: 0, vy: 0, w: rnd(0, 6), out: 0 }); }; bee(); bee();
+      g.move = g.down = function (x, y) { g.tx = x; g.ty = y; };
+      g.step = function (dt) {
+        g.t += dt; g.left -= dt; if (g.left < 17 && !g.bear) { g.bear = { x: -40, y: g.py - 60, m: "in", t: 0 }; pop("A BEAR!", W / 2, 60, RED, 42); SND.yell(); }
+        if (g.bear && g.bear.m !== "gone") { var B = g.bear; B.t += dt; if (B.m === "in") { var bq = far(g.px, g.py - 18, B.x, B.y) || 1; B.x += (g.px - B.x) / bq * 110 * dt; B.y += (g.py - 18 - B.y) / bq * 110 * dt; if (bq < 6) { B.m = "sit"; B.t = 0; SND.thunk(); shake(8); pop("He is eating.", g.px, g.py - 80, INK, 26); } } else if (B.m === "sit") { if (B.t > 4) { B.m = "out"; pop("BEES!", B.x, B.y - 60, RED, 36); SND.yell(); } } else { B.x += 260 * dt; if (B.x > W + 60) B.m = "gone"; } }
+        g.safe = Math.max(0, g.safe - dt); g.scare = Math.max(0, g.scare - dt); g.more -= dt; g.puff -= dt; if (!g.scare) g.chain = 0;
+        if (g.more <= 0 && g.bees.length < 9) { bee(); g.more = 5; } if (g.puff <= 0 && !g.smoke && !g.scare) { g.smoke = free(); g.puff = 11; }
+        var d = far(g.tx, g.ty, g.x, g.y), sp = Math.min(d * 10, Math.max(185, 330 - g.carry * 14)); if (d > 1) { g.x += (g.tx - g.x) / d * sp * dt; g.y += (g.ty - g.y) / d * sp * dt; }
+        var r = 14 + g.stings * 3;
+        g.drops.forEach(function (o, i) { if (far(o.x, o.y, g.x, g.y) < r + 15) { g.carry++; SND.note(g.carry * 2); pop("" + g.carry, g.x, g.y - 36, "#B5751A", 18 + g.carry); g.drops[i] = o.spill ? null : free(); } else if (o.spill && (o.spill -= dt) <= 0) g.drops[i] = null; }); g.drops = g.drops.filter(Boolean);
+        if (g.smoke && far(g.smoke.x, g.smoke.y, g.x, g.y) < r + 18) { g.smoke = null; g.scare = 5; g.puff = 12; SND.win(); pop("SMOKE! Get them!", W / 2, 50, RED, 30); }
+        if (g.carry && !(g.bear && g.bear.m === "sit") && far(g.px, g.py, g.x, g.y) < 44) { var n = g.carry * (g.carry + 1) / 2; g.score += n; pop("+" + n, g.px, g.py - 44, n > 9 ? RED : GREEN, 24 + Math.min(20, n)); burst(g.px, g.py, GOLD, 6 + g.carry * 2, 220); SND.pop(); if (g.carry > 3) SND.win(); if (g.carry > 5) shake(6); g.carry = 0; }
+        g.bees.forEach(function (b) {
+          if (b.out > 0) { b.out -= dt; if (b.out <= 0) { b.x = pick([-20, W + 20]); b.y = rnd(0, H); b.vx = b.vy = 0; } return; }
+          var q = far(b.x, b.y, g.x, g.y) || 1, way = g.scare > 0 ? -1 : g.safe > 0 ? -.4 : 1, pull = 430 + g.t * 3, top = g.scare > 0 ? 175 : 205 + g.t * 1.6;
+          var tx = g.x, ty = g.y; if (g.bear && (g.bear.m === "sit" || g.bear.m === "out") && !g.scare) { tx = g.bear.x + Math.cos(b.w * 7) * 34; ty = g.bear.y + Math.sin(b.w * 7) * 34; q = Math.max(1, far(b.x, b.y, tx, ty)); way = 1; }
+          b.vx += ((tx - b.x) / q * pull * way + Math.cos(g.t * 5 + b.w * 9) * 150) * dt; b.vy += ((ty - b.y) / q * pull * way + Math.sin(g.t * 6 + b.w * 7) * 150) * dt;
+          var v = far(0, 0, b.vx, b.vy); if (v > top) { b.vx *= top / v; b.vy *= top / v; } b.x += b.vx * dt; b.y += b.vy * dt;
+          if (g.scare > 0) { if (b.x < 12 || b.x > W - 12) { b.vx *= -.6; b.x = lim(b.x, 12, W - 12); } if (b.y < 12 || b.y > H - 12) { b.vy *= -.6; b.y = lim(b.y, 12, H - 12); } }
+          if (far(b.x, b.y, g.x, g.y) < r + 9) {
+            if (g.scare > 0) { g.chain++; var n = g.chain * 2; g.score += n; b.out = 4; pop("BOP! +" + n, b.x, b.y - 14, RED, 22 + g.chain * 2); SND.slap(); SND.note(g.chain * 3); burst(b.x, b.y, GOLD, 10, 220); shake(3); }
+            else if (!g.safe) { g.stings++; g.safe = 2; SND.yell(); shake(12); pop(g.carry ? "OW! The honey!" : "OW!", g.x, g.y - 40, RED, 34); burst(g.x, g.y, GOLD, 8, 240); for (var z = 0; z < g.carry; z++) { var za = z * 6.28 / g.carry; g.drops.push({ x: lim(g.x + Math.cos(za) * 85, 34, W - 34), y: lim(g.y + Math.sin(za) * 85, 34, H - 34), t: 0, spill: 3 }); } g.carry = 0; if (g.stings >= 3) g.over = true; }
+          }
+        });
+      };
+      g.quip = function () { return g.stings ? "You were stung " + times(g.stings) + "." : "Not one sting."; };
+      g.draw = function () {
+        c.fillStyle = "#B7CC8E"; c.fillRect(0, 0, W, H); for (var i = 0; i < 30; i++) { disc((i * i * 37 + i * 71) % W, (i * i * 53 + i * 29) % H, 3, i % 3 ? "#F6F1E4" : "#E8A7B7"); }
+        disc(g.px, g.py + 4, 42, "rgba(0,0,0,.08)"); block(g.px - 26, g.py - 24, 52, 52, 16, "#B5602F"); block(g.px - 30, g.py - 30, 60, 13, 6, "#D9833F"); oval(g.px, g.py - 24, 22, 5, GOLD); text("HONEY", g.px, g.py + 6, 13, CREAM);
+        g.drops.forEach(function (o) { var b = Math.sin(g.t * 3 + o.t) * 2; if (o.spill) { if (o.spill > 1 || Math.sin(o.spill * 30) > 0) { disc(o.x, o.y, 10, "#C98A21"); disc(o.x, o.y, 7.5, GOLD); } return; } for (var i = 0; i < 6; i++) disc(o.x + Math.cos(i * 1.047) * 9, o.y + b + Math.sin(i * 1.047) * 9, 6.5, "#fff"); disc(o.x, o.y + b, 7.5, GOLD); });
+        if (g.smoke) { var s = g.smoke; block(s.x - 11, s.y - 8, 22, 20, 5, "#6E7C82"); shape([[s.x - 9, s.y - 8], [s.x + 9, s.y - 8], [s.x + 3, s.y - 20], [s.x - 3, s.y - 20]], "#8C9BA1"); for (i = 0; i < 3; i++) disc(s.x + Math.sin(g.t * 3 + i) * 6, s.y - 28 - i * 11 - (g.t * 20 % 11), 6 + i * 2, "rgba(255,255,255,.7)"); }
+        var r = 14 + g.stings * 3, blink = g.safe > 0 && Math.sin(g.t * 30) > 0 && g.stings; if (!blink) { oval(g.x, g.y + r + 6, r, r * .95, SEA); if (g.carry) { disc(g.x - r - 6, g.y + r, 7 + Math.min(16, g.carry * 1.8), GOLD); text("" + g.carry, g.x - r - 6, g.y + r, 13, INK); } head(g.x, g.y, r, { skin: g.stings > 1 ? "#E88A7A" : g.stings ? "#EBA08A" : "#E6B48E", hair: "#A9762F", beard: 1 }, g.safe > 0 && g.stings ? "yell" : g.scare > 0 ? "cheer" : g.carry > 4 ? "doubt" : "rapt"); }
+        if (g.bear && g.bear.m !== "gone") { var B = g.bear, st = B.m === "sit" ? 0 : Math.sin(B.t * 12) * 5; at(B.x, B.y, 0, 1, function () { oval(0, 22, 34, 32, "#6B4A2F"); oval(0, 28, 20, 20, "#8E6A48"); disc(-16, 52 + st, 10, "#6B4A2F"); disc(16, 52 - st, 10, "#6B4A2F"); disc(-17, -30, 8, "#6B4A2F"); disc(17, -30, 8, "#6B4A2F"); disc(0, -14, 23, "#6B4A2F"); oval(0, -6, 11, 8, "#B58F68"); disc(0, -10, 4, INK); disc(-8, -20, 2.6, INK); disc(8, -20, 2.6, INK); if (B.m === "sit") { oval(0, -1, 6, 4 + Math.sin(B.t * 14) * 2, GOLD); line([[-22, 14], [-6, 2]], 10, "#6B4A2F"); line([[22, 14], [6, 2]], 10, "#6B4A2F"); } }); }
+        g.bees.forEach(function (b) { if (b.out > 0) return; var f = Math.sin(g.t * 60 + b.w) * 4, sc = g.scare > 0; oval(b.x - 3, b.y - 7, 6, 4 + f * .5, "rgba(255,255,255,.85)", -.6); oval(b.x + 4, b.y - 7, 6, 4 - f * .5, "rgba(255,255,255,.85)", .6); oval(b.x, b.y, 9, 7, sc ? (g.scare < 1.5 && Math.sin(g.t * 20) > 0 ? "#fff" : "#8FA9C9") : "#F2BE2E"); line([[b.x - 2, b.y - 5], [b.x - 2, b.y + 5]], 2.6, INK); line([[b.x + 3, b.y - 5], [b.x + 3, b.y + 5]], 2.6, INK); if (!sc) line([[b.x - 7, b.y - 5], [b.x - 3, b.y - 3]], 1.8, RED); });
+        for (i = 0; i < 3; i++) { disc(W - 26 - i * 24, 26, 8, i < g.stings ? RED : "rgba(255,255,255,.7)"); }
+      };
+      return g;
+    } };
+
+  /* ── Bathhouse ── skip a hot Viking across a cold fjord */
+  GAMES.bath = { b: "Bathhouse", verb: "SKIP HIM!", kin: "skipping stones", unit: "metre", tap: 1,
+    how: "Tap to throw a steaming Viking into the cold fjord. Tap again each time he touches the water, and he skips like a stone.",
+    bonus: "a clear head: one junk card gone", goal: 130, best: 1700, fin: "SPLASH!",
+    win: "He wants to go again. He always wants to go again.", lose: "A short swim. He says it was refreshing.",
+    make: function () {
+      var g = { dur: 45, left: 45, score: 0, mode: "aim", t: 0, x: 0, h: 34, vx: 0, vh: 0, a: 0, tap: -9, lock: 0, late: 0, flops: 0, row: 0, over: false, things: [], cam: 0, rise: 0, slide: 0, face: "rapt", ang: 0, wet: [] };
+      var line0 = function () { return H * (tall ? .74 : .72); }, last = 700, KM = 25;
+      function lay() { while (last < g.x + W * 2) { last += rnd(650, 1150); g.things.push({ x: last, k: pick(["duck", "duck", "whale", "floe", "boat"]) }); } g.things = g.things.filter(function (o) { return o.x > g.x - W; }); }
+      lay(); var half = { duck: 30, whale: 74, floe: 86, boat: 56, ship: 150 };
+      g.pull = function () { return 980 + Math.min(3200, g.x / 22); };
+      g.angle = function () { return (36 + 27 * Math.sin(g.t * 2.5)) * Math.PI / 180; };
+      var ring = function (n) { SND.splash(); for (var i = 0; i < n; i++) g.wet.push({ x: g.x + rnd(-14, 14), h: 0, vx: g.vx * .4 + rnd(-90, 90), vh: rnd(120, 330), a: 1 }); };
+      function hop(q) {
+        g.late = 0; g.tap = -9; g.lock = 0; var x = W * .36, y = H * .27;
+        if (q === 2) { g.row++; g.vh = lim(Math.abs(g.vh) * .97, 330, 430); g.vx = Math.min(1300, g.vx + 14); if (g.row % 5 === 0) { g.vh = 640; g.vx = Math.min(1300, g.vx + 120); pop("HE FLIES!", W * .45, y - 40, RED, 44); SND.win(); shake(10); } else pop(g.row > 1 ? "PERFECT x" + g.row : "PERFECT!", x, y, RED, 24 + Math.min(14, g.row)); SND.note(Math.min(24, g.row * 2)); g.face = "cheer"; ring(8); shake(2); }
+        else if (q === 1) { g.row = 0; g.vh = lim(Math.abs(g.vh) * .84, 260, 420); g.vx *= .95; pop("Skip!", x, y, INK, 22); g.face = "rapt"; ring(10); }
+        else { g.row = 0; g.flops++; g.vh = lim(Math.abs(g.vh) * .5, 190, 330); g.vx *= .62; pop(pick(["Belly flop!", "SPLAT!", "Blub!"]), x, y, RED, 30); SND.splat(); g.face = "yell"; ring(22); shake(9); if (g.vx < 130 || g.flops > 3) { g.vh = 0; g.vx = 0; g.mode = "sink"; g.end = .9; } }
+        SND.pop();
+      }
+      g.down = function () {
+        if (g.mode === "aim") { var a = g.angle(); g.vx = Math.cos(a) * 690; g.vh = Math.sin(a) * 690; g.mode = "fly"; SND.yell(); pop("WAAAH!", W * .4, H * .3, RED, 34); shake(5); return; }
+        if (g.mode !== "fly" || g.slide > 0) return;
+        if (g.lock > 0) return; if (g.late > 0) { hop(g.late > .075 ? 2 : 1); return; } g.tap = g.t; g.lock = .45;
+      };
+      g.step = function (dt) {
+        g.t += dt; if (g.mode !== "aim") g.left = Math.max(.01, g.left - dt); g.lock = Math.max(0, g.lock - dt);
+        g.wet.forEach(function (w) { w.x += w.vx * dt; w.h += w.vh * dt; w.vh -= 900 * dt; w.a -= dt * 1.4; }); g.wet = g.wet.filter(function (w) { return w.a > 0 && w.h > -8; });
+        if (g.mode === "sink") { g.h -= 30 * dt; g.end -= dt; if (g.end <= 0) g.over = true; return; }
+        if (g.mode !== "fly") return;
+        g.x += g.vx * dt; g.score = Math.floor(g.x / KM); lay(); g.rise += ((Math.max(0, g.h - H * .42)) - g.rise) * Math.min(1, dt * 6);
+        if (g.left < 13 && !g.ship) { g.ship = 1; var sx0 = g.x + W * 1.4; g.things = g.things.filter(function (o) { return Math.abs(o.x - sx0) > 330; }); g.things.push({ x: sx0, k: "ship" }); }
+        if (g.slide > 0) { g.slide -= dt; g.ang = 0; if (g.slide <= 0) { g.vh = 330; SND.pop(); } return; }
+        if (g.late > 0) { g.late -= dt; g.h = 0; if (g.late <= 0) hop(0); return; }
+        g.vh -= g.pull() * dt; g.h += g.vh * dt; g.ang += dt * (g.vh > 0 ? 5 : 3);
+        if (g.h <= 0 && g.vh < 0) {
+          g.h = 0; var o = g.things.filter(function (o) { return !o.done && Math.abs(o.x - g.x) < half[o.k]; })[0];
+          if (o) { o.done = 1;
+            if (o.k === "ship") { g.vh = 1150; g.vx = 1300; pop("OFF THE SAIL!", W * .45, H * .36, RED, 46); SND.win(); SND.yell(); shake(14); g.face = "cheer"; g.late = 0; g.tap = -9; return; }
+            if (o.k === "whale") { g.vh = 820; g.vx = Math.min(860, g.vx + 60); pop("WHALE!", W * .4, H * .4, RED, 44); SND.win(); SND.splash(); ring(26); shake(12); g.face = "yell"; g.late = 0; g.tap = -9; return; }
+            if (o.k === "floe") { g.slide = .55; g.vx = Math.min(860, g.vx + 30); pop("Wheee!", W * .35, line0() - 60, SEA, 28); SND.swish(); g.face = "cheer"; return; }
+            if (o.k === "boat") { g.vh = 560; pop("MY NETS!", W * .4, line0() - 90, INK, 28); SND.pop(); SND.yell(); g.face = "cheer"; return; }
+            pop("QUACK!", W * .35, line0() - 60, INK, 26); SND.honk(); g.vx = Math.min(860, g.vx + 40); }
+          if (g.left < .02) { pop("KER-SPLASH!", W * .45, line0() - 70, RED, 46); SND.splat(); SND.splash(); ring(40); shake(14); g.face = "yell"; g.vx = 0; g.mode = "sink"; g.end = 1.1; return; }
+          var e = g.t - g.tap; if (e < .15) hop(e < .07 ? 2 : 1); else g.late = .11;
+        }
+      };
+      g.draw = function () {
+        var y0 = line0() + g.rise, i, x, sx = W * .3 - g.x, sky = c.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#8FB9CC"); sky.addColorStop(1, "#E4EDE6"); c.fillStyle = sky; c.fillRect(0, 0, W, H);
+        for (i = 0; i < 6; i++) { x = ((i * 230 - g.x * .12) % 1380 + 1380) % 1380 - 200; shape([[x - 150, y0], [x, y0 - 150 - (i * 47 % 70)], [x + 150, y0]], i % 2 ? "#7C98A0" : "#8CA7AC"); shape([[x - 24, y0 - 126 - (i * 47 % 70)], [x, y0 - 150 - (i * 47 % 70)], [x + 24, y0 - 126 - (i * 47 % 70)]], "#fff"); }
+        block(0, y0, W, H, 0, SEA); for (i = 0; i < 16; i++) { x = ((i * 97 - g.x) % (W + 100) + W + 100) % (W + 100) - 50; line([[x, y0 + 16 + (i % 4) * 22], [x + 26, y0 + 16 + (i % 4) * 22]], 3, "rgba(255,255,255,.28)"); }
+        if (g.x < W) { block(sx - 170, y0 - 74, 130, 90, 6, DARK); shape([[sx - 185, y0 - 74], [sx - 105, y0 - 124], [sx - 25, y0 - 74]], WOOD); for (i = 0; i < 3; i++) disc(sx - 105 + Math.sin(g.t * 2 + i) * 9, y0 - 132 - i * 20 - (g.t * 16 % 20), 9 + i * 4, "rgba(255,255,255,.65)"); block(sx - 60, y0 - 14, 76, 9, 3, WOOD); }
+        g.things.forEach(function (o) { var x = o.x + sx, b = Math.sin(g.t * 2 + o.x) * 3; if (x < -220 || x > W + 220) return;
+          if (o.k === "ship") { line([[x, y0 - 6 + b], [x, y0 - 176 + b]], 7, WOOD); for (var j = 0; j < 6; j++) block(x - 72 + j * 24, y0 - 168 + b, 24, 104, 0, j % 2 ? CREAM : RED); shape([[x - 150, y0 - 40 + b], [x - 120, y0 - 14 + b], [x + 120, y0 - 14 + b], [x + 152, y0 - 48 + b], [x + 118, y0 + 16 + b], [x - 118, y0 + 16 + b]], DARK); [-80, -40, 0, 40, 80].forEach(function (q, i) { head(x + q, y0 - 24 + b, 11, FOLK[i % FOLK.length], o.done ? "yell" : "bored"); disc(x + q + 18, y0 - 6 + b, 10, i % 2 ? GOLD : SEA); }); }
+          if (o.k === "duck") { oval(x, y0 - 6 + b, 16, 9, "#6B4F35"); disc(x + 13, y0 - 17 + b, 7, "#2F6B4F"); shape([[x + 18, y0 - 19 + b], [x + 27, y0 - 15 + b], [x + 18, y0 - 13 + b]], GOLD); }
+          if (o.k === "whale") { c.fillStyle = "#3E5866"; c.beginPath(); c.ellipse(x, y0 + 8, 78, 36, 0, Math.PI, 0); c.fill(); disc(x + 52, y0 - 6, 3.5, "#fff"); if (!o.done) line([[x, y0 - 30], [x - 8, y0 - 48 + b * 3]], 4, "#D6ECF2"), line([[x, y0 - 30], [x + 8, y0 - 48 + b * 3]], 4, "#D6ECF2"); }
+          if (o.k === "floe") { block(x - 86, y0 - 8 + b * .4, 172, 18, 6, "#F3FAFB"); block(x - 80, y0 + 6 + b * .4, 160, 10, 5, "#BFE0E6"); }
+          if (o.k === "boat") { shape([[x - 56, y0 - 14 + b], [x + 56, y0 - 14 + b], [x + 38, y0 + 10 + b], [x - 38, y0 + 10 + b]], DARK); head(x + 22, y0 - 30 + b, 13, FOLK[3], o.done ? "yell" : "bored"); line([[x - 40, y0 - 16 + b], [x - 10, y0 - 22 + b], [x + 6, y0 - 16 + b]], 5, "#D8D2C2"); }
+        });
+        g.wet.forEach(function (w) { c.globalAlpha = Math.max(0, w.a); disc(w.x + sx, y0 - w.h, 4, "#E9F6F8"); }); c.globalAlpha = 1;
+        var px = W * .3, py = y0 - g.h - 16;
+        if (g.mode === "fly" && g.vh < 0 && g.slide <= 0) { var due = (g.vh + Math.sqrt(g.vh * g.vh + 2 * g.pull() * g.h)) / g.pull(), k = lim(due / .5, 0, 1); c.strokeStyle = due < .09 ? RED : "#fff"; c.lineWidth = 4; c.beginPath(); c.ellipse(px, y0 + 4, 20 + 62 * k, 6 + 13 * k, 0, 0, 7); c.stroke(); } 
+        oval(px, y0 + 4, 20, 6, "rgba(0,0,0,.2)");
+        for (i = 1; i < 5 && g.mode === "fly"; i++) disc(px - i * 15 - 8, py + Math.sin(g.t * 9 + i) * 4 + i * 2, 11 - i * 2, "rgba(255,255,255," + (.5 - i * .1) + ")");
+        at(px, py, g.mode === "fly" ? g.ang : 0, 1, function () { line([[-9, 6], [-24, 14]], 8, "#E98F7C"); line([[-9, -5], [-25, -9]], 8, "#E98F7C"); line([[8, -10], [22, -22]], 7, "#E98F7C"); line([[8, 10], [22, 20]], 7, "#E98F7C"); oval(0, 0, 18, 15, "#F09E8A"); block(-14, -14, 14, 28, 5, "#fff"); line([[-9, -13], [-9, 13]], 2, SEA); head(22, 0, 14, { skin: "#F09E8A", hair: "#C9762F", beard: 1, lip: "#7A2A20" }, g.face); });
+        if (g.mode === "aim") { var a = g.angle(), L = 105; line([[px + 26, py - 12], [px + 26 + Math.cos(a) * L, py - 12 - Math.sin(a) * L]], 7, RED); shape([[px + 26 + Math.cos(a) * (L + 20), py - 12 - Math.sin(a) * (L + 20)], [px + 26 + Math.cos(a + .14) * L, py - 12 - Math.sin(a + .14) * L], [px + 26 + Math.cos(a - .14) * L, py - 12 - Math.sin(a - .14) * L]], RED); text("Tap to throw", W / 2, 44, 24, INK, CREAM); }
+        for (i = 0; i < 4; i++) if (g.mode !== "aim") disc(W - 24 - i * 22, 24, 7, i < g.flops ? RED : "rgba(255,255,255,.8)");
+      };
+      return g;
+    } };
+
+  /* ── Fish racks ── thieves from above */
+  GAMES.gulls = { b: "Fish racks", verb: "SAVE THE FISH!", kin: "Defender", unit: "point",
+    how: "Slide to move, hold to throw snowballs. Stop the gulls before they grab a fish. If one gets away with it, hit it and catch what falls. Every fish left at the end pays. Keep moving: they aim.",
+    bonus: "one dried fish, for a small heal", goal: 160, best: 480, fin: "ALL GONE!",
+    win: "The gulls leave, swearing. You swear back.", lose: "The gulls will be back. So will you.",
+    make: function () {
+      var g = { dur: 45, left: 45, score: 0, x: W / 2, tx: W / 2, hold: false, balls: [], poo: [], gulls: [], falls: [], rack: [1, 1, 1, 1, 1, 1], splat: 0, wait: 0, t: 0, over: false, puffin: null, pt: 10, row: 0, next: 0, big: 20, idle: 0, ix: W / 2 };
+      var py = H - 80, rack = H - 30, fx = function (i) { return W * (i + .5) / 6; }, late = function () { return 1 - g.left / g.dur; };
+      g.fish = function () { return g.rack.filter(Boolean).length; };
+      function send(big) {
+        var free = [0, 1, 2, 3, 4, 5].filter(function (i) { return g.rack[i] && !g.gulls.some(function (o) { return o.m !== "off" && o.slot === i; }); }); if (!free.length) return;
+        var d = pick([-1, 1]); g.gulls.push({ m: "in", x: d > 0 ? -34 : W + 34, y: rnd(54, 120), d: d, w: rnd(0, 6), t: 0, go: rnd(.7, 1.7), slot: pick(free), load: [], big: big, hp: big ? 3 : 1, s: big ? 1.9 : 1.15 });
+      }
+      g.move = function (x) { g.tx = x; }; g.down = function (x) { g.tx = x; g.hold = true; }; g.up = function () { g.hold = false; };
+      var many2 = function () { return 1 + Math.min(4, Math.floor(g.row / 5)); };
+      g.step = function (dt) {
+        g.t += dt; g.left -= dt; g.wait -= dt; g.next -= dt; g.big -= dt; g.pt -= dt; g.splat = Math.max(0, g.splat - dt); var L = late(); if (Math.abs(g.x - g.ix) > 70) { g.ix = g.x; g.idle = 0; } else g.idle += dt;
+        if (g.left <= 0 && !g.paid) { g.paid = 1; g.score += g.fish() * 5; }
+        if (g.splat <= 0) { g.x += lim((g.tx - g.x) * 15, -680, 680) * dt; g.x = lim(g.x, 20, W - 20); if (g.hold && g.balls.length < 2 && g.wait <= 0) { g.balls.push({ x: g.x, y: py - 30 }); g.wait = .16; SND.swish(); } }
+        if (g.next <= 0 && g.left > 2 && g.gulls.length < 3 + L * 4) { send(0); g.next = g.t < 1 ? .5 : mix(1.35, .65, L); }
+        if (!g.gulls.length) g.next = Math.min(g.next, .25);
+        if (g.big <= 0 && g.left > 5) { g.big = 13; send(1); pop("Big Bjarne!", W / 2, 60, RED, 32); SND.honk(); }
+        g.gulls.forEach(function (o) {
+          o.t += dt;
+          if (o.m === "in") { o.x += o.d * (105 + 105 * L) * dt; o.y += Math.sin(g.t * 5 + o.w) * 24 * dt; if (o.x < 30 && o.d < 0 || o.x > W - 30 && o.d > 0) o.d *= -1; if (o.t > .5 && (Math.random() < dt * (.15 + L * .5) || g.idle > 1.2 && Math.abs(o.x - g.x) < 26 && !(o.shat > g.t))) { o.shat = g.t + 1.2; g.poo.push({ x: o.x, y: o.y + 12, v: (190 + 90 * L) * (g.idle > 1.2 ? 1.5 : 1) }); } if (o.t > o.go) { o.m = "dive"; if (!g.rack[o.slot]) { var f = [0, 1, 2, 3, 4, 5].filter(function (i) { return g.rack[i]; }); if (f.length) o.slot = pick(f); else o.m = "off"; } } }
+          else if (o.m === "dive") { var tx = fx(o.slot), ty = rack - 18, q = far(tx, ty, o.x, o.y) || 1, v = (o.big ? 130 : 175) + 85 * L; o.x += ((tx - o.x) / q * v + Math.cos(o.t * 5) * 60) * dt; o.y += (ty - o.y) / q * v * dt; if (q < 16) { for (var i = 0; i < (o.big ? 2 : 1); i++) { var s = i ? [0, 1, 2, 3, 4, 5].filter(function (k) { return g.rack[k]; })[0] : o.slot; if (s !== undefined && g.rack[s]) { g.rack[s] = 0; o.load.push(s); } } o.m = "off"; o.t = 0; if (o.load.length) { SND.honk(); pop("Mine!", o.x, o.y - 30, INK, 22); } } }
+          else if (o.m === "off") { o.y -= (o.load.length ? (o.big ? 62 : 84) + 40 * L : 210) * dt; o.x = lim(o.x + Math.sin(o.t * 2.2 + o.w) * 70 * dt, 24, W - 24); if (o.y < -34) { o.gone = 1; if (o.load.length) { pop("Stolen!", o.x, 40, RED, 26); SND.boo(); g.row = 0; } } }
+          else { o.vy += 900 * dt; o.y += o.vy * dt; o.x += o.d * 60 * dt; if (o.y > H + 60) o.gone = 1; }
+        });
+        g.balls.forEach(function (b) {
+          b.y -= 760 * dt; var aim = null, ad = 44; g.gulls.forEach(function (o) { if (o.m !== "hit" && o.y < b.y && Math.abs(o.x - b.x) < ad) { ad = Math.abs(o.x - b.x); aim = o; } }); if (aim) b.x += lim(aim.x - b.x, -90 * dt, 90 * dt); if (b.y < -10) { b.gone = 1; return; }
+          g.gulls.forEach(function (o) { if (b.gone || o.m === "hit" || Math.abs(o.x - b.x) > 21 * o.s || Math.abs(o.y - b.y) > 17 * o.s) return; b.gone = 1; SND.pop(); burst(o.x, o.y, "#fff", 12, 210); if (--o.hp > 0) { o.y -= 12; pop("Hey!", o.x, o.y - 40, INK, 22); return; }
+            var was = many2(); g.row++; var x = many2(), n = (o.big ? 5 : o.m === "dive" ? 3 : 1) * x; g.score += n; SND.note(Math.min(18, g.row)); pop("+" + n, o.x, o.y - 10, n > 2 ? RED : INK, 20 + Math.min(12, n)); if (x > was) pop("x" + x + "!", g.x, py - 60, RED, 34); if (o.big) { shake(9); SND.win(); }
+            o.load.forEach(function (s, i) { g.falls.push({ x: o.x + i * 40 - (o.load.length - 1) * 20, y: o.y + 16, v: -90, slot: s, lie: 0 }); }); o.load = []; o.m = "hit"; o.vy = -160; });
+          if (g.puffin && !b.gone && Math.abs(g.puffin.x - b.x) < 26 && b.y < 46) { b.gone = 1; g.score += 8; pop("PUFFIN! +8", g.puffin.x, 50, RED, 32); SND.win(); burst(g.puffin.x, 28, GOLD, 24, 280); g.puffin = null; }
+        });
+        g.falls.forEach(function (f) { if (!f.lie) { f.v += 430 * dt; f.y += f.v * dt; if (f.y > H - 62) { f.y = H - 62; f.lie = 3.2; SND.thunk(); } } else if ((f.lie -= dt) <= 0) { f.gone = 1; pop("The cat got it.", f.x, f.y - 24, RED, 20); SND.purr(); return; }
+          if (Math.abs(f.x - g.x) < 36 && f.y > py - 40) { f.gone = 1; g.rack[f.slot] = 1; var n = f.lie ? 1 : 3 * many2(); g.score += n; pop(f.lie ? "Saved! +1" : "CAUGHT! +" + n, g.x, py - 54, f.lie ? GREEN : RED, f.lie ? 22 : 30); if (!f.lie) SND.win(); else SND.note(7); } });
+        g.poo.forEach(function (p) { p.y += p.v * dt; if (g.splat <= 0 && Math.abs(p.x - g.x) < 19 && p.y > py - 24 && p.y < py + 22) { p.gone = 1; g.splat = .8; g.row = 0; SND.splat(); pop(pick(["SPLAT!", "In my beard!", "Eww!"]), g.x, py - 50, RED, 30); burst(g.x, py - 14, "#fff", 18, 160); shake(7); } if (p.y > H) p.gone = 1; });
+        var stay = function (o) { return !o.gone; }; g.balls = g.balls.filter(stay); g.gulls = g.gulls.filter(stay); g.poo = g.poo.filter(stay); g.falls = g.falls.filter(stay);
+        if (g.pt <= 0 && !g.puffin) { g.puffin = { x: -30 }; g.pt = 12; } if (g.puffin) { g.puffin.x += 150 * dt; if (g.puffin.x > W + 40) g.puffin = null; }
+        if (!g.fish() && !g.falls.length && !g.gulls.some(function (o) { return o.load.length; })) g.over = true;
+      };
+      var fishy = function (x, y, a) { at(x, y, a, 1, function () { oval(0, 0, 8, 17, "#C99F66"); shape([[0, -14], [-8, -22], [8, -22]], "#B5894F"); disc(2, 8, 1.8, INK); }); };
+      var gull = function (o) { at(o.x, o.y, o.m === "hit" ? o.t * 9 : 0, o.s, function () { var mad = o.m !== "in", f = o.m === "hit" ? 9 : Math.sin(g.t * (o.load.length ? 26 : mad ? 16 : 9) + o.w) * 8; line([[-21, -f], [-9, -5 + f * .3], [0, 0], [9, -5 + f * .3], [21, -f]], 6, "#8FA0A6"); oval(0, 3, 9, 8, "#fff"); shape([[-4, 5], [4, 5], [0, 13]], GOLD); [-3, 3].forEach(function (x) { if (o.m === "hit") text("x", x * 1.2, 0, 8, INK); else disc(x, 1, 1.8, INK); }); line([[-6, -4], [-1, -2]], 2, mad ? RED : INK); line([[6, -4], [1, -2]], 2, mad ? RED : INK); }); };
+      g.quip = function () { var n = g.fish(); return n === 6 ? "Every fish is safe, for 30 points." : n ? n + " of 6 fish left, for " + n * 5 + " points." : "They took every last fish."; };
+      g.draw = function () {
+        var sky = c.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#9CC4D2"); sky.addColorStop(1, "#EFE7D2"); c.fillStyle = sky; c.fillRect(0, 0, W, H); var i, x;
+        for (i = 0; i < 5; i++) shape([[i * W / 4 - 120, H - 52], [i * W / 4, H - 150 - i * 31 % 50], [i * W / 4 + 120, H - 52]], "#B9CCCB"); block(0, H - 58, W, 60, 0, "#F4F7F5");
+        line([[18, rack - 16], [W - 18, rack - 16]], 6, DARK); [18, W / 2, W - 18].forEach(function (x) { line([[x, rack - 16], [x, H]], 6, DARK); });
+        for (i = 0; i < 6; i++) if (g.rack[i]) fishy(fx(i), rack + 4, 0); else { c.globalAlpha = .18; fishy(fx(i), rack + 4, 0); c.globalAlpha = 1; }
+        g.gulls.forEach(function (o) { if (o.m === "dive") text("!", fx(o.slot), rack - 34 - Math.abs(Math.sin(g.t * 9)) * 6, 26, RED, CREAM); });
+        g.poo.forEach(function (p) { oval(p.x, p.y, 6, 10, INK); oval(p.x, p.y, 4.5, 8.5, "#C7D046"); }); g.balls.forEach(function (b) { disc(b.x, b.y, 8.5, "#fff"); disc(b.x - 2, b.y - 2, 3, "#C9DEE4"); });
+        g.gulls.forEach(function (o) { o.load.forEach(function (s, i) { fishy(o.x + i * 22 - (o.load.length - 1) * 11, o.y + 26 * o.s, Math.sin(g.t * 12 + i) * .3); }); gull(o); });
+        g.falls.forEach(function (f) { if (!f.lie) { c.strokeStyle = RED; c.lineWidth = 3; c.beginPath(); c.ellipse(f.x, H - 50, 20, 6, 0, 0, 7); c.stroke(); } if (!f.lie || f.lie > 1 || Math.sin(f.lie * 30) > 0) fishy(f.x, f.y, f.lie ? 1.57 : f.y * .03); });
+        if (g.puffin) { x = g.puffin.x; oval(x, 28, 16, 11, "#22292C"); oval(x + 3, 32, 10, 7, "#fff"); disc(x + 13, 20, 8, "#fff"); disc(x + 11, 16, 7, "#22292C"); shape([[x + 19, 15], [x + 31, 21], [x + 19, 26]], "#E8622B"); disc(x + 15, 20, 1.8, INK); }
+        oval(g.x, py + 14, 17, 18, SEA); line([[g.x + 12, py + 6], [g.x + 22, py - (g.wait > 0 ? 24 : 6)]], 7, "#E6B48E"); head(g.x, py - 8, 17, { skin: "#E6B48E", hair: "#A9762F", beard: 1 }, g.splat > 0 ? "yell" : g.hold ? "angry" : "rapt"); if (g.splat > 0) { oval(g.x, py - 24, 17, 9, "#fff"); oval(g.x - 9, py - 14, 5, 10, "#fff"); oval(g.x + 8, py - 12, 4, 9, "#fff"); }
+      };
+      return g;
+    } };
+
+  /* ── Rune-carver ── draw it from memory */
+  GAMES.runes = { b: "Rune-carver", verb: "CARVE!", kin: "drawing from memory", unit: "point",
+    how: "Look at the rune, then carve it from memory in one line, without lifting. Start early for extra points. Carve it badly and the stone says something else.",
+    bonus: "a charm that lifts one curse", goal: 270, best: 600,
+    win: "A fine stone. Olaf cries a little.", lose: "Olaf reads it twice. Then he laughs until he has to sit down.",
+    make: function () {
+      var RUNES = [[[1, 0], [.15, .5], [1, 1]], [[.15, 1], [.15, 0], [.9, .38]], [[.1, 1], [.1, 0], [.9, .35], [.9, 1]], [[.9, 0], [.1, .33], [.9, .62], [.1, 1]], [[.1, 1], [.1, 0], [.85, .27], [.1, .55]], [[0, 1], [0, 0], [.5, .4], [1, 0], [1, 1]], [[.1, 1], [.1, 0], [.8, .25], [.1, .5], [.8, .75], [.1, 1]], [[0, 1], [.95, .35], [.5, 0], [.05, .35], [1, 1]], [[0, 0], [0, 1], [1, 0], [1, 1], [0, 0]]];
+      var SAY = [["sailed the whole world", "sailed the whole table", "sailed off the edge and back"], ["fought ten men", "fought ten hens", "fought ten men, politely"], ["feared nothing", "feared soup", "was feared by the dark"], ["came home rich", "came home itchy", "bought the sea"], ["was loved by all", "was loved by one goat", "was loved by his enemies"], ["had a mighty beard", "had a mighty bread", "had a beard with its own ship"],
+        ["drank with kings", "drank with pigs", "drank a whole lake"], ["never lost a battle", "never lost a button", "won battles while asleep"], ["sang like a bird", "sang like a door", "made the ravens cry"], ["wrestled a bear", "wrestled a chair", "taught the bear to wrestle"], ["slew a troll", "knew a troll", "is owed money by a troll"], ["was strong as an ox", "was wrong as an ox", "carried the ox"],
+        ["saw the gods", "saw the dogs", "beat the gods at dice"], ["built this hall", "broke this hall", "built this hall with one hand"], ["swam the fjord", "swam the bath", "moved the fjord a little"], ["ate a whole boar", "ate a whole door", "ate the boar and the table"], ["found a new land", "found a new hat", "found the land under the land"], ["told great tales", "told great snails", "told a tale that came true"],
+        ["won every race", "won every raisin", "let the wind win once"]].sort(function () { return Math.random() - .5; });
+      var g = { score: 0, n: 0, mode: "look", t: 0, ink: [], said: [], part: 0, over: false, order: [0, 1, 2, 3, 4, 5].map(function (i) { return i < 2 ? pick([0, 1, 2]) : i < 4 ? pick([3, 4, 5]) : pick([6, 7, 8]); }) };
+      if (g.order[1] === g.order[0]) g.order[1] = (g.order[0] + 1) % 3; if (g.order[3] === g.order[2]) g.order[3] = 3 + (g.order[2] - 2) % 3; if (g.order[5] === g.order[4]) g.order[5] = 6 + (g.order[4] - 5) % 3;
+      var S = tall ? 210 : 220, bx = tall ? W / 2 - S / 2 : W * .69 - S / 2, by = tall ? H - S - 74 : H / 2 - S / 2 + 6; g.box = [bx, by, S]; g.rune = function () { return RUNES[g.order[g.n]].map(function (p) { return [bx + p[0] * S, by + p[1] * S]; }); };
+      var time = g.time = function () { return mix(1.7, .85, g.n / 5); };
+      function even(p, n) { var L = 0, i, out = [p[0].slice()], step, d, acc = 0; for (i = 1; i < p.length; i++) L += far(p[i][0], p[i][1], p[i - 1][0], p[i - 1][1]); step = L / (n - 1); p = p.map(function (q) { return q.slice(); }); for (i = 1; i < p.length; i++) { d = far(p[i][0], p[i][1], p[i - 1][0], p[i - 1][1]); if (acc + d >= step && d > 0) { var u = (step - acc) / d, q = [p[i - 1][0] + (p[i][0] - p[i - 1][0]) * u, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * u]; out.push(q); p.splice(i, 0, q); acc = 0; } else acc += d; } while (out.length < n) out.push(p[p.length - 1].slice()); return out.slice(0, n); }
+      function fit(p) { var x = p.map(function (q) { return q[0]; }), y = p.map(function (q) { return q[1]; }), x0 = Math.min.apply(0, x), y0 = Math.min.apply(0, y), s = Math.max(Math.max.apply(0, x) - x0, Math.max.apply(0, y) - y0) || 1, cx = (Math.max.apply(0, x) + x0) / 2, cy = (Math.max.apply(0, y) + y0) / 2; return p.map(function (q) { return [(q[0] - cx) / s, (q[1] - cy) / s]; }); }
+      g.grade = function (ink, rune) {
+        var N = 48, a = fit(even(ink, N)), b = fit(even(rune, N)), best = 9, shut = far(rune[0][0], rune[0][1], rune[rune.length - 1][0], rune[rune.length - 1][1]) < 2, off = shut ? N : 1, k, o, i;
+        for (k = 0; k < 2; k++) { for (o = 0; o < off; o++) { var s = 0; for (i = 0; i < N; i++) { var q = b[(i + o) % N]; s += far(a[i][0], a[i][1], q[0], q[1]); } best = Math.min(best, s / N); } a.reverse(); }
+        return Math.round(100 * lim(1 - (best - .02) / .2, 0, 1));
+      };
+      g.step = function (dt) { g.t += dt; if (g.mode === "look" && g.t > time()) { g.mode = "carve"; g.t = 0; } else if (g.mode === "carve" && !g.cut && g.t > 7) judge(); else if (g.mode === "see" && g.t > 1.1) { g.n++; g.t = 0; g.ink = []; if (g.n > 5) { g.n = 5; g.mode = "end"; g.over = true; } else g.mode = "look"; } g.part = (g.n + (g.mode === "see" ? 1 : 0)) / 6; };
+      function judge() { var L = 0; for (var i = 1; i < g.ink.length; i++) L += far(g.ink[i][0], g.ink[i][1], g.ink[i - 1][0], g.ink[i - 1][1]); g.cut = false; var p = g.pct = L < 60 ? 0 : g.grade(g.ink, g.rune()); g.score += p; g.mode = "see"; g.t = 0; var ok = p >= 60, quick = ok ? g.quick || 0 : 0; g.score += quick; g.quick = 0; g.good = g.good || []; g.good.push(ok); g.said.push(SAY[g.n][p > 92 ? 2 : ok ? 0 : 1]); if (quick) pop("Quick! +" + quick, bx + S / 2, by + S / 2, RED, 26); pop(p + (p > 92 ? " Perfect!" : p >= 60 ? " Good" : " Hm…"), bx + S / 2, by - 26, p >= 60 ? GREEN : RED, 30); if (ok) { SND.note(p / 6); SND.ting(p > 92); if (p > 92) burst(bx + S / 2, by + S / 2, GOLD, 24, 280); } else SND.boo(); }
+      g.down = function (x, y) { if (g.mode === "look" && g.t > .2) { g.quick = Math.round(20 * lim(1 - g.t / time(), 0, 1)); g.mode = "carve"; g.t = 0; } if (g.mode !== "carve") return; g.cut = true; g.ink = [[x, y]]; };
+      g.move = function (x, y) { if (!g.cut) return; var q = g.ink[g.ink.length - 1]; if (far(x, y, q[0], q[1]) < 3) return; g.ink.push([x, y]); if (Math.random() < .4) { burst(x, y, "#E3E7E4", 1, 70); if (Math.random() < .3) SND.tick(); } };
+      g.up = function () { if (!g.cut) return; var L = 0; for (var i = 1; i < g.ink.length; i++) L += far(g.ink[i][0], g.ink[i][1], g.ink[i - 1][0], g.ink[i - 1][1]); if (L < 60) { g.cut = false; g.ink = []; return; } judge(); };
+      g.quip = function () { return "The stone reads: Olaf " + g.said.slice(0, 5).join(", ") + (g.said[5] ? " and " + g.said[5] : "") + "."; };
+      g.draw = function () {
+        c.fillStyle = "#AFC3B4"; c.fillRect(0, 0, W, H); block(0, H - 34, W, 40, 0, "#8FAE7C");
+        c.fillStyle = "#8D989A"; c.beginPath(); c.roundRect(bx - 42, by - 52, S + 84, S + 110, [90, 80, 10, 10]); c.fill(); c.fillStyle = "#A2ADAE"; c.beginPath(); c.roundRect(bx - 32, by - 42, S + 64, S + 90, [80, 70, 8, 8]); c.fill();
+        var r = g.rune(); if (g.mode === "look") { c.globalAlpha = lim((time() - g.t) * 4, 0, 1); line(r, 13, "#7A2A20"); line(r, 7, RED); c.globalAlpha = 1; }
+        if (g.ink.length > 1) { line(g.ink, 12, "#5E696C"); line(g.ink, 6, "#3C4547"); } if (g.mode === "see") { c.globalAlpha = .55; line(r, 5, GOLD); c.globalAlpha = 1; }
+        text(g.mode === "look" ? "Look…" : g.mode === "carve" ? "Carve it in one line" : "", bx + S / 2, by + S + 24, 18, INK); if (g.mode === "carve" && !g.cut) { block(bx, by + S + 40, S, 7, 3, "rgba(29,42,45,.25)"); block(bx, by + S + 40, S * lim(1 - g.t / 7, .03, 1), 7, 3, g.t > 5 ? RED : INK); }
+        var tx = tall ? W / 2 : W * .24, ty = tall ? 34 : 70; text("OLAF", tx, ty, 34, INK); for (var i = 0; i < 6; i++) { var y = ty + (tall ? 30 : 44) + i * (tall ? 26 : 42); if (g.said[i]) text(g.said[i], tx, y, tall ? 19 : 22, g.good[i] ? "#2C5C3B" : "#97301F"); else text(i === g.n ? "…" : "· · ·", tx, y, 20, "rgba(29,42,45,.4)"); }
+        if (!tall) head(W * .24, H - 62, 34, { skin: "#E6B48E", hair: "#C9762F", beard: 1 }, g.mode === "see" ? (g.pct >= 60 ? "cheer" : "doubt") : "bored");
+      };
+      return g;
+    } };
+
+  /* ── The jetty ── no clock, no goal, no bonus. Fish as long as you like. */
+  GAMES.jetty = { b: "The jetty", verb: "Fish. Or don’t.", kin: "a quiet evening", unit: "catch", units: "catches", calm: 1,
+    how: "Hold, then let go to cast near a shadow. Keep still while it nibbles. Press when you see “!”. Hold to reel, and let go when the line turns red.",
+    make: function () {
+      var J = tall ? 116 : 196, y0 = H * (tall ? .36 : .4), bed = H - 26, tip = [J + 38, y0 - 84];
+      /* name, depth from/to, kilos from/to, fight, when (d day, n night, a always), what you say */
+      var FISH = [
+        ["Herring", .08, .35, .1, .4, .15, "a", "Small. Proud."], ["Mackerel", .08, .4, .4, 1.3, .4, "d", "Stripes are in this year."], ["Cod", .4, .85, 2, 14, .6, "a", "It looks disappointed in you."],
+        ["Salmon", .1, .45, 3, 15, .9, "a", "It was going somewhere."], ["Lumpfish", .55, .95, 1, 5, .2, "a", "Round. Happy. Round."], ["Wolffish", .75, .95, 4, 15, .85, "d", "It bit the jetty on the way up."],
+        ["Eel", .5, .95, 1, 4, .7, "n", "A fish, or a rope? Yes."], ["Jellyfish", .2, .7, .2, 1.2, .05, "n", "You should not be holding that."], ["Halibut", .86, .96, 30, 120, 1, "a", "The jetty leans a little."],
+        ["Small sea serpent", .35, .85, 40, 90, 1.1, "n", "Its mother is bigger. Go inside."], ["Halfdan", .12, .3, 93, 95, .8, "d", "He says he was swimming.", "Again.", "He asks if you have a towel.", "He says the water is lovely.", "He wants his hook back."]
+      ];
+      var JUNK = [["A boot", 1.2, "Left foot."], ["Another boot", 1.2, "Also a left foot."], ["A helmet", 2.1, "Somebody lives in it."], ["A letter in a bottle", .6, "“Send more cheese.”"], ["Somebody’s anchor", 60, "A ship drifts slowly past."], ["A gold ring", .1, "A very long poem begins."]];
+      var CHAT = ["You should have been here yesterday.", "The cat believes in you.", "Nice, this.", "No meetings.", "My father fished here. Badly.", "The goose is watching.", "Shh.", "I think that cloud is Halfdan."];
+      var LOOK = { Herring: ["#9FB9C6", 1, .3], Mackerel: ["#3F8A8C", 1, .3, 1], Cod: ["#A58B5C", 1, .42], Salmon: ["#D98B78", 1.1, .36], Lumpfish: ["#C9685C", .7, .8], Wolffish: ["#6F7F8C", 1.25, .38, 1], Halibut: ["#7B6A4C", 1, .72] };
+      var g = { score: 0, mode: "rest", fish: [], lumps: [], t: rnd(0, 8), pow: 0, hx: tip[0], hy: tip[1], ten: 0, hold: false, top: 0, chat: 4, line: "", lineT: 0, got: null, bob: 0, seen: {}, sea: 2 };
+      g.clue = { Herring: "Small, near the top", Mackerel: "Striped, by day", Cod: "Halfway down", Salmon: "Strong, near the top", Lumpfish: "Round, down deep", Wolffish: "Deep, by day", Eel: "Deep, at night", Jellyfish: "Drifts by at night", Halibut: "Huge, on the sea bed", "Small sea serpent": "Something long, at night", Halfdan: "Not a fish" };
+      g.names = FISH.map(function (f) { return f[0]; }).concat(JUNK.map(function (f) { return f[0]; }));
+      var kept = saved("vv-village-catch"); g.names.forEach(function (n) { if (+kept[n] > 0) g.seen[n] = +kept[n]; });
+      var DAY = 420, dark = g.dark = function () { return lim(.5 - 1.5 * Math.cos((g.t / DAY + .12) * 6.283), 0, 1); };
+      function size(k) { return k[0] === "Halfdan" ? 34 : lim(12 * Math.pow(k.kg, .33) + 8, 14, 58); }
+      function add(anywhere) {
+        var night = dark() > .5, ok = FISH.filter(function (f) { return f[6] === "a" || (f[6] === "n") === night; }), f = pick(ok); if (f[0] === "Halfdan" && Math.random() < .75 || f[3] > 25 && Math.random() < .5) f = ok[Math.floor(rnd(0, 3))];
+        var k = f.slice(), dir = pick([-1, 1]); k.kg = Math.round((f[3] + (f[4] - f[3]) * Math.pow(Math.random(), 1.8)) * 10) / 10; k.x = anywhere ? rnd(J + 60, W) : dir > 0 ? J - 70 : W + 70; k.y = mix(y0 + 24, bed - 8, rnd(f[1], f[2])); k.dir = dir; k.v = rnd(16, 34); k.w = rnd(0, 6); k.mood = "swim"; k.shy = 0; g.fish.push(k);
+      }
+      function lump() { var j = pick(JUNK.filter(function (j) { return !g.lumps.some(function (l) { return l[0] === j[0]; }); })).slice(); j.x = rnd(J + 70, W - 30); j.kg = j[1]; g.lumps.push(j); }
+      for (var i = 0; i < 6; i++) add(true); lump(); lump();
+      var say = function (t) { g.line = t; g.lineT = 3.4; };
+      g.down = function () {
+        g.hold = true;
+        if (g.mode === "show") { if (g.top > .5) { g.mode = "rest"; g.got = null; g.hold = false; } return; }
+        if (g.mode === "rest") { g.mode = "wind"; g.pow = 0; return; }
+        if (g.mode === "sink") { var k = g.near; if (!k) return; if (k.mood === "bite") { g.on = k; k.mood = "on"; g.mode = "reel"; g.ten = .15; g.phase = "rest"; g.ph = .5; g.near = null; pop("Got one!", g.hx, g.hy - 66, GOLD, 24); SND.pop(); SND.splash(); } else { k.mood = "swim"; k.shy = 9; k.v = 95; g.near = null; say("Too soon. It’s gone."); } }
+      };
+      g.up = function () { g.hold = false; if (g.mode === "wind") { var p = lim(g.pow, .06, 1); g.mode = "fly"; g.fx = mix(J + 70, W - 24, p); g.ft = 0; SND.swish(); } };
+      function land(k) {
+        g.mode = "show"; g.got = k; g.top = 0; g.score++; g.on = null; g.near = null; var old = g.seen[k[0]] || 0; g.say = k[7] || k[2]; g.ate = k[0] === "Herring" && (g.herring = (g.herring || 0) + 1) % 4 === 0; if (g.ate) { g.say = "The cat has eaten it already."; SND.purr(); } if (k[0] === "Halfdan" && (g.half = (g.half || 0) + 1) > 1) g.say = k[8 + (g.half - 2) % 4]; g.fresh = !old; g.big = old && k.kg > old; g.seen[k[0]] = Math.max(old, k.kg); if (!g.demo) store.set("vv-village-catch", JSON.stringify(g.seen)); g.changed = true;
+        SND.splash(); if (g.fresh) SND.win(); else SND.note(7); burst(tip[0] + 10, y0, "#E9F6F8", 16, 230); g.fish = g.fish.filter(function (f) { return f !== k; }); g.lumps = g.lumps.filter(function (f) { return f !== k; });
+      }
+      g.step = function (dt) {
+        g.t += dt; g.lineT -= dt; g.chat -= dt; g.sea -= dt; g.bob = Math.max(0, g.bob - dt * 5); if (g.sea < 0) { g.sea = rnd(3.5, 6); SND.hush(); }
+        if (g.chat < 0) { g.chat = rnd(13, 24); if (g.lineT < 0 && g.mode !== "reel") say(pick(CHAT)); }
+        while (g.fish.length < 6) add(false); if (g.lumps.length < 2 && Math.random() < dt * .1) lump();
+        g.fish.forEach(function (k) {
+          if (k.mood === "on") return; k.shy = Math.max(0, k.shy - dt); if (k.v > 36) k.v -= 25 * dt;
+          if (k.mood === "swim") { k.x += k.dir * k.v * dt; k.y += Math.sin(g.t + k.w) * 4 * dt;
+            if (g.mode === "sink" && !g.near && !k.shy && far(k.x, k.y, g.hx, g.hy) < 78 && !g.hold && g.hy > y0 + 12 && !g.lumps.some(function (l) { return Math.abs(l.x - g.hx) < 26; })) { k.mood = "look"; g.near = k; k.wait = rnd(.4, 1.1); k.nib = Math.floor(rnd(1, 3.9)); } }
+          else if (k === g.near) {
+            var s = size(k), side = k.x < g.hx ? -1 : 1, tx = g.hx + side * s * .95, d = far(k.x, k.y, tx, g.hy); k.dir = -side; if (d > 3) { k.x += (tx - k.x) / d * Math.min(d, 62 * dt); k.y += (g.hy - k.y) / d * Math.min(d, 62 * dt); }
+            else { k.wait -= dt; if (k.wait <= 0) { if (k.mood === "bite") { k.mood = "swim"; k.shy = 8; k.v = 70; g.near = null; say("It ate the worm."); } else if (k.nib-- > 0) { k.wait = rnd(.45, 1.2); g.bob = .5; SND.tick(); } else { k.mood = "bite"; k.wait = .95; g.bob = 1; SND.pop(); pop("!", g.hx, g.hy - 34, RED, 44); } } }
+          }
+        });
+        g.fish = g.fish.filter(function (k) { return k.mood === "on" || (k.x > J - 90 && k.x < W + 90); });
+        if (g.mode === "wind") { g.pow += dt * .75; if (g.pow > 1) g.pow = 1; }
+        if (g.mode === "fly") { g.ft += dt / .7; var u = Math.min(1, g.ft); g.hx = mix(tip[0], g.fx, u); g.hy = mix(tip[1], y0, u) - Math.sin(u * 3.14) * 60; if (u >= 1) { g.mode = "sink"; SND.splash(); burst(g.hx, y0, "#E9F6F8", 8, 130); } }
+        if (g.mode === "sink") {
+          if (g.hold && !g.near) { g.hy -= 95 * dt; g.hx -= 42 * dt; if (g.hy < y0 - 2 || g.hx < J + 30) { g.mode = "rest"; g.hold = false; } } else if (!g.near) g.hy = Math.min(bed - 6, g.hy + 38 * dt);
+          g.lumps.forEach(function (l) { if (g.mode === "sink" && Math.abs(l.x - g.hx) < 24 && g.hy > bed - 24) { if (g.near) g.near.mood = "swim"; g.on = l; l.y = bed - 8; g.mode = "reel"; g.ten = .1; g.phase = "rest"; g.ph = 99; g.near = null; pop("Hm?", g.hx, g.hy - 30, CREAM, 24); SND.tick(); } });
+        }
+        if (g.mode === "reel") {
+          var k = g.on, f = k[7] ? k[5] : 0, dx = tip[0] - g.hx, dy = y0 - 6 - g.hy, D = far(0, 0, dx, dy) || 1; g.ph -= dt;
+          if (g.ph <= 0) { g.phase = g.phase === "pull" ? "rest" : "pull"; g.ph = g.phase === "pull" ? rnd(.5, .8 + f * .7) : rnd(.9, 1.9 - f * .5); if (g.phase === "pull") SND.swish(); }
+          var pull = g.phase === "pull", v = g.hold ? (pull ? 14 : 120 / (1 + Math.min(1, k.kg / 90))) : 0; g.hx += dx / D * v * dt; g.hy += dy / D * v * dt;
+          if (pull) { g.hx = Math.min(W - 16, g.hx + (g.hold ? 8 : 46) * dt * (.5 + f)); g.hy = Math.min(bed - 8, g.hy + (g.hold ? 6 : 34) * dt * (.5 + f)); }
+          g.ten = lim(g.ten + dt * (g.hold ? (pull ? .5 + f * .55 : .1) : -.9), 0, f <= .4 ? .95 : 1.01); if (g.hold && (g.tk = (g.tk || 0) - dt) < 0) { g.tk = .11; SND.tick(); }
+          k.x = g.hx; k.y = g.hy;
+          if (g.ten >= 1) { k.mood = "swim"; k.shy = 12; k.v = 110; k.dir = 1; g.on = null; g.mode = "rest"; g.hold = false; SND.slap(); say("It was THIS big."); shake(5); }
+          else if (D < 34) land(k);
+        }
+        if (g.mode === "show") g.top += dt;
+      };
+      function thing(k, x, y, dir, s, wet) {
+        var n = k[0], q = LOOK[n], col = wet || (q ? q[0] : "#8FB3BF"), i, wag = Math.sin(g.t * (k.mood === "on" || !wet ? 16 : 6) + (k.w || 0)), dk = wet || INK;
+        at(x, y, 0, s / 24, function () { c.scale(dir < 0 ? -1 : 1, 1);
+          if (q) { var a = 24 * q[1], b = 24 * q[2]; shape([[-a * .8, 0], [-a - 13, -10 + wag * 3], [-a - 9, wag * 2], [-a - 13, 10 + wag * 3]], col); oval(0, 0, a, b, col); shape([[-4, -b + 2], [4, -b - 7], [10, -b + 3]], col); if (!wet) { oval(2, b * .45, a * .7, b * .4, "rgba(255,255,255,.35)"); if (q[3]) for (i = -10; i < 12; i += 6) line([[i, -b * .8], [i - 2, -b * .1]], 2, "rgba(29,42,45,.45)"); disc(a * .62, -b * .2, 3.4, "#fff"); disc(a * .66, -b * .2, 1.8, INK); if (n === "Halibut") { disc(a * .4, -b * .35, 3.4, "#fff"); disc(a * .43, -b * .35, 1.8, INK); } if (n === "Wolffish") shape([[a * .8, 2], [a * .9, 8], [a, 1]], "#fff"); line([[a * .72, b * .28], [a * .94, b * .2]], 1.8, INK); } }
+          else if (n === "Eel" || n === "Small sea serpent") { var big = n !== "Eel", pts = []; for (i = 0; i <= 10; i++) pts.push([26 - i * 6, Math.sin(i * .9 + g.t * 6) * (big ? 9 : 5)]); col = wet || (big ? "#4F8A5E" : "#59604A"); line(pts, big ? 11 : 7, col); disc(28, pts[0][1], big ? 9 : 5, col); if (big) for (i = 1; i < 9; i += 2) shape([[pts[i][0] - 4, pts[i][1] - 4], [pts[i][0], pts[i][1] - 14], [pts[i][0] + 4, pts[i][1] - 4]], col); if (!wet) { disc(30, pts[0][1] - 2, 2.6, "#fff"); disc(31, pts[0][1] - 2, 1.3, INK); } }
+          else if (n === "Jellyfish") { col = wet || "#C9A5D6"; c.fillStyle = col; c.beginPath(); c.arc(0, 0, 17, Math.PI, 0); c.fill(); for (i = -12; i < 14; i += 6) line([[i, 0], [i + wag * 3, 10], [i - wag * 3, 22]], 3, col); if (!wet) { disc(-5, -6, 1.8, INK); disc(5, -6, 1.8, INK); } }
+          else if (n === "Halfdan") { line([[-10, 0], [-26, -6 + wag * 6]], 8, wet || "#E6B48E"); line([[-10, 3], [-26, 9 - wag * 6]], 8, wet || "#E6B48E"); line([[8, 0], [22, -8 - wag * 7]], 7, wet || "#E6B48E"); oval(0, 0, 17, 10, wet || "#C0432F"); if (wet) disc(22, -2, 9, wet); }
+          else if (/boot/.test(n)) { shape([[-8, -14], [6, -14], [7, 2], [18, 5], [18, 12], [-8, 12]], wet || "#7A5638"); if (!wet) block(-10, -17, 18, 6, 3, "#A9764A"); }
+          else if (n === "A helmet") { c.fillStyle = wet || "#AEBBC0"; c.beginPath(); c.arc(0, 6, 15, Math.PI, 0); c.fill(); line([[-17, 7], [17, 7]], 4, wet || "#6E7C82"); if (!wet) { disc(-5, 12, 3.4, "#D9552F"); disc(5, 12, 3.4, "#D9552F"); disc(-5, 11, 1.4, INK); disc(5, 11, 1.4, INK); } }
+          else if (/bottle/.test(n)) { block(-14, -6, 22, 13, 5, wet || "#6FA58A"); block(6, -3, 11, 7, 2, wet || "#6FA58A"); if (!wet) block(-9, -3, 13, 7, 2, CREAM); }
+          else if (/anchor/.test(n)) { col = wet || "#5C6B72"; line([[0, -18], [0, 14]], 6, col); line([[-9, -10], [9, -10]], 5, col); line([[-15, 4], [-9, 13], [0, 15], [9, 13], [15, 4]], 6, col); }
+          else { c.strokeStyle = wet || GOLD; c.lineWidth = 4.5; c.beginPath(); c.arc(0, 2, 9, 0, 7); c.stroke(); if (!wet) { disc(0, -9, 4, RED); line([[14, -10], [18, -14]], 2, "#fff"); } }
+        });
+        if (n === "Halfdan" && !wet) head(x + dir * s * 1.05, y - 4, s * .5, { skin: "#E6B48E", hair: "#C9762F", beard: 1 }, "doubt");
+      }
+      function blend(a, b, t) { var p = function (h, i) { return parseInt(h.substr(1 + i * 2, 2), 16); }; return "rgb(" + [0, 1, 2].map(function (i) { return Math.round(mix(p(a, i), p(b, i), t)); }).join(",") + ")"; }
+      g.quip = function () { return g.score ? "You caught " + many(g.score, "thing") + "." : "You caught nothing. It was still nice."; };
+      g.draw = function () {
+        var n = dark(), dusk = lim(1 - Math.abs(n - .5) * 2.2, 0, 1), i, x, sky = c.createLinearGradient(0, 0, 0, y0); sky.addColorStop(0, blend("#8FB9CC", "#101D38", n)); sky.addColorStop(1, blend("#E9EDDC", "#2B3E63", n)); c.fillStyle = sky; c.fillRect(0, 0, W, y0 + 2);
+        if (dusk) { c.globalAlpha = dusk * .75; var gl = c.createLinearGradient(0, 0, 0, y0); gl.addColorStop(0, "rgba(240,150,110,0)"); gl.addColorStop(1, "#F0A070"); c.fillStyle = gl; c.fillRect(0, 0, W, y0 + 2); c.globalAlpha = 1; }
+        if (n > .4) { c.globalAlpha = (n - .4) * 1.6; for (i = 0; i < 26; i++) disc((i * i * 37 + i * 71) % W, (i * i * 53 + i * 29) % (y0 * .8), 1 + (i % 3) * .5, "#fff"); for (i = 0; i < 3; i++) { var pts = []; for (x = 0; x <= 12; x++) pts.push([x * W / 12, y0 * (.22 + i * .13) + Math.sin(x * .8 + g.t * .35 + i) * 13]); c.globalAlpha = (n - .4) * .34; line(pts, 26 - i * 5, i % 2 ? "#6FE0B0" : "#7FC8E8"); } c.globalAlpha = 1; }
+        disc(W * .78, mix(y0 * .32, y0 * 1.5, n), 22, "#F6DE9A"); if (n > .3) { disc(W * .72, mix(y0 * 1.3, y0 * .32, n), 17, "#EEF1EA"); }
+        for (i = 0; i < 6; i++) { x = i * W / 5 + 30; shape([[x - W * .16, y0 + 2], [x, y0 - 46 - (i * 47 % 50)], [x + W * .16, y0 + 2]], blend(i % 2 ? "#7C98A0" : "#8CA7AC", "#1B2A44", n)); }
+        var sea = c.createLinearGradient(0, y0, 0, H); sea.addColorStop(0, blend("#4E98A4", "#1C4058", n)); sea.addColorStop(1, blend("#1E5866", "#0C1F33", n)); c.fillStyle = sea; c.beginPath(); c.moveTo(0, H); for (x = 0; x <= W + 16; x += 16) c.lineTo(x, y0 + Math.sin(x * .03 + g.t * 1.3) * 2.5); c.lineTo(W + 16, H); c.fill();
+        shape([[0, H], [0, bed], [W * .3, bed + 5], [W * .6, bed - 3], [W, bed + 4], [W, H]], blend("#B9A67C", "#2C3850", n)); for (i = 0; i < 7; i++) { x = W * (.12 + i * .14); var h = 24 + i * 17 % 30, sw = Math.sin(g.t + i) * 6; c.strokeStyle = blend("#3F7F5E", "#1B4246", n); c.lineWidth = 6; c.beginPath(); c.moveTo(x, bed + 4); c.quadraticCurveTo(x - sw, bed - h / 2, x + sw, bed - h); c.stroke(); }
+        var wet = n > .5 ? "rgba(4,12,24,.62)" : "rgba(12,40,52,.5)"; g.lumps.forEach(function (l) { if (l !== g.on) thing(l, l.x, bed - 6, 1, 20, wet); }); g.fish.forEach(function (k) { if (k !== g.on) thing(k, k.x, k.y, k.dir, size(k), k === g.near ? "rgba(4,20,30,.75)" : wet); });
+        /* the jetty, the cat and you */
+        for (i = 0; i < 3; i++) block(J * (.18 + i * .34) - 6, y0 - 18, 12, H, 3, blend("#6D5133", "#2B2A33", n)); block(-6, y0 - 28, J + 14, 14, 4, blend("#9A7750", "#4A4244", n));
+        var vx = J - 26, vy = y0 - 58, bite = g.near && g.near.mood === "bite", heave = g.mode === "reel" && g.hold ? Math.sin(g.t * 14) * 2 : 0;
+        at(vx - (tall ? 48 : 72), y0 - 40, 0, 1, function () { oval(0, 0, 13, 13, "#3A3532"); disc(8, -15, 9, "#3A3532"); shape([[1, -19], [3, -29], [8, -22]], "#3A3532"); shape([[9, -22], [14, -29], [16, -19]], "#3A3532"); disc(6, -15, bite ? 3.6 : 2, "#F0D060"); disc(12, -15, bite ? 3.6 : 2, "#F0D060"); if (bite) { disc(6.8, -15, 1.4, INK); disc(12.8, -15, 1.4, INK); } line([[-11, 6], [-21, 2], [-24 + Math.sin(g.t * 2) * 4, -10]], 5, "#3A3532"); });
+        line([[vx + 4, y0 - 24], [vx + 24, y0 - 20], [vx + 27, y0 - 2 + Math.sin(g.t * 1.4) * 3]], 8, "#5C4632"); oval(vx, vy + 20, 17, 19, SEA); var back = g.mode === "wind" ? -g.pow * .9 : 0, rx = vx + 12, ry = vy + 16;
+        var tx = back ? rx + Math.cos(-.9 + back * 1.5) * 76 : tip[0], ty = back ? ry + Math.sin(-.9 + back * 1.5) * 76 : tip[1] + g.bob * 6 + (g.mode === "reel" ? g.ten * 16 : 0); c.strokeStyle = DARK; c.lineWidth = 4; c.beginPath(); c.moveTo(rx, ry); c.quadraticCurveTo((rx + tx) / 2 - 6, (ry + ty) / 2 - 12, tx, ty); c.stroke(); line([[vx + 6, vy + 12], [rx + 5, ry - 4]], 7, "#E6B48E");
+        head(vx + heave, vy - 6, 19, { skin: "#E6B48E", hair: "#A9762F", beard: 1 }, g.mode === "show" ? "cheer" : bite ? "yell" : g.mode === "reel" ? (g.ten > .7 ? "yell" : "angry") : g.near ? "rapt" : "bored");
+        if (g.mode === "wind") { x = mix(J + 70, W - 24, g.pow); oval(x, y0 + 2, 15, 5, "rgba(255,255,255,.7)"); shape([[x - 7, y0 - 26], [x + 7, y0 - 26], [x, y0 - 12]], CREAM); }
+        if (g.mode === "fly" || g.mode === "sink" || g.mode === "reel") { var hy = g.hy + g.bob * 9, lc = g.mode === "reel" && (g.phase === "pull" || g.ten > .7) ? (g.ten > .7 || g.hold ? "#FF6B4F" : "#FFC27A") : "rgba(255,255,255,.75)", jit = g.mode === "reel" && g.ten > .6 ? rnd(-2, 2) : 0; c.strokeStyle = lc; c.lineWidth = g.mode === "reel" ? 2.6 : 1.6; c.beginPath(); c.moveTo(tx, ty); c.quadraticCurveTo((tx + g.hx) / 2 + jit, (ty + hy) / 2 + (g.mode === "reel" ? 0 : 14) + jit, g.hx, hy); c.stroke();
+          if (g.mode === "reel") { var o = g.on; thing(o, g.hx, g.hy + 4, 1, o[7] ? size(o) : 22, g.phase === "pull" ? "rgba(90,14,14,.75)" : "rgba(4,20,30,.8)"); } else { disc(g.hx, hy, 4.5, RED); disc(g.hx, hy - 3, 3, CREAM); } }
+        if (g.mode === "reel") { var bx = lim(g.hx, 50, W - 50) - 44, by = g.hy - 44; block(bx, by, 88, 11, 5, "rgba(0,0,0,.45)"); block(bx, by, 88 * lim(g.ten, .06, 1), 11, 5, g.ten > .7 ? "#FF6B4F" : g.ten > .4 ? GOLD : "#8FD08A"); }
+        if (g.mode === "show") { var k = g.got, u = lim(g.top * 3, 0, 1), cx = tall ? W / 2 : W * .6, cy = H * .47, cw = tall ? W - 40 : 400; c.globalAlpha = u; block(cx - cw / 2, cy - 118, cw, 236, 16, CREAM); at(cx, cy - 46, Math.sin(g.t * 3) * .07, u, function () { thing(k, 0, 0, 1, k[7] ? lim(size(k) * 1.5, 34, 62) : 44); }); text(k[0], cx, cy + 28, 28, INK); text((k.kg < 1 ? Math.round(k.kg * 1000) + " g" : k.kg + " kg") + (g.fresh ? "  ·  New!" : g.big ? "  ·  Your biggest" : ""), cx, cy + 57, 18, g.fresh || g.big ? RED : "#5B6A6C"); wrap(g.say, cw - 40, 18).forEach(function (r, i) { text(r, cx, cy + 86 + i * 21, 18, INK); }); c.globalAlpha = 1; }
+        else if (g.lineT > 0) { c.globalAlpha = lim(g.lineT * 2, 0, 1); c.font = "800 16px " + FONT; var bw = Math.min(W * .62, c.measureText(g.line).width + 34); bubble(g.line, Math.max(bw / 2 + 12, vx), vy - 62, bw, 16, vx, vy - 28); c.globalAlpha = 1; }
+        if (g.score < 2 && g.mode !== "show") { var tip2 = g.mode === "rest" ? "hold, then let go to cast" : g.mode === "wind" ? "let go near a shadow" : g.mode === "sink" ? (g.near ? (bite ? "press now!" : "keep still…") : g.hy > bed - 14 ? "no bite? hold to pull it in" : "let it sink") : g.mode === "reel" ? (g.phase === "pull" ? "it pulls: let go!" : "hold to reel") : ""; text(tip2, W * .62, H - 46, 21, "#FFF3C9", "rgba(8,30,40,.75)"); }
+      };
+      return g;
+    } };
+
+  /* ═════════════ THE STAGE ═════════════ one picture that every small game takes turns on */
+  var ORDER = ["lumber", "smithy", "healer", "palisade", "watch", "prize", "geese", "bees", "bath", "gulls", "runes"];
+  var cv = $("#play"), ctx = cv.getContext("2d"), box = $("#playBox"), still = matchMedia("(prefers-reduced-motion: reduce)");
+  var S = { mode: "pick", id: "lumber", g: null, t: 0, keys: {}, cur: null, seen: true }, last = 0, going = false;
+  var BEST = {}, WON = saved("vv-village-won"); (function () { var b = saved("vv-village-best"); ORDER.forEach(function (id) { if (+b[id] > 0) BEST[id] = +b[id]; }); })();
+  var unit = function (d, n) { return n + " " + (n === 1 ? d.unit : d.units || d.unit + "s"); };
+
+  function choose(id, scroll) {
+    S.id = id; S.mode = "pick"; S.g = null; S.banner = 0; S.pid = null; stop(); fit(); var d = GAMES[id];
+    S.g = fresh(id); $("#games").classList.toggle("fishing", !!d.calm); card("intro"); hud(); tiles(); book(); draw();
+    if (scroll) { var r = box.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) $("#stage").scrollIntoView({ block: "start", behavior: still.matches ? "auto" : "smooth" }); }
+  }
+  function fresh(id) { var g; SND.quiet(function () { g = GAMES[id].make(); }); return g; }
+  function start() { stop(); fit(); S.g = fresh(S.id); S.mode = "verb"; S.t = 0; S.won = false; S.banner = 0; S.cur = null; S.pid = null; S.pend = S.hover = null; S.keys = {}; S.ticks = 5; SND.thunk(); card(); hud(); cv.focus({ preventScroll: true }); go(); }
+  function finish() {
+    var g = S.g, d = GAMES[S.id]; S.mode = "end"; S.keys = {};
+    if (!d.calm) { S.record = g.score > (BEST[S.id] || 0); if (S.record) { S.old = BEST[S.id] || 0; BEST[S.id] = g.score; store.set("vv-village-best", JSON.stringify(BEST)); } if (S.won) SND.win(); else SND.done(); }
+    card("end"); hud(); tiles();
+  }
+  function card(kind) {
+    var el = $("#playOver"), d = GAMES[S.id], g = S.g; el.hidden = !kind; $("#playStop").style.visibility = kind ? "hidden" : "visible"; if (!kind) return;
+    var h, p, b;
+    if (kind === "intro") { h = d.b; p = "<p>" + esc(d.how) + "</p>" + (d.calm ? "<p class=\"small\">No clock and no goal. Stay as long as you like.</p>" : '<p class="small"><b>' + "Goal: " + esc(unit(d, d.goal)) + ".</b> Bonus: " + esc(d.bonus) + ". Record: " + d.best + ".</p>"); b = [["Play", start]]; }
+    else if (d.calm) { h = "You pack up the rod"; p = "<p>" + esc(g.quip()) + " The fish will be here next time.</p>"; b = [["Cast again", start]]; }
+    else {
+      var top = g.score > d.best, q = g.quip ? g.quip() : ""; h = top ? "A new village record!" : S.won ? "Bonus won!" : unit(d, g.score);
+      p = "<p>" + (S.won || top ? "<b>" + esc(unit(d, g.score)) + ".</b> " : "") + esc([q, S.won ? d.win : g.sad && g.sad() || d.lose].filter(Boolean).join(" ")) + "</p>" + '<p class="small">' + (S.won ? "You get " + esc(d.bonus) + "." : "No harm done. The bonus takes " + esc(unit(d, d.goal)) + ".") + (S.record && S.old ? " Your best so far." : "") + (S.won && !top ? " The record is " + d.best + "." : "") + "</p>"; b = [["Play again", start], ["Next building", function () { var i = ORDER.indexOf(S.id); choose(ORDER[(i + 1) % ORDER.length]); $("#playOver button").focus({ preventScroll: true }); }]];
+    }
+    if (kind === "end") $("#playSay").textContent = h + ". " + p.replace(/<[^>]+>/g, "");
+    el.innerHTML = "<h3>" + esc(h) + "</h3>" + p + '<div class="btns"></div>';
+    b.forEach(function (x, i) { var k = document.createElement("button"); k.type = "button"; k.className = "btn" + (i ? "" : " main"); k.textContent = x[0]; k.addEventListener("click", x[1]); if (kind === "end") { k.disabled = true; setTimeout(function () { k.disabled = false; }, 600); } el.lastChild.appendChild(k); });
+  }
+  function hud() {
+    var d = GAMES[S.id], g = S.g, on = S.mode === "play" || S.mode === "verb" || S.mode === "end";
+    $("#playScore").textContent = d.calm ? (g ? g.names.filter(function (n) { return g.seen[n]; }).length + " of " + g.names.length + " in the catch book" : "") : on && g ? S.won ? unit(d, g.score) + ", bonus won" : g.score + " of " + unit(d, d.goal) : "Your best: " + (BEST[S.id] || 0);
+    var f = !g || d.calm ? null : g.dur ? g.left / g.dur : g.part === undefined || g.part === null ? null : 1 - g.part; $("#playTime").style.visibility = f === null ? "hidden" : "visible"; if (f !== null) { $("#playTime i").style.transform = "scaleX(" + lim(f, 0, 1) + ")"; $("#playTime").classList.toggle("late", !!g.dur && g.left < 5); }
+  }
+
+  function step(dt) {
+    var g = S.g, d = GAMES[S.id]; fxStep(dt); S.t += dt; S.banner = Math.max(0, (S.banner || 0) - dt);
+    if (S.mode === "verb") { if (S.t > (d.calm ? 1.3 : .95)) { S.mode = "play"; S.t = 0; if (S.hover && g.move) g.move(S.hover[0], S.hover[1], S.hover[2]); if (S.pend && !d.tap) g.down(S.pend[0], S.pend[1], S.pend[2]); else if (S.keys.space && !d.tap) press(); } return; }
+    if (S.mode === "wait") { if (S.t > .7) finish(); return; }
+    if (S.mode !== "play") return;
+    var k = S.keys, vx = (k.ArrowRight ? 1 : 0) - (k.ArrowLeft ? 1 : 0), vy = (k.ArrowDown ? 1 : 0) - (k.ArrowUp ? 1 : 0);
+    if ((vx || vy) && S.id === "healer") { if (g.hold) g.move(g.lx + vx * 150 * dt, g.ly + vy * 150 * dt); }
+    else if ((vx || vy) && g.move) { S.cur = S.cur || { x: g.x && !d.tap ? g.x : W / 2, y: g.y && !d.tap ? g.y : H / 2 }; var sp = 480; S.cur.x = lim(S.cur.x + vx * sp * dt, 0, W); S.cur.y = lim(S.cur.y + vy * sp * dt, 0, H); g.move(S.cur.x, S.cur.y); }
+    g.step(dt);
+    if (g.changed) { g.changed = false; book(); }
+    if (!d.calm) {
+      if (!S.won && g.score >= d.goal) { S.won = true; S.banner = 1.5; SND.win(); burst(W / 2, H * .3, GOLD, 30, 320); WON[S.id] = 1; store.set("vv-village-won", JSON.stringify(WON)); }
+      if (g.dur && g.left < S.ticks && S.ticks > 0) { S.ticks--; SND.note(12); }
+      if (g.over || (g.dur && g.left <= 0)) { S.mode = "wait"; S.t = 0; if (g.up) g.up(); }
+    }
+    hud();
+  }
+  function draw() {
+    if (!S.g || !W) return; c = ctx; c.save(); if (FX.shake && !still.matches) c.translate(rnd(-1, 1) * FX.shake, rnd(-1, 1) * FX.shake);
+    S.g.draw(); fxDraw(); c.restore(); c.globalAlpha = 1; var d = GAMES[S.id];
+    if (S.cur && S.mode === "play" && !d.tap) { c.strokeStyle = CREAM; c.lineWidth = 6; c.beginPath(); c.arc(S.cur.x, S.cur.y, 13, 0, 7); c.stroke(); c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); c.arc(S.cur.x, S.cur.y, 13, 0, 7); c.stroke(); }
+    if (S.banner > 0) { var u = lim((1.5 - S.banner) * 7, 0, 1); c.globalAlpha = lim(S.banner * 3, 0, 1); at(W / 2, H * .3, -.04, .5 + u * .5, function () { block(-150, -30, 300, 60, 30, GOLD); text("BONUS WON!", 0, 2, 36, INK); }); c.globalAlpha = 1; }
+    if (S.mode === "verb") { var v = S.t / (d.calm ? 1.3 : .95), s = v < .18 ? mix(2.4, 1, v / .18) : 1 + v * .06, px = Math.min(tall ? 58 : 92, (W - 60) / (d.verb.length * .58)); c.fillStyle = "rgba(12,24,28," + (.62 * (v > .85 ? (1 - v) / .15 : 1)) + ")"; c.fillRect(0, 0, W, H); c.globalAlpha = lim(v * 9, 0, 1) * (v > .85 ? lim((1 - v) / .15, 0, 1) : 1); at(W / 2, H / 2, d.calm ? 0 : -.05, still.matches ? 1 : s, function () { text(d.verb, 0, 0, px, "#FFE28A", INK); }); c.globalAlpha = 1; }
+    if (S.mode === "wait") { c.globalAlpha = lim(S.t * 4, 0, 1); at(W / 2, H / 2, -.04, 1, function () { text(S.g.dur && S.g.left <= 0 ? "TIME!" : S.won && S.id !== "bath" ? "DONE!" : d.fin || "DONE!", 0, 0, tall ? 58 : 80, CREAM, INK); }); c.globalAlpha = 1; }
+  }
+  function live() { return S.mode === "play" || S.mode === "verb" || S.mode === "wait"; }
+  function tick(now) { var dt = Math.min(.034, (now - last) / 1000 || 0); last = now; going = false; if (S.seen) { step(dt); draw(); } if (live() && !going) { going = true; requestAnimationFrame(tick); } cv.classList.toggle("live", live()); }
+  function go() { cv.classList.add("live"); if (going) return; going = true; last = performance.now(); requestAnimationFrame(tick); }
+  function fit() {
+    var w = box.clientWidth; if (!w) return;
+    if (!live()) { var was = tall; tall = w < 560 && innerHeight > innerWidth * .8; box.classList.toggle("tall", tall); } W = tall ? 420 : 800; H = tall ? 600 : 450;
+    var k = w / W * Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(W * k); cv.height = Math.round(H * k); ctx.setTransform(k, 0, 0, k, 0, 0);
+    if (!live() && was !== tall && S.mode === "pick" && S.g) S.g = fresh(S.id);
+  }
+
+  /* hands */
+  var spot = function (e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height - (e.pointerType === "touch" && GAMES[S.id].lift ? 62 : 0), e.pointerType === "touch"]; };
+  cv.addEventListener("pointerdown", function (e) {
+    if (!live() || e.button) return; e.preventDefault(); cv.focus({ preventScroll: true }); var q = spot(e), d = GAMES[S.id];
+    if (S.pid !== null && S.pid !== undefined) { if (S.mode === "play" && (d.tap || S.id === "prize")) S.g.down(q[0], q[1], q[2]); return; } /* a second finger may tap, but never takes over */
+    if (S.mode === "wait") return; S.cur = null; S.pid = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch (x) {} if (S.mode === "play") S.g.down(q[0], q[1], q[2]); else S.pend = q;
+  });
+  cv.addEventListener("pointermove", function (e) { if (S.mode === "verb") { S.hover = spot(e); if (S.pend && e.pointerId === S.pid) S.pend = S.hover; return; } if (S.mode !== "play" || !S.g.move || (S.pid !== null && S.pid !== undefined && e.pointerId !== S.pid)) return; S.cur = null; var all = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (all.length ? all : [e]).forEach(function (x) { if (S.mode === "play") { var q = spot(x); S.g.move(q[0], q[1], q[2]); } }); });
+  ["pointerup", "pointercancel"].forEach(function (n) { cv.addEventListener(n, function (e) { if (e.pointerId !== S.pid) return; S.pid = null; S.pend = null; if (S.mode === "play" && S.g.up) S.g.up(); }); });
+  cv.addEventListener("keydown", function (e) {
+    if (!live()) return; if (e.key === "Escape") { quit(); return; }
+    if (e.key !== " " && !/^Arrow/.test(e.key)) return; e.preventDefault(); if (e.repeat || S.mode === "wait") return;
+    if (e.key === " ") { S.keys.space = true; if (S.mode === "play") press(); } else S.keys[e.key] = true;
+  });
+  function press() { var g = S.g, p = S.cur || { x: g.x && !GAMES[S.id].tap ? g.x : W / 2, y: g.y && !GAMES[S.id].tap ? g.y : H / 2 }; if (g.move && !GAMES[S.id].tap && S.id !== "healer") S.cur = p; g.down(p.x, p.y); }
+  cv.addEventListener("keyup", function (e) { if (e.key === " " && S.keys.space) { S.keys.space = false; if (S.mode === "play" && S.g.up) S.g.up(); } else S.keys[e.key] = false; });
+  cv.addEventListener("blur", function () { if (S.keys.space && S.mode === "play" && S.g.up) S.g.up(); S.keys = {}; });
+  function quit() { if (!live()) return; if (S.mode === "wait" || S.mode === "play" && !GAMES[S.id].calm && S.g.score > 0) { stop(); finish(); } else if (GAMES[S.id].calm) { stop(); S.mode = "end"; card("end"); hud(); } else choose(S.id); setTimeout(function () { if (!live()) $("#playOver button").focus({ preventScroll: true }); }, 620); }
+  $("#playStop").addEventListener("click", quit);
+  var mutes = document.querySelectorAll(".mute"), muteText = function () { mutes.forEach(function (b) { b.textContent = SND.isOff() ? "Sound off" : "Sound on"; b.setAttribute("aria-pressed", String(!SND.isOff())); }); };
+  mutes.forEach(function (b) { b.addEventListener("click", function () { SND.set(!SND.isOff()); muteText(); SND.pop(); if (live()) cv.focus({ preventScroll: true }); }); }); muteText();
+  $("#goFish").addEventListener("click", function (e) { e.preventDefault(); choose("jetty", true); });
+
+  /* the tiles: one per building, each with a still from its own game */
+  var STILL = { lumber: 3.3, smithy: 1.6, healer: .1, palisade: 0, watch: 7, prize: 6, geese: 1.5, bees: 5, bath: 0, gulls: 3, runes: .3, jetty: 3 };
+  function still1(id, el) {
+    var keep = [W, H, tall, c, FX.bits, FX.pops, FX.shake], rand = Math.random, seed = 7; for (var i = 0; i < id.length; i++) seed = seed * 31 + id.charCodeAt(i) | 0;
+    Math.random = function () { seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    try { W = 800; H = 450; tall = false; stop(); SND.quiet(function () { var g = GAMES[id].make(); g.demo = 1; if (id === "jetty") g.t = 22; pose(id, g); for (var t = 0; t < STILL[id]; t += .033) g.step(.033); stop(); el.width = 400; el.height = 225; c = el.getContext("2d"); c.setTransform(.5, 0, 0, .5, 0, 0); g.draw(); }); }
+    finally { Math.random = rand; W = keep[0]; H = keep[1]; tall = keep[2]; c = keep[3]; FX.bits = keep[4]; FX.pops = keep[5]; FX.shake = keep[6]; }
+  }
+  function pose(id, g) {
+    if (id === "palisade") for (var i = 0; i < 6; i++) { g.now.t = Math.PI / 2 / g.now.sp + (i % 2 ? .05 : -.03); g.down(); }
+    if (id === "bath") { g.t = 1.2; g.down(); for (i = 0; i < 16; i++) g.step(.033); }
+    if (id === "geese") { g.x = g.tx = 210; g.y = g.ty = 230; }
+    if (id === "bees") { g.carry = 5; g.safe = 2.6; g.tx = g.x = 250; g.ty = g.y = 260; }
+    if (id === "watch") { g.x = 410; g.y = 200; }
+    if (id === "smithy") g.score = 12;
+  }
+  $("#tiles").innerHTML = ORDER.concat("jetty").map(function (id) { var d = GAMES[id]; return '<button type="button" class="tile" data-g="' + id + '"><canvas aria-hidden="true"></canvas><b>' + esc(d.b) + "</b><span>" + esc(d.calm ? "Fish for as long as you like" : "Like " + d.kin) + '</span><em></em></button>'; }).join("");
+  $("#tiles").addEventListener("click", function (e) { var b = e.target.closest(".tile"); if (b) { choose(b.dataset.g, true); $("#playOver button").focus({ preventScroll: true }); } });
+  function tiles() {
+    document.querySelectorAll("#tiles .tile").forEach(function (b) { var id = b.dataset.g; b.setAttribute("aria-pressed", String(id === S.id)); b.querySelector("em").textContent = GAMES[id].calm ? "" : WON[id] ? "Bonus won" : ""; });
+    var n = ORDER.filter(function (id) { return WON[id]; }).length; $("#tally").textContent = n ? "You have won " + n + " of " + ORDER.length + " bonuses." : "In the real game you get one try per building each visit. Here you can play as often as you like."; $("#again").hidden = !n;
+  }
+  $("#again").addEventListener("click", function () { WON = {}; store.set("vv-village-won", "{}"); tiles(); $("#tiles .tile").focus({ preventScroll: true }); });
+  function book() {
+    var d = GAMES[S.id], el = $("#book"), g = S.g; el.hidden = !d.calm; if (!d.calm || !g) return;
+    el.innerHTML = "<h3>The catch book</h3><ul>" + g.names.map(function (n) { var kg = g.seen[n]; return kg ? "<li><b>" + esc(n) + "</b> " + (kg < 1 ? Math.round(kg * 1000) + " g" : +kg + " kg") + "</li>" : '<li class="no">' + esc(g.clue[n] || "On the sea bed") + "</li>"; }).join("") + "</ul>"; hud();
+  }
+
+  window.addEventListener("resize", function () { fit(); draw(); });
+  new ResizeObserver(function () { var w = box.clientWidth; if (w && w !== S.w) { S.w = w; fit(); draw(); } }).observe(box);
+  if (window.IntersectionObserver) new IntersectionObserver(function (l) { S.seen = l[l.length - 1].isIntersecting; }).observe(box);
+  function paintAll() { FONT = getComputedStyle(document.documentElement).getPropertyValue("--display") || "sans-serif"; document.querySelectorAll("#tiles .tile").forEach(function (b) { still1(b.dataset.g, b.querySelector("canvas")); }); draw(); }
+  choose("lumber"); paintAll(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(paintAll);
+  window.villageSound = SND; /* the mead hall borrows it */
+  cv.game = { S: S, GAMES: GAMES, ORDER: ORDER, choose: choose, start: start, step: step, draw: draw, quiet: SND.quiet, size: function (t) { tall = t; W = t ? 420 : 800; H = t ? 600 : 450; c = ctx; }, dims: function () { return [W, H, tall]; }, fx: FX }; /* for checking the sketch from a script */
 })();
 </script>
 </body>
