@@ -276,7 +276,7 @@ window.HOME = {
    "Iron prow",
    "Moving to Close also damages their Hull.",
    "Hull",
-   "Ram",
+   "Ramming Stroke",
    "Go to Close and hit the Hull hard."
   ],
   [

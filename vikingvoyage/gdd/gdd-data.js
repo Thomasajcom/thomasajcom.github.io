@@ -128,6 +128,8 @@ window.GDD = {
         { s: "decided", t: "An expedition is one captain's unbroken chain of voyages." },
         { s: "decided", t: "At each homecoming you choose: set out for another saga with the same ship, or conclude and bank everything." },
         { s: "decided", t: "A one-saga expedition is the default. Chaining is opt-in, every time." },
+        { s: "decided", t: "Only one expedition is at sea at a time. You cannot switch captains until it ends.", why: "All captains share the village, the silver and the chest. Two ships at sea could spend the same things.", see: ["progression", "save"] },
+        { s: "decided", t: "You can give up an expedition. It counts as a defeat.", why: "Nobody is stuck with a captain they are tired of, and giving up is never a way to save things from a sinking ship.", see: ["defeat"] },
         { s: "decided", t: "Concluding at home is a victory, never a failure." },
         { s: "decided", t: "Everything carries between voyages.",
           list: ["Ship and upgrades", "Deck", "Specialists", "Hull damage", "Silver", "Every prize aboard, boon and drawback alike"] },
@@ -265,6 +267,7 @@ window.GDD = {
       items: [
         { s: "decided", t: "Your home settlement is a village that grows between voyages.", why: "It turns what you bring home into something you can see.", see: ["roster"] },
         { s: "decided", t: "The player names the village. The game suggests a few names.", why: "It feels like your own, and nobody gets stuck on an empty box." },
+        { s: "decided", t: "The suggested names are Old Norse, with their meaning shown beside them.", why: "They sound right, and everybody gets the dry joke in the meaning.", see: ["pitch"] },
         { s: "decided", t: "The voyage stays the main game. A visit to the village takes 10–15 minutes at most, and often no time at all.", why: "It is the breath between voyages." },
         { s: "decided", t: "A visit opens with the feast.", why: "The tale decides who attacks, so you know before you spend any timber." },
         { s: "decided", t: "You choose to store or carry each prize before the feast.", why: "A loud tale needs a prize that stays in the village.", see: ["expedition"] },
@@ -365,7 +368,7 @@ window.GDD = {
         { s: "risk", t: "The small games are fun the first time. They also have to be fun on the tenth visit." },
         { s: "risk", t: "On Xbox and PlayStation, every small game has to be fun with a controller. The sketches are made for a mouse, a finger or a keyboard.", see: ["interface"] },
         { s: "risk", t: "The village's name is typed by the player. If the leaderboard ever shows it to friends, rude names need a filter." },
-        { s: "open", t: "Which names does the game suggest for the village?", rec: "A short list with the game's dry edge, such as Kaldvik (cold bay) and Eldvik (fire bay).", see: ["pitch"] }
+        { s: "open", t: "Which Old Norse names are on the list for the village?", why: "Somebody who knows Old Norse should check them.", rec: "Kaldvik (cold bay), Eldvik (fire bay), Vindheim (home of the wind), Ulfsnes (wolf headland), Ormsnes (serpent headland), Gasvik (goose bay)." }
       ],
       numbers: ["Plots in the village", "How often somebody turns up, how many, and how many may stay", "What each building supplies per voyage", "How often a visit brings a new want", "How much less a building gives while its want is unanswered", "Timber to build and to mend", "How strong an attack is, and how that grows with stored prizes", "How strong a foe must be to call you home", "How much your defences weaken a foe before the fjord", "How damaged the ship is after losing in the fjord", "How much each defence is worth", "How many buildings a lost attack wrecks", "How many of the games you can play each visit", "What each small game asks for, and how long it lasts", "How much better a better item is"]
     },
@@ -397,6 +400,10 @@ window.GDD = {
         { s: "decided", t: "No part of a kit grants information. Scouting belongs to specialists.", see: ["map"] },
         { s: "decided", t: "When a Luck captain is added, their kit bends the dice rule for them alone.", why: "Luck only enlarges bonuses that another statistic triggers, so a Luck-first captain would otherwise be its worst user. For everyone else Luck stays 'bigger, never more often'.", see: ["dice"] },
         { s: "decided", t: "Each captain has a set base deck that defines how they play." },
+        { s: "decided", t: "The base decks share a few basics: brace, repair and changing range. The rest is the captain's own.", why: "You learn the basics once, and each captain still plays differently from the first turn.", see: ["deck", "roster"] },
+        { s: "decided", t: "A base deck has 10 cards: 4 basics and 6 of the captain's own.", why: "In a small deck, every card you add changes something.", see: ["deck", "roster"] },
+        { s: "decided", t: "The basics are the same four cards for everyone. They all use Constitution.", why: "It is 5 for all three captains, so the basics work equally well for each of them.",
+          list: ["Brace the Benches: softens hits until your next turn", "Mend and Splice, two copies: repair one area, using timber", "Come About: change range either way, with a light hit on their Sail"], see: ["areas", "range"] },
         { s: "decided", t: "Before an expedition you can add cards to the base deck, but never take any out.", why: "Every captain keeps their own way to play, and nobody can break their deck before they sail.", see: ["deck"] },
         { s: "decided", t: "There is a limit to how many cards you can add, the same for every captain. It is a generous one, and testing sets it.", see: ["progression"] },
         { s: "decided", t: "A new player picks from two captains. The third arrives after a number of finished expeditions, won or lost.", why: "A real choice on day one, and one thing to earn. Counting losses too means nobody gains by throwing a voyage.", see: ["roster"] },
@@ -408,7 +415,7 @@ window.GDD = {
         { s: "open", t: "The Constitution and Luck captains, and any beyond five." },
         { s: "open", t: "How exactly a Luck captain bends the dice. A reroll is one example." }
       ],
-      numbers: ["Finished expeditions needed for a new captain", "Starting deck size and make-up per captain", "How many cards you can add before an expedition"]
+      numbers: ["Finished expeditions needed for a new captain", "The energy cost and statistic of each card in the base decks", "How many cards you can add before an expedition"]
     },
 
     {
@@ -460,7 +467,13 @@ window.GDD = {
         { s: "risk", t: "Eirikur's laughter does the same as ringing the Bell. Together they could stop an enemy from ever acting.", see: ["sagas"] },
         { s: "risk", t: "Needle's Eye can damage two areas in one action. Keep its numbers small." },
         { s: "risk", t: "Eirikur's passive stacks with Charisma, which already improves the rescue roll. He may lose almost no crew." },
-        { s: "open", t: "The three base decks." },
+        { s: "decided", t: "Thorgrim's own cards get close and sink ships.",
+          list: ["Hew the Strakes: hit the Hull, only at Close", "Rake the Oar-Bank: go to Close and hit the Sail", "Lash the Hulls: hook them, and soften hits", "Long Spears: hit the Weapons, harder at Close", "Spare Iron: a light Hull hit from Far that hooks them", "Break the Keel: a huge Hull hit, only at Close, for most of a turn's energy"], see: ["captains", "deck"] },
+        { s: "decided", t: "Thora's own cards take a ship apart.",
+          list: ["Loose Arrows: hit the Crew, harder at Far", "Cut the Rigging: hit the Sail, harder at Close", "Pin the Spearmen: hit the Weapons", "Burn the Hold: hit the Cargo and set it on fire", "Fire and Fall Away: go to Far and hit the Crew", "Open a Seam: hit the Hull, harder for each area you have disabled"], see: ["captains", "deck"] },
+        { s: "decided", t: "Eirikur's own cards break a crew.",
+          list: ["War Cry: hit the Crew, harder at Close", "Offer Terms: a light Crew hit that can make them surrender", "Rouse the Rowers: draw more cards", "Name Their Dead: hit the Crew and leave them shaken", "Sing the Shields Up: softens hits, more if they are shaken", "Everything We Can Throw: hit the Hull at either range"], see: ["captains", "deck"] },
+        { s: "decided", t: "These decks are a first set. Testing decides what changes." },
         { s: "open", t: "A line or two of story for each captain, and their portraits." },
       ],
       numbers: ["How much Thora can mend without a shipwright", "Energy cost of each ability", "How much harder Cold Iron hits at Close", "How much extra salvage Thorgrim takes", "How many supplies Thora's repairs save", "How much Eirikur improves the rescue roll"]
@@ -554,7 +567,7 @@ window.GDD = {
         { s: "decided", t: "The first set has 15 upgrades and 12 artifacts.", why: "It is a starting point. Testing decides what stays and what changes.", see: ["ship"] },
         { s: "decided", t: "Every upgrade changes the ship and gives you a card. There are three for each area.", why: "Only one fits on an area, so you choose between them.", see: ["ship", "deck"] },
         { s: "decided", t: "Upgrades for the Hull.",
-          list: ["Double planking: more Hull HP. Its card, Take It on the Side: the next hit lands on your Hull, wherever it was aimed", "Shield rail: the first hit in every fight is softened. Its card, Lock Shields: softens hits, more so at Close", "Iron prow: moving to Close also damages their Hull. Its card, Ram: go to Close and hit the Hull hard"], see: ["areas"] },
+          list: ["Double planking: more Hull HP. Its card, Take It on the Side: the next hit lands on your Hull, wherever it was aimed", "Shield rail: the first hit in every fight is softened. Its card, Lock Shields: softens hits, more so at Close", "Iron prow: moving to Close also damages their Hull. Its card, Ramming Stroke: go to Close and hit the Hull hard"], see: ["areas"] },
         { s: "decided", t: "Upgrades for the Sail.",
           list: ["Spare rigging: more Sail HP. Its card, Cut the Tangle: repair the Sail and change range", "Long steering oar: changing range softens the next hit on you. Its card, Swing Wide: go to Far, hitting their Sail on the way", "Racing sail: one Speed step faster. Its card, Catch the Wind: change range, and your next turn comes sooner"], see: ["range", "turn"] },
         { s: "decided", t: "Upgrades for the Weapons.",
@@ -567,7 +580,7 @@ window.GDD = {
           list: ["A jarl's arm-ring: your first card in every fight costs no energy", "The loaded die: the first bonus you miss in a fight, you get anyway", "A knotted cord: keep one unplayed card for your next turn", "A burnt oar: the first area about to be disabled in a fight hangs on with a little HP", "A dead man's belt: one-use items cost no energy", "A grave-robber's spade: wrecks always give one thing more", "A raven on a string: you see one enemy move further ahead", "A chart with a hole in it: once per voyage, sail to a stop your route doesn't lead to"] },
         { s: "decided", t: "Four artifacts are mythic, and each carries a curse.",
           list: ["The drowned man's hand: ships you sink give up both cargo and salvage. Curse: your Luck is dulled", "The sword that leaves wounds open: your Hull hits do more. Curse: your own repairs mend less", "A sail woven from hair: you act more often, with no smaller hand. Curse: storms cost you more", "A thread from the loom: the first time you should sink, you don't, and the thread is gone. Curse: until then, every area has less HP"], see: ["clutter"] },
-        { s: "open", t: "Where do the eight ordinary artifacts come from?", rec: "Only from elites. Fights never give ship upgrades, so elites need a reward nobody else has.", see: ["events", "elites"] },
+        { s: "decided", t: "The eight ordinary artifacts come only from elites.", why: "Fights never give ship upgrades, so elites need a reward nobody else has.", see: ["events", "elites"] },
         { s: "risk", t: "The raven does part of a specialist's job. Specialists must still be worth their place aboard.", see: ["enemies"] },
         { s: "risk", t: "The thread takes the edge off defeat, and that edge is what makes a long expedition exciting. It has to be very rare.", see: ["defeat", "stakes"] },
         { s: "risk", t: "In each area, the upgrade that only adds HP may be the dull but safe pick. The other two have to tempt.", see: ["areas"] }
@@ -825,6 +838,7 @@ window.GDD = {
         { s: "decided", t: "No separate keyword or tag system." },
         { s: "decided", t: "Only cards that use a captain's worst statistic are outside their strengths. The three middle ones are fair game.", why: "Decks stay varied, and two expeditions with the same captain can feel different.", see: ["dice", "roster"] },
         { s: "decided", t: "Card offers lean a little toward what your captain is good at.", why: "Most offers then hold something you want, and a surprise can still turn up.", see: ["events"] },
+        { s: "decided", t: "A captain's own cards are only ever in their base deck. Every card you find comes from the pool all captains share.", why: "Their own cards stay special.", see: ["captains"] },
         { s: "decided", t: "Declining a card reward is always free." },
         { s: "decided", t: "Ports offer cheap, frequent card removal." },
         { s: "decided", t: "A port can remove any card, base deck included. Even a brace or a repair card.", why: "At sea the deck is yours to shape.", see: ["captains"] },
@@ -1004,7 +1018,7 @@ window.GDD = {
         { s: "risk", t: "In a multi-ship fight, surrender could become the quickest way to thin out a group. It must not be too easy." },
         { s: "risk", t: "The Crew area must be tough enough that breaking it is not the fastest win every time." },
         { s: "risk", t: "Each raid needs a surrender ending written, and tuning so that it is not the easy route." },
-        { s: "risk", t: "Some enemies never withdraw, so stripping them is not a win. Thora is worst at Strength, so she needs Dexterity cards that damage the Hull.", see: ["roster", "deck"] },
+        { s: "risk", t: "Some enemies never withdraw, so stripping them is not a win. Thora is worst at Strength, so Open a Seam has to be strong enough to sink them.", see: ["roster", "deck"] },
         { s: "decided", t: "Each type of enemy has a favourite area to hit.", why: "Players who learn the enemies can guess what is coming, even without a scout.", see: ["areas", "ship", "foes"] },
         { s: "decided", t: "It hits its favourite area most of the time, but not always.", why: "You can make a good guess. Only the scout knows for sure.", see: ["ship"] },
         { s: "risk", t: "The more often an enemy hits its favourite, the less a scout tells you in a fight. The scout must still be worth a place aboard." }
@@ -1170,7 +1184,9 @@ window.GDD = {
         { s: "open", t: "Art direction. Vellum & Iron, Stonecut, Tall Tale, Lamplight and Ash and Gold are candidates, and it may be none of them.", rec: "Nothing leads yet. Note what works and what does not in each one, piece by piece, before making the next." },
         { s: "open", t: "The renderer: 3D meshes on a fixed camera rail, or 2D. Settle it before ship art is made." },
         { s: "open", t: "The meta screens have no settled direction: pre-expedition flow, homecoming, map, port, events, rewards, summaries.", rec: "The drawn versions show what each screen has to hold, not how it should look." },
-        { s: "open", t: "Audio direction. Nothing is written yet." }
+        { s: "decided", t: "The sea sounds quiet and bare. Home sounds warm and full.", why: "It is the dark sea and the warm home, in sound.", see: ["pitch", "village"] },
+        { s: "risk", t: "Quiet sound has to be very good, or the sea just feels empty." },
+        { s: "open", t: "The music and the sounds themselves.", why: "This will be looked into later.", rec: "At sea: wind, creaking wood, a drum in a fight, and a lone voice when you take the prize. At home: music, singing and laughter.", tag: "Later" }
       ]
     },
 
@@ -1191,7 +1207,7 @@ window.GDD = {
         { s: "risk", t: "An expedition of one voyage must not tell nearly the same story twice." },
         { s: "risk", t: "A player can quit a losing fight and replay it knowing what is coming. Accepted as the price of crash safety." },
         { s: "risk", t: "A raid or finale is up to ten minutes with no save point inside it." },
-        { s: "open", t: "The save model: what belongs to the voyage, the expedition and the profile. Settle it before building the act structure.", rec: "Voyage: the map, pursuit and what you met. Expedition: the ship, deck, crew, prizes and silver aboard. Profile: the village and everything else you keep.", see: ["progression"] }
+        { s: "open", t: "How many separate games can be saved on one computer?", why: "A saved game is one village, with at most one expedition at sea. Everything else follows from what you keep and what you lose.", rec: "Three. Somebody else can play on the same computer, and you can start over without losing your village.", see: ["progression", "defeat", "expedition"] }
       ]
     },
 
