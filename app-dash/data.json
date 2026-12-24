@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T22:23:00+00:00",
+ "generatedAt": "2026-12-24T22:23:42+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -171,15 +171,15 @@
      "branch": "master",
      "uncommitted": 0,
      "uncommittedHours": null,
-     "behind": 5,
+     "behind": 0,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
-     "version": "1.1.1",
+     "version": "1.1.2",
      "aheadOfBase": 0,
      "comparedTo": "master",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "readiness": {
@@ -198,11 +198,6 @@
      "level": "warn",
      "kind": "release",
      "text": "1.1.1 has build 5302 uploaded but is not submitted for review."
-    },
-    {
-     "level": "warn",
-     "kind": "repo",
-     "text": "Local master is 5 commits behind GitHub."
     }
    ],
    "errors": [],
@@ -315,8 +310,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's master matches GitHub",
-     "state": "fail",
-     "detail": "5 behind, 0 ahead."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "pushed",
@@ -373,11 +368,6 @@
      "priority": 2,
      "title": "Test build 5302 of Presang 1.1.1, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
-    },
-    {
-     "priority": 4,
-     "title": "Sync Presang's local master",
-     "why": "It is 5 commits behind GitHub."
     }
    ],
    "numbers": {
