@@ -357,6 +357,24 @@ window.HOME = {
    "Useless cards that clog your hand until you get rid of them."
   ]
  ],
+ "effects": [
+  [
+   "On fire",
+   "An area loses a little HP each turn."
+  ],
+  [
+   "Hooked",
+   "The ship cannot change range. Thorgrim's favourite."
+  ],
+  [
+   "Beyond repair",
+   "An area cannot be repaired. Thora's favourite."
+  ],
+  [
+   "Shaken",
+   "The ship hits less hard. Eirikur's favourite."
+  ]
+ ],
  "elites": [
   [
    "Whaler",

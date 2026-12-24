@@ -53,7 +53,8 @@
   function cards() {
     var of = function (w) { return H.cards.filter(function (c) { return c.who === w; }); };
     return "<p>Every card does its first line for certain. Then you roll a die for the rest. Costs and damage are first guesses.</p>" +
-      map(H.captains, function (c) { var l = of(c.id); return l.length ? "<h4>For " + esc(CAP[c.id] || c.name) + "</h4>" + grid(map(l, card)) : ""; }) + "<h4>For anybody</h4>" + grid(map(of(""), card));
+      map(H.captains, function (c) { var l = of(c.id); return l.length ? "<h4>For " + esc(CAP[c.id] || c.name) + "</h4>" + grid(map(l, card)) : ""; }) + "<h4>For anybody</h4>" + grid(map(of(""), card)) +
+      "<h4>Four lasting effects</h4><p>Some cards leave something behind. It counts down, a turn at a time.</p>" + pairs(H.effects);
   }
   function foe(e) {
     return '<div class="item foe" data-f><span class="pic" data-foe="' + esc(e.id) + '" style="aspect-ratio:640/380"></span><h5>' + esc(e.name) + '</h5><p class="tags"><span class="tag">Starts ' + (e.start === "Close" ? "close" : "far away") + '</span><span class="tag">' + (e.leaves ? "Leaves when beaten back" : "Never leaves") + '</span></p><p class="q">' + esc(e.line) + "</p><ol>" +
