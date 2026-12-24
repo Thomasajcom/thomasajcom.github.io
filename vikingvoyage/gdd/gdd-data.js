@@ -704,9 +704,12 @@ window.GDD = {
         { s: "decided", t: "The card's primary statistic sets the chance of the bonus. Luck sets the chance it becomes the greater effect.", why: "Luck can never make a bonus happen, only make one bigger. That stops it being a super-stat." },
         { s: "decided", t: "A statistic is the number you add to the d20. Nothing is hidden.", why: "Anyone can check the odds in their head, and a curse that dulls Strength by 2 means exactly that." },
         { s: "decided", t: "First values: 10 in a captain's best statistic, 5 in the middle, 0 in the worst, against a card target of 16.", why: "The bonus lands 3 times in 4 on your best statistic, half the time in the middle, and 1 time in 4 on your worst.", see: ["roster"] },
+        { s: "decided", t: "Every card has the same target. Cards differ in what they do, not in how hard they are to roll.", why: "You learn one number, and can work out the odds in your head." },
         { s: "decided", t: "The greater effect is a second d20, rolled with Luck, and only when the bonus has landed." },
         { s: "decided", t: "Rolling a 20 is a huge deal: the whole card happens a second time.", why: "It should be a moment you remember." },
         { s: "decided", t: "The second go costs no energy, and rolls its own dice." },
+        { s: "decided", t: "If the second go rolls a 20 too, the card happens again. It goes on for as long as the luck lasts.", why: "It will almost never happen, and players will talk about it when it does." },
+        { s: "decided", t: "A 20 repeats a captain's ability too.", why: "One rule for every roll in a fight, so there is nothing extra to learn.", see: ["captains"] },
         { s: "decided", t: "A 1 does nothing special. You only miss the bonus.", why: "Dice never punish." },
         { s: "decided", t: "Odds are capped below certainty.", why: "Otherwise a well-matched captain's dice quietly stop existing." },
         { s: "decided", t: "Odds also shift with range and situation: enemy state, disabled areas, conditions." },
@@ -724,11 +727,8 @@ window.GDD = {
         { s: "risk", t: "All pressure comes from the enemy, because dice never punish. Design them accordingly." },
         { s: "risk", t: "Luck must be worth having without becoming the stat everyone needs." },
         { s: "risk", t: "A second die on every landed bonus adds waiting to fights that must take 2–3 minutes. Keep that roll fast." },
-        { s: "open", t: "Do all cards share the target of 16, or does each card set its own?", rec: "They share it. You learn one number, and the odds are easy to work out in your head. Cards differ in what they do." },
         { s: "risk", t: "Constitution is the classic dead stat. If six interesting Constitution cards cannot be written, fold it into Hull, knowing that orphans a captain." },
-        { s: "risk", t: "Some cards could do little the second time, like closing in when you are already Close. Every card needs something that counts twice.", see: ["range", "deck"] },
-        { s: "open", t: "Can the second go roll another 20, and happen a third time?", rec: "Yes, for as long as the luck lasts. It will almost never happen, and players will talk about it when it does." },
-        { s: "open", t: "Does a 20 also repeat a captain's ability?", rec: "Yes. One rule for every roll in a fight, so there is nothing extra to learn.", see: ["captains"] }
+        { s: "risk", t: "Some cards could do little the second time, like closing in when you are already Close. Every card needs something that counts twice.", see: ["range", "deck"] }
       ],
       numbers: ["The Luck roll's target for the greater effect", "The cap below certainty", "How much range and enemy state shift the odds"]
     },
