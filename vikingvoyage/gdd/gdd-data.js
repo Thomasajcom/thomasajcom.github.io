@@ -414,7 +414,7 @@ window.GDD = {
           list: ["Thorgrim is worst at Charisma", "Eirikur is worst at Dexterity", "Thora is worst at Strength"] },
         { s: "decided", t: "Each stat line is 10 in the best statistic, 0 in the worst, and 5 in the other three.", see: ["dice"] },
         { s: "decided", t: "Each passive bends a different resource: cargo for Thorgrim, repair supplies for Thora, crew for Eirikur." },
-        { s: "decided", t: "Eirikur's roll always matters. When a ship cannot surrender yet, the verse does more Crew damage instead.", why: "Early in a fight no ship is damaged enough, and in multi-ship fights nobody can surrender. Without this his roll would usually do nothing." },
+        { s: "decided", t: "Eirikur's roll always matters. When a ship cannot surrender yet, the verse does more Crew damage instead.", why: "Early in a fight no ship is damaged enough. Without this his roll would usually do nothing." },
         { s: "decided", t: "Thorgrim's harpoon changes the range without a card. Everyone else needs a range card for that.", why: "He hunted whales from an open boat. Choosing the distance is his whole trade.", see: ["range"] },
         { s: "decided", t: "Thora's ability is precise at any range. Everyone else must close to reliably hit the area they choose.", why: "Stripping a ship needs dependable aim, and she spent a life learning where rigging fails.", see: ["range", "areas"] },
         { s: "decided", t: "Eirikur's verse is a demand for surrender that is always to hand. Other captains need a Charisma card to make one.", see: ["enemies"] },
@@ -424,9 +424,8 @@ window.GDD = {
         { s: "risk", t: "Thora never needs to close. Check that close range still matters to her." },
         { s: "risk", t: "Needle's Eye can damage two areas in one action. Keep its numbers small." },
         { s: "risk", t: "Eirikur's passive stacks with Charisma, which already improves the rescue roll. He may lose almost no crew." },
-        { s: "risk", t: "Nobody can surrender in a multi-ship fight. There Eirikur leans on Crew damage and on his own crew.", see: ["enemies"] },
         { s: "open", t: "The greater effect of each ability, on its Luck roll." },
-        { s: "open", t: "Can Cold Iron still haul a ship in when Thorgrim's own Sail is disabled?" },
+        { s: "open", t: "Can Cold Iron still haul a ship in when Thorgrim's own Sail is disabled?", rec: "Yes. The rope does the work, not the sail. It keeps him in the fight when he is stuck at Far.", see: ["range"] },
         { s: "open", t: "The three base decks." },
         { s: "open", t: "A line or two of story for each captain, and their portraits." },
         { s: "open", t: "The home settlement's name." }
@@ -561,6 +560,8 @@ window.GDD = {
         { s: "decided", t: "The voyage out has two safe ports: one around the middle, and one right before the raid.", why: "You can always repair before the boss, and you know when to save your silver.", see: ["resources", "voyage"] },
         { s: "decided", t: "No route has more than two fights in a row.", why: "You always get a break to repair, trade or read something." },
         { s: "decided", t: "The map never forces an elite on you. There is always another route.", why: "You cannot flee a fight, so an elite must be a gamble you chose.", see: ["enemies"] },
+        { s: "decided", t: "On the voyage out, elites only appear after the middle port.", why: "By then you have a few new cards and a chance to repair, so the gamble is a fair one.", see: ["enemies"] },
+        { s: "decided", t: "A scout adds two things to the map: an elite's special trick, and where wanted things and taken people are. Nothing more.", why: "The scout already helps in every fight. More would make them impossible to leave at home.", see: ["ship", "village", "enemies"] },
         { s: "decided", t: "The voyage out never has more than one mythic encounter, and many voyages have none.", why: "There are only a few, and they should stay special.", see: ["events"] },
         { s: "decided", t: "Act III: 4–5 nodes, more mythic, shaped by the saga's prize. Slightly harder, while good preparation feels powerful." },
         { s: "decided", t: "Act III has exactly one haven. It repairs and refits, but cannot lift curses." },
@@ -569,9 +570,8 @@ window.GDD = {
         { s: "risk", t: "Every Act III node must land. It must not feel like recycled Act I fights." },
         { s: "risk", t: "About half the stops are fights and most choices offer two routes. The map must not end up offering only fights." },
         { s: "risk", t: "Careful players may never fight an elite and so miss the best upgrades. The reward must be shown clearly enough to tempt them." },
-        { s: "open", t: "Generation rules: how early elites may appear, how repeated enemies are avoided, and how rare small raids are." },
-        { s: "open", t: "What exactly the scout reveals on the route map. Deliberately modest." },
-        { s: "open", t: "Specs for salvage, rival, mythic and small-raid nodes. Each is one line so far." },
+        { s: "open", t: "Generation rules: how repeated enemies are avoided, and how rare small raids are." },
+        { s: "open", t: "What happens at a rival stop, and in a small coastal raid. Each is one line so far." },
         { s: "open", t: "Seed display and sharing." }
       ]
     },
@@ -816,16 +816,17 @@ window.GDD = {
       id: "areas", part: "combat", title: "Damage, defence, repair",
       sum: "Only Hull hits sink. Everything else strips a capability.",
       items: [
-        { s: "decided", t: "Both sides use the same five areas and the same damage rules, including total disable. Weapons are the one exception." },
+        { s: "decided", t: "Both sides use the same five areas and the same damage rules. Weapons are the one exception." },
         { s: "decided", t: "Only Hull hits sink a ship. Hitting any other area damages that area and nothing else.", why: "Every attack is a choice: advance the kill, or strip a capability. Never both." },
-        { s: "decided", t: "What each target does.",
+        { s: "decided", t: "What each target does. Hits on the Hull count at once. The other effects start when the area is disabled.",
           list: [
             "Hull: lowers Hull HP, the path to sinking",
-            "Sail: less Speed. Once disabled, no range changes and no withdrawing",
+            "Sail: less Speed, no range changes and no withdrawing",
             "Weapons: weaker attacks",
             "Crew: slower repairs, no special actions, and open to a demand for surrender",
             "Cargo: destroys repair supplies and loot"
           ] },
+        { s: "decided", t: "Every other area has two states: working or disabled. It works as normal until it is disabled.", why: "It is as simple as it gets. You always know what works and what does not." },
         { s: "decided", t: "Hull has no disable state. Its state is the HP pool." },
         { s: "decided", t: "Your own disabled Weapons make your attacks weaker, never useless.", why: "Nobody can flee. If both ships lost every attack, the fight could never end.", see: ["enemies"] },
         { s: "decided", t: "Sail is deliberately harder to disable.", why: "It strips range control and traps the enemy for loot. Without a cost it would be the automatic opening." },
@@ -846,9 +847,10 @@ window.GDD = {
         { s: "risk", t: "In a short fight, racing the Hull may always beat stripping areas. Taking a ship apart has to pay off inside 2–3 minutes." },
         { s: "risk", t: "The opposite can happen too. Hull damage lasts, so wrecking Weapons first may always be the safest opening." },
         { s: "risk", t: "A hit you could not place can disable an area and injure the specialist there. Bracing has to be a good enough answer.", see: ["crew"] },
-        { s: "open", t: "How many damage states an area has, and where disable sits." }
+        { s: "risk", t: "An area goes from working to disabled with no step between. Without a warning, that can feel sudden.", see: ["interface"] },
+        { s: "open", t: "Can you see how much more an area can take?", rec: "Yes, on both ships, as a few small marks beside each area. Then every hit visibly does something, and you know what is about to go.", see: ["interface"] }
       ],
-      numbers: ["Damage bands", "Damage states per area and the disable threshold", "How much harder Sail is to disable", "Repair rates in combat versus port", "Enemy supply stocks"]
+      numbers: ["Damage bands", "How much damage each area takes before it is disabled", "How much harder Sail is to disable", "Repair rates in combat versus port", "Enemy supply stocks"]
     },
 
     {
@@ -860,7 +862,7 @@ window.GDD = {
         { s: "decided", t: "The Crew area holds no stations. It is the general complement that drives repair speed." },
         { s: "decided", t: "Where a specialist stands changes only the danger they are in. Nobody works better in one place than another.", why: "You put the people you need most where they are safest. That is choice enough." },
         { s: "decided", t: "Crew can be reassigned freely between fights, never during one." },
-        { s: "decided", t: "Crew are in danger only when their area is fully disabled. They are injured, not killed." },
+        { s: "decided", t: "Crew are in danger only when their area is disabled. They are injured, not killed." },
         { s: "decided", t: "While a specialist is injured, their cards are still drawn but cannot be played." },
         { s: "decided", t: "Repairing the station recovers them." },
         { s: "decided", t: "Still injured when the fight ends: lost, unless a rescue roll saves them." },
@@ -887,7 +889,7 @@ window.GDD = {
         { s: "decided", t: "Enemies hold no cards." },
         { s: "decided", t: "Fights get harder with depth through composition: tougher types, more elites, then several ships.", why: "More enemy hull makes fights longer, and the time budget has no room." },
         { s: "decided", t: "Three ways to win: sink them, force a surrender, or neutralise them until they withdraw." },
-        { s: "decided", t: "Neutralised means Weapons fully disabled. All of an enemy's offence lives there, card-jamming included." },
+        { s: "decided", t: "Neutralised means Weapons disabled. All of an enemy's offence lives there, card-jamming included." },
         { s: "decided", t: "A neutralised merchant or raider withdraws after a few turns and takes its loot. With its sail wrecked, it cannot leave." },
         { s: "decided", t: "Zealots, elites and bosses never withdraw. They repair and re-arm, so neutralising them buys tempo only." },
         { s: "decided", t: "Disabling areas never beats an enemy that does not leave.", why: "If it will not go away, you have to finish it: sink it, or make it yield.", see: ["places"] },
@@ -901,18 +903,17 @@ window.GDD = {
         { s: "decided", t: "Any captain can demand surrender, through Charisma cards.", why: "It keeps all three ways to win open to everyone. The Skald simply always has a demand to hand.", see: ["roster"] },
         { s: "decided", t: "Elites, bosses and forts can be made to yield, even though they never leave.", why: "Surrender is Eirikur's way to win, and he needs it most in the biggest fights.", see: ["roster", "places"] },
         { s: "decided", t: "A boss fought alone can be made to yield, at a tougher threshold. In a raid, that means they hand over the prize." },
-        { s: "decided", t: "No surrender in multi-ship fights." },
+        { s: "decided", t: "Ships can surrender in multi-ship fights too, one at a time. A ship that surrenders drops out of the fight.", why: "It is Eirikur's way to win, so it has to work in every kind of fight.", see: ["roster"] },
         { s: "decided", t: "Weather and terrain have no effect in a fight.", see: ["places"] },
         { s: "decided", t: "There is no fight clock. Fights rely on a tuning contract.",
           list: ["Offence must outpace repair, for both sides", "Enemy repair is finite", "The fight over range must never be a stable stalemate"] },
         { s: "risk", t: "The withdraw rule makes the best fork in a fight: wreck the rigging to trap them and keep the loot, or the weapons to stop the bleeding. Protect it." },
         { s: "risk", t: "An unbounded enemy count is an interface constraint, not only an encounter freedom.", see: ["interface"] },
         { s: "risk", t: "A normal fight lasting half again its target length means the tuning contract is broken. The cheapest fix is an effect that worsens the longer a fight lasts." },
-        { s: "risk", t: "Surrender is Charisma's way to win, and it is unavailable in multi-ship fights." },
+        { s: "risk", t: "In a multi-ship fight, surrender could become the quickest way to thin out a group. It must not be too easy." },
         { s: "risk", t: "The Crew area must be tough enough that breaking it is not the fastest win every time." },
         { s: "risk", t: "Each raid needs a surrender ending written, and tuning so that it is not the easy route." },
         { s: "risk", t: "Zealots, elites and bosses never withdraw, so stripping them is not a win. Thora is worst at Strength, so she needs Dexterity cards that damage the Hull.", see: ["roster", "deck"] },
-        { s: "open", t: "Can ships surrender in multi-ship fights after all?", rec: "Yes, one at a time. A ship that surrenders drops out of the fight.", see: ["roster"] },
         { s: "open", t: "The enemy roster, archetypes, preferred ranges and targeting logic." }
       ],
       numbers: ["How low Hull must be before a demand can be made", "The tougher surrender threshold for a boss", "Turns before a neutralised ship withdraws"]
