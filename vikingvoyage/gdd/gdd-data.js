@@ -367,6 +367,7 @@ window.GDD = {
         { s: "decided", t: "When a Luck captain is added, their kit bends the dice rule for them alone.", why: "Luck only enlarges bonuses that another statistic triggers, so a Luck-first captain would otherwise be its worst user. For everyone else Luck stays 'bigger, never more often'.", see: ["dice"] },
         { s: "decided", t: "Each captain has a set base deck that defines how they play." },
         { s: "decided", t: "Before an expedition you can add cards to the base deck, but never take any out.", why: "Every captain keeps their own way to play, and nobody can break their deck before they sail.", see: ["deck"] },
+        { s: "decided", t: "There is a limit to how many cards you can add, the same for every captain. It is a generous one, and testing sets it.", see: ["progression"] },
         { s: "decided", t: "A new player picks from two captains. The third arrives after a number of finished expeditions, won or lost.", why: "A real choice on day one, and one thing to earn. Counting losses too means nobody gains by throwing a voyage.", see: ["roster"] },
         { s: "decided", t: "Captains added later arrive the same way, or are met and recruited through story events." },
         { s: "risk", t: "Every captain is two ability designs, a stat line and a starting deck to tell apart and balance." },
@@ -374,9 +375,7 @@ window.GDD = {
         { s: "risk", t: "Added cards can water down a base deck. A Strength captain must still feel like one." },
         { s: "risk", t: "The captain-select screen must show how each one plays, not only their numbers." },
         { s: "open", t: "The Constitution and Luck captains, and any beyond five." },
-        { s: "open", t: "How exactly a Luck captain bends the dice. A reroll is one example." },
-        { s: "open", t: "Is there a limit to how many cards you can add before setting out?", rec: "Yes, a few, and the same number for every captain. Too many would bury the cards that make a captain who they are.", see: ["deck", "progression"] },
-        { s: "open", t: "Can a port remove a card from the base deck?", rec: "Yes, any card except the brace card and the repair cards. Making a deck smaller is half the fun of building one.", see: ["deck"] }
+        { s: "open", t: "How exactly a Luck captain bends the dice. A reroll is one example." }
       ],
       numbers: ["Finished expeditions needed for a new captain", "Starting deck size and make-up per captain", "How many cards you can add before an expedition"]
     },
@@ -427,7 +426,7 @@ window.GDD = {
         { s: "risk", t: "Thora never needs to close. Check that close range still matters to her." },
         { s: "risk", t: "Needle's Eye can damage two areas in one action. Keep its numbers small." },
         { s: "risk", t: "Eirikur's passive stacks with Charisma, which already improves the rescue roll. He may lose almost no crew." },
-        { s: "open", t: "The greater effect of each ability, on its Luck roll." },
+        { s: "open", t: "The greater effect of each ability, on its Luck roll.", rec: "Thorgrim: your next hit on the Hull does double. Thora: what she hits cannot be repaired this fight. Eirikur: they laugh so hard that they lose their next action." },
         { s: "open", t: "The three base decks." },
         { s: "open", t: "A line or two of story for each captain, and their portraits." },
         { s: "open", t: "The home settlement's name." }
@@ -730,7 +729,8 @@ window.GDD = {
         { s: "risk", t: "Luck must be worth having without becoming the stat everyone needs." },
         { s: "risk", t: "A second die on every landed bonus adds waiting to fights that must take 2–3 minutes. Keep that roll fast." },
         { s: "risk", t: "Constitution is the classic dead stat. If six interesting Constitution cards cannot be written, fold it into Hull, knowing that orphans a captain." },
-        { s: "risk", t: "Some cards could do little the second time, like closing in when you are already Close. Every card needs something that counts twice.", see: ["range", "deck"] }
+        { s: "risk", t: "Some cards could do little the second time, like closing in when you are already Close. Every card needs something that counts twice.", see: ["range", "deck"] },
+        { s: "open", t: "When a 20 repeats a repair, does the second go use more timber?", rec: "No. A 20 should never cost you anything.", see: ["areas"] }
       ],
       numbers: ["The Luck roll's target for the greater effect", "The cap below certainty", "How much range and enemy state shift the odds"]
     },
@@ -753,6 +753,7 @@ window.GDD = {
         { s: "decided", t: "Card offers lean a little toward what your captain is good at.", why: "Most offers then hold something you want, and a surprise can still turn up.", see: ["events"] },
         { s: "decided", t: "Declining a card reward is always free." },
         { s: "decided", t: "Ports offer cheap, frequent card removal." },
+        { s: "decided", t: "A port can remove any card, base deck included. Even a brace or a repair card.", why: "At sea the deck is yours to shape.", see: ["captains"] },
         { s: "decided", t: "The deck has a minimum size you cannot trim below by choice. Losing a specialist may drop it lower." },
         { s: "decided", t: "Each specialist type has a small set of cards, shared by everyone of that type. One is the signature card." },
         { s: "decided", t: "The set grows by one card with each level the type gains.", see: ["progression"] },
@@ -763,6 +764,7 @@ window.GDD = {
         { s: "decided", t: "A crew card leaves the deck when its specialist is lost, and is drawn but unplayable while they are injured.", see: ["crew"] },
         { s: "decided", t: "When the draw pile empties, the discard pile reshuffles into it." },
         { s: "risk", t: "Synergy is implicit. The card face must make range, statistic and focus readable at once, or players never see the deck they are building." },
+        { s: "risk", t: "A player can remove their last brace or repair card without seeing what it means. The port has to make that clear first.", see: ["areas"] },
         { s: "risk", t: "Cheap removal plus unlimited replays invites trimming to crew cards and spamming them. Minimum deck size is the only guard. If testers converge on identical minimum decks, it is too low." },
         { s: "open", t: "The card pool itself: how many cards, and what they are." }
       ],
