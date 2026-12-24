@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T09:05:48+00:00",
+ "generatedAt": "2026-12-24T09:09:21+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3145,29 +3145,32 @@
     "where": "main",
     "notes": [
      "The first build. Strength training for people whose main sport is something else.",
-     "• YOUR SPORT. Pick running, cycling, swimming or triathlon. Extra Gear lights up the muscles that sport needs on a body drawn with its muscles, front and back, and you add or remove what you like. Want arms anyway? Tap them.",
+     "• YOUR SPORT. Pick running, cycling, swimming or triathlon. Extra Gear lights up the muscles that sport needs on a body, and you add or remove what you like. Want arms anyway? Tap them.",
      "• TWO QUESTIONS. Where are you, and what does your sport ask of you today. Train in one place only, say so, and it is one question.",
      "• ONE SHORT PLAN. Up to six exercises, machines first at the gym, each with a moving picture and, under it, where to find it and three steps, one at a time. Hard run today means no leg work. Hard swim today means nothing for the shoulders. Any exercise can be swapped for another, and you can add more.",
-     "• RUN DONE. Tick off the run, or the warm-up, and it gets out of the way.",
      "• YOUR GYMS. A machine your gym does not have, or an exercise you would rather not do there? Leave it out and it is not suggested there again. Put it back when you like. Name your gyms and pick the one you are at.",
-     "• YOUR WHOLE PLAN. The Plan tab shows every session made from your choices. Swipe between them: when you get each one, the muscles it reaches, and every exercise and piece of equipment as a picture. Edit changes them right there.",
+     "• YOUR WHOLE PLAN. The Plan tab shows every session made from your choices. Swipe between them: the muscles each one reaches, and every exercise and piece of equipment as a picture.",
      "• EVERY EXERCISE. Browse all 34, with the muscles each one works and how much skill it takes. Each one keeps your numbers: times done, heaviest weight, what you did last time.",
-     "• INJURY PREVENTION. Neck, knees, shins, Achilles, hips, hamstrings, lower back or shoulders: pick what you want to stay ahead of trouble in, and each session gets an exercise or two for it, also when you do not train those muscles otherwise. Never on the day your sport needs them.",
+     "• INJURY PREVENTION. Neck, knees, shins, Achilles, hips, hamstrings, lower back or shoulders: pick what you want to stay ahead of trouble in, and each session gets an exercise or two for it. Never on the day your sport needs them.",
      "• TELL IT ANYTHING. Write \"sore knee, only 20 minutes\" and the plan bends around it. It is read on your iPhone and goes nowhere.",
      "• ONE TAP PER SET. Each exercise shows its target: last time's weight, a step heavier when you made every rep without going all out. The numbers start there, so you only change them when today is different.",
-     "• A REST YOU CAN SEE. Put the phone on the floor: the seconds fill the screen, and all of it lights up when it is time to go. The screen stays on while you train. Get the next weight ready, stepped or typed, and when the rest is over it is back to the workout with the next set open. After the last set, log the workout right there.",
-     "• HOW HARD. Easy, good, hard or all out, one tap after a set. The figure answers, and shows it again beside last time. A set that went all out keeps the weight next time.",
-     "• A CHEER FOR EACH SET. The figure jumps for every set you log, and a weight heavier than ever is a new best.",
-     "• KILOS OR POUNDS. Kilos and kilometres, or pounds and miles. Weights go up in steps the equipment has, 5 kg or 10 lb on a machine. Pick another step for any exercise.",
+     "• A REST YOU CAN SEE. Put the phone on the floor: the seconds fill the screen, and all of it lights up when it is time to go. The screen stays on while you train. Get the next weight ready while you wait. In another app, or with the phone locked, a notification can tell you when the rest ends.",
+     "• PICK UP WHERE YOU WERE. Take a call or change the music. The exercise, the rest and your answers are there when you come back.",
+     "• HOW HARD. Easy, good, hard or all out, one tap after a set. A set that went all out keeps the weight next time.",
+     "• A CHEER FOR EACH SET. And a weight heavier than ever is a new best.",
+     "• PUT IT RIGHT. Change any set you logged, today or last week, and open today's workout again if you logged it too early.",
+     "• KILOS OR POUNDS. Kilos and kilometres, or pounds and miles. Weights go up in steps the equipment has, and you can pick another.",
      "• EACH ARM. Log left and right apart, or skip a side.",
      "• NOTES. Write down the seat, the pad or the height of the box once. It is there next time at that gym.",
      "• THE END OF A WORKOUT. Your sets, the weight moved and minutes, and any new best. Tap the body where you felt it most, and History keeps it.",
      "• ON THE BODY. The first screen shows what comes next, your last workout and your load, each lit on a body.",
      "• HISTORY AND STATS. This month as a calendar, workouts per week, and what got heavier.",
-     "• WHERE THE WORK WENT. One body beside the list of muscles. Each is bright when the work is fresh and fades over 10 days without it. Scroll the list and the body follows, and turns round for the back.",
-     "• LIGHT, DARK, YOUR COLOUR. Extra Gear follows your iPhone, or stays light or dark if you say so. Volt is its colour; four more are in Settings.",
+     "• WHERE THE WORK WENT. One body beside the list of muscles. Each is bright when the work is fresh and fades over 10 days without it.",
+     "• LIGHT, DARK, YOUR COLOUR. Follow your iPhone, or pick for yourself. Five colours.",
      "• YOUR RUNS, RIDES AND SWIMS. With Apple Health, they show up next to your strength days, in the calendar and on the first screen. Reading them is one switch. Saving your strength sessions to Health is another, off until you turn it on.",
-     "• SIRI. Ask \"What's my workout in Extra Gear\" and it reads you the plan."
+     "• YOUR LOG IS YOURS. Save a copy as a file, and bring it back when you like.",
+     "• FOR MORE EYES AND HANDS. Works with VoiceOver, Voice Control, Switch Control and large text.",
+     "• SIRI. Ask \"What's my workout in Extra Gear\" and it reads you the plan. Hold the icon to start one."
     ]
    },
    "latestBuild": null,
@@ -3180,8 +3183,14 @@
     "url": "https://github.com/Thomasajcom/also-lift",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-15T07:58:42+00:00",
+    "lastCommitAt": "2026-12-24T09:07:49+00:00",
     "merged": [
+     {
+      "number": 122,
+      "title": "Your place is kept, mistakes can be put right, and large text and VoiceOver work",
+      "mergedAt": "2026-12-24T09:07:49+00:00",
+      "base": "main"
+     },
      {
       "number": 27,
       "title": "Today: coming up, your last workout and your load, each on the body",
@@ -3347,14 +3356,6 @@
     ],
     "open": [
      {
-      "number": 122,
-      "title": "Your place is kept, mistakes can be put right, and large text and VoiceOver work",
-      "draft": false,
-      "createdAt": "2026-12-24T09:05:14+00:00",
-      "branch": "fixes/next-release-best-in-class",
-      "base": "main"
-     },
-     {
       "number": 121,
       "title": "A dog, a viking or somebody's gran can show the exercises, with a switch to keep it serious",
       "draft": false,
@@ -3375,7 +3376,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 2
+     "worktrees": 1
     }
    },
    "readiness": null,
@@ -3397,7 +3398,7 @@
     {
      "key": "notifications",
      "label": "Notifications",
-     "has": false
+     "has": true
     },
     {
      "key": "widgets",
@@ -3482,7 +3483,7 @@
     {
      "key": "share",
      "label": "Share sheet",
-     "has": false
+     "has": true
     },
     {
      "key": "intelligence",
@@ -3558,7 +3559,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Go through the 2 open pull requests in Extra Gear",
+     "title": "Review “A dog, a viking or somebody's gran can show the exercises, with a switch to keep it serious” in Extra Gear",
      "why": "#121 has been open since 2026-12-23."
     }
    ],
@@ -3618,18 +3619,16 @@
     "url": "https://github.com/Thomasajcom/Tens",
     "base": "main",
     "version": "1.1.6",
-    "lastCommitAt": "2026-05-21T08:24:59+00:00",
-    "merged": [],
-    "open": [
+    "lastCommitAt": "2026-12-24T09:07:41+00:00",
+    "merged": [
      {
       "number": 69,
       "title": "Your run is saved when the app closes, plus clearer purchases, reminders and accessibility",
-      "draft": false,
-      "createdAt": "2026-12-23T23:25:21+00:00",
-      "branch": "fixes/1.1.7-first-batch",
+      "mergedAt": "2026-12-24T09:07:41+00:00",
       "base": "main"
      }
     ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -3642,17 +3641,23 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "readiness": null,
    "status": {
     "level": "progress",
     "label": "Unreleased changes",
-    "step": "Since 1.1.6: 1 open. No new version started.",
+    "step": "Since 1.1.6: 1 pull request merged. No new version started.",
     "onStore": true
    },
-   "attention": [],
+   "attention": [
+    {
+     "level": "info",
+     "kind": "release",
+     "text": "1 pull request merged since 1.1.6, with no new version started."
+    }
+   ],
    "errors": [],
    "staples": [
     {
@@ -3791,8 +3796,8 @@
      "key": "version-set",
      "group": "Release",
      "title": "The next version number is set once work has merged",
-     "state": "na",
-     "detail": ""
+     "state": "fail",
+     "detail": "1 pull request merged since 1.1.6, and the version is still 1.1.6."
     },
     {
      "key": "release-notes",
@@ -3818,9 +3823,9 @@
    ],
    "recommendations": [
     {
-     "priority": 5,
-     "title": "Review “Your run is saved when the app closes, plus clearer purchases, reminders and accessibility” in Tenfall",
-     "why": "#69 has been open since 2026-12-23."
+     "priority": 6,
+     "title": "Set the next version number in Tenfall",
+     "why": "1 pull request merged since 1.1.6, and the version is still 1.1.6."
     }
    ],
    "numbers": {
