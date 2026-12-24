@@ -246,7 +246,7 @@ window.HOME = {
  "upgrades": [
   [
    "Area module",
-   "Attaches to one area of the ship and changes what it can do."
+   "Attaches to one area of the ship and changes what it can do. Each area has room for one."
   ],
   [
    "Artifact",
@@ -264,7 +264,7 @@ window.HOME = {
   ],
   [
    "Port or trader",
-   "Mend the ship, hire people, trade, and take cards out of your deck."
+   "Mend the ship, buy an upgrade, hire people, trade, and take cards out of your deck."
   ],
   [
    "Storm or dangerous passage",
