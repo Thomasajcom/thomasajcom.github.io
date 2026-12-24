@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T21:25:41+00:00",
+ "generatedAt": "2026-12-24T21:29:06+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3392,6 +3392,14 @@
     ],
     "open": [
      {
+      "number": 125,
+      "title": "Today: one card per place with what is coming up, and Lately with distance, 7, 14 or 30 days and days to tap",
+      "draft": false,
+      "createdAt": "2026-12-24T21:28:51+00:00",
+      "branch": "today-two-cards-lately",
+      "base": "main"
+     },
+     {
       "number": 124,
       "title": "Workout: use the machine or the free weights for the same lift, and a machine shoulder press",
       "draft": false,
@@ -3603,7 +3611,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Go through the 2 open pull requests in Extra Gear",
+     "title": "Go through the 3 open pull requests in Extra Gear",
      "why": "#123 has been open since 2026-12-24."
     }
    ],
