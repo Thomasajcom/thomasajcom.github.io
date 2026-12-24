@@ -268,6 +268,9 @@ window.GDD = {
         { s: "decided", t: "Your home settlement is a village that grows between voyages.", why: "It turns what you bring home into something you can see.", see: ["roster"] },
         { s: "decided", t: "The player names the village. The game suggests a few names.", why: "It feels like your own, and nobody gets stuck on an empty box." },
         { s: "decided", t: "The suggested names are Old Norse, with their meaning shown beside them.", why: "They sound right, and everybody gets the dry joke in the meaning.", see: ["pitch"] },
+        { s: "decided", t: "The game starts with six names to suggest.",
+          list: ["Kaldvik: cold bay", "Eldvik: fire bay", "Vindheim: home of the wind", "Ulfsnes: wolf headland", "Ormsnes: serpent headland", "Gasvik: goose bay"] },
+        { s: "decided", t: "The whole village is one picture. You click a building to go in, and you place new buildings in the same picture.", why: "You see everything you have built at a glance, and visits stay short.", see: ["interface"] },
         { s: "decided", t: "The voyage stays the main game. A visit to the village takes 10–15 minutes at most, and often no time at all.", why: "It is the breath between voyages." },
         { s: "decided", t: "A visit opens with the feast.", why: "The tale decides who attacks, so you know before you spend any timber." },
         { s: "decided", t: "You choose to store or carry each prize before the feast.", why: "A loud tale needs a prize that stays in the village.", see: ["expedition"] },
@@ -368,7 +371,8 @@ window.GDD = {
         { s: "risk", t: "The small games are fun the first time. They also have to be fun on the tenth visit." },
         { s: "risk", t: "On Xbox and PlayStation, every small game has to be fun with a controller. The sketches are made for a mouse, a finger or a keyboard.", see: ["interface"] },
         { s: "risk", t: "The village's name is typed by the player. If the leaderboard ever shows it to friends, rude names need a filter." },
-        { s: "open", t: "Which Old Norse names are on the list for the village?", why: "Somebody who knows Old Norse should check them.", rec: "Kaldvik (cold bay), Eldvik (fire bay), Vindheim (home of the wind), Ulfsnes (wolf headland), Ormsnes (serpent headland), Gasvik (goose bay)." }
+        { s: "risk", t: "The Old Norse names need checking by somebody who knows the language before players see them." },
+        { s: "risk", t: "A picture you only look at can feel less like home than a place you live in. The people in it have to look alive." }
       ],
       numbers: ["Plots in the village", "How often somebody turns up, how many, and how many may stay", "What each building supplies per voyage", "How often a visit brings a new want", "How much less a building gives while its want is unanswered", "Timber to build and to mend", "How strong an attack is, and how that grows with stored prizes", "How strong a foe must be to call you home", "How much your defences weaken a foe before the fjord", "How damaged the ship is after losing in the fjord", "How much each defence is worth", "How many buildings a lost attack wrecks", "How many of the games you can play each visit", "What each small game asks for, and how long it lasts", "How much better a better item is"]
     },
@@ -1183,7 +1187,7 @@ window.GDD = {
         { s: "risk", t: "Every enemy shows its next action and how hard it hits. With several ships, that is a lot to read at once.", see: ["enemies"] },
         { s: "open", t: "Art direction. Vellum & Iron, Stonecut, Tall Tale, Lamplight and Ash and Gold are candidates, and it may be none of them.", rec: "Nothing leads yet. Note what works and what does not in each one, piece by piece, before making the next." },
         { s: "open", t: "The renderer: 3D meshes on a fixed camera rail, or 2D. Settle it before ship art is made." },
-        { s: "open", t: "The meta screens have no settled direction: pre-expedition flow, homecoming, map, port, events, rewards, summaries.", rec: "The drawn versions show what each screen has to hold, not how it should look." },
+        { s: "open", t: "The screens outside combat have no settled look: getting ready to sail, homecoming, map, port, events, rewards, summaries.", rec: "The drawn versions show what each screen has to hold, not how it should look." },
         { s: "decided", t: "The sea sounds quiet and bare. Home sounds warm and full.", why: "It is the dark sea and the warm home, in sound.", see: ["pitch", "village"] },
         { s: "risk", t: "Quiet sound has to be very good, or the sea just feels empty." },
         { s: "open", t: "The music and the sounds themselves.", why: "This will be looked into later.", rec: "At sea: wind, creaking wood, a drum in a fight, and a lone voice when you take the prize. At home: music, singing and laughter.", tag: "Later" }
@@ -1207,7 +1211,8 @@ window.GDD = {
         { s: "risk", t: "An expedition of one voyage must not tell nearly the same story twice." },
         { s: "risk", t: "A player can quit a losing fight and replay it knowing what is coming. Accepted as the price of crash safety." },
         { s: "risk", t: "A raid or finale is up to ten minutes with no save point inside it." },
-        { s: "open", t: "How many separate games can be saved on one computer?", why: "A saved game is one village, with at most one expedition at sea. Everything else follows from what you keep and what you lose.", rec: "Three. Somebody else can play on the same computer, and you can start over without losing your village.", see: ["progression", "defeat", "expedition"] }
+        { s: "decided", t: "Three separate games can be saved on one computer.", why: "Somebody else can play too, and you can start over without losing your village." },
+        { s: "decided", t: "A saved game is one village, with at most one expedition at sea.", see: ["village", "expedition", "progression"] }
       ]
     },
 
