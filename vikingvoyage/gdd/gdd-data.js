@@ -495,7 +495,7 @@ window.GDD = {
         { s: "decided", t: "Crew levels attach to the type, not the person. Every Healer you ever hire uses the same Healer level." },
         { s: "decided", t: "A type levels once per fight won in which its signature card was played.", why: "Progress cannot be farmed by stalling, and a lost voyage still levels crew through the fights it won.", see: ["deck"] },
         { s: "decided", t: "A crew level gives that type another card to choose from. It never makes a card stronger.", why: "More options, same power. Every fight can be balanced for one strength.", see: ["deck"] },
-        { s: "decided", t: "A handful of levels per type, each clearly felt. A veteran crew has more ways to act, not more power." },
+        { s: "decided", t: "Each type can gain two levels, both clearly felt. A veteran crew has more ways to act, not more power." },
         { s: "decided", t: "Levels are permanent and survive any individual's death." },
         { s: "decided", t: "Consumables are one-use items kept in a chest. You equip a few per expedition. Using one removes it from the chest.", see: ["turn"] },
         { s: "decided", t: "More of the same can be found while playing. Every voyage recovers some, win or lose. Successful ones recover more." },
@@ -527,7 +527,7 @@ window.GDD = {
         { s: "risk", t: "Ship classes should differ by slots and statistics only. Bespoke rules per class are expensive." },
         { s: "open", t: "How ship classes unlock, and how far they differ.", why: "This can wait. The first version has only the longship.", rec: "Buy them with silver, once, for good. It gives players something big to save for.", see: ["production"], tag: "Later" }
       ],
-      numbers: ["Levels per specialist type", "Fights won per level, and whether that escalates", "How many consumable slots there are", "How many consumables turn up on a voyage", "How many things the salesman has, and what they cost"]
+      numbers: ["Fights won per level, and whether that escalates", "How many consumable slots there are", "How many consumables turn up on a voyage", "How many things the salesman has, and what they cost"]
     },
 
     /* ───────────────────────── THE SHIP AND THE SEA ───────────────────────── */
@@ -855,11 +855,11 @@ window.GDD = {
         { s: "decided", t: "Ports offer cheap, frequent card removal." },
         { s: "decided", t: "A port can remove any card, base deck included. Even a brace or a repair card.", why: "At sea the deck is yours to shape.", see: ["captains"] },
         { s: "decided", t: "The deck has a minimum size you cannot trim below by choice. Losing a specialist may drop it lower." },
-        { s: "decided", t: "Each specialist type has a small set of cards, shared by everyone of that type. One is the signature card." },
-        { s: "decided", t: "The set grows by one card with each level the type gains.", see: ["progression"] },
-        { s: "decided", t: "A specialist always brings their signature card, plus your pick from the rest of the set.", see: ["ship"] },
+        { s: "decided", t: "Each specialist type has a set of five cards, shared by everyone of that type. One is the signature card.", see: ["crewcards"] },
+        { s: "decided", t: "The signature card and two others are there from the start. Each level the type gains adds one more.", see: ["progression"] },
+        { s: "decided", t: "A specialist brings two cards: always their signature card, and one you pick from the rest of the set.", why: "You notice them, and your captain still leads the deck.", see: ["ship"] },
         { s: "decided", t: "When a type gains a level, you are offered the new card right after the fight, if its specialist is aboard.", why: "A new level is felt at once.", see: ["progression"] },
-        { s: "decided", t: "You can take it in place of one you picked, or keep things as they are. The signature card always stays." },
+        { s: "decided", t: "You can take it in place of the one you picked, or keep things as they are. The signature card always stays." },
         { s: "decided", t: "Every specialist brings the same number of cards, whatever their level.", why: "A high level means a better choice, not a bigger deck.", see: ["progression"] },
         { s: "decided", t: "A crew card leaves the deck when its specialist is lost, and is drawn but unplayable while they are injured.", see: ["crew"] },
         { s: "decided", t: "When the draw pile empties, the discard pile reshuffles into it." },
@@ -867,7 +867,7 @@ window.GDD = {
         { s: "risk", t: "A player can remove their last brace or repair card without seeing what it means. The port has to make that clear first.", see: ["areas"] },
         { s: "risk", t: "Cheap removal plus unlimited replays invites trimming to crew cards and spamming them. Minimum deck size is the only guard. If testers converge on identical minimum decks, it is too low." }
       ],
-      numbers: ["Minimum deck size", "How strongly card offers lean toward the captain", "How many cards a specialist brings", "How card costs are spread", "Card removal price, and whether it rises"]
+      numbers: ["Minimum deck size", "How strongly card offers lean toward the captain", "How card costs are spread", "Card removal price, and whether it rises"]
     },
 
     {
@@ -890,6 +890,33 @@ window.GDD = {
         { s: "risk", t: "Leave the Cargo weakens the choice between trapping a ship and disarming it. If everybody takes it, it is too good.", see: ["enemies"] }
       ],
       numbers: ["The energy cost, damage and roll effects of each card in the pool", "The silver price of Buy One of Them"]
+    },
+
+    {
+      id: "crewcards", part: "combat", title: "The specialists' cards",
+      sum: "Five cards for each of the six people you can take aboard.",
+      items: [
+        { s: "decided", t: "The first set has 30 cards, five for each type of specialist.", why: "It is a starting point. Testing decides what stays and what changes.", see: ["deck", "ship"] },
+        { s: "decided", t: "Each list below starts with the signature card. The next two are there from the start, and the last two come with levels.", see: ["progression"] },
+        { s: "decided", t: "Every signature card uses Constitution.", why: "It is 5 for all three captains, so nobody is worse off with anybody.", see: ["roster", "dice"] },
+        { s: "decided", t: "A type's other four cards use one statistic each: Strength, Dexterity, Constitution and Charisma.", why: "Any captain can use anybody, so who you hire depends on what you need.", see: ["dice"] },
+        { s: "decided", t: "The scout sees it coming.",
+          list: ["Shout the Warning: protects one area", "Point It Out: a light hit on any area you choose", "Read Their Oars: see their next two actions, draw a card", "Where They Are Thin: your next attack hits harder if that area is already damaged", "Thread the Rocks: change range either way, draw a card"], see: ["enemies"] },
+        { s: "decided", t: "The shipwright repairs.",
+          list: ["Make It Hold: repair one area without timber", "Everyone Grab a Hammer: repair one area, draw a card", "Break It Properly: hit the Hull, and areas you have disabled stay beyond repair for a while", "Better Than It Was: repair one area, and soften the next hit on it", "Whole Again: repair every area a little"], see: ["areas"] },
+        { s: "decided", t: "The healer keeps people going.",
+          list: ["Keep Them Breathing: nobody aboard can be injured until your next turn, draw a card", "Bind the Wounds: repair your Crew area without timber, draw a card", "The Other Jar: hit their Crew, harder if they are shaken", "Shake It Off: end one lasting effect on your ship, soften hits", "Not Today: soften hits, and injured crew are much more likely to be saved"], see: ["crew"] },
+        { s: "decided", t: "The smith makes attacks hurt more.",
+          list: ["Fresh Edges: your next two attacks hit harder", "Melt It Down: destroy a dead weight card in your hand, and your next attack hits harder", "Show Them the Blade: leave them shaken, and your next attack hits harder", "A Bag of Nails: hit the Crew and the Sail, harder at Far", "One Good Swing: a huge hit on an area you choose, only at Close"], see: ["clutter"] },
+        { s: "decided", t: "The shield-bearer protects the ship.",
+          list: ["Stand Behind Me: the next hit does much less, wherever it lands", "Shield and Shove: soften hits and hit their Crew, only at Close", "Wall on the Move: change range either way, soften hits", "Over Here: their next hit lands on an area you choose, and does less", "Still Standing: hit their Crew, harder for each hit you softened since your last turn"], see: ["areas"] },
+        { s: "decided", t: "The seer deals with curses and the prize.",
+          list: ["Cast the Bones: look at the top cards of your deck and take the one you want", "Quiet the Curse: your curses do nothing for this fight, draw a card", "Bad Omen: leave them shaken, and their next turn comes later", "Dreamt It Already: take a card back from your discard pile", "Owed in Blood: hit the Hull, harder for each curse and prize you carry"], see: ["clutter", "prize"] },
+        { s: "risk", t: "Owed in Blood grows with every prize aboard. By the third voyage it could be the best card in the game.", see: ["prize", "expedition"] },
+        { s: "risk", t: "Each captain has a likely favourite in every set. If players always pick that one, the choice is not real.", see: ["roster"] },
+        { s: "risk", t: "A type only levels when its signature card is played, so that card has to be worth playing in every fight.", see: ["progression"] }
+      ],
+      numbers: ["The energy cost, damage and roll effects of each specialist's card"]
     },
 
     {
@@ -961,6 +988,7 @@ window.GDD = {
         { s: "decided", t: "The other four areas each have their own HP. An area works as normal until its HP reaches zero, and then it is disabled.", why: "It is as simple as it gets. You always know what works and what does not." },
         { s: "decided", t: "Hull has no disable state. Its state is the HP pool." },
         { s: "decided", t: "A disabled area works again as soon as it has any HP.", why: "One repair card always does something you can feel.", see: ["crew"] },
+        { s: "open", t: "What happens when an area that is already disabled is hit?", rec: "Nothing. Enemies pick another area, and the game warns you before you waste a card on one of theirs.", see: ["enemies"] },
         { s: "decided", t: "The HP of every area is shown outright. There are no marks to count.", why: "Every hit visibly does something, and you know what is about to go.", see: ["interface"] },
         { s: "decided", t: "Your own disabled Weapons make your attacks weaker, never useless.", why: "Nobody can flee. If both ships lost every attack, the fight could never end.", see: ["enemies"] },
         { s: "decided", t: "Sail is deliberately harder to disable.", why: "It strips range control and traps the enemy for loot. Without a cost it would be the automatic opening." },
@@ -969,7 +997,7 @@ window.GDD = {
         { s: "decided", t: "Brace is a card. You take less damage, wherever the hit lands.", why: "You do not know which area it will hit, so the answer has to cover the whole ship.", see: ["enemies"] },
         { s: "decided", t: "In-combat repair is an emergency that costs tempo. You choose the area, and even a disabled one can be repaired." },
         { s: "decided", t: "Every starting deck contains a brace card.", why: "A big hit is coming sooner or later, and everybody needs an answer to it.", see: ["captains"] },
-        { s: "decided", t: "The scout's signature card protects one area.", why: "The person who sees the hit coming is the one who shouts the warning.", see: ["enemies", "deck"] },
+        { s: "decided", t: "The scout's signature card protects one area.", why: "The person who sees the hit coming is the one who shouts the warning.", see: ["enemies", "crewcards"] },
         { s: "decided", t: "Every starting deck contains repair cards.", why: "Crew lives depend on repair. A deck without it would make crew loss a deckbuilding accident." },
         { s: "decided", t: "Every repair away from port uses repair supplies from cargo. No supplies, no repair.", see: ["resources"] },
         { s: "decided", t: "Repairing between fights on the map also needs a shipwright. Thora can do a little without one.", see: ["roster", "ship"] },
@@ -1215,8 +1243,8 @@ window.GDD = {
         { s: "risk", t: "A new player's first few fights have to be simple ones, whichever route they take.", see: ["map", "foes"] },
         { s: "risk", t: "Any view that looks like a simulation promises freedoms the rules will refuse." },
         { s: "risk", t: "Every enemy shows its next action and how hard it hits. With several ships, that is a lot to read at once.", see: ["enemies"] },
-        { s: "open", t: "Art direction. Vellum & Iron, Stonecut, Tall Tale, Lamplight and Ash and Gold are candidates, and it may be none of them.", rec: "Nothing leads yet. Note what works and what does not in each one, piece by piece, before making the next." },
-        { s: "open", t: "The renderer: 3D meshes on a fixed camera rail, or 2D. Settle it before ship art is made." },
+        { s: "open", t: "Art direction. Vellum & Iron, Stonecut, Tall Tale, Lamplight, Ash and Gold, Black Tide and Ringbreaker are candidates, and it may be none of them.", rec: "Nothing leads yet. Note what works and what does not in each one, piece by piece, before making the next." },
+        { s: "open", t: "Is the game full 3D, or flat pictures?", why: "Full 3D is a real possibility. It has to be settled before ship art is made, but not before the first playable fight.", see: ["production"] },
         { s: "open", t: "The screens outside combat have no settled look: getting ready to sail, homecoming, map, port, events, rewards, summaries.", rec: "The drawn versions show what each screen has to hold, not how it should look." },
         { s: "decided", t: "The sea sounds quiet and bare. Home sounds warm and full.", why: "It is the dark sea and the warm home, in sound.", see: ["pitch", "village"] },
         { s: "risk", t: "Quiet sound has to be very good, or the sea just feels empty." },
@@ -1268,7 +1296,11 @@ window.GDD = {
         { s: "decided", t: "Whether to build more before the Early Access release is decided once the first version is playable." },
         { s: "decided", t: "No cut order and no fallback scope. Everything ships by the full release." },
         { s: "decided", t: "No testing until the design is locked." },
-        { s: "decided", t: "The design is locked when everything the first version needs has an answer. Questions about later stages may stay open." },
+        { s: "decided", t: "The design is locked when everything the first version needs has an answer. Three things may stay open.",
+          list: ["Questions about later stages", "The look, and whether the game is 3D or flat", "Numbers that the basic fight does not need"], see: ["interface"] },
+        { s: "decided", t: "The numbers for the basic fight get a first guess before anything is built. The rest wait until there is something to play.", why: "Nothing can be played without them, and only play can show whether they are right.", see: ["combat", "turn", "areas"] },
+        { s: "decided", t: "The first playable fight is made of plain shapes.", why: "If it is fun when it is plain, it is fun. The look can take the time it needs.", see: ["interface"] },
+        { s: "risk", t: "Plain shapes cannot show whether the sea feels dark and gruelling. Do not judge the mood from the first fight.", see: ["pitch"] },
         { s: "decided", t: "The heaviest content costs, in order.",
           list: [
             "Three sagas and the convergence, by a wide margin",

@@ -53,8 +53,12 @@
   function cards() {
     var of = function (w) { return H.cards.filter(function (c) { return c.who === w; }); };
     return "<p>Every card does its first line for certain. Then you roll a die for the rest. Costs and damage are first guesses.</p>" +
-      map(H.captains, function (c) { var l = of(c.id); return l.length ? "<h4>For " + esc(CAP[c.id] || c.name) + "</h4>" + grid(map(l, card)) : ""; }) + "<h4>In every captain's deck</h4>" + grid(map(of("").filter(function (c) { return !c.found; }), card)) +
+      map(H.captains, function (c) { var l = of(c.id); return l.length ? "<h4>For " + esc(CAP[c.id] || c.name) + "</h4>" + grid(map(l, card)) : ""; }) + "<h4>In every captain's deck</h4>" + grid(map(of("").filter(function (c) { return !c.found && !c.crew; }), card)) +
       "<h4>Found at sea, by any captain</h4>" + grid(map(Object.keys(STAT), function (k) { return map(of("").filter(function (c) { return c.found && c.stat === k; }), card); })) +
+      map(H.crew, function (w, i) {
+        var l = H.cards.filter(function (c) { return c.crew === w[0]; });
+        return l.length ? "<h4>From the " + esc(w[0].toLowerCase()) + "</h4>" + (i ? "" : "<p>Everybody who comes aboard brings two cards: the first one here, and one you pick from the rest.</p>") + grid(map(l, card)) : "";
+      }) +
       "<h4>Four lasting effects</h4><p>Some cards leave something behind. It counts down, a turn at a time.</p>" + pairs(H.effects);
   }
   function foe(e) {
