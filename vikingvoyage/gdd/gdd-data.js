@@ -434,7 +434,7 @@ window.GDD = {
 
     {
       id: "progression", part: "captain", title: "What you keep",
-      sum: "Captains never get stronger. The crew, the chest and the purse do.",
+      sum: "Captains and crew never get stronger. You get more to choose from.",
       items: [
         { s: "decided", t: "What persists across expeditions.",
           list: ["Crew type levels", "The village", "The consumable chest", "Banked silver", "Unlocked cards", "Saga completions, per captain", "Ship classes", "Captains"] },
@@ -443,8 +443,8 @@ window.GDD = {
         { s: "decided", t: "Captains never gain raw statistics." },
         { s: "decided", t: "Crew levels attach to the type, not the person. Every Healer you ever hire uses the same Healer level." },
         { s: "decided", t: "A type levels once per fight won in which its signature card was played.", why: "Progress cannot be farmed by stalling, and a lost voyage still levels crew through the fights it won.", see: ["deck"] },
-        { s: "decided", t: "Levels raise numbers only: damage, healing and the like. Never rules or new effects." },
-        { s: "decided", t: "A handful of levels per type, each clearly felt. A veteran crew is a real power spike." },
+        { s: "decided", t: "A crew level gives that type another card to choose from. It never makes a card stronger.", why: "More options, same power. Every fight can be balanced for one strength.", see: ["deck"] },
+        { s: "decided", t: "A handful of levels per type, each clearly felt. A veteran crew has more ways to act, not more power." },
         { s: "decided", t: "Levels are permanent and survive any individual's death." },
         { s: "decided", t: "Consumables are one-use items kept in a chest. You equip a few per expedition. Using one removes it from the chest.", see: ["turn"] },
         { s: "decided", t: "More of the same can be found while playing. Every voyage recovers some, win or lose. Successful ones recover more." },
@@ -456,22 +456,21 @@ window.GDD = {
         { s: "decided", t: "Before an expedition sails.",
           list: ["Choose a captain", "Customise the starting deck", "Equip consumables", "Visit the travelling salesman", "Choose how much silver to take"] },
         { s: "decided", t: "The salesman sells consumables, cards and more." },
+        { s: "decided", t: "He has a few random things for sale, and they change each visit.", why: "There is always a reason to look, and sometimes a lucky find." },
         { s: "decided", t: "A card bought from the salesman joins your deck for this expedition only.", why: "Silver always has a use, and unlocking cards for good stays something you do at sea.", see: ["deck"] },
         { s: "decided", t: "The village is also the home screen. It holds everything you do before sailing.",
           list: ["Captain select", "The deck builder", "The consumable chest", "The travelling salesman", "The hall of prizes"], see: ["village"] },
         { s: "decided", t: "The game has achievements on Steam, Xbox and PlayStation. They never unlock anything in the game.", why: "If one unlocked something useful, players would chase it and stop playing for fun." },
         { s: "decided", t: "One difficulty. No selector, no tiers, no scaling to player power." },
-        { s: "decided", t: "The game gets easier as crew levels, consumables and silver accumulate. This is intended.", why: "Accumulating is how a player earns the harder sagas and the convergence." },
+        { s: "decided", t: "The game gets easier as items, silver and crew choices add up. This is intended.", why: "Accumulating is how a player earns the harder sagas and the convergence." },
         { s: "decided", t: "The veteran's challenge is the expedition chain: structure, not a difficulty dial.", see: ["expedition"] },
         { s: "decided", t: "At least three ship classes. One from the start; the others are unlocked." },
         { s: "risk", t: "The difficulty curve is inverted. A newcomer meets the harshest version: level-one crew, an empty chest, no silver. The retention risk lives in the first voyages." },
-        { s: "risk", t: "A new captain can start with a veteran crew and a full chest. Their first expedition may be too easy.", see: ["captains"] },
+        { s: "risk", t: "A new captain can start with a full chest, a full purse and every crew card to choose from. Their first expedition may be too easy.", see: ["captains"] },
         { s: "risk", t: "Ship classes should differ by slots and statistics only. Bespoke rules per class are expensive." },
-        { s: "open", t: "How do crew levels stay rewarding without making the game easy?", rec: "A level gives that specialist another card to choose from, at the same strength. More options, same power, and one strength to balance for.", see: ["deck"] },
-        { s: "open", t: "How ship classes unlock, and how far they differ.", why: "This can wait. The first version has only the longship.", rec: "Buy them with silver, once, for good. It gives players something big to save for.", see: ["production"], tag: "Later" },
-        { s: "open", t: "The salesman's stock and prices." }
+        { s: "open", t: "How ship classes unlock, and how far they differ.", why: "This can wait. The first version has only the longship.", rec: "Buy them with silver, once, for good. It gives players something big to save for.", see: ["production"], tag: "Later" }
       ],
-      numbers: ["Levels per specialist type, and what each adds", "Fights won per level, and whether that escalates", "How many consumable slots there are", "How many consumables turn up on a voyage"]
+      numbers: ["Levels per specialist type", "Fights won per level, and whether that escalates", "How many consumable slots there are", "How many consumables turn up on a voyage", "How many things the salesman has, and what they cost"]
     },
 
     /* ───────────────────────── THE SHIP AND THE SEA ───────────────────────── */
@@ -581,7 +580,7 @@ window.GDD = {
         { s: "decided", t: "Cards are the main reward. Nearly every source grants one.", see: ["deck"] },
         { s: "decided", t: "Hull is never handed back for free after a fight. It is patched with supplies, or mended at a port for silver." },
         { s: "decided", t: "Elites offer a choice among major modules, rare artifacts and exceptional specialists." },
-        { s: "decided", t: "Most enemies are disposable. Named rivals recur within one expedition only, unless they hold a prize stolen from your village.", why: "No memory between expeditions, no saved grudges, nothing to balance against a levelled crew." },
+        { s: "decided", t: "Most enemies are disposable. Named rivals recur within one expedition only, unless they hold a prize stolen from your village.", why: "No memory between expeditions, no saved grudges, and nothing extra to balance." },
         { s: "decided", t: "A rival appears when a named enemy escaped an earlier fight, or a named character from an event returns as a fight." },
         { s: "decided", t: "Sparing a surrendered enemy yields intact cargo. Finishing them yields salvage. Different loot, not less, and no lasting consequence." },
         { s: "risk", t: "Events are the largest content commitment. Budget for rewrites once playtests show which ones read as arbitrary." },
@@ -721,7 +720,7 @@ window.GDD = {
         { s: "decided", t: "Cards are literal, named Viking tactics." },
         { s: "decided", t: "A card carries five things.",
           list: ["A guaranteed effect", "A roll effect", "An energy cost", "A primary statistic", "Any range preference"] },
-        { s: "decided", t: "No rarity and no power tiers. All cards are peers, with one exception: crew cards." },
+        { s: "decided", t: "No rarity and no power tiers. All cards are peers, crew cards included." },
         { s: "decided", t: "Cards are never used up, and there is no per-fight limit on replaying them." },
         { s: "decided", t: "The card pool is universal. No saga-specific cards." },
         { s: "decided", t: "With power flat, coherence is the game. Cards relate along four axes.",
@@ -731,7 +730,7 @@ window.GDD = {
         { s: "decided", t: "Ports offer cheap, frequent card removal." },
         { s: "decided", t: "The deck has a minimum size you cannot trim below by choice. Losing a specialist may drop it lower." },
         { s: "decided", t: "Each specialist type has a small set of cards, shared by everyone of that type. One is the signature card." },
-        { s: "decided", t: "Crew cards grow with the type's level. They are the only cards that get stronger.", see: ["progression"] },
+        { s: "decided", t: "The set grows by one card with each level the type gains.", see: ["progression"] },
         { s: "decided", t: "A crew card leaves the deck when its specialist is lost, and is drawn but unplayable while they are injured.", see: ["crew"] },
         { s: "decided", t: "When the draw pile empties, the discard pile reshuffles into it." },
         { s: "risk", t: "Synergy is implicit. The card face must make range, statistic and focus readable at once, or players never see the deck they are building." },
@@ -739,6 +738,7 @@ window.GDD = {
         { s: "open", t: "What is outside a captain's strengths: only the worst statistic, or everything but the best?", rec: "Only the worst. The three middle ones keep decks varied, and somebody has to want Constitution cards.", see: ["dice"] },
         { s: "open", t: "Do card offers lean toward the captain's strengths?", rec: "Yes. Otherwise many offers hold nothing worth taking.", see: ["events"] },
         { s: "open", t: "Do most attack cards name the area they hit?", rec: "Yes. Then the hand decides the target, and free choice of area is a rare strength.", see: ["areas", "range"] },
+        { s: "open", t: "When a specialist comes aboard, which of their cards join your deck?", rec: "Always the signature card, and your pick of the rest. A higher level gives you more to pick from, never more cards.", see: ["ship", "progression"] },
         { s: "open", t: "The card pool itself: how many cards, and what they are." }
       ],
       numbers: ["Minimum deck size", "How card costs are spread", "Card removal price, and whether it rises"]
