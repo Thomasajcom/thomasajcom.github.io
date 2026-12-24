@@ -102,6 +102,8 @@ window.GDD = {
         { s: "decided", t: "6–7 ordinary fights per voyage, plus the raid and the finale.", see: ["combat"] },
         { s: "decided", t: "That leaves only 5–7 nodes without a fight. Ports, storms and events share them, so each one is scarce and precious." },
         { s: "decided", t: "Every raid has the same shape: an approach, then the boss, then the prize.", why: "Players know what to prepare for. The approach, the place and the boss are what differ.", see: ["sagas"] },
+        { s: "decided", t: "Every approach is one fight, then a choice. The kind of choice is different in each raid.", why: "Each raid then feels like its own, and players still know roughly what is coming.", see: ["sagas"] },
+        { s: "risk", t: "A different choice in every raid is more to design, and harder to balance." },
         { s: "decided", t: "Winning the raid does not complete a saga. Only bringing the prize home does." },
         { s: "decided", t: "A saga ends in its own final naval battle, not at a map exit." },
         { s: "decided", t: "The voyage ends at a homecoming, which is a junction, not an ending.", see: ["expedition"] },
@@ -955,9 +957,9 @@ window.GDD = {
         { s: "decided", t: "Teaching happens by drip inside the first voyage's real fights: cards and energy, then range, then targeting, then crew stations. Whichever saga is chosen." },
         { s: "risk", t: "Any view that looks like a simulation promises freedoms the rules will refuse." },
         { s: "risk", t: "Every enemy now shows its damage and its target. With several ships, that is a lot to read at once.", see: ["enemies"] },
-        { s: "open", t: "Art direction: Vellum & Iron, Stonecut, Red Thread or Tall Tale.", rec: "Tall Tale: a bright cartoon of the saga as told at the feast, with jokes everywhere. Red Thread stays open as the grounded choice." },
+        { s: "open", t: "Art direction. Vellum & Iron, Stonecut and Tall Tale are candidates, and it may be none of them.", rec: "Nothing leads yet. Compare small samples of many styles before drawing another full look." },
         { s: "open", t: "The renderer: 3D meshes on a fixed camera rail, or 2D. Settle it before ship art is made." },
-        { s: "open", t: "The meta screens have no settled direction: pre-expedition flow, homecoming, map, port, events, rewards, summaries.", rec: "Red Thread has a first version of each. Tall Tale has most of them." },
+        { s: "open", t: "The meta screens have no settled direction: pre-expedition flow, homecoming, map, port, events, rewards, summaries.", rec: "The drawn versions show what each screen has to hold, not how it should look." },
         { s: "open", t: "How much the first voyage teaches beyond combat." },
         { s: "open", t: "Audio direction. Nothing is written yet." }
       ]
@@ -1058,6 +1060,7 @@ window.GDD = {
         { s: "rejected", t: "Direct boarding control.", why: "A second tactical system. Refusing it is a deliberate scope decision." },
         { s: "rejected", t: "Difficulty tiers.", why: "A dial exists only to offset persistent stat growth, which the game does not have." },
         { s: "rejected", t: "Renown: a meta-currency earned every voyage, building into ranks.", why: "Crew levelling does its job better: it accrues in defeat and is concrete. If ever revived: only as a currency spent on crew training, never a parallel ladder." },
+        { s: "rejected", t: "Red Thread: the whole game drawn as one woven wall hanging.", why: "Hard to read. Ship state has to be readable at a glance.", see: ["interface"] },
         { s: "rejected", t: "Leader scars: captains gathering scars and a visible history.", why: "Unnecessary. The captain always survives, and that is the whole story." },
         { s: "rejected", t: "Shared tactical objects to contest in combat.", why: "Combat is complex enough without them." },
         { s: "rejected", t: "Different places, colours or weather for each saga.", why: "It is the same sea. The raid is what makes a saga different." },
