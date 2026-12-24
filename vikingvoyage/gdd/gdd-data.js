@@ -137,7 +137,7 @@ window.GDD = {
         { s: "decided", t: "Which saga to take first is the chain's strategy: which boon you want longest, which drawback you can live with." },
         { s: "decided", t: "Home is the best port in the game.",
           list: ["Full repair and refit, for silver", "The travelling salesman", "Re-equip consumables from the chest", "Free crew reassignment", "Choose how much silver to take along"] },
-        { s: "decided", t: "The starting-deck builder is pre-expedition only. Mid-chain the deck changes through rewards, cards bought at home, and paid removal." },
+        { s: "decided", t: "You add cards to the base deck only before an expedition. Mid-chain the deck changes through rewards, cards bought at home, and paid removal." },
         { s: "decided", t: "Each saga at most once per expedition, unless its voyage was cancelled to defend the village. The chain is three sagas in any order, then the convergence.", see: ["village", "production"] },
         { s: "decided", t: "Defeat at sea ends the expedition. No checkpoints, no retries.", see: ["defeat"] },
         { s: "decided", t: "Finishing the third saga while chained leads straight into the convergence as the final voyage.", see: ["endings"] },
@@ -365,19 +365,20 @@ window.GDD = {
         { s: "decided", t: "The active ability works like a card: a guaranteed effect, then a d20 roll on the captain's best statistic.", why: "One rule for everything the player does, and the champion of a statistic feels it every turn.", see: ["turn", "dice"] },
         { s: "decided", t: "No part of a kit grants information. Scouting belongs to specialists.", see: ["map"] },
         { s: "decided", t: "When a Luck captain is added, their kit bends the dice rule for them alone.", why: "Luck only enlarges bonuses that another statistic triggers, so a Luck-first captain would otherwise be its worst user. For everyone else Luck stays 'bigger, never more often'.", see: ["dice"] },
-        { s: "decided", t: "Each captain has a set base deck that defines how they play. You may customise it before an expedition, within limits." },
+        { s: "decided", t: "Each captain has a set base deck that defines how they play." },
+        { s: "decided", t: "Before an expedition you can add cards to the base deck, but never take any out.", why: "Every captain keeps their own way to play, and nobody can break their deck before they sail.", see: ["deck"] },
         { s: "decided", t: "A new player picks from two captains. The third arrives after a number of finished expeditions, won or lost.", why: "A real choice on day one, and one thing to earn. Counting losses too means nobody gains by throwing a voyage.", see: ["roster"] },
         { s: "decided", t: "Captains added later arrive the same way, or are met and recruited through story events." },
         { s: "risk", t: "Every captain is two ability designs, a stat line and a starting deck to tell apart and balance." },
         { s: "risk", t: "Nobody champions Constitution or Luck at first. Cards outside a captain's strengths are rarely worth taking, so Constitution cards may go unpicked by everyone." },
-        { s: "risk", t: "Deck limits must be tight enough that a Strength captain still feels like one after customising." },
+        { s: "risk", t: "Added cards can water down a base deck. A Strength captain must still feel like one." },
         { s: "risk", t: "The captain-select screen must show how each one plays, not only their numbers." },
         { s: "open", t: "The Constitution and Luck captains, and any beyond five." },
         { s: "open", t: "How exactly a Luck captain bends the dice. A reroll is one example." },
-        { s: "open", t: "How freely can you change a starting deck?", rec: "Swap cards one for one, so the size never changes. Some always stay: a few attacks, a brace card and the repair cards." },
-        { s: "open", t: "Can Thora mend her ship between fights without a shipwright?", rec: "Yes, a little. It suits a sailmaker, and it tells her apart from the others.", see: ["roster", "areas"] }
+        { s: "open", t: "Is there a limit to how many cards you can add before setting out?", rec: "Yes, a few, and the same number for every captain. Too many would bury the cards that make a captain who they are.", see: ["deck", "progression"] },
+        { s: "open", t: "Can a port remove a card from the base deck?", rec: "Yes, any card except the brace card and the repair cards. Making a deck smaller is half the fun of building one.", see: ["deck"] }
       ],
-      numbers: ["Finished expeditions needed for a new captain", "Starting deck size and make-up per captain"]
+      numbers: ["Finished expeditions needed for a new captain", "Starting deck size and make-up per captain", "How many cards you can add before an expedition"]
     },
 
     {
@@ -397,7 +398,7 @@ window.GDD = {
           ["Worst at", "Strength, 0"],
           ["Wins by", "Stripping them, area by area"],
           ["Ability: Needle's Eye", "Strike one chosen area precisely, from any range. Dexterity roll: the strike also damages a second area of your choice."],
-          ["Passive: Mend and Make Do", "Your own area repairs use fewer supplies."],
+          ["Passive: Mend and Make Do", "Your own area repairs use fewer supplies, and you can mend a little between fights without a shipwright."],
           ["Available", "From the start"]
         ] },
         { name: "Eirikur Gull-Tongue", role: "The Skald", fields: [
@@ -414,6 +415,7 @@ window.GDD = {
           list: ["Thorgrim is worst at Charisma", "Eirikur is worst at Dexterity", "Thora is worst at Strength"] },
         { s: "decided", t: "Each stat line is 10 in the best statistic, 0 in the worst, and 5 in the other three.", see: ["dice"] },
         { s: "decided", t: "Each passive bends a different resource: cargo for Thorgrim, repair supplies for Thora, crew for Eirikur." },
+        { s: "decided", t: "Thora can mend a little between fights without a shipwright.", why: "It suits a sailmaker, and playing her feels different on the map too.", see: ["areas"] },
         { s: "decided", t: "Eirikur's roll always matters. When a ship cannot surrender yet, the verse does more Crew damage instead.", why: "Early in a fight no ship is damaged enough. Without this his roll would usually do nothing." },
         { s: "decided", t: "Thorgrim's harpoon changes the range without a card. Everyone else needs a range card for that.", why: "He hunted whales from an open boat. Choosing the distance is his whole trade.", see: ["range"] },
         { s: "decided", t: "The harpoon still hauls a ship in when Thorgrim's own Sail is disabled.", why: "The rope does the work, not the sail.", see: ["range"] },
@@ -430,7 +432,7 @@ window.GDD = {
         { s: "open", t: "A line or two of story for each captain, and their portraits." },
         { s: "open", t: "The home settlement's name." }
       ],
-      numbers: ["Energy cost of each ability", "How much harder Cold Iron hits at Close", "How much extra salvage Thorgrim takes", "How many supplies Thora's repairs save", "How much Eirikur improves the rescue roll"]
+      numbers: ["How much Thora can mend without a shipwright", "Energy cost of each ability", "How much harder Cold Iron hits at Close", "How much extra salvage Thorgrim takes", "How many supplies Thora's repairs save", "How much Eirikur improves the rescue roll"]
     },
 
     {
@@ -453,9 +455,9 @@ window.GDD = {
           list: ["Healing", "Damage", "A shield for the ship", "Sail coating, to act a little more often", "A curse cure", "Clearing junk cards"], see: ["turn", "village"] },
         { s: "decided", t: "No voyage starts with free items. They come from your buildings, the small games, the salesman and the sea.", why: "Every item comes from something the player did.", see: ["village"] },
         { s: "decided", t: "The number of consumable slots is fixed. Everyone has the same number from the start.", why: "Every fight can be balanced for one number of items, and there is no unlock system to build." },
-        { s: "decided", t: "Unlocked cards widen what a starting deck can be built from. They are discovered during voyages." },
+        { s: "decided", t: "Unlocked cards are the ones you can add to a base deck. They are discovered during voyages." },
         { s: "decided", t: "Before an expedition sails.",
-          list: ["Choose a captain", "Customise the starting deck", "Equip consumables", "Visit the travelling salesman", "Choose how much silver to take"] },
+          list: ["Choose a captain", "Add cards to the base deck", "Equip consumables", "Visit the travelling salesman", "Choose how much silver to take"] },
         { s: "decided", t: "The salesman sells consumables, cards and more." },
         { s: "decided", t: "He has a few random things for sale, and they change each visit.", why: "There is always a reason to look, and sometimes a lucky find." },
         { s: "decided", t: "A card bought from the salesman joins your deck for this expedition only.", why: "Silver always has a use, and unlocking cards for good stays something you do at sea.", see: ["deck"] },
@@ -847,7 +849,7 @@ window.GDD = {
         { s: "decided", t: "The scout's signature card protects one area.", why: "The person who sees the hit coming is the one who shouts the warning.", see: ["enemies", "deck"] },
         { s: "decided", t: "Every starting deck contains repair cards.", why: "Crew lives depend on repair. A deck without it would make crew loss a deckbuilding accident." },
         { s: "decided", t: "Every repair away from port uses repair supplies from cargo. No supplies, no repair.", see: ["resources"] },
-        { s: "decided", t: "Repairing between fights on the map also needs the right specialist." },
+        { s: "decided", t: "Repairing between fights on the map also needs a shipwright. Thora can do a little without one.", see: ["roster", "ship"] },
         { s: "decided", t: "Ports and the haven repair fully, for silver. No specialist or supplies needed." },
         { s: "decided", t: "Enemies spend their own finite supplies, so their repair is limited." },
         { s: "decided", t: "The HP of every area carries over from fight to fight." },
