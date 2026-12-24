@@ -218,13 +218,13 @@ window.GDD = {
         { s: "decided", t: "Kept on defeat.",
           list: ["Crew levels earned", "Consumables recovered along the way", "Every saga already brought home", "Silver banked at earlier homecomings", "The village, and every prize stored in it"] },
         { s: "decided", t: "Lost on defeat.",
-          list: ["The ship build and its upgrades", "Specialists", "Cargo", "Any prize aboard", "Silver earned since the last homecoming"] },
+          list: ["The ship build and its upgrades", "Specialists", "Cargo", "Any prize aboard", "Silver earned since the last homecoming", "Unused items you took from home"] },
         { s: "decided", t: "Silver only becomes safe at a homecoming.", why: "It gives 'set out again or conclude' a real stake, and stops defeat being cheap." },
+        { s: "decided", t: "Items you took from home and never used go down with the ship.", why: "It gives players a reason to use them, and not save them forever.", see: ["progression"] },
         { s: "decided", t: "A saga banked at a homecoming is permanent, whatever happens later." },
         { s: "decided", t: "A broken chain still counts toward the convergence for every saga it brought home." },
         { s: "risk", t: "The loss is severe by design. What is kept must be enough to sail again better equipped." },
-        { s: "open", t: "Is the purse brought from home also lost on defeat, or only what the expedition earned?" },
-        { s: "open", t: "Are equipped but unused consumables kept on defeat?" }
+        { s: "open", t: "Is the purse brought from home also lost on defeat, or only what the expedition earned?", rec: "Leave it at home. Banked silver is spent at home, and silver earned at sea is spent in ports. Then sinking never touches what you banked." }
       ]
     },
 
@@ -436,6 +436,7 @@ window.GDD = {
         { s: "decided", t: "What persists across expeditions.",
           list: ["Crew type levels", "The village", "The consumable chest", "Banked silver", "Unlocked cards", "Saga completions, per captain", "Ship classes", "Captains"] },
         { s: "decided", t: "Silver is the only currency that persists. There is no rank ladder." },
+        { s: "decided", t: "All captains share the silver, the chest and the crew levels.", why: "Trying a new captain should not mean starting from nothing.", see: ["captains", "village"] },
         { s: "decided", t: "Captains never gain raw statistics." },
         { s: "decided", t: "Crew levels attach to the type, not the person. Every Healer you ever hire uses the same Healer level." },
         { s: "decided", t: "A type levels once per fight won in which its signature card was played.", why: "Progress cannot be farmed by stalling, and a lost voyage still levels crew through the fights it won.", see: ["deck"] },
@@ -459,12 +460,12 @@ window.GDD = {
         { s: "decided", t: "The veteran's challenge is the expedition chain: structure, not a difficulty dial.", see: ["expedition"] },
         { s: "decided", t: "At least three ship classes. One from the start; the others are unlocked." },
         { s: "risk", t: "The difficulty curve is inverted. A newcomer meets the harshest version: level-one crew, an empty chest, no silver. The retention risk lives in the first voyages." },
+        { s: "risk", t: "A new captain can start with a veteran crew and a full chest. Their first expedition may be too easy.", see: ["captains"] },
         { s: "risk", t: "Ship classes should differ by slots and statistics only. Bespoke rules per class are expensive." },
         { s: "open", t: "How do crew levels stay rewarding without making the game easy?", rec: "A level gives that specialist another card to choose from, at the same strength. More options, same power, and one strength to balance for.", see: ["deck"] },
         { s: "open", t: "Each playthrough gives a set number of consumables. How many, when, and does the player choose them?", rec: "Your village decides. Each building offers its own kind, and the fixed slots set how many you can take. More turn up at sea.", see: ["village"] },
         { s: "open", t: "How ship classes unlock, and how far they differ." },
         { s: "open", t: "The salesman's stock and prices." },
-        { s: "open", t: "Are crew levels, silver and the chest shared by all captains, or kept per captain?" },
         { s: "open", t: "What does buying a card from the salesman do: unlock it for good, or add it to this expedition's deck?" }
       ],
       numbers: ["Levels per specialist type, and what each adds", "Fights won per level, and whether that escalates", "How many consumable slots there are", "Consumables recovered per voyage, won versus lost"]
@@ -582,11 +583,12 @@ window.GDD = {
         { s: "risk", t: "Events are the largest content commitment. Budget for rewrites once playtests show which ones read as arbitrary." },
         { s: "risk", t: "With flat card power and full slots, the later voyages of a chain may offer few rewards worth wanting." },
         { s: "open", t: "How many rivals may recur in one expedition, and whether a rival can become an ally." },
-        { s: "decided", t: "At least 100 encounters for release.", why: "Players should almost never meet the same one twice.", see: ["places"] },
+        { s: "decided", t: "The finished game has at least 100 encounters.", why: "Players should almost never meet the same one twice.", see: ["places"] },
         { s: "decided", t: "Some encounters have a choice that only one captain gets. It can go wrong too.", why: "It is a new way to try, not a safe one. The fairness rule still applies.", see: ["roster"] },
         { s: "decided", t: "Encounters with a choice for your captain may come back more often than the rest.", why: "They belong to that captain, so meeting them again feels right.", see: ["roster"] },
-        { s: "open", t: "How does the game avoid repeats?", rec: "It remembers which encounters you have met, even in earlier expeditions, and always picks a new one first. With pure chance, even 100 would soon repeat.", see: ["map"] },
-        { s: "open", t: "Does the first version need all 100 encounters?", rec: "Yes. Its players sail the same waters most often, and most encounters need writing, not new art.", see: ["production"] }
+        { s: "decided", t: "The game remembers which encounters you have met, even in earlier expeditions, and picks new ones first.", why: "With pure chance, even 100 would soon repeat.", see: ["map"] },
+        { s: "decided", t: "The first version starts with about 40 encounters.", why: "It gets the game to players sooner. The rest arrive on the way to the finished game.", see: ["production"] },
+        { s: "risk", t: "Early players may meet all 40 and start seeing repeats. New encounters should arrive steadily after that.", see: ["production"] }
       ],
       numbers: ["Cards per reward offer", "The automatic resource trickle after a fight", "The reduced offer when an enemy escapes"]
     },
