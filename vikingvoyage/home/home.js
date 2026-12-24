@@ -95,7 +95,9 @@
     return "<h4>There from the start</h4>" + pairs(b.start) + "<h4>In the first version</h4>" + pairs(b.settled) + "<h4>Ideas for more</h4>" + pairs(b.ideas) +
       "<h4>How people find you</h4>" + grid(map(H.people, function (p) { return '<div class="item" data-f><p>' + esc(p) + "</p></div>"; }));
   }
-  var ship = function () { return "<h4>Five areas</h4><p>Your ship and theirs work the same way. An area keeps working until it is wrecked.</p>" + pairs(H.areas) + "<h4>Six specialists</h4><p>Each one also has a building at home.</p>" + pairs(H.crew) + "<h4>Big finds</h4>" + pairs(H.upgrades); };
+  var ship = function () { return "<h4>Five areas</h4><p>Your ship and theirs work the same way. An area keeps working until it is wrecked.</p>" + pairs(H.areas) + "<h4>Six specialists</h4><p>Each one also has a building at home.</p>" + pairs(H.crew) + "<h4>Big finds</h4>" + pairs(H.upgrades) +
+    "<h4>" + H.shipUps.length + " upgrades for the ship</h4><p>Each one gives you a card too.</p>" + grid(map(H.shipUps, function (u) { return item(u[0], u[1], '<p class="where">' + esc(u[2]) + ". Card: " + esc(u[3]) + ". " + esc(u[4]) + "</p>"); })) +
+    "<h4>" + H.artifacts.length + " artifacts</h4>" + grid(map(H.artifacts, function (a) { return item(a[0], a[1], a[2] ? '<p class="where">Curse: ' + esc(a[2]) + "</p>" : ""); })); };
   var elites = function () { return "<p>Each is somebody with a name, and one trick the ordinary ships do not have. Their names are not written yet. Beat one, and they may come back in a later journey and remember you.</p>" + grid(map(H.elites, function (e) { return item(e[0], e[1], '<p class="where">' + esc(e[2]) + "</p>"); })); };
   var places = function () { return "<p>Every saga sails the same sea. Only the raid has a place of its own.</p>" + grid(map(H.places, function (p) { return '<div class="item" data-f><span class="pic" data-place="' + esc(p[1]) + '" style="aspect-ratio:1600/590"></span><h5>' + esc(p[0]) + "</h5></div>"; }), true); };
 

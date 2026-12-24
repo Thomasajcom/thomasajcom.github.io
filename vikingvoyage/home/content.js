@@ -257,6 +257,175 @@ window.HOME = {
    "A named person who comes aboard, and brings cards of their own."
   ]
  ],
+ "shipUps": [
+  [
+   "Double planking",
+   "More Hull HP.",
+   "Hull",
+   "Take It on the Side",
+   "The next hit lands on your Hull, wherever it was aimed."
+  ],
+  [
+   "Shield rail",
+   "The first hit in every fight is softened.",
+   "Hull",
+   "Lock Shields",
+   "Softens hits, more so at Close."
+  ],
+  [
+   "Iron prow",
+   "Moving to Close also damages their Hull.",
+   "Hull",
+   "Ram",
+   "Go to Close and hit the Hull hard."
+  ],
+  [
+   "Spare rigging",
+   "More Sail HP.",
+   "Sail",
+   "Cut the Tangle",
+   "Repair the Sail and change range."
+  ],
+  [
+   "Long steering oar",
+   "Changing range softens the next hit on you.",
+   "Sail",
+   "Swing Wide",
+   "Go to Far, hitting their Sail on the way."
+  ],
+  [
+   "Racing sail",
+   "One Speed step faster.",
+   "Sail",
+   "Catch the Wind",
+   "Change range, and your next turn comes sooner."
+  ],
+  [
+   "Long bows",
+   "You hit harder at Far.",
+   "Weapons",
+   "High Volley",
+   "Hits two areas, harder at Far."
+  ],
+  [
+   "Fire baskets",
+   "Your first hit on their Sail in a fight sets it on fire.",
+   "Weapons",
+   "Burning Arrows",
+   "Hit the Cargo and set it on fire."
+  ],
+  [
+   "Grappling irons",
+   "Your first hit at Close in a fight hooks them.",
+   "Weapons",
+   "Haul Them In",
+   "Go to Close and hook them."
+  ],
+  [
+   "Deep hold",
+   "Room for more cargo.",
+   "Cargo",
+   "Lighten the Ship",
+   "Throw goods away, go to Far and act sooner."
+  ],
+  [
+   "False floor",
+   "Some loot and timber survives a disabled Cargo area.",
+   "Cargo",
+   "Barrels on Deck",
+   "Softens hits, but costs a little Cargo HP."
+  ],
+  [
+   "A berth in the hold",
+   "Room for one more specialist.",
+   "Cargo",
+   "Everybody Up",
+   "You can play injured specialists' cards this turn."
+  ],
+  [
+   "Hide roof",
+   "More Crew HP.",
+   "Crew",
+   "Heads Down",
+   "Protects the Crew area from the next hit."
+  ],
+  [
+   "Straw beds",
+   "Injured specialists are more likely to survive.",
+   "Crew",
+   "Drag Them Clear",
+   "Repair an area, and more if somebody is injured there."
+  ],
+  [
+   "War drum",
+   "Your captain's ability costs less energy.",
+   "Crew",
+   "Beat the Drum",
+   "Hit their Crew and leave them shaken."
+  ]
+ ],
+ "artifacts": [
+  [
+   "A jarl's arm-ring",
+   "Your first card in every fight costs no energy.",
+   ""
+  ],
+  [
+   "The loaded die",
+   "The first bonus you miss in a fight, you get anyway.",
+   ""
+  ],
+  [
+   "A knotted cord",
+   "Keep one unplayed card for your next turn.",
+   ""
+  ],
+  [
+   "A burnt oar",
+   "The first area about to be disabled in a fight hangs on with a little HP.",
+   ""
+  ],
+  [
+   "A dead man's belt",
+   "One-use items cost no energy.",
+   ""
+  ],
+  [
+   "A grave-robber's spade",
+   "Wrecks always give one thing more.",
+   ""
+  ],
+  [
+   "A raven on a string",
+   "You see one enemy move further ahead.",
+   ""
+  ],
+  [
+   "A chart with a hole in it",
+   "Once per voyage, sail to a stop your route doesn't lead to.",
+   ""
+  ],
+  [
+   "The drowned man's hand",
+   "Ships you sink give up both cargo and salvage.",
+   "Your Luck is dulled."
+  ],
+  [
+   "The sword that leaves wounds open",
+   "Your Hull hits do more.",
+   "Your own repairs mend less."
+  ],
+  [
+   "A sail woven from hair",
+   "You act more often, with no smaller hand.",
+   "Storms cost you more."
+  ],
+  [
+   "A thread from the loom",
+   "The first time you should sink, you don't, and the thread is gone.",
+   "Until then, every area has less HP."
+  ]
+ ],
  "stops": [
   [
    "Naval combat",
@@ -450,10 +619,6 @@ window.HOME = {
    [
     "Rune-carver",
     "A charm that lifts a curse."
-   ],
-   [
-    "Bathhouse",
-    "Clears your head, and the dead weight from your deck."
    ],
    [
     "Beehives",
@@ -1647,10 +1812,10 @@ window.HOME = {
        "outs": [
         {
          "odds": "Often",
-         "text": "He uses a great deal of your timber and asks for no silver. When he is finished, he does not get off.",
+         "text": "He uses a great deal of your timber and asks for no silver. When he is finished, the stern has stopped groaning. You had stopped hearing it years ago.",
          "fx": [
           "Lose timber",
-          "A specialist joins"
+          "A ship upgrade"
          ],
          "then": "end"
         }
@@ -2244,15 +2409,15 @@ window.HOME = {
      "text": "An old crew is sailing home for the last time. They have more aboard than they want to carry up the hill. “Take something,” they say. “One thing. We argued about it.”",
      "choices": [
       {
-       "label": "Take their spare planks",
+       "label": "Take their steering oar",
        "hint": "",
        "needs": "",
        "outs": [
         {
          "odds": "Often",
-         "text": "Dry oak, cut by somebody who cared.",
+         "text": "Long and black, and worn smooth by one pair of hands. The oldest shows you how to hold it. Then he has to go and look at something at the other end of the ship.",
          "fx": [
-          "Timber"
+          "A ship upgrade"
          ],
          "then": "end"
         }
@@ -3041,10 +3206,10 @@ window.HOME = {
        "outs": [
         {
          "odds": "Often",
-         "text": "He is done in half an hour. There is nothing left but the shoe.",
+         "text": "He is done in half an hour. He comes back with her iron prow on his shoulder. There is nothing left but the shoe.",
          "fx": [
-          "Timber",
-          "Trade goods"
+          "A ship upgrade",
+          "Timber"
          ],
          "then": "end"
         },

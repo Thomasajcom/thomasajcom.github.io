@@ -264,6 +264,7 @@ window.GDD = {
       sum: "The home your voyages build, and the place your prizes have to be defended.",
       items: [
         { s: "decided", t: "Your home settlement is a village that grows between voyages.", why: "It turns what you bring home into something you can see.", see: ["roster"] },
+        { s: "decided", t: "The player names the village. The game suggests a few names.", why: "It feels like your own, and nobody gets stuck on an empty box." },
         { s: "decided", t: "The voyage stays the main game. A visit to the village takes 10–15 minutes at most, and often no time at all.", why: "It is the breath between voyages." },
         { s: "decided", t: "A visit opens with the feast.", why: "The tale decides who attacks, so you know before you spend any timber." },
         { s: "decided", t: "You choose to store or carry each prize before the feast.", why: "A loud tale needs a prize that stays in the village.", see: ["expedition"] },
@@ -363,7 +364,8 @@ window.GDD = {
         { s: "risk", t: "With only a few games each visit, players may pick the best bonus and not the game they like. The bonuses have to be worth about the same." },
         { s: "risk", t: "The small games are fun the first time. They also have to be fun on the tenth visit." },
         { s: "risk", t: "On Xbox and PlayStation, every small game has to be fun with a controller. The sketches are made for a mouse, a finger or a keyboard.", see: ["interface"] },
-        { s: "open", t: "What happens to the bathhouse, now that it has no small game?", why: "It was an idea for a later building, so this can wait.", rec: "Leave it out. The mead hall already clears dead weight.", tag: "Later" }
+        { s: "risk", t: "The village's name is typed by the player. If the leaderboard ever shows it to friends, rude names need a filter." },
+        { s: "open", t: "Which names does the game suggest for the village?", rec: "A short list with the game's dry edge, such as Kaldvik (cold bay) and Eldvik (fire bay).", see: ["pitch"] }
       ],
       numbers: ["Plots in the village", "How often somebody turns up, how many, and how many may stay", "What each building supplies per voyage", "How often a visit brings a new want", "How much less a building gives while its want is unanswered", "Timber to build and to mend", "How strong an attack is, and how that grows with stored prizes", "How strong a foe must be to call you home", "How much your defences weaken a foe before the fjord", "How damaged the ship is after losing in the fjord", "How much each defence is worth", "How many buildings a lost attack wrecks", "How many of the games you can play each visit", "What each small game asks for, and how long it lasts", "How much better a better item is"]
     },
@@ -460,7 +462,6 @@ window.GDD = {
         { s: "risk", t: "Eirikur's passive stacks with Charisma, which already improves the rescue roll. He may lose almost no crew." },
         { s: "open", t: "The three base decks." },
         { s: "open", t: "A line or two of story for each captain, and their portraits." },
-        { s: "open", t: "The home settlement's name." }
       ],
       numbers: ["How much Thora can mend without a shipwright", "Energy cost of each ability", "How much harder Cold Iron hits at Close", "How much extra salvage Thorgrim takes", "How many supplies Thora's repairs save", "How much Eirikur improves the rescue roll"]
     },
@@ -522,7 +523,7 @@ window.GDD = {
         { s: "decided", t: "A first voyage reaches the raid with 3–5 major upgrades and specialists. Small and legible." },
         { s: "decided", t: "Each of the five areas has room for one upgrade.", why: "You see your whole ship at a glance, and swapping one out is a real choice.", see: ["areas"] },
         { s: "decided", t: "Ports sell one or two upgrades, for silver.", why: "Silver has something big to go towards, and careful players still get to build their ship.", see: ["map", "resources"] },
-        { s: "decided", t: "The best upgrades come only from elites.", why: "Fighting somebody dangerous must be worth more than shopping.", see: ["events", "elites"] },
+        { s: "decided", t: "A fight never gives you a ship upgrade. They come from events, wrecks and ports.", why: "Nobody has to win a dangerous fight to build their ship.", see: ["events", "places"] },
         { s: "decided", t: "A major upgrade can be replaced at any time. The old one is lost.", why: "Slots fill during the first voyage. Without replacement, the later voyages of a chain would have no ship-building left." },
         { s: "decided", t: "When an upgrade is replaced, the card it gave you leaves your deck.", why: "The card belongs to the upgrade, just as a crew card belongs to its specialist. Nobody can swap upgrades only to collect cards.", see: ["deck"] },
         { s: "decided", t: "Ordinary upgrades are pure benefits. Real drawbacks are kept for mythic artifacts and the prize." },
@@ -541,9 +542,37 @@ window.GDD = {
         { s: "risk", t: "The first version has only one ship, so upgrades and crew have to make each voyage's ship feel different.", see: ["production"] },
         { s: "risk", t: "With no limit, a long expedition can pile up artifacts and become too easy. The drawbacks of the prizes aboard have to keep up.", see: ["expedition"] },
         { s: "risk", t: "Keep crew writing small but real: a name, a portrait, a role, a line or two. No companion arcs." },
-        { s: "open", t: "The catalogue of modules and artifacts." }
+        { s: "decided", t: "The first set of upgrades and artifacts has a section of its own.", see: ["upgrades"] }
       ],
       numbers: ["Hull HP by ship class", "Station slots per area, per class", "Cargo capacity", "What each upgrade moves", "What an upgrade costs at a port"]
+    },
+
+    {
+      id: "upgrades", part: "ship", title: "Upgrades and artifacts",
+      sum: "Fifteen upgrades that change the ship, and twelve artifacts that change a rule.",
+      items: [
+        { s: "decided", t: "The first set has 15 upgrades and 12 artifacts.", why: "It is a starting point. Testing decides what stays and what changes.", see: ["ship"] },
+        { s: "decided", t: "Every upgrade changes the ship and gives you a card. There are three for each area.", why: "Only one fits on an area, so you choose between them.", see: ["ship", "deck"] },
+        { s: "decided", t: "Upgrades for the Hull.",
+          list: ["Double planking: more Hull HP. Its card, Take It on the Side: the next hit lands on your Hull, wherever it was aimed", "Shield rail: the first hit in every fight is softened. Its card, Lock Shields: softens hits, more so at Close", "Iron prow: moving to Close also damages their Hull. Its card, Ram: go to Close and hit the Hull hard"], see: ["areas"] },
+        { s: "decided", t: "Upgrades for the Sail.",
+          list: ["Spare rigging: more Sail HP. Its card, Cut the Tangle: repair the Sail and change range", "Long steering oar: changing range softens the next hit on you. Its card, Swing Wide: go to Far, hitting their Sail on the way", "Racing sail: one Speed step faster. Its card, Catch the Wind: change range, and your next turn comes sooner"], see: ["range", "turn"] },
+        { s: "decided", t: "Upgrades for the Weapons.",
+          list: ["Long bows: you hit harder at Far. Its card, High Volley: hits two areas, harder at Far", "Fire baskets: your first hit on their Sail in a fight sets it on fire. Its card, Burning Arrows: hit the Cargo and set it on fire", "Grappling irons: your first hit at Close in a fight hooks them. Its card, Haul Them In: go to Close and hook them"], see: ["combat"] },
+        { s: "decided", t: "Upgrades for the Cargo.",
+          list: ["Deep hold: room for more cargo. Its card, Lighten the Ship: throw goods away, go to Far and act sooner", "False floor: some loot and timber survives a disabled Cargo area. Its card, Barrels on Deck: softens hits, but costs a little Cargo HP", "A berth in the hold: room for one more specialist. Its card, Everybody Up: you can play injured specialists' cards this turn"], see: ["resources", "crew"] },
+        { s: "decided", t: "Upgrades for the Crew.",
+          list: ["Hide roof: more Crew HP. Its card, Heads Down: protects the Crew area from the next hit", "Straw beds: injured specialists are more likely to survive. Its card, Drag Them Clear: repair an area, and more if somebody is injured there", "War drum: your captain's ability costs less energy. Its card, Beat the Drum: hit their Crew and leave them shaken"], see: ["crew"] },
+        { s: "decided", t: "Eight artifacts are pure good news.",
+          list: ["A jarl's arm-ring: your first card in every fight costs no energy", "The loaded die: the first bonus you miss in a fight, you get anyway", "A knotted cord: keep one unplayed card for your next turn", "A burnt oar: the first area about to be disabled in a fight hangs on with a little HP", "A dead man's belt: one-use items cost no energy", "A grave-robber's spade: wrecks always give one thing more", "A raven on a string: you see one enemy move further ahead", "A chart with a hole in it: once per voyage, sail to a stop your route doesn't lead to"] },
+        { s: "decided", t: "Four artifacts are mythic, and each carries a curse.",
+          list: ["The drowned man's hand: ships you sink give up both cargo and salvage. Curse: your Luck is dulled", "The sword that leaves wounds open: your Hull hits do more. Curse: your own repairs mend less", "A sail woven from hair: you act more often, with no smaller hand. Curse: storms cost you more", "A thread from the loom: the first time you should sink, you don't, and the thread is gone. Curse: until then, every area has less HP"], see: ["clutter"] },
+        { s: "open", t: "Where do the eight ordinary artifacts come from?", rec: "Only from elites. Fights never give ship upgrades, so elites need a reward nobody else has.", see: ["events", "elites"] },
+        { s: "risk", t: "The raven does part of a specialist's job. Specialists must still be worth their place aboard.", see: ["enemies"] },
+        { s: "risk", t: "The thread takes the edge off defeat, and that edge is what makes a long expedition exciting. It has to be very rare.", see: ["defeat", "stakes"] },
+        { s: "risk", t: "In each area, the upgrade that only adds HP may be the dull but safe pick. The other two have to tempt.", see: ["areas"] }
+      ],
+      numbers: ["The energy cost and statistic of each upgrade's card"]
     },
 
     {
@@ -606,7 +635,7 @@ window.GDD = {
         { s: "risk", t: "Eight node types is a lot for one person. Four need depth early; the rare four can each start as one strong example." },
         { s: "risk", t: "Every Act III node must land. It must not feel like recycled Act I fights." },
         { s: "risk", t: "About half the stops are fights and most choices offer two routes. The map must not end up offering only fights." },
-        { s: "risk", t: "Careful players may never fight an elite and so miss the best upgrades. The reward is hidden, so players must learn early that elites carry the best things." },
+        { s: "risk", t: "Careful players may never fight an elite and so miss the rarest artifacts. The reward is hidden, so players must learn early what elites carry." },
         { s: "decided", t: "The first version has no small coastal raids.", why: "It has plenty of other stops, and a mini raid could make the real raid feel less special.", see: ["production"] },
         { s: "open", t: "How rare are small coastal raids?", tag: "Later" },
         { s: "open", t: "What happens in a small coastal raid?", tag: "Later" }
@@ -626,7 +655,7 @@ window.GDD = {
         { s: "decided", t: "Winning an ordinary fight gives you loot, and then a card to pick or pass on.", why: "A win is always worth something, even when no card fits your deck.", see: ["deck"] },
         { s: "decided", t: "Cards are the main reward. Nearly every source grants one.", see: ["deck"] },
         { s: "decided", t: "Hull is never handed back for free after a fight. It is patched with supplies, or mended at a port for silver." },
-        { s: "decided", t: "Elites offer a choice among major modules, rare artifacts and exceptional specialists." },
+        { s: "decided", t: "Elites offer a choice among rare artifacts and exceptional specialists." },
         { s: "decided", t: "You do not see what an elite is carrying until you win.", why: "Finding out is part of the thrill.", see: ["elites", "map"] },
         { s: "decided", t: "With a scout aboard, you get a hint.", why: "A hint tempts you without spoiling the surprise.", see: ["map", "ship"] },
         { s: "decided", t: "The hint is one line in the scout's own words, about one of the rewards. It is always true, but never names the thing.", why: "Players can learn to read the hints, and the scout gets a voice.", see: ["map"] },
@@ -1154,14 +1183,15 @@ window.GDD = {
         { s: "decided", t: "Closing the game mid-fight restarts that fight from its beginning, with the same shuffle and the same dice.", why: "A crash costs minutes, not hours of a chain." },
         { s: "decided", t: "A defeat must visibly advance something: crew levels, recovered consumables, banked sagas.", see: ["defeat"] },
         { s: "decided", t: "The voyage log names what happened, and to whom." },
-        { s: "decided", t: "An end-of-voyage summary lets the player say why the voyage went as it did. A finished expedition gets its own tally." },
+        { s: "decided", t: "An end-of-voyage summary lets the player say why the voyage went as it did." },
+        { s: "decided", t: "A finished expedition is told as one long saga, with the best moment from each voyage.", why: "A long chain should feel like something you did.", see: ["expedition"] },
         { s: "decided", t: "The summary tells the story first. It shows your route on the map, with three or four moments marked on it.", why: "Nobody remembers a table. They remember who they beat, who they lost, and the 20 that saved them.", see: ["map"] },
         { s: "decided", t: "The full numbers are one press away.", why: "A player who wants to get better can see what went wrong." },
         { s: "risk", t: "The game has to work out which moments mattered. If it picks dull ones, the story falls flat." },
+        { s: "risk", t: "An expedition of one voyage must not tell nearly the same story twice." },
         { s: "risk", t: "A player can quit a losing fight and replay it knowing what is coming. Accepted as the price of crash safety." },
         { s: "risk", t: "A raid or finale is up to ten minutes with no save point inside it." },
-        { s: "open", t: "The save model: what belongs to the voyage, the expedition and the profile. Settle it before building the act structure.", rec: "Voyage: the map, pursuit and what you met. Expedition: the ship, deck, crew, prizes and silver aboard. Profile: the village and everything else you keep.", see: ["progression"] },
-        { s: "open", t: "What does the summary of a whole expedition show?", rec: "All its voyages as one long saga, with the best moment from each.", see: ["expedition"] }
+        { s: "open", t: "The save model: what belongs to the voyage, the expedition and the profile. Settle it before building the act structure.", rec: "Voyage: the map, pursuit and what you met. Expedition: the ship, deck, crew, prizes and silver aboard. Profile: the village and everything else you keep.", see: ["progression"] }
       ]
     },
 
@@ -1255,7 +1285,7 @@ window.GDD = {
         { s: "rejected", t: "Runestones for lost specialists, and your own wreck on the beach.", why: "The village grows through the people who arrive, not through losses at sea.", see: ["village"] },
         { s: "rejected", t: "Raiders showing their path into the village, with buildings moved to bend it.", why: "Defence is about what you build. The hard choice is where the timber goes.", see: ["village"] },
         { s: "rejected", t: "A code for sharing a voyage's map with a friend.", why: "One less thing to build, and every voyage stays your own.", see: ["map"] },
-        { s: "rejected", t: "Skipping a Viking across the fjord, as the bathhouse's small game.", why: "It was the one sketch that was not fun enough to keep.", see: ["village"] },
+        { s: "rejected", t: "A bathhouse, with a small game about skipping a Viking across the fjord.", why: "The game was not fun enough to keep, and the mead hall already clears dead weight.", see: ["village"] },
         { s: "rejected", t: "Buildings that help the buildings beside them.", why: "It complicates the village too much for what it adds.", see: ["village"] },
         { s: "rejected", t: "Passive items.", why: "Consumables are one-use and active. The starting loadout covers the passive niche." },
         { s: "rejected", t: "Flooding as a combat state.", why: "Too complex for what it adds.", tag: "Deferred" },
