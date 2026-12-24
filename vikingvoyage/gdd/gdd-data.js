@@ -262,6 +262,8 @@ window.GDD = {
         { s: "decided", t: "After your one try you can keep playing that game just for fun, with no more bonus.", why: "Nobody should be sent away from their favourite." },
         { s: "decided", t: "When your games for the visit are used up, the others still open, for fun only.", why: "The limit is there to stop chores, and playing for fun is not a chore." },
         { s: "decided", t: "Each bonus belongs to its building. Help the healer, and you get something from the healer.", why: "The reward makes sense without explaining it." },
+        { s: "decided", t: "A bonus is a better version of an item the game already has. It is never something new.", why: "There is nothing extra to learn, and the item's own rules still apply.",
+          list: ["A potion that heals more", "A sturdier ship, for a bigger shield", "Sail coating that lets you act a little more often in a fight"], see: ["progression", "turn"] },
         { s: "decided", t: "Every small game counts a lot of things: your best result, how often you played, and silly ones such as patients who walked out.", why: "It gives players a reason to come back that is not a bonus." },
         { s: "decided", t: "Each small game has a leaderboard with your friends. It gives nothing but bragging rights.", why: "If the board paid out, the games would become a chore." },
         { s: "decided", t: "Games played for fun count on the leaderboard too.", why: "With only one real try each visit, nobody could practise for a record." },
@@ -321,9 +323,10 @@ window.GDD = {
         { s: "risk", t: "A careful player may spend everything on defences, sail with no timber, and sink." },
         { s: "risk", t: "The small games can turn a visit into a list of chores. If players feel they must use up every game before they sail, the limit is too high or the bonuses are too good." },
         { s: "risk", t: "With only a few games each visit, players may pick the best bonus and not the game they like. The bonuses have to be worth about the same." },
+        { s: "open", t: "Which better item does each small game give?", rec: "Healer: healing. Smithy: damage. Palisade: a shield for the ship. Watchtower: sail coating. Prize hall: a curse cure. Mead hall: clearing junk cards. Lumber yard: just more timber.", see: ["progression"] },
         { s: "open", t: "Which small games stay?", rec: "Play them all on the village page, and keep the ones you go back to. The page counts for you." }
       ],
-      numbers: ["Plots in the village", "How often somebody turns up, how many, and how many may stay", "What each building supplies per voyage", "How often a visit brings a new want", "How much less a building gives while its want is unanswered", "Timber to build and to mend", "How strong an attack is, and how that grows with stored prizes", "How strong a foe must be to call you home", "How much your defences weaken a foe before the fjord", "How damaged the ship is after losing in the fjord", "How much each defence is worth", "How many buildings a lost attack wrecks", "How many of the games you can play each visit", "What each small game asks for, how long it lasts, and what winning gives"]
+      numbers: ["Plots in the village", "How often somebody turns up, how many, and how many may stay", "What each building supplies per voyage", "How often a visit brings a new want", "How much less a building gives while its want is unanswered", "Timber to build and to mend", "How strong an attack is, and how that grows with stored prizes", "How strong a foe must be to call you home", "How much your defences weaken a foe before the fjord", "How damaged the ship is after losing in the fjord", "How much each defence is worth", "How many buildings a lost attack wrecks", "How many of the games you can play each visit", "What each small game asks for, and how long it lasts", "How much better a better item is"]
     },
 
     /* ─────────────────────── CAPTAINS AND PROGRESSION ─────────────────────── */
@@ -436,7 +439,7 @@ window.GDD = {
         { s: "decided", t: "Levels are permanent and survive any individual's death." },
         { s: "decided", t: "Consumables are one-use items kept in a chest. You equip a few per expedition. Using one removes it from the chest.", see: ["turn"] },
         { s: "decided", t: "More of the same can be found while playing. Every voyage recovers some, win or lose. Successful ones recover more." },
-        { s: "decided", t: "Consumable equip slots unlock through achievements." },
+        { s: "decided", t: "The number of consumable slots is fixed. Everyone has the same number from the start.", why: "Every fight can be balanced for one number of items, and there is no unlock system to build." },
         { s: "decided", t: "Unlocked cards widen what a starting deck can be built from. They are discovered during voyages." },
         { s: "decided", t: "Before an expedition sails.",
           list: ["Choose a captain", "Customise the starting deck", "Equip consumables", "Visit the travelling salesman"] },
@@ -449,15 +452,16 @@ window.GDD = {
         { s: "decided", t: "At least three ship classes. One from the start; the others are unlocked." },
         { s: "risk", t: "The difficulty curve is inverted. A newcomer meets the harshest version: level-one crew, an empty chest, no silver. The retention risk lives in the first voyages." },
         { s: "risk", t: "Ship classes should differ by slots and statistics only. Bespoke rules per class are expensive." },
-        { s: "open", t: "The achievement system. It gates equip slots and possibly ship classes, and is undefined.", rec: "Drop it. Let village buildings unlock both.", see: ["village"] },
+        { s: "open", t: "Does the game need an achievement system?", rec: "No. Only ship classes could use it, and they can unlock without it." },
+        { s: "open", t: "Which one-use items are there?", rec: "Start with six: healing, damage, a shield for the ship, sail coating, a curse cure, and clearing junk cards. Each has a plain version and a better one.", see: ["turn", "village"] },
         { s: "open", t: "How do crew levels stay rewarding without making the game easy?", rec: "A level gives that specialist another card to choose from, at the same strength. More options, same power, and one strength to balance for.", see: ["deck"] },
-        { s: "open", t: "Each playthrough gives a set number of consumables. How many, when, and does the player choose them?", rec: "Your village decides. Each building offers its own kind, and equip slots set how many you can take. More turn up at sea.", see: ["village"] },
+        { s: "open", t: "Each playthrough gives a set number of consumables. How many, when, and does the player choose them?", rec: "Your village decides. Each building offers its own kind, and the fixed slots set how many you can take. More turn up at sea.", see: ["village"] },
         { s: "open", t: "How ship classes unlock, and how far they differ." },
         { s: "open", t: "The salesman's stock and prices." },
         { s: "open", t: "Are crew levels, silver and the chest shared by all captains, or kept per captain?" },
         { s: "open", t: "What does buying a card from the salesman do: unlock it for good, or add it to this expedition's deck?" }
       ],
-      numbers: ["Levels per specialist type, and what each adds", "Fights won per level, and whether that escalates", "Equip-slot count and unlock pacing", "Consumables recovered per voyage, won versus lost"]
+      numbers: ["Levels per specialist type, and what each adds", "Fights won per level, and whether that escalates", "How many consumable slots there are", "Consumables recovered per voyage, won versus lost"]
     },
 
     /* ───────────────────────── THE SHIP AND THE SEA ───────────────────────── */
@@ -950,9 +954,9 @@ window.GDD = {
         { s: "decided", t: "Teaching happens by drip inside the first voyage's real fights: cards and energy, then range, then targeting, then crew stations. Whichever saga is chosen." },
         { s: "risk", t: "Any view that looks like a simulation promises freedoms the rules will refuse." },
         { s: "risk", t: "Every enemy now shows its damage and its target. With several ships, that is a lot to read at once.", see: ["enemies"] },
-        { s: "open", t: "Art direction: Vellum & Iron, Stonecut or Red Thread.", rec: "Red Thread. The whole game is one woven wall hanging, and the red thread in it is you." },
+        { s: "open", t: "Art direction: Vellum & Iron, Stonecut, Red Thread or Tall Tale.", rec: "Red Thread if the grounded tone stays: one woven wall hanging. Tall Tale if it may loosen: a bright cartoon of the saga as told at the feast." },
         { s: "open", t: "The renderer: 3D meshes on a fixed camera rail, or 2D. Settle it before ship art is made." },
-        { s: "open", t: "The meta screens have no settled direction: pre-expedition flow, homecoming, map, port, events, rewards, summaries.", rec: "Red Thread has a first version of each." },
+        { s: "open", t: "The meta screens have no settled direction: pre-expedition flow, homecoming, map, port, events, rewards, summaries.", rec: "Red Thread has a first version of each. Tall Tale has most of them." },
         { s: "open", t: "How much the first voyage teaches beyond combat." },
         { s: "open", t: "Audio direction. Nothing is written yet." }
       ]

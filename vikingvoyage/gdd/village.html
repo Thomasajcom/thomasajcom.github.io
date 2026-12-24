@@ -90,6 +90,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 .ways div{border-top:3px solid var(--sea);padding-top:12px}
 .ways dt{font:700 1.1rem/1.25 var(--display)}
 .ways dd{margin:5px 0 0;font-size:15px;line-height:1.45;color:var(--ink2)}
+.ways + .aside{margin-top:26px}
 .wants{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:20px}
 .wants figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
 .wants blockquote{margin:0;font:600 1.1rem/1.35 var(--display);text-wrap:pretty}
@@ -298,6 +299,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     <li class="set">You can only play a few of them each visit, and every one can win you a bonus.</li>
     <li class="set">After your one try you can keep playing that game, just for fun.</li>
     <li class="set">Each bonus belongs to its building. Help the healer, and you get something from the healer.</li>
+    <li class="set">A bonus is a better version of an item the game already has, never something new. It takes a slot like any other item.</li>
     <li class="set">When your games are used up, the others still open, for fun only.</li>
     <li class="set">Every game counts a lot of things, the silly ones too.</li>
     <li class="set">Each game has a leaderboard with your friends on it. It gives nothing but bragging rights, and games played for fun count too.</li>
@@ -306,6 +308,16 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     <li class="set">The jetty is the exception. Fish as long as you like, as often as you like.</li>
     <li class="set">Fishing never helps the voyage. If it did, you would feel you had to do it.</li>
   </ul>
+  <h3 class="group">What each game could give</h3>
+  <dl class="ways">
+    <div><dt>Healer’s hut: a strong draught</dt><dd>It heals more than a plain one.</dd></div>
+    <div><dt>Smithy: a big fire pot</dt><dd>It does more damage than a plain one.</dd></div>
+    <div><dt>Palisade: thick planks</dt><dd>A bigger shield for the ship. Nobody knows walls better.</dd></div>
+    <div><dt>Watchtower: fine sail coating</dt><dd>You act a little more often in a fight. The watchman has a lot of time to stir it.</dd></div>
+    <div><dt>Prize hall: a pilgrim’s charm</dt><dd>It lifts more curses than a plain one.</dd></div>
+    <div><dt>Mead hall: the morning-after brew</dt><dd>It clears more junk cards from your deck. And from your head.</dd></div>
+    <div><dt>Lumber yard: more timber</dt><dd>Just more of it. Two kinds of timber would be one too many.</dd></div>
+  </dl>
   <p class="aside">These are sketches to see which games are fun. Every target, time and bonus is a placeholder. The page counts how often you play each one, and you can mark which to keep <a href="#ideas">further down</a>.</p>
 </section>
 
@@ -331,7 +343,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     <li>Every building brings one new thing to the evening.</li>
     <li>What you brought home is what you serve. Sink a wine trader, and there is wine on the table.</li>
     <li>Your guests are the people who live in your village, and whoever has come to hear the tale.</li>
-    <li>Happy guests leave timber and one-use items for the next voyage.</li>
+    <li>Serve them well and you win one better item, as in the other games.</li>
     <li>The better you served them, the more they will believe.</li>
     <li class="set">This is one of the small games, so nobody has to play it. How loudly you tell the tale stays a quick choice at the feast.</li>
     <li>In this sketch the boast decides how loud the tale is. The real game needs another prize for a good boast.</li>
@@ -732,7 +744,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
           else {
             var loud = G.size / 3, k = loud < 1.7 ? 0 : loud < 2.9 ? 1 : 2;
             G.mode = "told"; show();
-            over(G.cheers + " of 15 cheers", ["It stays a story by the fire. A few people hear it, and so does a small band.", "They repeat it in every hall. More people will come, and so will proper raiders.", "They repeat it in every harbour. A crowd will come, and so will a strong foe."][k] + " You sail with " + many(G.gifts, "gift") + ".", "Another evening", function () { G = { mode: "idle" }; open(); });
+            over(G.cheers + " of 15 cheers", ["It stays a story by the fire. A few people hear it, and so does a small band.", "They repeat it in every hall. More people will come, and so will proper raiders.", "They repeat it in every harbour. A crowd will come, and so will a strong foe."][k] + " They left you " + many(G.gifts, "gift") + ".", "Another evening", function () { G = { mode: "idle" }; open(); });
             say("Add a building below, and the next evening has something new in it.");
           }
         }
@@ -1306,7 +1318,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   /* ── Smithy ── echo the beat */
   GAMES.smithy = { b: "Smithy", verb: "HAMMER!", kin: "Simon", unit: "point", tap: 1,
     how: "The smith hammers a beat. When it is your turn, tap the same beat back. A whole beat with no slips pays extra. A stray tap hits your thumb.",
-    bonus: "one extra fire pot", goal: 46, best: 98,
+    bonus: "a big fire pot, which does more damage than a plain one", goal: 46, best: 98,
     win: "The smith nods. Once.", lose: "The smith takes the hammer back. Gently.",
     make: function () {
       var two = function (l) { var a = pick(l), b; do { b = pick(l); } while (b === a); return [a, b]; };
@@ -1360,7 +1372,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   /* ── Healer ── pull it out without touching the sides */
   GAMES.healer = { b: "Healer’s hut", verb: "PULL!", kin: "Operation", unit: "patient",
     how: "Press anywhere and drag to pull it out. Do not touch the sides. Three screams, and they walk out.",
-    bonus: "one extra healing draught", goal: 4, best: 10,
+    bonus: "a strong healing draught, which heals more than a plain one", goal: 4, best: 10,
     win: "The healer nods. You may keep the fork.", lose: "The healer says they will live. Probably.",
     make: function () {
       var CASES = [["arrow", "I was only holding the apple."], ["fork", "Dinner got heated."], ["crab", "We used to be friends."], ["herring", "I have no idea. None."], ["axe", "It came free with a bigger axe."], ["spoon", "The soup was very good."], ["candle", "I wanted to glow."], ["comb", "My beard fought back."], ["bone", "It is not mine."], ["horn", "I was told to toot it."]];
@@ -1417,7 +1429,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   /* ── Palisade ── stack it straight */
   GAMES.palisade = { b: "Palisade", verb: "STACK!", kin: "a crane machine", unit: "log", tap: 1,
     how: "Tap to drop each log on the wall. What hangs over the edge falls off. Perfect drops make the wall wider.",
-    bonus: "a taller wall until your next visit", goal: 8, best: 28, fin: "BAAAA!",
+    bonus: "thick planks for the ship, a bigger shield than plain ones", goal: 8, best: 28, fin: "BAAAA!",
     win: "The goat has claimed the wall. Raiders fear it.", lose: "The goat is fine. The goat is always fine.",
     make: function () {
       var bh = 28, w0 = Math.min(W * .5, 300), g = { score: 0, logs: [{ x: W / 2, w: w0 }], bits: [], spare: 1, streak: 0, t: 0, cam: 0, over: false, fall: null, hop: 0, part: null };
@@ -1464,7 +1476,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   /* ── Watchtower ── a small light in a dark field */
   GAMES.watch = { b: "Watchtower", verb: "FIND THEM!", kin: "hide and seek", unit: "raider",
     how: "Raiders are sneaking in, dressed as sheep, bushes, barrels and rocks. Shine your light around. Tap anything with boots, a helmet or a moustache.",
-    bonus: "one stop on the route map, shown before you sail", goal: 9, best: 24,
+    bonus: "fine sail coating, which speeds you up more than the plain kind", goal: 9, best: 24,
     win: "The village sleeps well. So do the real sheep.", lose: "",
     make: function () {
       var g = { dur: 40, left: 40, score: 0, lost: 0, all: [], x: W / 2, y: H * .45, R: tall ? 82 : 86, next: .4, out: 0, flee: [], t: 0 };
@@ -1522,7 +1534,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   /* ── Prize hall ── slap the grabbers, let the gifts through */
   GAMES.prize = { b: "Prize hall", verb: "HANDS OFF!", kin: "Whac-A-Mole", unit: "point",
     how: "Slap the grabbing hands and tongues. Wait until they are close for more points. Let gifts and the cat through. Three touches, and the hall closes.",
-    bonus: "a one-use item left by a grateful pilgrim", goal: 40, best: 140, fin: "ALL STICKY!",
+    bonus: "a pilgrim’s charm, which lifts more curses than a plain one", goal: 40, best: 140, fin: "ALL STICKY!",
     win: "The prize is still here. Mostly clean.", lose: "The prize is sticky now. Nobody knows why.",
     make: function () {
       var g = { dur: 35, left: 35, score: 0, hands: [], next: .2, lost: 0, marks: [], over: false, wob: 0, t: 0, row: 0, cx: W / 2, cy: H * .54 };
@@ -1578,7 +1590,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   /* ── Goose pen ── shoo them home */
   GAMES.geese = { lift: 1, b: "Goose pen", verb: "SHOO!", kin: "a sheepdog trial", unit: "point",
     how: "Geese waddle away from you. Get behind them and push them through the gate, together for more points. Gunnhild has red brows and no fear. She chases you, so lead her in.",
-    bonus: "a goose aboard for one voyage, who bites the first foe", goal: 10, best: 90,
+    bonus: "sail coating with goose grease in it", goal: 10, best: 90,
     win: "The pen is full enough. Gunnhild is planning something.", lose: "The geese hold the field. Try diplomacy.",
     make: function () {
       var g = { dur: 50, left: 50, score: 0, x: W * .3, y: H * .5, tx: W * .3, ty: H * .5, geese: [], wave: 0, stun: 0, t: 0, idle: 0 };
@@ -1622,7 +1634,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   /* ── Beehives ── carry honey, then chase back */
   GAMES.bees = { lift: 1, b: "Beehives", verb: "BUZZ OFF!", kin: "Pac-Man", unit: "point",
     how: "Visit flowers for honey, then take it to the pot. A big load is worth much more. Three stings and you are out. Grab the smoke to chase the bees.",
-    bonus: "a jar of honey, for a small heal", goal: 20, best: 400, fin: "OUCH!",
+    bonus: "a honey draught, which heals more than a plain one", goal: 20, best: 400, fin: "OUCH!",
     win: "The bees respect you. A little.", lose: "The bees keep the honey.",
     make: function () {
       var g = { dur: 45, left: 45, score: 0, x: W / 2, y: H * .7, tx: W / 2, ty: H * .7, carry: 0, bees: [], drops: [], stings: 0, safe: 3, smoke: null, puff: 9, scare: 0, chain: 0, bear: null, more: 7, t: 0, over: false, px: W / 2, py: H / 2 };
@@ -1670,7 +1682,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   /* ── Bathhouse ── skip a hot Viking across a cold fjord */
   GAMES.bath = { b: "Bathhouse", verb: "SKIP HIM!", kin: "skipping stones", unit: "metre", tap: 1,
     how: "Tap to throw a steaming Viking into the cold fjord. Tap again each time he touches the water, and he skips like a stone.",
-    bonus: "a clear head: one junk card gone", goal: 130, best: 1700, fin: "SPLASH!",
+    bonus: "a very clear head, which clears more junk cards than a plain one", goal: 130, best: 1700, fin: "SPLASH!",
     win: "He wants to go again. He always wants to go again.", lose: "A short swim. He says it was refreshing.",
     make: function () {
       var g = { dur: 45, left: 45, score: 0, mode: "aim", t: 0, x: 0, h: 34, vx: 0, vh: 0, a: 0, tap: -9, lock: 0, late: 0, flops: 0, row: 0, over: false, things: [], cam: 0, rise: 0, slide: 0, face: "rapt", ang: 0, wet: [] };
@@ -1741,7 +1753,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   /* ── Fish racks ── thieves from above */
   GAMES.gulls = { b: "Fish racks", verb: "SAVE THE FISH!", kin: "Defender", unit: "point",
     how: "Slide to move, hold to throw snowballs. Stop the gulls before they grab a fish. If one gets away with it, hit it and catch what falls. Every fish left at the end pays. Keep moving: they aim.",
-    bonus: "one dried fish, for a small heal", goal: 160, best: 480, fin: "ALL GONE!",
+    bonus: "fish oil, a strong healing draught", goal: 160, best: 480, fin: "ALL GONE!",
     win: "The gulls leave, swearing. You swear back.", lose: "The gulls will be back. So will you.",
     make: function () {
       var g = { dur: 45, left: 45, score: 0, x: W / 2, tx: W / 2, hold: false, balls: [], poo: [], gulls: [], falls: [], rack: [1, 1, 1, 1, 1, 1], splat: 0, wait: 0, t: 0, over: false, puffin: null, pt: 10, row: 0, next: 0, big: 20, idle: 0, ix: W / 2 };
@@ -1802,7 +1814,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   /* ── Rune-carver ── draw it from memory */
   GAMES.runes = { b: "Rune-carver", verb: "CARVE!", kin: "drawing from memory", unit: "point",
     how: "Look at the rune, then carve it from memory in one line, without lifting. Start early for extra points. Carve it badly and the stone says something else.",
-    bonus: "a charm that lifts one curse", goal: 270, best: 600,
+    bonus: "a well-cut charm, which lifts more curses than a plain one", goal: 270, best: 600,
     win: "A fine stone. Olaf cries a little.", lose: "Olaf reads it twice. Then he laughs until he has to sit down.",
     make: function () {
       var RUNES = [[[1, 0], [.15, .5], [1, 1]], [[.15, 1], [.15, 0], [.9, .38]], [[.1, 1], [.1, 0], [.9, .35], [.9, 1]], [[.9, 0], [.1, .33], [.9, .62], [.1, 1]], [[.1, 1], [.1, 0], [.85, .27], [.1, .55]], [[0, 1], [0, 0], [.5, .4], [1, 0], [1, 1]], [[.1, 1], [.1, 0], [.8, .25], [.1, .5], [.8, .75], [.1, 1]], [[0, 1], [.95, .35], [.5, 0], [.05, .35], [1, 1]], [[0, 0], [0, 1], [1, 0], [1, 1], [0, 0]]];
