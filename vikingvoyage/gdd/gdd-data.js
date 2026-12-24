@@ -559,6 +559,7 @@ window.GDD = {
         { s: "decided", t: "Act I: about 8 nodes. Difficulty rises with depth. Safe ports are guaranteed. Dangerous optional branches trade risk for reward." },
         { s: "decided", t: "The voyage out has two safe ports: one around the middle, and one right before the raid.", why: "You can always repair before the boss, and you know when to save your silver.", see: ["resources", "voyage"] },
         { s: "decided", t: "No route has more than two fights in a row.", why: "You always get a break to repair, trade or read something." },
+        { s: "decided", t: "You never fight the same type of enemy twice in a row, even with other stops in between.", why: "Fights stay varied with only a handful of enemy types.", see: ["enemies"] },
         { s: "decided", t: "The map never forces an elite on you. There is always another route.", why: "You cannot flee a fight, so an elite must be a gamble you chose.", see: ["enemies"] },
         { s: "decided", t: "On the voyage out, elites only appear after the middle port.", why: "By then you have a few new cards and a chance to repair, so the gamble is a fair one.", see: ["enemies"] },
         { s: "decided", t: "A scout adds two things to the map: an elite's special trick, and where wanted things and taken people are. Nothing more.", why: "The scout already helps in every fight. More would make them impossible to leave at home.", see: ["ship", "village", "enemies"] },
@@ -570,7 +571,7 @@ window.GDD = {
         { s: "risk", t: "Every Act III node must land. It must not feel like recycled Act I fights." },
         { s: "risk", t: "About half the stops are fights and most choices offer two routes. The map must not end up offering only fights." },
         { s: "risk", t: "Careful players may never fight an elite and so miss the best upgrades. The reward must be shown clearly enough to tempt them." },
-        { s: "open", t: "Generation rules: how repeated enemies are avoided, and how rare small raids are." },
+        { s: "open", t: "How rare are small coastal raids?" },
         { s: "open", t: "What happens at a rival stop, and in a small coastal raid. Each is one line so far." },
         { s: "open", t: "Seed display and sharing." }
       ]

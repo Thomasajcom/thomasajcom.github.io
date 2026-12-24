@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Tide: the cards</title>
+<meta name="claude:search" content="Every kind of card for Viking Voyage in the Black Tide look, a gritty 2D ink style with dry humour. Pick a card to see it up close, or change the captain to see the odds move. It also shows cards that cannot be played, the captain card and one-use items.">
+<meta name="description" content="Every kind of card for Viking Voyage in the Black Tide look, in every state.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;700;800&family=Grenze:wght@600;700&family=Vollkorn:ital,wght@0,500;0,700;1,500&display=swap">
+<link rel="stylesheet" href="tide.css"><link rel="stylesheet" href="page.css">
+<style>
+.band{padding:64px 0}.top{padding-top:34px}.top h1{font-size:clamp(64px,9vw,120px);margin:22px 0 12px}.top>.w>a{color:var(--tallow)}.seg{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.both{display:grid;grid-template-columns:minmax(0,1fr) 376px;gap:54px;align-items:start;margin-top:44px}.grid{display:grid;grid-template-columns:repeat(auto-fill,188px);gap:26px;justify-content:start}.grid button[aria-pressed=true]{box-shadow:0 0 0 5px var(--tallow)}#big{position:sticky;top:30px}
+.states{display:flex;flex-wrap:wrap;gap:44px;margin-top:40px;align-items:flex-start}.states figure{margin:0;max-width:380px}.states figcaption{margin-top:15px;font-size:18.500px;line-height:1.35;max-width:240px}
+@media (max-width:1000px){.both{grid-template-columns:minmax(0,1fr)}#big{position:static;order:-1}}@media (max-width:480px){#big .card,.states .open{zoom:.88}.grid{gap:14px;grid-template-columns:repeat(auto-fill,162px);justify-content:center}.grid .card{zoom:.86}}
+</style>
+</head>
+<body>
+<section class="band top"><div class="w"><a href="index.html">Back to the look</a><h1>The cards</h1><p>Pick a card to see it up close. Pick a captain to see how the odds move with their statistics.</p><div class="seg" id="who"></div><div class="both"><div class="grid" id="grid"></div><div id="big" aria-live="polite"></div></div></div></section>
+<section class="band" style="background:#1b1914"><div class="w"><h2>When you cannot play one</h2><p>Each reason has its own colour, so you can tell them apart without reading.</p><div class="states" id="dead"></div></div></section>
+<section class="band"><div class="w"><h2>The captain</h2><p>The face comes first. The numbers wait until you open the card.</p><div class="states" id="caps"></div></div></section>
+<section class="band" style="background:#1b1914"><div class="w"><h2>One-use items</h2><div class="states" id="items"></div></div></section>
+<footer><div class="w"><a href="index.html">The look</a><a href="screens.html#battle">The battle</a><a href="screens.html#title">Every screen</a></div></footer>
+<script src="parts.js"></script>
+<script>
+(function(){
+"use strict";
+var P=Tide,$=function(i){return document.getElementById(i)},cap="thorgrim",on="ram",fig=function(c,t){return "<figure>"+c+"<figcaption>"+t+"</figcaption></figure>"};
+function draw(){
+$("who").innerHTML=Object.keys(P.CAPS).map(function(c){return '<button type="button" class="btn sm" data-c="'+c+'" aria-pressed="'+(c===cap)+'">'+P.CAPS[c].n+"</button>"}).join("");
+$("grid").innerHTML=Object.keys(P.C).concat("junk").map(function(c){return P.card(c,{cap:cap,tag:"button",x:'data-k="'+c+'" aria-pressed="'+(c===on)+'"'})}).join("");
+$("big").innerHTML=P.card(on,{cap:cap,full:1});
+}
+$("who").onclick=function(e){var b=e.target.closest("[data-c]");if(b){cap=b.dataset.c;draw()}};
+$("grid").onclick=function(e){var b=e.target.closest("[data-k]");if(b){on=b.dataset.k;draw()}};
+draw();
+$("dead").innerHTML=fig(P.card("hew",{dead:"range"}),"Wrong range")+fig(P.card("volley",{cap:"thora",dead:"hurt"}),"The specialist is hurt. Repair the area they stand in and they are back")+fig(P.card("caulk",{dead:"timber"}),"Nothing to repair with")+fig(P.card("ram",{dead:"sail"}),"Your Sail is out, so you cannot change range")+fig(P.card("junk"),"Never could be. They got on at some point");
+$("caps").innerHTML=fig(P.captain("thorgrim"),"At rest")+fig(P.captain("thorgrim",{spent:1}),"Used. The words are struck out and the face stays lit")+fig(P.captain("thora",{curse:"Cursed"}),"Carrying a curse")+fig(P.captain("thora",{open:1}),"Opened");
+$("items").innerHTML=fig(P.item("pitch"),P.ITEMS.pitch[2])+fig(P.item("draught"),P.ITEMS.draught[2]);
+})();
+</script>
+</body>
+</html>

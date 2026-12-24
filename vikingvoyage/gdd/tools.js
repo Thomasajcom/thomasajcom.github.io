@@ -41,6 +41,12 @@
       { name: "Cards and captains", tag: "New", note: "Every kind of card, in every state.", href: "../assets/ash/cards.html" },
       { name: "Every screen", tag: "New", note: "Title, map, feast, village and the rest, to click through.", href: "../assets/ash/screens.html#title" }
     ] },
+    { title: "The look: Black Tide", items: [
+      { name: "The look", tag: "New", note: "Black ink, dirty paint, dead giants and people who are used to them. Start here.", href: "../assets/tide/index.html" },
+      { name: "The battle", tag: "New", note: "The black climbs as your Hull fails. Best on a computer.", href: "../assets/tide/screens.html#battle" },
+      { name: "Cards and captains", tag: "New", note: "Every kind of card, in every state.", href: "../assets/tide/cards.html" },
+      { name: "Every screen", tag: "New", note: "Title, map, feast, village and the rest, to click through.", href: "../assets/tide/screens.html#title" }
+    ] },
     { title: "Make", items: [
       { name: "Card Designer", tag: "Invite only", note: "Write cards and captains together. Saves by itself.", href: "https://claude.ai/artifact/KNoTUK3AfiKXu5S4rcuHaL" },
       { name: "Card Forge", tag: "Older", note: "The first card tool. Saves in your own browser.", href: LIVE + "cardcreator/" },
