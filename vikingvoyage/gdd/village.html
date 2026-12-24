@@ -315,7 +315,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     <div><dt>Palisade: thick planks</dt><dd>A bigger shield for the ship. Nobody knows walls better.</dd></div>
     <div><dt>Watchtower: fine sail coating</dt><dd>You act a little more often in a fight. The watchman has a lot of time to stir it.</dd></div>
     <div><dt>Prize hall: a pilgrim’s charm</dt><dd>It lifts more curses than a plain one.</dd></div>
-    <div><dt>Mead hall: the morning-after brew</dt><dd>It clears more junk cards from your deck. And from your head.</dd></div>
+    <div><dt>Mead hall: the morning-after brew</dt><dd>It clears more dead weight from your deck. And from your head.</dd></div>
     <div><dt>Lumber yard: more timber</dt><dd>Just more of it. Two kinds of timber would be one too many.</dd></div>
   </dl>
   <p class="aside">These are sketches to see which games are fun. Every target and time is a placeholder. The page counts how often you play each one, and you can mark which to keep <a href="#ideas">further down</a>.</p>
@@ -501,7 +501,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
         <div><dt>Healer’s hut</dt><dd>A healing draught.</dd></div>
         <div><dt>Smithy</dt><dd>Fire pots, for a burst of damage.</dd></div>
         <div><dt>Rune-carver</dt><dd>A charm that lifts a curse.</dd></div>
-        <div><dt>Bathhouse</dt><dd>A clear head: something that clears junk cards.</dd></div>
+        <div><dt>Bathhouse</dt><dd>A clear head: something that clears dead weight.</dd></div>
         <div><dt>Beehives</dt><dd>Honey, for a small heal.</dd></div>
         <div><dt>Lighthouse</dt><dd>Marks wanted things and taken people on the route map.</dd></div>
       </dl>
@@ -1683,7 +1683,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   /* ── Bathhouse ── skip a hot Viking across a cold fjord */
   GAMES.bath = { b: "Bathhouse", verb: "SKIP HIM!", kin: "skipping stones", unit: "metre", tap: 1,
     how: "Tap to throw a steaming Viking into the cold fjord. Tap again each time he touches the water, and he skips like a stone.",
-    bonus: "a very clear head, which clears more junk cards than a plain one", goal: 130, best: 1700, fin: "SPLASH!",
+    bonus: "a very clear head, which clears more dead weight than a plain one", goal: 130, best: 1700, fin: "SPLASH!",
     win: "He wants to go again. He always wants to go again.", lose: "A short swim. He says it was refreshing.",
     make: function () {
       var g = { dur: 45, left: 45, score: 0, mode: "aim", t: 0, x: 0, h: 34, vx: 0, vh: 0, a: 0, tap: -9, lock: 0, late: 0, flops: 0, row: 0, over: false, things: [], cam: 0, rise: 0, slide: 0, face: "rapt", ang: 0, wet: [] };

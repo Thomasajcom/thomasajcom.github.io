@@ -300,7 +300,7 @@ window.GDD = {
         { s: "decided", t: "A bonus is a better version of an item the game already has. It is never something new.", why: "There is nothing extra to learn, and the item's own rules still apply.",
           list: ["A potion that heals more", "A sturdier ship, for a bigger shield", "Sail coating that lets you act a little more often in a fight"], see: ["progression", "turn"] },
         { s: "decided", t: "Each small game gives its own better item.",
-          list: ["Healer: healing", "Smithy: damage", "Palisade: a shield for the ship", "Watchtower: sail coating", "Prize hall: a curse cure", "Mead hall: clearing junk cards", "Lumber yard: just more timber"], see: ["progression"] },
+          list: ["Healer: healing", "Smithy: damage", "Palisade: a shield for the ship", "Watchtower: sail coating", "Prize hall: a curse cure", "Mead hall: clearing dead weight", "Lumber yard: just more timber"], see: ["progression"] },
         { s: "decided", t: "Every small game counts a lot of things: your best result, how often you played, and silly ones such as patients who walked out.", why: "It gives players a reason to come back that is not a bonus." },
         { s: "decided", t: "Each small game has a leaderboard with your friends. It gives nothing but bragging rights.", why: "If the board paid out, the games would become a chore." },
         { s: "decided", t: "Games played for fun count on the leaderboard too.", why: "With only one real try each visit, nobody could practise for a record." },
@@ -481,7 +481,7 @@ window.GDD = {
         { s: "decided", t: "Consumables are one-use items kept in a chest. You equip a few per expedition. Using one removes it from the chest.", see: ["turn"] },
         { s: "decided", t: "More of the same can be found while playing. Every voyage recovers some, win or lose. Successful ones recover more." },
         { s: "decided", t: "The game starts with six kinds of one-use item. Each has a plain version and a better one.",
-          list: ["Healing", "Damage", "A shield for the ship", "Sail coating, to act a little more often", "A curse cure", "Clearing junk cards"], see: ["turn", "village"] },
+          list: ["Healing", "Damage", "A shield for the ship", "Sail coating, to act a little more often", "A curse cure", "Clearing dead weight"], see: ["turn", "village"] },
         { s: "decided", t: "No voyage starts with free items. They come from your buildings, the small games, the salesman and the sea.", why: "Every item comes from something the player did.", see: ["village"] },
         { s: "decided", t: "The number of consumable slots is fixed. Everyone has the same number from the start.", why: "Every fight can be balanced for one number of items, and there is no unlock system to build." },
         { s: "decided", t: "Unlocked cards are the ones you can add to a base deck. They are discovered during voyages." },
@@ -594,7 +594,7 @@ window.GDD = {
         { s: "decided", t: "The map never forces an elite on you. There is always another route.", why: "You cannot flee a fight, so an elite must be a gamble you chose.", see: ["enemies"] },
         { s: "decided", t: "The map shows when somebody you know is waiting.", why: "You cannot flee, so you should know that a rival is there.", see: ["events", "elites"] },
         { s: "decided", t: "On the voyage out, elites only appear after the middle port.", why: "By then you have a few new cards and a chance to repair, so the gamble is a fair one.", see: ["enemies"] },
-        { s: "decided", t: "A scout adds two things to the map: an elite's special trick, and where wanted things and taken people are. Nothing more.", why: "The scout already helps in every fight. More would make them impossible to leave at home.", see: ["ship", "village", "enemies"] },
+        { s: "decided", t: "A scout adds three things to the map: an elite's special trick, a hint of what they carry, and where wanted things and taken people are. Nothing more.", why: "The scout already helps in every fight. More would make them impossible to leave at home.", see: ["ship", "village", "enemies"] },
         { s: "decided", t: "The voyage out never has more than one mythic encounter, and many voyages have none.", why: "There are only a few, and they should stay special.", see: ["events"] },
         { s: "decided", t: "Act III: 4–5 nodes, more mythic, shaped by the saga's prize. Slightly harder, while good preparation feels powerful." },
         { s: "decided", t: "Act III has exactly one haven. It repairs and refits, but cannot lift curses." },
@@ -602,7 +602,7 @@ window.GDD = {
         { s: "risk", t: "Eight node types is a lot for one person. Four need depth early; the rare four can each start as one strong example." },
         { s: "risk", t: "Every Act III node must land. It must not feel like recycled Act I fights." },
         { s: "risk", t: "About half the stops are fights and most choices offer two routes. The map must not end up offering only fights." },
-        { s: "risk", t: "Careful players may never fight an elite and so miss the best upgrades. The reward must be shown clearly enough to tempt them." },
+        { s: "risk", t: "Careful players may never fight an elite and so miss the best upgrades. The reward is hidden, so players must learn early that elites carry the best things." },
         { s: "decided", t: "The first version has no small coastal raids.", why: "It has plenty of other stops, and a mini raid could make the real raid feel less special.", see: ["production"] },
         { s: "open", t: "How rare are small coastal raids?", tag: "Later" },
         { s: "open", t: "What happens in a small coastal raid?", tag: "Later" }
@@ -619,10 +619,14 @@ window.GDD = {
         { s: "decided", t: "Outcomes are mostly hidden. Players learn through repeated play." },
         { s: "decided", t: "The fairness rule: the writing must give enough fictional clues that a consequence feels earned.", why: "It is the difference between 'mysterious' and 'the game cheated me'." },
         { s: "decided", t: "Events branch on ship state, resources, crew and captain passives. Never on how the player has behaved." },
-        { s: "decided", t: "A normal fight offers two or three reward directions, with some randomness." },
+        { s: "decided", t: "Winning an ordinary fight gives you loot, and then a card to pick or pass on.", why: "A win is always worth something, even when no card fits your deck.", see: ["deck"] },
         { s: "decided", t: "Cards are the main reward. Nearly every source grants one.", see: ["deck"] },
         { s: "decided", t: "Hull is never handed back for free after a fight. It is patched with supplies, or mended at a port for silver." },
         { s: "decided", t: "Elites offer a choice among major modules, rare artifacts and exceptional specialists." },
+        { s: "decided", t: "You do not see what an elite is carrying until you win.", why: "Finding out is part of the thrill.", see: ["elites", "map"] },
+        { s: "decided", t: "With a scout aboard, you get a hint.", why: "A hint tempts you without spoiling the surprise.", see: ["map", "ship"] },
+        { s: "open", t: "What does the scout's hint say?", rec: "One line in the scout's own words about one of the rewards. It is always true, but never names the thing.", see: ["map"] },
+        { s: "open", t: "Does beating an elite also give the loot and card of an ordinary fight?", rec: "Yes. The special reward comes on top, because an elite takes the place of an ordinary fight.", see: ["elites", "voyage"] },
         { s: "decided", t: "Ordinary enemies have no names and no memory. Only elites come back.", see: ["elites"] },
         { s: "decided", t: "A rival is an elite you have history with. You beat them, they sank you, or they stole a prize from your village.", why: "One idea covers every enemy who knows you.", see: ["elites", "village"] },
         { s: "decided", t: "Sparing a surrendered enemy yields intact cargo. Finishing them yields salvage. Different loot, not less, and no lasting consequence." },
@@ -633,7 +637,7 @@ window.GDD = {
         { s: "decided", t: "Some encounters have a choice that only one captain gets. It can go wrong too.", why: "It is a new way to try, not a safe one. The fairness rule still applies.", see: ["roster"] },
         { s: "decided", t: "Encounters with a choice for your captain may come back more often than the rest.", why: "They belong to that captain, so meeting them again feels right.", see: ["roster"] },
         { s: "decided", t: "An encounter can never sink the ship. It always leaves you barely afloat.", why: "Losing a whole expedition to a few lines of text would feel cheap.", see: ["defeat"] },
-        { s: "decided", t: "When an encounter goes badly, it usually costs something other than Hull.", why: "Silver, goods, timber or a negative card each hurt in their own way. Hull damage stays mostly for fights and storms.", see: ["resources"] },
+        { s: "decided", t: "When an encounter goes badly, it usually costs something other than Hull.", why: "Silver, goods, timber or dead weight each hurt in their own way. Hull damage stays mostly for fights and storms.", see: ["resources"] },
         { s: "risk", t: "A ship that is nearly sunk can take dangerous choices for free, because an encounter cannot sink it." },
         { s: "decided", t: "Encounters are dark first, with dry humour in them. A few are light.", why: "The dark ones land harder when somebody aboard can still joke.", see: ["pitch"] },
         { s: "decided", t: "The game remembers which encounters you have met, even in earlier expeditions, and picks new ones first.", why: "With pure chance, even 100 would soon repeat.", see: ["map"] },
@@ -642,7 +646,7 @@ window.GDD = {
           list: ["22 story events", "8 storms and passages", "6 wrecks", "4 mythic encounters"], see: ["map"] },
         { s: "risk", t: "Early players may meet all 40 and start seeing repeats. New encounters should arrive steadily after that.", see: ["production"] }
       ],
-      numbers: ["Cards per reward offer", "The automatic resource trickle after a fight", "The reduced offer when an enemy escapes"]
+      numbers: ["Cards per reward offer", "How much loot a fight gives", "The reduced offer when an enemy escapes"]
     },
 
     {
@@ -679,7 +683,7 @@ window.GDD = {
           list: [
             "Drawback: what carrying the prize costs. Fixed per saga, never curable.",
             "Curse: a supernatural debuff. Never a card.",
-            "Negative cards: junk cards jammed into your deck until removed."
+            "Dead weight: useless cards jammed into your deck until removed."
           ], see: ["clutter"] },
         { s: "decided", t: "Every prize has a drawback. Some are curses. Others are purely physical: a heavy bell makes a slow ship.", why: "A physical drawback reuses ship statistics, so it is far cheaper to build. Not every prize needs to be haunted." },
         { s: "decided", t: "The prize sits in its own protected slot. It takes no cargo space and cannot be damaged, destroyed or stolen." },
@@ -713,17 +717,20 @@ window.GDD = {
         { s: "decided", t: "Three ways to act, one energy pool: cards, the captain's ability, consumables.", see: ["turn"] },
         { s: "decided", t: "Most of what you do in a fight is a card. A new action should be a card before it is a button.", see: ["deck"] },
         { s: "decided", t: "Time budget.",
-          list: ["Normal fight: 2–4 minutes", "Raid and final battle: 8–10 minutes each"] },
+          list: ["Normal fight: 2–4 minutes", "Elite fight: 4–6 minutes", "Raid and final battle: 8–10 minutes each"] },
         { s: "decided", t: "The voyage only fits its length if normal fights sit at 2–3 minutes.", see: ["voyage"] },
+        { s: "decided", t: "Lasting effects in a fight count down. Each one shows how many turns are left.", why: "One small number is easy to read." },
+        { s: "decided", t: "Getting the same effect again adds turns. It never makes the effect stronger.", why: "No single trick can take over a fight, and it is easier to balance." },
         { s: "decided", t: "Most fights are one against one." },
         { s: "decided", t: "The player cannot flee and cannot surrender. The decision to fight is made on the map.", see: ["stakes"] },
         { s: "risk", t: "If fights routinely pass four minutes, something must be cut, not accommodated." },
         { s: "risk", t: "About 25 card plays in a 2–3 minute fight is roughly six seconds per play, enemy turns included." },
         { s: "risk", t: "This is a large system. Do not claim 'simpler than FTL' until a playtester says so." },
-        { s: "open", t: "Elite fight length. 4–6 minutes is an interpolation, not a decision." },
-        { s: "open", t: "The in-combat condition model: stacking, expiry, display." }
+        { s: "risk", t: "Every elite adds a few minutes. A route with several could push a voyage past the hour.", see: ["voyage", "map"] },
+        { s: "open", t: "Which lasting effects are there?", rec: "Four. On fire: an area loses a little HP each turn. Hooked: the ship cannot change range. Shaken: the ship hits less hard. Beyond repair: an area cannot be repaired.", see: ["roster", "areas"] },
+        { s: "open", t: "How do you put out a fire?", rec: "Repair the burning area. That mends it and puts the fire out.", see: ["areas"] }
       ],
-      numbers: ["Turns in a normal fight", "Elite fight length"]
+      numbers: ["Turns in a normal fight", "How many turns each lasting effect adds"]
     },
 
     {
@@ -821,7 +828,7 @@ window.GDD = {
         { s: "decided", t: "No limit on consumables per fight beyond stock and energy." },
         { s: "decided", t: "Consumables are active only. You choose when to use one.", see: ["progression"] },
         { s: "risk", t: "Two uses of the ability must never strictly beat one use plus cards." },
-        { s: "risk", t: "A small hand suffers far more from dead cards. One dead card in three is a third of the turn.", see: ["clutter"] },
+        { s: "risk", t: "A small hand suffers far more from cards you cannot play. One of them in three is a third of the turn.", see: ["clutter"] },
         { s: "risk", t: "Speed means two things: smaller turns for you, simply more turns for an enemy. The interface must not imply they match." },
         { s: "risk", t: "A Speed step with less than 3 energy can never play a 3-cost card. Check this when the steps are set." }
       ],
@@ -987,7 +994,7 @@ window.GDD = {
         { s: "decided", t: "Berserkers start at Close and never leave. They aim for the Hull.", why: "They punish playing your brace card too early. Insults barely touch them, so their Crew area is very tough.",
           list: ["Howl: nothing happens yet", "Bite the shields: acts twice next turn", "Everything at once: two huge hits"] },
         { s: "decided", t: "Fire ships start at Far and never leave. They aim for the Sail.", why: "They punish letting trouble come to you. Only two men are aboard, and they give up gladly.", see: ["clutter"],
-          list: ["Drift in: comes to Close", "Burn: smoke fills your deck with junk cards, only at Close", "Flare up: a hit, and more junk cards"] },
+          list: ["Drift in: comes to Close", "Burn: smoke fills your deck with dead weight, only at Close", "Flare up: a hit, and more dead weight"] },
         { s: "decided", t: "King's men start at Close and leave when beaten back. They aim for the Weapons.", why: "They punish throwing everything at them on the wrong turn. They are paid by the day, so their Crew breaks early.",
           list: ["Shields up: takes much less damage for a turn", "Spears: a heavy hit, with the shields down"] },
         { s: "decided", t: "Whalers start at Far and leave when beaten back. They aim for the Hull.", why: "They punish decks that only work at Far.",
@@ -1037,8 +1044,8 @@ window.GDD = {
     },
 
     {
-      id: "clutter", part: "combat", title: "Curses and dead cards",
-      sum: "Curses weaken you. Junk cards clog your hand.",
+      id: "clutter", part: "combat", title: "Curses and dead weight",
+      sum: "Curses weaken you. Dead weight clogs your hand.",
       items: [
         { s: "decided", t: "A curse is always a debuff, never a card. Some dull a statistic or slow the rigging. Others sour events or hasten pursuit." },
         { s: "decided", t: "Curses come from some prizes, mythic encounters, mythic artifacts and certain enemies.", see: ["prize"] },
@@ -1048,18 +1055,18 @@ window.GDD = {
         { s: "decided", t: "A mythic artifact's curse stays for as long as you keep the artifact. It never fades and cannot be cured.", why: "The curse is the price. If it went away, taking the artifact would always be right.", see: ["ship"] },
         { s: "decided", t: "You can throw a mythic artifact overboard. Its curse goes with it.", why: "You keep choosing whether it is worth it." },
         { s: "decided", t: "A curse that is a prize's drawback is never curable." },
-        { s: "decided", t: "Certain enemy ships (fire ships, screamers, cursed vessels) jam junk cards into your deck mid-fight." },
-        { s: "decided", t: "Junk cards are shuffled into the draw pile. Once drawn, they fill a hand slot and cannot be played." },
+        { s: "decided", t: "Useless cards that clog your deck are called dead weight.", why: "The name says exactly what they do." },
+        { s: "decided", t: "Certain enemy ships (fire ships, screamers, cursed vessels) jam dead weight into your deck mid-fight." },
+        { s: "decided", t: "Dead weight is shuffled into the draw pile. Once drawn, it fills a hand slot and cannot be played." },
         { s: "decided", t: "Disable the jammer's Weapons and the jamming stops." },
-        { s: "decided", t: "Junk cards stay until removed, across fights and homecomings." },
-        { s: "decided", t: "Three ways to be rid of a junk card.", why: "The energy cost is optional. A forced cost would let an enemy drain your energy, which no condition may do.",
-          list: ["Pay energy when you discard it in combat", "Pay silver at a port", "Spend a consumable that clears them"] },
+        { s: "decided", t: "Dead weight stays until removed, across fights and homecomings." },
+        { s: "decided", t: "Three ways to be rid of dead weight.", why: "The energy cost is optional. A forced cost would let an enemy drain your energy, which no condition may do.",
+          list: ["Pay energy when you discard it in combat", "Pay silver at a port", "Spend a consumable that clears it"] },
         { s: "decided", t: "Temporary conditions do not persist between fights." },
-        { s: "risk", t: "Dead cards have four sources: junk cards, an injured specialist's cards, repair cards with no supplies, and range-locked cards at the wrong band. A whole hand can be unplayable. Each source must look different at a glance." },
-        { s: "risk", t: "Junk cards never clear by themselves. A struggling player must always have an affordable way out." },
-        { s: "open", t: "A shipping name for negative cards." }
+        { s: "risk", t: "Cards you cannot play have four sources: dead weight, an injured specialist's cards, repair cards with no supplies, and range-locked cards at the wrong band. A whole hand can be unplayable. Each source must look different at a glance." },
+        { s: "risk", t: "Dead weight never clears by itself. A struggling player must always have an affordable way out." }
       ],
-      numbers: ["Curse strengths, and how many nodes they last", "Junk cards per enemy action", "Energy cost to destroy a junk card"]
+      numbers: ["Curse strengths, and how many nodes they last", "Dead weight cards per enemy action", "Energy cost to destroy a dead weight card"]
     },
 
     {
@@ -1191,7 +1198,7 @@ window.GDD = {
             "Ship statistics and upgrades",
             "Crew stations, injury, rescue",
             "Elites, surrender, withdrawal",
-            "Curses, junk cards, multi-ship, the voyage economy"
+            "Curses, dead weight, multi-ship, the voyage economy"
           ] },
         { s: "decided", t: "The order follows dependencies. No stage is a gate, and early stages are expected to change." },
         { s: "decided", t: "The game is working when a player can say:",
