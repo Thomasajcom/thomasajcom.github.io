@@ -135,7 +135,7 @@ window.GDD = {
         { s: "decided", t: "Which saga to take first is the chain's strategy: which boon you want longest, which drawback you can live with." },
         { s: "decided", t: "Home is the best port in the game.",
           list: ["Full repair and refit, for silver", "The travelling salesman", "Re-equip consumables from the chest", "Free crew reassignment", "Choose how much silver to take along"] },
-        { s: "decided", t: "The starting-deck builder is pre-expedition only. Mid-chain the deck changes through rewards and paid removal." },
+        { s: "decided", t: "The starting-deck builder is pre-expedition only. Mid-chain the deck changes through rewards, cards bought at home, and paid removal." },
         { s: "decided", t: "Each saga at most once per expedition, unless its voyage was cancelled to defend the village. The chain is three sagas in any order, then the convergence.", see: ["village", "production"] },
         { s: "decided", t: "Defeat at sea ends the expedition. No checkpoints, no retries.", see: ["defeat"] },
         { s: "decided", t: "Finishing the third saga while chained leads straight into the convergence as the final voyage.", see: ["endings"] },
@@ -216,19 +216,19 @@ window.GDD = {
         { s: "decided", t: "Defeat means the ship is lost at sea: its Hull HP reached zero." },
         { s: "decided", t: "Defeat at sea ends the expedition, wherever in the chain it happens. A fight in the village's own fjord is the one exception.", see: ["village"] },
         { s: "decided", t: "Kept on defeat.",
-          list: ["Crew levels earned", "Some of the items you found along the way", "Every saga already brought home", "Silver you left at home", "The village, and every prize stored in it"] },
+          list: ["Crew levels earned", "A few of the items aboard", "Every saga already brought home", "Silver you left at home", "The village, and every prize stored in it"] },
         { s: "decided", t: "Lost on defeat.",
-          list: ["The ship build and its upgrades", "Specialists", "Cargo", "Any prize aboard", "All silver aboard: what you took and what you earned", "Unused items you took from home", "The rest of the items you found"] },
+          list: ["The ship build and its upgrades", "Specialists", "Cargo", "Any prize aboard", "All silver aboard: what you took and what you earned", "The rest of the items aboard"] },
         { s: "decided", t: "Silver only becomes safe at a homecoming.", why: "It gives 'set out again or conclude' a real stake, and stops defeat being cheap." },
-        { s: "decided", t: "Items you took from home and never used go down with the ship.", why: "It gives players a reason to use them, and not save them forever.", see: ["progression"] },
-        { s: "decided", t: "Some of the items you found on the voyage wash ashore with you. Which ones is random.", why: "Even a defeat brings something home, and that matters most to a new player.", see: ["progression"] },
+        { s: "decided", t: "When the ship sinks, a few random items wash ashore with you. The rest are gone.", why: "Even a defeat brings something home. Losing the rest gives players a reason to use their items, and not save them forever.", see: ["progression"] },
+        { s: "decided", t: "It makes no difference whether you found an item at sea or took it from home.", why: "The game never has to show where an item came from." },
         { s: "decided", t: "You choose how much silver to take from home. If the ship sinks, it is gone.", why: "It is a gamble before every voyage: more to spend at sea, and more to lose.", see: ["resources"] },
         { s: "decided", t: "A saga banked at a homecoming is permanent, whatever happens later." },
         { s: "decided", t: "A broken chain still counts toward the convergence for every saga it brought home." },
         { s: "risk", t: "The loss is severe by design. What is kept must be enough to sail again better equipped." },
         { s: "risk", t: "One bad defeat can empty the purse for every captain, because they share it. The game should show what is at stake before you sail.", see: ["progression"] }
       ],
-      numbers: ["How many found items wash ashore after a defeat"]
+      numbers: ["How many items wash ashore after a defeat"]
     },
 
     {
@@ -455,6 +455,7 @@ window.GDD = {
         { s: "decided", t: "Before an expedition sails.",
           list: ["Choose a captain", "Customise the starting deck", "Equip consumables", "Visit the travelling salesman", "Choose how much silver to take"] },
         { s: "decided", t: "The salesman sells consumables, cards and more." },
+        { s: "decided", t: "A card bought from the salesman joins your deck for this expedition only.", why: "Silver always has a use, and unlocking cards for good stays something you do at sea.", see: ["deck"] },
         { s: "decided", t: "The village is also the home screen. It holds everything you do before sailing.",
           list: ["Captain select", "The deck builder", "The consumable chest", "The travelling salesman", "The hall of prizes"], see: ["village"] },
         { s: "decided", t: "The game has achievements on Steam, Xbox and PlayStation. They never unlock anything in the game.", why: "If one unlocked something useful, players would chase it and stop playing for fun." },
@@ -468,10 +469,9 @@ window.GDD = {
         { s: "open", t: "How do crew levels stay rewarding without making the game easy?", rec: "A level gives that specialist another card to choose from, at the same strength. More options, same power, and one strength to balance for.", see: ["deck"] },
         { s: "open", t: "Each playthrough gives a set number of consumables. How many, when, and does the player choose them?", rec: "Your village decides. Each building offers its own kind, and the fixed slots set how many you can take. More turn up at sea.", see: ["village"] },
         { s: "open", t: "How ship classes unlock, and how far they differ." },
-        { s: "open", t: "The salesman's stock and prices." },
-        { s: "open", t: "What does buying a card from the salesman do: unlock it for good, or add it to this expedition's deck?" }
+        { s: "open", t: "The salesman's stock and prices." }
       ],
-      numbers: ["Levels per specialist type, and what each adds", "Fights won per level, and whether that escalates", "How many consumable slots there are", "Consumables recovered per voyage, won versus lost"]
+      numbers: ["Levels per specialist type, and what each adds", "Fights won per level, and whether that escalates", "How many consumable slots there are", "How many consumables turn up on a voyage"]
     },
 
     /* ───────────────────────── THE SHIP AND THE SEA ───────────────────────── */
