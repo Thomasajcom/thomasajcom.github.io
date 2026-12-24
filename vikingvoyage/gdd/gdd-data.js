@@ -223,7 +223,11 @@ window.GDD = {
         { s: "decided", t: "Buildings cost timber, defences included.", why: "Every plank you build with is one you cannot repair with at sea. A safer village means a harder voyage.", see: ["resources"] },
         { s: "decided", t: "A burnt building is mended with timber, for less than it cost to build." },
         { s: "decided", t: "You place each building yourself, wherever you like. No spot is a bad one.", why: "Placing should feel free. Putting a wall in front of what you love is the only thing to think about." },
-        { s: "decided", t: "When you are home there is also a game to play, separate from the voyages and from placing buildings.", why: "Placing a building takes a moment. There has to be something to do next." },
+        { s: "decided", t: "When you are home there are also games to play, separate from the voyages and from placing buildings.", why: "Placing a building takes a moment. There has to be something to do next." },
+        { s: "decided", t: "Every building has its own small game, with one try per visit.", why: "Each new building is also a new toy." },
+        { s: "decided", t: "Winning a small game gives a small bonus. Losing it or skipping it costs nothing." },
+        { s: "decided", t: "None of the games at home is the main one. Players find favourites and go back to those.", why: "A game you pick is fun. A game you are sent to is a chore." },
+        { s: "decided", t: "You can fish from a jetty for as long as you like, as often as you like. It never helps the voyage.", why: "If fishing paid, players would feel they had to do it." },
         { s: "decided", t: "After a voyage you hold a feast, and choose how loudly to tell the tale.", why: "The player picks the danger, so an attack never feels like bad luck." },
         { s: "decided", t: "A louder tale brings more people and a stronger foe." },
         { s: "decided", t: "Skip a visit and the quiet tale is told for you.", why: "It brings the fewest people and the weakest attack, so skipping is always safe." },
@@ -273,10 +277,11 @@ window.GDD = {
         { s: "risk", t: "Unanswered wants weaken a village that is already struggling. The least a building gives must still be worth having.", see: ["rejected"] },
         { s: "risk", t: "A rough voyage can bring home no timber, and then nothing can be built or defended. The lumber yard has to come early." },
         { s: "risk", t: "A careful player may spend everything on defences, sail with no timber, and sink." },
-        { s: "risk", t: "A small game in every building can turn a visit into a list of chores. Each one has to be worth playing without its bonus." },
-        { s: "open", t: "What is the game you play at home?", rec: "Hosting the mead hall. Slide drinks to shouting guests, then tell the tale as big as you dare. There is one to try on the village page." },
-        { s: "open", t: "Does every building get its own small game?", rec: "Yes. Each takes under a minute, with one try per visit. Winning gives a small bonus. Losing or skipping costs nothing. Eleven are on the village page to try." },
-        { s: "open", t: "Can you go fishing for as long as you like?", rec: "Yes, from a jetty with no clock and no goal. It fills a catch book and never helps the voyage. If fishing paid, players would feel they had to do it." }
+        { s: "risk", t: "The small games can turn a visit into a list of chores. If players tick off every building before they sail, the bonuses are too good." },
+        { s: "open", t: "How many of the small bonuses can you take to sea?", rec: "One. Play whatever you like, then pick one bonus to bring. Your favourite game is then always enough." },
+        { s: "open", t: "Can you keep playing a small game after your one try?", rec: "Yes, just for fun, with no more bonus. Nobody should be sent away from their favourite." },
+        { s: "open", t: "Is the mead hall one of the small games?", rec: "Yes, and choosing how loudly to tell the tale stays a quick choice. If the loud tale needed the game, everybody would have to play it." },
+        { s: "open", t: "Which small games stay?", rec: "Play them all on the village page, and keep the ones you go back to. The page counts for you." }
       ],
       numbers: ["Plots in the village", "How often somebody turns up, how many, and how many may stay", "What each building supplies per voyage", "How often a visit brings a new want", "How much less a building gives while its want is unanswered", "Timber to build and to mend", "How strong an attack is, and how that grows with stored prizes", "How strong a foe must be to call you home", "How much your defences weaken a foe before the fjord", "How damaged the ship is after losing in the fjord", "How much each defence is worth", "How many buildings a lost attack wrecks", "What each small game asks for, how long it lasts, and what winning gives"]
     },

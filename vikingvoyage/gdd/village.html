@@ -241,7 +241,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   <h1>The village</h1>
   <p class="pitch">People hear what you did at sea, and they come. Each one brings a trade, and you choose where to build for them. Raiders hear about it too.</p>
   <p class="aside">Lines marked “Settled” are decided. The rest are ideas to argue about. The full lists of what is <a href="#settled">settled</a> and what still <a href="#questions">needs an answer</a> are at the bottom.</p>
-  <p class="aside">Want to play first? Host <a href="#evening">the mead hall</a>, try <a href="#games">the building games</a>, or <a href="#games" id="goFish">just go fishing</a>.</p>
+  <p class="aside">Want to play first? Try <a href="#games">the building games</a>, host <a href="#evening">the mead hall</a>, or <a href="#games" id="goFish">just go fishing</a>.</p>
 
   <ol class="steps" aria-label="One visit">
     <li><a href="#feast"><i></i><b>The feast</b><small>Tell the tale, quietly or loudly</small></a></li>
@@ -253,9 +253,38 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 
 <main class="wrap">
 
+<section id="games">
+  <h2>What you play at home</h2>
+  <p class="lead">Every building has its own small game. None of them is the main one. Find a favourite, and come back to it. Win, and you get a small bonus. Lose, and you lose nothing.</p>
+  <div class="hall" id="stage">
+    <div class="hud"><span class="candle" id="playTime" aria-hidden="true"><i></i></span><span id="playScore"></span></div>
+    <div class="hallbox small" id="playBox">
+      <canvas id="play" tabindex="0" role="application" aria-label="A small game. Use the arrow keys to move your hand, and Space to press. Escape stops the game."></canvas>
+      <div class="over" id="playOver"></div>
+    </div>
+    <p class="unseen" id="playSay" aria-live="polite"></p>
+    <div class="hallctl"><button class="btn mute" type="button"></button><button class="btn" type="button" id="playStop" style="visibility:hidden">Stop</button><p class="keys">Keyboard: arrows move your hand, Space presses, Esc stops.</p></div>
+  </div>
+  <div class="book" id="book" hidden></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="tally"><p id="tally"></p><button class="btn" type="button" id="again" hidden>Start a new visit</button></div>
+  <ul class="points">
+    <li>One building, one game, one thing to do with your hands.</li>
+    <li>The first six are the buildings in the first version. The other five are ideas for new ones.</li>
+    <li class="set">You get one try per building each visit. Winning gives a small bonus. Losing or skipping costs nothing.</li>
+    <li class="set">No game is the main one. A game you pick is fun, and a game you are sent to is a chore.</li>
+    <li>You can win several bonuses but bring only one to sea. Then playing your favourite is always enough.</li>
+    <li>After your one try you can keep playing, just for fun.</li>
+    <li>The bonus is easy to reach. The village record is there for players who want to be good at it.</li>
+    <li class="set">The jetty is the exception. Fish as long as you like, as often as you like.</li>
+    <li class="set">Fishing never helps the voyage. If it did, you would feel you had to do it.</li>
+  </ul>
+  <p class="aside">These are sketches to see which games are fun. Every target, time and bonus is a placeholder. The page counts how often you play each one, and you can mark which to keep <a href="#ideas">further down</a>.</p>
+</section>
+
 <section id="evening">
-  <h2>What you play at home: the mead hall</h2>
-  <p class="lead">You host the evening with your own two hands. First you slide drinks down the long table to whoever is shouting. Then you stand up and tell your tale, as big as you dare. Try it.</p>
+  <h2>The mead hall</h2>
+  <p class="lead">A longer game for those who like it. You host the evening with your own two hands. First you slide drinks down the long table to whoever is shouting. Then you stand up and tell your tale, as big as you dare. Try it.</p>
   <div class="hall">
     <div class="hud"><span class="candle" id="candleBox" aria-hidden="true"><i id="candle"></i></span><span id="hallGifts"></span><span id="hallBad"></span></div>
     <div class="hallbox" id="hallBox">
@@ -272,47 +301,21 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   </div>
   <p class="aside">This is a sketch to see if the idea is fun. Its counts and times are placeholders. Keyboard: hold Space for power, arrows to aim.</p>
   <ul class="points">
-    <li>Every building brings one new thing to the evening. That is what is left to do after you place it.</li>
+    <li>Every building brings one new thing to the evening.</li>
     <li>What you brought home is what you serve. Sink a wine trader, and there is wine on the table.</li>
     <li>Your guests are the people who live in your village, and whoever has come to hear the tale.</li>
     <li>Happy guests leave timber and one-use items for the next voyage.</li>
     <li>The better you served them, the more they will believe.</li>
-    <li>The boast decides how loud the tale is. It replaces picking it from a list.</li>
+    <li>Here the boast decides how loud the tale is. In the real game that should stay a quick choice, or everybody would have to play this.</li>
     <li>A brawl ends the evening early. You never lose anything you already had.</li>
-    <li>It takes a few minutes. Skip it, and the quiet tale is told for you.</li>
+    <li>It takes a few minutes, and skipping it costs nothing.</li>
   </ul>
 
-  <h3 class="group">Two other games it could be</h3>
+  <h3 class="group">Two more games the village could have</h3>
   <dl class="ways">
     <div><dt>The ice game</dt><dd>Your village plays the next one at a rough Viking ball game on the frozen fjord. Pull back and fling your people across the ice. The smith is heavy, the child is quick, and the goose does as it likes.</dd></div>
     <div><dt>The chieftain’s chair</dt><dd>Your people bring you their quarrels. Whose goose is it? Question them, look at what they brought, catch the liar, and decide. Each building brings new trouble.</dd></div>
   </dl>
-</section>
-
-<section id="games">
-  <h2>A small game in every building</h2>
-  <p class="lead">Each building has one quick game, over in under a minute. Win, and the next voyage gets a small bonus. Lose, and you lose nothing. Pick a building and try it.</p>
-  <div class="hall" id="stage">
-    <div class="hud"><span class="candle" id="playTime" aria-hidden="true"><i></i></span><span id="playScore"></span></div>
-    <div class="hallbox small" id="playBox">
-      <canvas id="play" tabindex="0" role="application" aria-label="A small game. Use the arrow keys to move your hand, and Space to press. Escape stops the game."></canvas>
-      <div class="over" id="playOver"></div>
-    </div>
-    <p class="unseen" id="playSay" aria-live="polite"></p>
-    <div class="hallctl"><button class="btn mute" type="button"></button><button class="btn" type="button" id="playStop" style="visibility:hidden">Stop</button><p class="keys">Keyboard: arrows move your hand, Space presses, Esc stops.</p></div>
-  </div>
-  <div class="book" id="book" hidden></div>
-  <div class="tiles" id="tiles"></div>
-  <div class="tally"><p id="tally"></p><button class="btn" type="button" id="again" hidden>Start a new visit</button></div>
-  <ul class="points">
-    <li>One building, one game, one thing to do with your hands.</li>
-    <li>The first six are the buildings in the first version. The other five are ideas for new ones.</li>
-    <li>You get one try per building each visit. Winning gives a small bonus. Losing or skipping costs nothing.</li>
-    <li>The bonus is easy to reach. The village record is there for players who want to be good at it.</li>
-    <li>The jetty is the exception. Fish as long as you like, as often as you like.</li>
-    <li>Fishing never helps the voyage. If it did, you would feel you had to do it.</li>
-  </ul>
-  <p class="aside">These are sketches to see which games are fun. Every target, time and bonus is a placeholder.</p>
 </section>
 
 <section id="feast">
@@ -483,12 +486,10 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 
 <section id="tests">
   <h2>Why not a harvest mini-game?</h2>
-  <p class="lead">Ball X Pit lets you aim your workers once, then you watch them bounce. That wears out because the watching is the game. The game you play at home should pass six tests.</p>
+  <p class="lead">Ball X Pit lets you aim your workers once, then you watch them bounce. That wears out because the watching is the game. Every game at home should pass four tests.</p>
   <ul class="points">
     <li>Your hands are busy. You never only watch.</li>
-    <li>It differs each time because the voyage was different, not because dice were rolled.</li>
-    <li>It changes the next voyage.</li>
-    <li>Every building adds something to it.</li>
+    <li>You would play it even without the bonus.</li>
     <li>One sentence explains it.</li>
     <li>Skipping it is never punished.</li>
   </ul>
@@ -504,7 +505,8 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 <section id="worries">
   <h2>What could go wrong</h2>
   <ul class="points">
-    <li>The hall gets dull once your hands have learned it. New buildings, new guests and what you brought home have to keep changing it.</li>
+    <li>The small games turn into a list to tick off. Playing one favourite, or none, has to feel like enough.</li>
+    <li>A game gets dull once your hands have learned it. The good ones have to stay funny the tenth time.</li>
     <li>The village steals the show. A visit that takes longer than a few fights has grown too big.</li>
     <li>Ignored wants pile up until the village is weak and the player stops caring.</li>
     <li>A rough voyage brings home no timber, so nothing gets built. The lumber yard has to come early.</li>
@@ -995,11 +997,23 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 
   /* ═════════════ IDEAS TO PICK FROM ═════════════ */
   var IDEAS = [
-    ["The game you play at home", [
-      ["The mead hall", "Slide drinks down the table to shouting guests, then tell the tale as big as you dare.", "It is busy, funny, and every building changes it. It also turns the loud tale into something you do.", "Medium. One table, simple rules, and the fun is in the feel."],
+    ["The small games: which ones stay?", [
+      ["Lumber yard", "Slash the flying logs. Spare the hen.", "", "", "lumber"],
+      ["Smithy", "Hammer the smith’s beat back to him.", "", "", "smithy"],
+      ["Healer’s hut", "Pull it out without touching the sides.", "", "", "healer"],
+      ["Palisade", "Drop the logs straight. Mind the goat.", "", "", "palisade"],
+      ["Watchtower", "Find the raiders dressed as sheep.", "", "", "watch"],
+      ["Prize hall", "Slap the grabbing hands. Let the cat through.", "", "", "prize"],
+      ["Goose pen", "Herd the geese. Fear Gunnhild.", "", "", "geese"],
+      ["Beehives", "Gather honey and dodge the bees.", "", "", "bees"],
+      ["Bathhouse", "Skip a Viking across the fjord.", "", "", "bath"],
+      ["Fish racks", "Snowballs against thieving gulls.", "", "", "gulls"],
+      ["Rune-carver", "Carve the rune from memory.", "", "", "runes"],
+      ["The jetty", "Fish for as long as you like.", "", "", "jetty"]
+    ]],
+    ["Longer games for the village", [
+      ["The mead hall", "Slide drinks down the table to shouting guests, then tell the tale as big as you dare.", "It is busy, funny, and every building changes it. It must stay a choice, like the others.", "Medium. One table, simple rules, and the fun is in the feel."],
       ["The ice game", "Fling your people across the ice in a rough ball game against another village.", "Every owner becomes a player with their own habit. It needs good opponents to stay fresh.", "Medium to expensive."],
-      ["A small game in every building", "One quick game per building, one try per visit. Winning gives a small bonus, and losing costs nothing.", "Every new building is a new toy. Every game must stay fun the tenth time, and ten of them can crowd out the voyage.", "Medium. Each game is small, but there are many."],
-      ["The jetty", "Fishing with no clock, no goal and no bonus. Fill a catch book.", "A calm corner for players who want one. It must never pay, or it becomes a chore.", "Cheap."],
       ["The chieftain’s chair", "Settle your people’s quarrels and catch the liar.", "It gives the village the most character, but each case is only new once.", "Expensive. It is all writing."]
     ]],
     ["Suggested for the village", [
@@ -1016,7 +1030,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
       ["Prizes bend the rules", "Each stored prize changes one rule for the buildings around it.", "It would make every saga matter at home, but it is another neighbour rule to learn.", "Medium."],
       ["Packing the hold", "Fit supplies into the ship like puzzle pieces.", "Fun, but it is a second placement game right after the first.", "Medium."],
       ["Workers to assign", "Send villagers to jobs.", "It turns the breath between voyages into work.", "Medium."],
-      ["A harvest mini-game", "Fishing, chopping or bouncing workers around.", "You solve it once and repeat it forever.", "Medium."],
+      ["A harvest mini-game", "Aim your workers once, then watch them bounce around.", "You solve it once and repeat it forever.", "Medium."],
       ["Dice at the feast", "Gamble silver against your crew.", "The first night is fun. After that it is a chore with a best answer.", "Cheap."]
     ]]
   ];
@@ -1024,7 +1038,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   var pickHTML = function (key, opts) { return '<fieldset class="pick" aria-label="' + esc(key) + '">' + opts.map(function (o) { return '<label><input type="radio" name="' + esc(key) + '" value="' + o + '"' + (picks[key] === o ? " checked" : "") + ">" + o + "</label>"; }).join("") + "</fieldset>"; };
   $("#ideaList").innerHTML = IDEAS.map(function (g) {
     return '<h3 class="group">' + g[0] + "</h3>" + g[1].map(function (i) {
-      return '<div class="idea"><div><h3>' + esc(i[0]) + "</h3><p>" + esc(i[1]) + '</p><p class="meta">' + esc(i[2]) + '</p><p class="meta"><b>To build:</b> ' + esc(i[3].charAt(0).toLowerCase() + i[3].slice(1)) + "</p></div>" + pickHTML(i[0], ["Keep", "Maybe", "Cut"]) + "</div>";
+      return '<div class="idea"><div><h3>' + esc(i[0]) + "</h3><p>" + esc(i[1]) + "</p>" + (i[4] ? '<p class="meta" data-plays="' + i[4] + '"></p>' : '<p class="meta">' + esc(i[2]) + '</p><p class="meta"><b>To build:</b> ' + esc(i[3].charAt(0).toLowerCase() + i[3].slice(1)) + "</p>") + "</div>" + pickHTML(i[0], ["Keep", "Maybe", "Cut"]) + "</div>";
     }).join("");
   }).join("");
 
@@ -1038,6 +1052,12 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     return '<div class="idea"><div><h3>' + esc(i.t) + "</h3>" + (i.rec ? '<p class="meta">Suggested: ' + esc(i.rec) + "</p>" : "") + "</div>" + pickHTML(i.t, ["Agree", "Talk"]) + "</div>";
   }).join("") + '<p class="aside">Numbers to set, once the rules are chosen: ' + esc(V.numbers.join(". ") + ".") + "</p>";
 
+  /* ── how often each small game was played, counted by the stage below ── */
+  var GAMELIST = IDEAS[0][1], plays = function () { var p = null; try { p = JSON.parse(store.get("vv-village-plays")); } catch (e) {} return p && typeof p === "object" ? p : {}; };
+  var played = function (n) { return "Played " + (n === 1 ? "once" : n === 2 ? "twice" : n + " times"); };
+  var showPlays = function () { var p = plays(); document.querySelectorAll("[data-plays]").forEach(function (e) { var n = +p[e.dataset.plays] || 0; e.textContent = n ? played(n) + "." : "Not played yet."; }); };
+  showPlays(); document.addEventListener("vv-played", showPlays);
+
   /* ── copy the picks ── */
   var order = IDEAS.reduce(function (a, g) { return a.concat(g[1].map(function (i) { return i[0]; })); }, []).concat(ASK.map(function (i) { return i.t; }));
   var count = function () { var n = order.filter(function (k) { return picks[k]; }).length; $("#count").textContent = n ? n + " of " + order.length + " marked. They are saved in this browser." : "Mark ideas and questions above, then copy your picks and send them on."; $("#copy").disabled = !n; };
@@ -1050,7 +1070,10 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     return "Village picks\n" + ["Keep", "Maybe", "Cut", "Agree", "Talk"].map(function (v) {
       var l = order.filter(function (k) { return picks[k] === v; });
       return l.length ? "\n" + v + ":\n" + l.map(function (k) { return "- " + k; }).join("\n") + "\n" : "";
-    }).join("");
+    }).join("") + (function () {
+      var p = plays(), l = GAMELIST.filter(function (i) { return +p[i[4]] > 0; }).sort(function (a, b) { return p[b[4]] - p[a[4]]; });
+      return l.length ? "\nMost played:\n" + l.map(function (i) { return "- " + i[0] + ": " + p[i[4]]; }).join("\n") + "\n" : "";
+    })();
   };
   $("#copy").addEventListener("click", function () {
     var t = asText(), b = $("#copy"), done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy my picks"; }, 1600); };
@@ -1916,9 +1939,11 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     if (scroll) { var r = box.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) $("#stage").scrollIntoView({ block: "start", behavior: still.matches ? "auto" : "smooth" }); }
   }
   function fresh(id) { var g; SND.quiet(function () { g = GAMES[id].make(); }); return g; }
+  var PLAYS = saved("vv-village-plays");
+  function count() { PLAYS[S.id] = (+PLAYS[S.id] || 0) + 1; store.set("vv-village-plays", JSON.stringify(PLAYS)); document.dispatchEvent(new Event("vv-played")); }
   function start() { stop(); fit(); S.g = fresh(S.id); S.mode = "verb"; S.t = 0; S.won = false; S.banner = 0; S.cur = null; S.pid = null; S.pend = S.hover = null; S.keys = {}; S.ticks = 5; SND.thunk(); card(); hud(); cv.focus({ preventScroll: true }); go(); }
   function finish() {
-    var g = S.g, d = GAMES[S.id]; S.mode = "end"; S.keys = {};
+    var g = S.g, d = GAMES[S.id]; S.mode = "end"; S.keys = {}; count();
     if (!d.calm) { S.record = g.score > (BEST[S.id] || 0); if (S.record) { S.old = BEST[S.id] || 0; BEST[S.id] = g.score; store.set("vv-village-best", JSON.stringify(BEST)); } if (S.won) SND.win(); else SND.done(); }
     card("end"); hud(); tiles();
   }
@@ -1993,7 +2018,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   function press() { var g = S.g, p = S.cur || { x: g.x && !GAMES[S.id].tap ? g.x : W / 2, y: g.y && !GAMES[S.id].tap ? g.y : H / 2 }; if (g.move && !GAMES[S.id].tap && S.id !== "healer") S.cur = p; g.down(p.x, p.y); }
   cv.addEventListener("keyup", function (e) { if (e.key === " " && S.keys.space) { S.keys.space = false; if (S.mode === "play" && S.g.up) S.g.up(); } else S.keys[e.key] = false; });
   cv.addEventListener("blur", function () { if (S.keys.space && S.mode === "play" && S.g.up) S.g.up(); S.keys = {}; });
-  function quit() { if (!live()) return; if (S.mode === "wait" || S.mode === "play" && !GAMES[S.id].calm && S.g.score > 0) { stop(); finish(); } else if (GAMES[S.id].calm) { stop(); S.mode = "end"; card("end"); hud(); } else choose(S.id); setTimeout(function () { if (!live()) $("#playOver button").focus({ preventScroll: true }); }, 620); }
+  function quit() { if (!live()) return; if (S.mode === "wait" || S.mode === "play" && !GAMES[S.id].calm && S.g.score > 0) { stop(); finish(); } else if (GAMES[S.id].calm) { stop(); S.mode = "end"; count(); card("end"); hud(); tiles(); } else choose(S.id); setTimeout(function () { if (!live()) $("#playOver button").focus({ preventScroll: true }); }, 620); }
   $("#playStop").addEventListener("click", quit);
   var mutes = document.querySelectorAll(".mute"), muteText = function () { mutes.forEach(function (b) { b.textContent = SND.isOff() ? "Sound off" : "Sound on"; b.setAttribute("aria-pressed", String(!SND.isOff())); }); };
   mutes.forEach(function (b) { b.addEventListener("click", function () { SND.set(!SND.isOff()); muteText(); SND.pop(); if (live()) cv.focus({ preventScroll: true }); }); }); muteText();
@@ -2019,7 +2044,9 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   $("#tiles").addEventListener("click", function (e) { var b = e.target.closest(".tile"); if (b) { choose(b.dataset.g, true); $("#playOver button").focus({ preventScroll: true }); } });
   function tiles() {
     document.querySelectorAll("#tiles .tile").forEach(function (b) { var id = b.dataset.g; b.setAttribute("aria-pressed", String(id === S.id)); b.querySelector("em").textContent = GAMES[id].calm ? "" : WON[id] ? "Bonus won" : ""; });
-    var n = ORDER.filter(function (id) { return WON[id]; }).length; $("#tally").textContent = n ? "You have won " + n + " of " + ORDER.length + " bonuses." : "In the real game you get one try per building each visit. Here you can play as often as you like."; $("#again").hidden = !n;
+    var top = ORDER.concat("jetty").filter(function (id) { return +PLAYS[id] > 0; }).sort(function (a, b) { return PLAYS[b] - PLAYS[a]; });
+    $("#tally").textContent = top.length && PLAYS[top[0]] > 1 && PLAYS[top[0]] !== PLAYS[top[1]] ? "Your favourite so far: " + GAMES[top[0]].b + ", played " + (PLAYS[top[0]] === 2 ? "twice" : PLAYS[top[0]] + " times") + "." : "In the real game you get one try per building each visit. Here you can play as often as you like.";
+    $("#again").hidden = !ORDER.some(function (id) { return WON[id]; });
   }
   $("#again").addEventListener("click", function () { WON = {}; store.set("vv-village-won", "{}"); tiles(); $("#tiles .tile").focus({ preventScroll: true }); });
   function book() {
