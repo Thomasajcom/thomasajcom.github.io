@@ -625,8 +625,8 @@ window.GDD = {
         { s: "decided", t: "Elites offer a choice among major modules, rare artifacts and exceptional specialists." },
         { s: "decided", t: "You do not see what an elite is carrying until you win.", why: "Finding out is part of the thrill.", see: ["elites", "map"] },
         { s: "decided", t: "With a scout aboard, you get a hint.", why: "A hint tempts you without spoiling the surprise.", see: ["map", "ship"] },
-        { s: "open", t: "What does the scout's hint say?", rec: "One line in the scout's own words about one of the rewards. It is always true, but never names the thing.", see: ["map"] },
-        { s: "open", t: "Does beating an elite also give the loot and card of an ordinary fight?", rec: "Yes. The special reward comes on top, because an elite takes the place of an ordinary fight.", see: ["elites", "voyage"] },
+        { s: "decided", t: "The hint is one line in the scout's own words, about one of the rewards. It is always true, but never names the thing.", why: "Players can learn to read the hints, and the scout gets a voice.", see: ["map"] },
+        { s: "decided", t: "Beating an elite also gives the loot and card of an ordinary fight.", why: "An elite takes the place of an ordinary fight, so the harder choice must never cost you a card.", see: ["elites", "voyage"] },
         { s: "decided", t: "Ordinary enemies have no names and no memory. Only elites come back.", see: ["elites"] },
         { s: "decided", t: "A rival is an elite you have history with. You beat them, they sank you, or they stole a prize from your village.", why: "One idea covers every enemy who knows you.", see: ["elites", "village"] },
         { s: "decided", t: "Sparing a surrendered enemy yields intact cargo. Finishing them yields salvage. Different loot, not less, and no lasting consequence." },
@@ -646,7 +646,7 @@ window.GDD = {
           list: ["22 story events", "8 storms and passages", "6 wrecks", "4 mythic encounters"], see: ["map"] },
         { s: "risk", t: "Early players may meet all 40 and start seeing repeats. New encounters should arrive steadily after that.", see: ["production"] }
       ],
-      numbers: ["Cards per reward offer", "How much loot a fight gives", "The reduced offer when an enemy escapes"]
+      numbers: ["Cards per reward offer", "How much loot a fight gives"]
     },
 
     {
@@ -721,16 +721,19 @@ window.GDD = {
         { s: "decided", t: "The voyage only fits its length if normal fights sit at 2–3 minutes.", see: ["voyage"] },
         { s: "decided", t: "Lasting effects in a fight count down. Each one shows how many turns are left.", why: "One small number is easy to read." },
         { s: "decided", t: "Getting the same effect again adds turns. It never makes the effect stronger.", why: "No single trick can take over a fight, and it is easier to balance." },
+        { s: "decided", t: "There are four lasting effects.", why: "You can learn them all in one evening. Each captain leans on one, and anybody can start a fire.",
+          list: ["On fire: an area loses a little HP each turn", "Hooked: the ship cannot change range. Thorgrim's favourite", "Beyond repair: an area cannot be repaired. Thora's favourite", "Shaken: the ship hits less hard. Eirikur's favourite"], see: ["roster", "areas"] },
+        { s: "decided", t: "Repairing a burning area mends it and puts the fire out.", why: "There is nothing new to learn. It costs timber like any repair, so fire is worse when timber is low.", see: ["areas", "resources"] },
         { s: "decided", t: "Most fights are one against one." },
         { s: "decided", t: "The player cannot flee and cannot surrender. The decision to fight is made on the map.", see: ["stakes"] },
         { s: "risk", t: "If fights routinely pass four minutes, something must be cut, not accommodated." },
         { s: "risk", t: "About 25 card plays in a 2–3 minute fight is roughly six seconds per play, enemy turns included." },
         { s: "risk", t: "This is a large system. Do not claim 'simpler than FTL' until a playtester says so." },
         { s: "risk", t: "Every elite adds a few minutes. A route with several could push a voyage past the hour.", see: ["voyage", "map"] },
-        { s: "open", t: "Which lasting effects are there?", rec: "Four. On fire: an area loses a little HP each turn. Hooked: the ship cannot change range. Shaken: the ship hits less hard. Beyond repair: an area cannot be repaired.", see: ["roster", "areas"] },
-        { s: "open", t: "How do you put out a fire?", rec: "Repair the burning area. That mends it and puts the fire out.", see: ["areas"] }
+        { s: "risk", t: "An area that is on fire and beyond repair cannot be put out. That pair could be too strong, on either side." },
+        { s: "open", t: "Can the Hull catch fire?", rec: "No. Only the other four areas burn, so a fire never sinks a ship by itself.", see: ["areas"] }
       ],
-      numbers: ["Turns in a normal fight", "How many turns each lasting effect adds"]
+      numbers: ["Turns in a normal fight", "How many turns each lasting effect adds", "How much HP a fire takes each turn", "How much less a shaken ship hits"]
     },
 
     {
@@ -941,6 +944,7 @@ window.GDD = {
         { s: "decided", t: "Three ways to win: sink them, force a surrender, or neutralise them until they withdraw." },
         { s: "decided", t: "Neutralised means Weapons disabled. All of an enemy's offence lives there, card-jamming included." },
         { s: "decided", t: "Most neutralised enemies withdraw after a few turns and take their loot. With their Sail wrecked, they cannot leave.", see: ["foes"] },
+        { s: "decided", t: "You still get the full card pick when an enemy withdraws.", why: "It is a real way to win, and the one Thora uses most.", see: ["events", "roster"] },
         { s: "decided", t: "Zealots, berserkers, fire ships, elites and bosses never withdraw." },
         { s: "decided", t: "Zealots, elites and bosses repair and re-arm, so neutralising them only buys time." },
         { s: "decided", t: "Disabling areas never beats an enemy that does not leave.", why: "If it will not go away, you have to finish it: sink it, or make it yield.", see: ["places"] },
