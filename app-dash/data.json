@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T20:38:23+00:00",
+ "generatedAt": "2026-12-24T21:25:41+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -160,7 +160,16 @@
       "base": "master"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 183,
+      "title": "Larger text, Voice Control, safer forms and a Haptics switch",
+      "draft": false,
+      "createdAt": "2026-12-24T21:25:17+00:00",
+      "branch": "next/first-batch",
+      "base": "master"
+     }
+    ],
     "local": {
      "branch": "master",
      "uncommitted": 0,
@@ -173,7 +182,7 @@
      "aheadOfBase": 0,
      "comparedTo": "master",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 1
     }
    },
    "readiness": {
@@ -362,6 +371,11 @@
      "priority": 2,
      "title": "Test build 5302 of Presang 1.1.1, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+    },
+    {
+     "priority": 5,
+     "title": "Review “Larger text, Voice Control, safer forms and a Haptics switch” in Presang",
+     "why": "#183 has been open since 2026-12-24."
     }
    ],
    "numbers": {
@@ -3376,7 +3390,24 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 124,
+      "title": "Workout: use the machine or the free weights for the same lift, and a machine shoulder press",
+      "draft": false,
+      "createdAt": "2026-12-24T21:14:32+00:00",
+      "branch": "machine-or-free-weights",
+      "base": "main"
+     },
+     {
+      "number": 123,
+      "title": "Workout: Go stays on the next set, steps you can swipe and stop, a rest that can stay small",
+      "draft": false,
+      "createdAt": "2026-12-24T21:06:24+00:00",
+      "branch": "workout-go-steps-small-rest",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -3389,7 +3420,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 4
     }
    },
    "readiness": null,
@@ -3569,7 +3600,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Go through the 2 open pull requests in Extra Gear",
+     "why": "#123 has been open since 2026-12-24."
+    }
+   ],
    "numbers": null,
    "aso": null
   },
