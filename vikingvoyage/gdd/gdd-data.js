@@ -134,7 +134,7 @@ window.GDD = {
         { s: "decided", t: "Stacked drawbacks are what makes a long chain harder. The world never scales.", why: "Later voyages are harder because the captain is rich and increasingly haunted, not because enemies grew.", see: ["prize"] },
         { s: "decided", t: "Which saga to take first is the chain's strategy: which boon you want longest, which drawback you can live with." },
         { s: "decided", t: "Home is the best port in the game.",
-          list: ["Full repair and refit, for silver", "The travelling salesman", "Re-equip consumables from the chest", "Free crew reassignment"] },
+          list: ["Full repair and refit, for silver", "The travelling salesman", "Re-equip consumables from the chest", "Free crew reassignment", "Choose how much silver to take along"] },
         { s: "decided", t: "The starting-deck builder is pre-expedition only. Mid-chain the deck changes through rewards and paid removal." },
         { s: "decided", t: "Each saga at most once per expedition, unless its voyage was cancelled to defend the village. The chain is three sagas in any order, then the convergence.", see: ["village", "production"] },
         { s: "decided", t: "Defeat at sea ends the expedition. No checkpoints, no retries.", see: ["defeat"] },
@@ -216,16 +216,19 @@ window.GDD = {
         { s: "decided", t: "Defeat means the ship is lost at sea: its Hull HP reached zero." },
         { s: "decided", t: "Defeat at sea ends the expedition, wherever in the chain it happens. A fight in the village's own fjord is the one exception.", see: ["village"] },
         { s: "decided", t: "Kept on defeat.",
-          list: ["Crew levels earned", "Consumables recovered along the way", "Every saga already brought home", "Silver banked at earlier homecomings", "The village, and every prize stored in it"] },
+          list: ["Crew levels earned", "Some of the items you found along the way", "Every saga already brought home", "Silver you left at home", "The village, and every prize stored in it"] },
         { s: "decided", t: "Lost on defeat.",
-          list: ["The ship build and its upgrades", "Specialists", "Cargo", "Any prize aboard", "Silver earned since the last homecoming", "Unused items you took from home"] },
+          list: ["The ship build and its upgrades", "Specialists", "Cargo", "Any prize aboard", "All silver aboard: what you took and what you earned", "Unused items you took from home", "The rest of the items you found"] },
         { s: "decided", t: "Silver only becomes safe at a homecoming.", why: "It gives 'set out again or conclude' a real stake, and stops defeat being cheap." },
         { s: "decided", t: "Items you took from home and never used go down with the ship.", why: "It gives players a reason to use them, and not save them forever.", see: ["progression"] },
+        { s: "decided", t: "Some of the items you found on the voyage wash ashore with you. Which ones is random.", why: "Even a defeat brings something home, and that matters most to a new player.", see: ["progression"] },
+        { s: "decided", t: "You choose how much silver to take from home. If the ship sinks, it is gone.", why: "It is a gamble before every voyage: more to spend at sea, and more to lose.", see: ["resources"] },
         { s: "decided", t: "A saga banked at a homecoming is permanent, whatever happens later." },
         { s: "decided", t: "A broken chain still counts toward the convergence for every saga it brought home." },
         { s: "risk", t: "The loss is severe by design. What is kept must be enough to sail again better equipped." },
-        { s: "open", t: "Is the purse brought from home also lost on defeat, or only what the expedition earned?", rec: "Leave it at home. Banked silver is spent at home, and silver earned at sea is spent in ports. Then sinking never touches what you banked." }
-      ]
+        { s: "risk", t: "One bad defeat can empty the purse for every captain, because they share it. The game should show what is at stake before you sail.", see: ["progression"] }
+      ],
+      numbers: ["How many found items wash ashore after a defeat"]
     },
 
     {
@@ -450,7 +453,7 @@ window.GDD = {
         { s: "decided", t: "The number of consumable slots is fixed. Everyone has the same number from the start.", why: "Every fight can be balanced for one number of items, and there is no unlock system to build." },
         { s: "decided", t: "Unlocked cards widen what a starting deck can be built from. They are discovered during voyages." },
         { s: "decided", t: "Before an expedition sails.",
-          list: ["Choose a captain", "Customise the starting deck", "Equip consumables", "Visit the travelling salesman"] },
+          list: ["Choose a captain", "Customise the starting deck", "Equip consumables", "Visit the travelling salesman", "Choose how much silver to take"] },
         { s: "decided", t: "The salesman sells consumables, cards and more." },
         { s: "decided", t: "The village is also the home screen. It holds everything you do before sailing.",
           list: ["Captain select", "The deck builder", "The consumable chest", "The travelling salesman", "The hall of prizes"], see: ["village"] },
