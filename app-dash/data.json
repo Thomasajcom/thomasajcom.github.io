@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T21:29:06+00:00",
+ "generatedAt": "2026-12-24T21:39:25+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3176,28 +3176,29 @@
      "The first build. Strength training for people whose main sport is something else.",
      "• YOUR SPORT. Pick running, cycling, swimming or triathlon. Extra Gear lights up the muscles that sport needs on a body, and you add or remove what you like. Want arms anyway? Tap them.",
      "• TWO QUESTIONS. Where are you, and what does your sport ask of you today. Train in one place only, and it is one.",
-     "• ONE SHORT PLAN. Up to six exercises, machines first at the gym, each with a moving picture, where to find it and three steps. Hard run today means no leg work. Hard swim today means nothing for the shoulders. Swap any exercise, or add more.",
-     "• YOUR GYMS. A machine your gym does not have, or an exercise you would rather not do there? Leave it out and it is not suggested there again. Put it back when you like. Name your gyms and pick the one you are at.",
+     "• ONE SHORT PLAN. Up to six exercises, machines first at the gym, each with a moving picture, where to find it and steps to swipe through. Hard run today means no leg work. Hard swim today means nothing for the shoulders. Swap any exercise, machine for free weights, or add more.",
+     "• YOUR GYMS. A machine your gym does not have, or an exercise you would rather not do there? Leave it out, and put it back when you like. Name your gyms and pick the one you are at.",
      "• YOUR WHOLE PLAN. The Plan tab shows every session made from your choices. Swipe between them: the muscles each one reaches, and every exercise and piece of equipment as a picture.",
-     "• EVERY EXERCISE. Browse all 34, with the muscles each one works and how much skill it takes. Each one keeps your numbers: times done, heaviest weight, what you did last time.",
-     "• INJURY PREVENTION. Neck, knees, shins, Achilles, hips, hamstrings, lower back or shoulders: pick what you want to stay ahead of trouble in, and each session gets an exercise or two for it. Never on the day your sport needs them.",
+     "• EVERY EXERCISE. Browse all 35, with the muscles each one works and how much skill it takes. Each one keeps your numbers: times done, heaviest weight, what you did last time.",
+     "• INJURY PREVENTION. Neck, knees, shins, Achilles, hips, hamstrings, lower back or shoulders: pick what to stay ahead of trouble in, and each session gets an exercise or two for it. Never on the day your sport needs them.",
      "• TELL IT ANYTHING. Write \"sore knee, only 20 minutes\" and the plan bends around it. It is read on your iPhone and goes nowhere.",
-     "• ONE TAP PER SET. Each exercise shows its target: last time's weight, a step heavier when you made every rep without going all out. Change it only when today is different.",
-     "• A REST YOU CAN SEE. Put the phone on the floor: the seconds fill the screen, and all of it lights up when it is time to go. The screen stays on while you train. Get the next weight ready while you wait. In another app, or with the phone locked, a notification can tell you when the rest ends.",
-     "• PICK UP WHERE YOU WERE. Take a call or change the music. The exercise, the rest and your answers are there when you come back.",
+     "• ONE TAP PER SET. Each exercise shows its target: last time's weight, a step heavier when you made every rep without going all out.",
+     "• A REST YOU CAN SEE. Put the phone on the floor: the seconds fill the screen, and it all lights up when it is time to go. The next set then says Go until you log it. Read its steps and set its weight while you wait. Or keep the rest small, in the Log button. A notification can tell you when it ends.",
+     "• PICK UP WHERE YOU WERE. Take a call. The exercise, the rest and your answers are there when you come back.",
      "• HOW HARD. Easy, good, hard or all out, one tap after a set. A set that went all out keeps the weight next time.",
      "• WHO SHOWS IT. A dog, somebody's gran, a viking, a skeleton, a chicken: twelve characters can show you the exercises. The moves are the same, the breaks between sets are not. Rather have it plain? Keep it serious, in Settings.",
      "• A CHEER FOR EACH SET. And a weight heavier than ever is a new best.",
      "• PUT IT RIGHT. Change any set you logged, today or last week, and open today's workout again if you logged it too early.",
-     "• KILOS OR POUNDS. Kilos and kilometres, or pounds and miles. Weights go up in steps the equipment has, and you can pick another.",
+     "• KILOS OR POUNDS. With kilometres or miles. Weights go up in steps the equipment has, and you can pick another.",
      "• EACH ARM. Log left and right apart, or skip a side.",
      "• NOTES. Write down the seat, the pad or the height of the box once. It is there next time at that gym.",
      "• THE END OF A WORKOUT. Your sets, the weight moved, any new best. Tap the body where you felt it most, and History keeps it.",
-     "• ON THE BODY. The first screen shows what comes next, your last workout and your load, each lit on a body.",
+     "• ON THE BODY. The first screen shows what comes next at each place, your last workout and your load, each lit on a body.",
+     "• LATELY. Your last 7, 14 or 30 days, with how far you ran, rode or swam. Tap a day to see what you did.",
      "• HISTORY AND STATS. This month as a calendar, workouts per week, and what got heavier.",
      "• WHERE THE WORK WENT. One body beside the list of muscles. Each is bright when the work is fresh and fades over 10 days without it.",
      "• LIGHT, DARK, YOUR COLOUR. Follow your iPhone, or pick for yourself. Five colours.",
-     "• YOUR RUNS, RIDES AND SWIMS. With Apple Health, they show up next to your strength days. Saving your strength sessions to Health is a switch of its own, off until you turn it on.",
+     "• YOUR RUNS, RIDES AND SWIMS. With Apple Health, they show up next to your strength days. Saving strength sessions to Health is a switch of its own, off at first.",
      "• YOUR LOG IS YOURS. Save a copy as a file, and bring it back when you like.",
      "• FOR MORE EYES AND HANDS. Works with VoiceOver, Voice Control, Switch Control and large text.",
      "• SIRI. Ask \"What's my workout in Extra Gear\" and it reads you the plan. Hold the icon to start one."
@@ -3213,8 +3214,26 @@
     "url": "https://github.com/Thomasajcom/also-lift",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-24T20:37:23+00:00",
+    "lastCommitAt": "2026-12-24T21:38:26+00:00",
     "merged": [
+     {
+      "number": 125,
+      "title": "Today: one card per place with what is coming up, and Lately with distance, 7, 14 or 30 days and days to tap",
+      "mergedAt": "2026-12-24T21:38:27+00:00",
+      "base": "main"
+     },
+     {
+      "number": 124,
+      "title": "Workout: use the machine or the free weights for the same lift, and a machine shoulder press",
+      "mergedAt": "2026-12-24T21:38:18+00:00",
+      "base": "main"
+     },
+     {
+      "number": 123,
+      "title": "Workout: Go stays on the next set, steps you can swipe and stop, a rest that can stay small",
+      "mergedAt": "2026-12-24T21:38:05+00:00",
+      "base": "main"
+     },
      {
       "number": 121,
       "title": "A dog, a viking or somebody's gran can show the exercises, with a switch to keep it serious",
@@ -3390,32 +3409,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 125,
-      "title": "Today: one card per place with what is coming up, and Lately with distance, 7, 14 or 30 days and days to tap",
-      "draft": false,
-      "createdAt": "2026-12-24T21:28:51+00:00",
-      "branch": "today-two-cards-lately",
-      "base": "main"
-     },
-     {
-      "number": 124,
-      "title": "Workout: use the machine or the free weights for the same lift, and a machine shoulder press",
-      "draft": false,
-      "createdAt": "2026-12-24T21:14:32+00:00",
-      "branch": "machine-or-free-weights",
-      "base": "main"
-     },
-     {
-      "number": 123,
-      "title": "Workout: Go stays on the next set, steps you can swipe and stop, a rest that can stay small",
-      "draft": false,
-      "createdAt": "2026-12-24T21:06:24+00:00",
-      "branch": "workout-go-steps-small-rest",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -3428,7 +3422,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 4
+     "worktrees": 1
     }
    },
    "readiness": null,
@@ -3608,13 +3602,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Go through the 3 open pull requests in Extra Gear",
-     "why": "#123 has been open since 2026-12-24."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   },
