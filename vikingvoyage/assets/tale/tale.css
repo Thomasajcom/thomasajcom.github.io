@@ -1,0 +1,64 @@
+/* Tall Tale — cards and interface. Shared by every page in this folder. */
+:root{--ink:#2A1245;--paper:#FFF6DF;--paper2:#FFE9BF;--red:#F2413A;--sun:#FFC72E;--sea:#19AFC8;--plum:#5B34A6;--wrong:#C6FF3D;--head:"Skranji","Trebuchet MS",sans-serif;--text:"Baloo 2","Trebuchet MS",sans-serif}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:8px 26px 6px;border:4px solid var(--ink);border-radius:20px 26px 18px 28px/24px 18px 28px 20px;background:var(--paper);color:var(--ink);font:700 22px/1.1 var(--head);text-decoration:none;cursor:pointer;box-shadow:inset 0 -7px 0 #EBC98F,0 5px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:inset 0 -7px 0 #EBC98F,0 8px 0 var(--ink)}
+.btn:active{transform:translateY(4px);box-shadow:inset 0 -3px 0 #EBC98F,0 1px 0 var(--ink)}
+.btn.go{background:var(--red);color:#fff;box-shadow:inset 0 -7px 0 #B3213F,0 5px 0 var(--ink);text-shadow:0 2px 0 #8A1638}
+.btn.go:hover{box-shadow:inset 0 -7px 0 #B3213F,0 8px 0 var(--ink)}.btn.go:active{box-shadow:inset 0 -3px 0 #B3213F,0 1px 0 var(--ink)}
+.btn.sm{min-height:44px;padding:4px 16px 2px;font-size:17px;border-width:3px}
+.btn[aria-pressed=true]{background:var(--sun);box-shadow:inset 0 -7px 0 #E08A1E,0 5px 0 var(--ink)}
+.panel{background:var(--paper);color:var(--ink);border:5px solid var(--ink);border-radius:26px 34px 24px 36px/32px 24px 36px 26px;box-shadow:inset 0 0 0 5px #fff,inset 0 -14px 0 var(--paper2),0 9px 0 rgba(42,18,69,.55)}
+.sign{background:repeating-linear-gradient(177deg,transparent 0 21px,rgba(122,50,30,.35) 21px 24px),linear-gradient(#F0A55A,#D9803A);color:#fff;border:4px solid var(--ink);border-radius:10px 16px 8px 14px;box-shadow:inset 0 4px 0 #FFD08A,0 6px 0 var(--ink);font:700 24px/1.1 var(--head);text-shadow:0 3px 0 #7E3A28,0 0 3px #7E3A28}
+.ic{display:inline-block;vertical-align:middle;flex:none}
+.mug{display:block;width:100%;height:100%;overflow:visible}.mugn{font:700 40px/1 var(--head);text-anchor:middle;fill:#fff;stroke:var(--ink);stroke-width:9px;paint-order:stroke;stroke-linejoin:round}
+.die text{font:700 42px/1 var(--head);text-anchor:middle;fill:#fff;stroke:var(--ink);stroke-width:10px;paint-order:stroke;stroke-linejoin:round}
+
+/* cards: 188 by 263 in the hand, 376 by 526 up close. Two layouts, never one scaled. */
+.card{position:relative;display:block;width:188px;height:263px;padding:0;border:4px solid var(--ink);border-radius:15px 19px 14px 20px/18px 14px 20px 15px;background:var(--c);color:var(--ink);text-align:left;font:600 14px/1.18 var(--text);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 5px 0 var(--ink)}
+button.card,button.cap,button.item{cursor:pointer}
+.card>span{position:absolute}.card .pic{left:4px;top:4px;width:172px;height:99px;overflow:hidden;border-radius:9px 12px 0 0;border-bottom:4px solid var(--ink);box-sizing:content-box}.card .pic canvas{display:block}
+.card .body{left:4px;right:4px;top:107px;bottom:4px;background:var(--paper);border-radius:0 0 13px 10px;padding:15px 9px 5px;display:flex;flex-direction:column;gap:2px}
+.card .t{position:absolute;left:-9px;right:-9px;top:-19px;min-height:30px;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px 6px 1px;background:var(--c);color:#fff;font:700 16px/1 var(--head);border:3px solid var(--ink);border-radius:5px 9px 6px 10px;transform:rotate(-1.6deg);text-shadow:0 2px 0 var(--ink),0 0 2px var(--ink),0 0 2px var(--ink)}
+.card .cost{left:-15px;top:-17px;width:47px;height:54px}.card .stat{right:4px;top:4px;filter:none}
+.rng{display:inline-flex;align-items:center;gap:3px;font-weight:700;font-size:13px;color:#6A4A92}.rng i{width:9px;height:9px;border-radius:50%;border:2px solid currentColor}.rng i.on{background:var(--red);border-color:var(--ink);width:11px;height:11px}.rng i:last-of-type{margin-right:3px}
+.card .sure{display:block;font-size:15px}
+.card .roll{margin-top:auto;display:flex;gap:6px;align-items:center;font-size:12.500px;line-height:1.08;padding:4px 6px 3px;background:#FFE08A;border-radius:7px 9px 8px 10px}.card .roll strong{font:700 18px/1 var(--head)}
+.card .who{left:34px;top:-13px;padding:3px 9px 1px;background:var(--paper);border:3px solid var(--ink);border-radius:9px;font:700 13px/1.1 var(--head);z-index:1;white-space:nowrap}.who i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);margin-left:2px}
+.card.crewed{box-shadow:inset 0 0 0 3px #FFE58A,0 5px 0 var(--ink)}
+.card .stop{left:-10px;right:-10px;top:42px;padding:6px 4px 4px;text-align:center;background:var(--ink);color:#fff;font:700 16px/1 var(--head);transform:rotate(-5deg);z-index:2}
+.dead{background:#A698B8}.dead .pic{filter:grayscale(.85) brightness(1.1)}.dead .body{background:#EDE4EA;color:#6B5A86}.dead .t{background:#8B7AA8}.dead .roll{background:#DCD0DC}.dead.is-hurt .stop{background:#FFE3EC;color:var(--ink);border-radius:18px;border:3px solid var(--ink)}.dead.is-timber .stop{background:#D9803A;border:3px solid var(--ink)}
+.junk{background:#D8CCD8;border-style:dashed}.junk .t{background:#EFE6EC;color:#6B5A86;text-shadow:none;font-size:14px}.junk .body{background:#F6EFF2;color:#6B5A86}.junk .roll{background:#E3D8E2}.junk .roll b{margin:0}.junk .roll{display:block}
+.full{width:376px;height:526px;font-size:20px;border-width:6px;border-radius:26px 32px 24px 34px/30px 24px 34px 26px;box-shadow:inset 0 0 0 5px rgba(255,255,255,.35),0 10px 0 rgba(42,18,69,.8)}
+.full .pic{left:6px;top:6px;width:352px;height:202px;border-radius:16px 20px 0 0;border-bottom-width:5px}.full .body{left:6px;right:6px;top:212px;bottom:6px;padding:28px 18px 8px;gap:6px;border-radius:0 0 22px 18px}
+.full .t{font-size:28px;min-height:48px;top:-27px;left:-14px;right:-14px;border-width:4px}.full .cost{width:82px;height:94px;left:-24px;top:-28px}.full .stat{right:8px;top:8px}.full .rng{font-size:17px}.full .sure{font-size:23px;line-height:1.15}.full .roll{font-size:18px;padding:6px 12px 4px;gap:12px;margin-top:0;line-height:1.12}.full .roll:first-of-type{margin-top:auto}.full .roll strong{font-size:32px;min-width:66px}.full .roll small{display:block;font-size:13.500px;color:#7A5A2A}.full .luck{background:#FFF0C4}.full em{font-size:17px;color:#6A4A92;margin-top:auto}.full .who{left:74px;top:-18px;font-size:19px;padding:6px 14px 3px}.full .who i{width:13px;height:13px}
+
+/* the captain: portrait first. Rest 252 by 263, open 378 wide. */
+.cap{position:relative;display:block;width:252px;height:263px;padding:0;border:4px solid var(--ink);border-radius:18px 24px 16px 26px/22px 18px 26px 18px;background:var(--c);color:var(--ink);text-align:left;font:600 15px/1.2 var(--text);box-shadow:inset 0 0 0 4px var(--sun),0 5px 0 var(--ink)}
+.cap .pic{position:absolute;left:4px;top:4px;overflow:hidden;border-radius:12px 18px 0 0;background:radial-gradient(circle at 40% 40%,#FFF3A8,var(--sun) 40%,transparent 75%),var(--c)}.cap .pic canvas{display:block}
+.cap>.t{position:absolute;left:-7px;top:134px;padding:6px 14px 3px;background:var(--red);color:#fff;font:700 20px/1 var(--head);border:3px solid var(--ink);border-radius:5px 10px 6px 11px;transform:rotate(-1.5deg);text-shadow:0 2px 0 var(--ink),0 0 2px var(--ink);z-index:1;white-space:nowrap}
+.cap .ab{position:absolute;left:4px;right:4px;top:160px;bottom:4px;padding:13px 12px 6px 60px;background:var(--paper);border-top:4px solid var(--ink);border-radius:0 0 20px 12px}.cap .ab>b{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font:700 18px/1.1 var(--head)}.cap .ab small{font:700 12px/1 var(--text);color:#6A4A92;white-space:nowrap}.cap:not(.open) .ab>b{white-space:nowrap}.cap:not(.open) .ab small{position:absolute;left:60px;bottom:5px}.cap .ab .cost{position:absolute;left:4px;top:14px;width:50px;height:58px}
+.cap .curse{position:absolute;right:8px;top:8px;padding:4px 9px 2px;background:var(--ink);color:#fff;border-radius:9px;font-weight:700;font-size:13px;z-index:1}
+.spent .ab{color:#8B7AA8;background:#EDE4EA}.spent .ab b,.spent .ab span:last-child{text-decoration:line-through}.spent .ab small{text-decoration:none;color:var(--red)}
+.cap.open{width:378px;height:auto;min-height:526px;font-size:17px;padding:236px 0 14px}.cap.open>.t{top:206px;font-size:28px}.cap.open .ab{position:relative;top:auto;left:auto;right:auto;bottom:auto;margin:0 4px;padding:26px 18px 12px 78px;border-radius:0;display:block}.cap.open .ab .cost{width:62px;height:72px;top:22px;left:8px}.cap.open .ab>b{font-size:23px;margin-bottom:4px}.cap.open .ab small{font-size:14px}
+.cap.open .pas,.cap.open em{display:block;margin:0 4px;padding:6px 18px;background:var(--paper)}.cap.open em{color:#6A4A92;border-radius:0 0 26px 16px;padding-bottom:12px}
+.stats{display:flex;justify-content:space-between;gap:4px}.stats>span{display:grid;justify-items:center;padding:4px 7px 2px;border-radius:10px;min-width:52px;line-height:1.05}.stats b{font:700 21px/1.1 var(--head)}.stats small{font-size:13px}.stats .best{background:var(--sun);box-shadow:0 0 0 3px var(--ink)}.stats .worst{opacity:.6;border:2px dashed #8B7AA8}
+.cap .stats{margin:0 4px;padding:6px 14px 8px;background:var(--paper)}
+
+.item{position:relative;width:98px;height:127px;border:4px solid var(--ink);border-radius:16px 20px 14px 18px;background:radial-gradient(circle at 50% 40%,#fff,#BDEBF2);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 3px 4px;box-shadow:0 5px 0 var(--ink)}.item b{font:700 13px/1 var(--head);text-align:center}.item canvas{margin-bottom:1px}.item .cost{position:absolute;left:-12px;top:-13px;width:36px;height:42px}
+.bar{display:block;height:26px;border:4px solid var(--ink);border-radius:13px;background:#EADFF0;overflow:hidden;box-shadow:0 3px 0 var(--ink)}.bar i{display:block;height:100%;background:linear-gradient(#FF8A6B 30%,var(--red) 31% 70%,#C4203F 71%);border-right:4px solid var(--ink);transition:width .5s}.bar.foe i{background:linear-gradient(#B79BE8 30%,#8A5FD6 31% 70%,var(--plum) 71%)}
+/* one part of a ship. Whole, cracked, or in two halves: readable without colour. */
+.mark{display:grid;justify-items:center;width:64px;padding:0;border:0;background:none;color:#fff;font:700 15px/1 var(--head);text-align:center}
+.mark .dot{width:54px;height:54px;border-radius:50%;border:4px solid var(--ink);background:var(--paper);display:grid;place-items:center;box-shadow:0 4px 0 var(--ink);position:relative}.mark.foe .dot{background:#E6D7FA}
+.mark b{margin-top:-9px;position:relative;min-width:32px;padding:4px 7px 2px;background:var(--red);border:3px solid var(--ink);border-radius:10px;font-size:16px}.mark.foe b{background:var(--plum)}.mark small{font:700 14px/1 var(--head);margin-top:3px;text-shadow:0 0 3px var(--ink),0 0 3px var(--ink),0 0 3px var(--ink),0 2px 0 var(--ink)}
+.mark.hurt .dot{border-style:dashed;transform:rotate(-9deg)}.mark.hurt .dot::after{content:"";position:absolute;left:24px;top:-5px;width:9px;height:34px;background:var(--ink);clip-path:polygon(20% 0,90% 0,60% 38%,100% 42%,30% 100%,50% 56%,0 52%)}
+.mark.out .dot{background:#C9BED2;clip-path:polygon(0 0,46% 0,36% 34%,50% 50%,36% 72%,44% 100%,0 100%,0 0,56% 0,100% 0,100% 100%,56% 100%,48% 74%,62% 50%,48% 32%,58% 0)}.mark.out b{background:#6B5A86}
+button.mark{cursor:pointer}.mark.aim .dot{animation:aim .7s ease-in-out infinite alternate;background:var(--sun)}@keyframes aim{to{transform:scale(1.16)}}
+/* everybody says what they are about to do */
+.say{background:#fff;color:var(--ink);border:5px solid var(--ink);border-radius:34px 40px 36px 30px/32px 36px 30px 38px;padding:12px 22px 9px;font:600 18px/1.15 var(--text);position:relative}.say b.shout{display:block;font:700 26px/1 var(--head)}
+.say::after,.say::before{content:"";position:absolute;left:var(--tx,60%);bottom:-34px;border:solid transparent;border-width:34px 10px 0 26px;border-top-color:var(--ink)}.say::after{bottom:-21px;margin-left:7px;border-width:24px 6px 0 18px;border-top-color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* the name of the game: Scenes.logo() */
+.logo{width:100%;display:block;overflow:visible;filter:none}.logo text{font-family:Skranji,sans-serif;font-weight:700;text-anchor:middle;stroke-linejoin:round}.l1 text{fill:var(--ink);stroke:var(--ink);stroke-width:42}.l1{transform:translateY(12px)}.l2 text{fill:#B3213F;stroke:#B3213F;stroke-width:15}.l2 g,.l1 g{visibility:hidden}.l3 text{fill:url(#lg);stroke:#FFF9D6;stroke-width:4;paint-order:stroke}

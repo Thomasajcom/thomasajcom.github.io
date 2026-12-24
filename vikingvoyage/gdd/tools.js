@@ -23,6 +23,12 @@
       { name: "Cards and captains", tag: "New", note: "Every kind of card, in every state.", href: "../assets/look/cards.html" },
       { name: "Every screen", tag: "New", note: "Title, map, port, village, feast and the rest, to click through.", href: "../assets/look/screens.html#title" }
     ] },
+    { title: "The look: Tall Tale", items: [
+      { name: "The look", tag: "New", note: "The saga as it gets told at the feast. Bright, bold and funny. Start here.", href: "../assets/tale/index.html" },
+      { name: "The battle", tag: "New", note: "The enemy shouts what comes next. Best on a computer.", href: "../assets/tale/screens.html#battle" },
+      { name: "Cards and captains", tag: "New", note: "Every kind of card, in every state.", href: "../assets/tale/cards.html" },
+      { name: "Every screen", tag: "New", note: "Title, map, feast, village and the rest, to click through.", href: "../assets/tale/screens.html#title" }
+    ] },
     { title: "Make", items: [
       { name: "Card Designer", tag: "Invite only", note: "Write cards and captains together. Saves by itself.", href: "https://claude.ai/artifact/KNoTUK3AfiKXu5S4rcuHaL" },
       { name: "Card Forge", tag: "Older", note: "The first card tool. Saves in your own browser.", href: LIVE + "cardcreator/" },

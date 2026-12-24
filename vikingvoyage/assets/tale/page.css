@@ -1,0 +1,6 @@
+/* Tall Tale — the pages that explain the look (index.html, cards.html). */
+html{background:var(--paper);scroll-behavior:smooth}body{margin:0;color:var(--ink);font:500 19px/1.45 var(--text);overflow-x:hidden}
+a{color:inherit}.w{width:min(1180px,100% - 40px);margin-inline:auto}h1,h2,h3{font-family:var(--head);font-weight:700;margin:0;line-height:1.05;text-wrap:balance}h2{font-size:clamp(34px,5vw,56px)}h3{font-size:25px}p{margin:0;max-width:64ch;text-wrap:pretty}
+.band{padding:clamp(52px,7vw,92px) 0;position:relative}.band>.w>p{margin-top:12px;font-size:21px}.band canvas{max-width:100%}
+.sky{background:#19AFC8;color:#fff}.sky a{color:#fff}.sun{background:var(--sun)}.plum{background:#3B1A8F;color:#fff}
+footer{background:var(--ink);color:#fff;padding:34px 0}footer a{color:var(--sun);margin-right:22px;font-weight:700}

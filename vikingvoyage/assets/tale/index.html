@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tall Tale: a look for Viking Voyage</title>
+<meta name="claude:search" content="Tall Tale is a bright cartoon art direction for Viking Voyage, a sea roguelite with cards and dice. The page shows its four rules, captains, cards, colours and lettering, and links to ten clickable screens. One of them is a battle you can play. It looks like a bold, inked comedy adventure game.">
+<meta name="description" content="A bright cartoon look for Viking Voyage: the saga as it gets told at the feast.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Skranji:wght@400;700&display=swap">
+<link rel="stylesheet" href="tale.css"><link rel="stylesheet" href="page.css">
+<style>
+.hero{position:relative;height:clamp(600px,58vw,820px);overflow:hidden;background:#19AFC8;color:#fff}.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .w{position:relative;padding-top:clamp(16px,2.4vw,34px)}.hero .logo{width:min(600px,92%)}.hero p{font-size:clamp(20px,2vw,25px);line-height:1.25;font-weight:700;max-width:25em;margin:6px 0 22px;text-shadow:0 0 7px #0B5E8C,0 0 7px #0B5E8C,0 0 3px #0B5E8C}
+.go-row{display:flex;flex-wrap:wrap;gap:14px}
+.rules{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:34px}.rule{border:5px solid var(--ink);border-radius:28px 36px 26px 38px;overflow:hidden;background:#fff;display:flex;flex-direction:column}.rule .art{height:236px;display:flex;justify-content:center;align-items:flex-end;overflow:hidden;border-bottom:5px solid var(--ink);background:#8AD9F8}.rule .txt{padding:20px 24px 22px}.rule p{margin-top:7px}
+.moods{gap:0}.moods figure{margin:0;flex:1 1 0;min-width:0;text-align:center;font:700 17px/1 var(--head)}.moods canvas{width:100%!important;height:auto!important;display:block}
+.art.inked{align-items:stretch;background:#19AFC8}.art.inked img{width:100%;height:100%;object-fit:cover;object-position:62% 60%}.art.two{background:#FF8FC4;align-items:flex-start;gap:0;cursor:pointer;border-width:0 0 5px;border-style:solid;border-color:var(--ink);padding:0;width:100%;position:relative}.art.two canvas{position:absolute;left:50%;top:0;transform:translateX(-50%);transition:clip-path .7s}.art.two .col{clip-path:inset(0 100% 0 0)}.art.two[aria-pressed=true] .col{clip-path:inset(0)}.art.two span{position:absolute;right:14px;bottom:12px}
+.art.bells{background:#3B1A8F;align-items:center;gap:8px}.bells canvas{width:100%!important;height:100%!important;object-fit:contain}
+.shots{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:26px 22px;margin-top:34px}.shots a{text-decoration:none;color:inherit;grid-column:span 4}.shots a:nth-child(n+7){grid-column:span 3}.shots img{display:block;width:100%;height:auto;aspect-ratio:16/9;border:5px solid var(--ink);border-radius:20px 26px 18px 28px;transition:transform .15s}.shots a:hover img{transform:translateY(-5px) rotate(-.7deg)}.shots b{display:block;font:700 22px/1.1 var(--head);margin-top:11px}.shots span{display:block;font-size:17px;line-height:1.3}.shots .wide{grid-column:span 8;grid-row:span 2}.shots .wide b{font-size:30px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px}.trio>div{border:5px solid var(--ink);border-radius:28px 36px 26px 38px;overflow:hidden;background:var(--paper)}.trio canvas{width:100%!important;height:auto!important;display:block;border-bottom:5px solid var(--ink)}.trio .txt{padding:16px 20px 20px;color:var(--ink)}.trio p{margin-top:6px;font-size:18px;line-height:1.35}
+.dyes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}.dyes>div{border:5px solid var(--ink);border-radius:24px 30px 22px 32px;overflow:hidden;background:#fff}.dyes i{display:flex;height:96px}.dyes i s{flex:1}.dyes p{padding:12px 18px 14px;font-size:18px;line-height:1.3}.dyes b{font:700 21px/1.1 var(--head);display:block;margin-bottom:3px}
+.skies{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}.skies figure{margin:0}.skies canvas{width:100%!important;height:auto!important;border:5px solid var(--ink);border-radius:18px 24px 16px 26px;display:block}.skies figcaption{font:700 19px/1 var(--head);margin-top:9px}
+.bits{display:flex;flex-wrap:wrap;align-items:center;gap:26px 34px;margin-top:34px}.bits .mugs{display:flex;gap:8px}.bits .mugs span{width:54px;height:62px}.icons{display:flex;flex-wrap:wrap;gap:16px;margin-top:30px}.icons span{width:66px;height:66px;border:4px solid var(--ink);border-radius:50%;background:#fff;display:grid;place-items:center}
+.type{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;margin-top:34px;align-items:start}.type .a{font:700 clamp(38px,6vw,72px)/1 var(--head)}.type .b{font-size:23px;line-height:1.35}
+.hand{display:flex;justify-content:center;gap:16px;margin-top:52px;flex-wrap:wrap}.hand .card:nth-child(1){transform:rotate(-4deg) translateY(10px)}.hand .card:nth-child(2){transform:rotate(-1.4deg)}.hand .card:nth-child(3){transform:rotate(1.4deg)}.hand .card:nth-child(4){transform:rotate(4deg) translateY(10px)}
+.talk{display:grid;gap:30px;margin-top:38px}.talk>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 40px;align-items:center}.talk .one{display:flex;align-items:center;gap:26px}.talk .me{flex-direction:row-reverse}.talk canvas{flex:none;border:5px solid #fff;border-radius:50%;background:#D9C2F2}.talk .me canvas{background:#FFC72E}.talk .bub{background:#fff;color:var(--ink);border-radius:26px 32px 24px 34px;padding:15px 22px 11px;font:700 clamp(19px,2.2vw,26px)/1.1 var(--head);flex:1;position:relative}.talk .bub::before{content:"";position:absolute;left:-17px;top:50%;margin-top:-10px;border:solid transparent;border-width:9px 20px 11px 0;border-right-color:#fff}.talk .me .bub::before{left:auto;right:-17px;border-width:9px 0 11px 20px;border-left-color:#fff}
+.honest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px;margin-top:32px}.honest h3{margin-bottom:6px}
+@media (max-width:860px){.talk>div{grid-template-columns:minmax(0,1fr)}.rules,.honest,.type{grid-template-columns:minmax(0,1fr)}.skies,.dyes{grid-template-columns:repeat(2,minmax(0,1fr))}.shots a,.shots a:nth-child(n+7){grid-column:span 6}.shots .wide{grid-column:span 12;grid-row:auto}.trio{grid-template-columns:minmax(0,1fr);max-width:400px;margin-inline:auto}}
+@media (max-width:560px){.dyes{grid-template-columns:minmax(0,1fr)}.shots a,.shots a:nth-child(n+7){grid-column:span 12}.rule .art{height:190px}.hero{height:720px}}
+</style>
+</head>
+<body>
+<header class="hero"><canvas id="sea" aria-hidden="true"></canvas><div class="w"><h1 id="name"></h1><p>Tall Tale: a look where you see the saga the way it gets told at the feast. Bigger, brighter, and not entirely true.</p><div class="go-row"><a class="btn go" href="screens.html#battle">Play the battle</a><a class="btn" href="screens.html#title">See every screen</a><a class="btn" href="cards.html">The cards</a></div></div></header>
+<main>
+<section class="band"><div class="w"><h2>Four rules hold it together</h2><div class="rules">
+<div class="rule"><div class="art moods" id="moods"></div><div class="txt"><h3>Ships have feelings</h3><p>The figurehead shows how a ship is doing. Yours grins, sweats, then wears a bandage. You can read a fight without reading a number.</p></div></div>
+<div class="rule"><div class="art inked"><img src="shots/battle.jpg" alt="A purple enemy ship with a thick ink outline, against hills that have none" width="1280" height="720"></div><div class="txt"><h3>An ink line means it matters</h3><p>Ships, people and buttons have a thick dark outline. Sea, sky and hills have none, so a busy picture still reads fast.</p></div></div>
+<div class="rule"><button type="button" class="art two" id="colour" aria-pressed="false" aria-label="Colour in Eirikur"></button><div class="txt"><h3>Not coloured in yet</h3><p>Anything locked, lost or missing is an empty page of a colouring book. Meeting Eirikur colours him in. Press him to see it.</p></div></div>
+<div class="rule"><div class="art bells" id="bells"></div><div class="txt"><h3>One wrong colour</h3><p>Sour green belongs to the prize alone. On the way home it spreads, and the colour goes out of everything else.</p></div></div>
+</div></div></section>
+
+<section class="band sky"><div class="w"><h2>Ten screens to click through</h2><p>Play the fight, build a palisade, tell the tale. Best on a computer.</p><div class="shots" id="shots"></div></div></section>
+
+<section class="band"><div class="w"><h2>Three captains, three shapes</h2><p>You should know each of them from the shadow alone.</p><div class="trio" id="trio"></div></div></section>
+
+<section class="band sun"><div class="w"><h2>Cards that shout</h2><p>One picture, one ribbon, one sentence. The energy cost is a mug of mead, and spent mugs are empty. The ribbon’s colour is the statistic that rolls.</p><div class="hand" id="hand"></div><div class="bits" id="bits"></div></div></section>
+
+<section class="band plum"><div class="w"><h2>Everybody talks back</h2><p>The jokes go everywhere: card names, shouts, buttons, even the error messages. One thing is never the joke, and that is the sentence that says what a card does.</p><div class="talk" id="talk"></div></div></section>
+
+<section class="band"><div class="w"><h2>Colour</h2><div class="dyes">
+<div><i><s style="background:#F2413A"></s><s style="background:#FFF3D1"></s><s style="background:#FFC72E"></s></i><p><b>You</b>Red, cream and gold. Your sail, your bars, your buttons.</p></div>
+<div><i><s style="background:#5B34A6"></s><s style="background:#B79BE8"></s><s style="background:#FF6B9A"></s></i><p><b>The enemy</b>Plum, lilac and hot pink. They are the only purple ships at sea.</p></div>
+<div><i><s style="background:#C6FF3D"></s><s style="background:#2A1245"></s></i><p><b>The prize, and the ink</b>Sour green is never used for anything else. Shadows and ink are deep violet, never grey or black.</p></div></div>
+<div class="skies" id="skies"></div></div></section>
+
+<section class="band sky"><div class="w"><h2>Lettering and icons</h2><div class="type"><div><div class="a">Has anybody seen my axe?</div><p style="margin-top:12px">Skranji: names, buttons, shouting. It looks cut with an axe by somebody in a good mood.</p></div><div><p class="b">Block 5 damage until your next turn. Repair 6 Hull. Uses timber.</p><p style="margin-top:12px">Baloo 2: everything you need to read. Round, sturdy, and clear when small.</p></div></div><div class="icons" id="icons"></div></div></section>
+
+<section class="band"><div class="w"><h2>What this does not settle</h2><div class="honest">
+<div><h3>It pulls against the written tone</h3><p>The design says grounded survival first, saga second. This look turns that around. The rules of the game can stay the same, but the mood would change, and so would the jokes.</p></div>
+<div><h3>Jokes wear out</h3><p>A shout you hear in every fight needs many versions. That is a lot of writing, and somebody has to do it. Each captain also needs a voice of their own.</p></div>
+<div><h3>Not drawn yet</h3><p>Choosing a saga, a port, coming home with a prize, choosing who stays, and settings. The raid only appears as a place on the map.</p></div>
+<div><h3>Words and numbers are placeholders</h3><p>Card names, amounts, odds and jokes are only there to fill the screens. None of them is a decision.</p></div>
+</div></div></section>
+</main>
+<footer><div class="w"><a href="screens.html#title">Every screen</a><a href="cards.html">The cards</a><a href="screens.html#battle">The battle</a></div></footer>
+<script src="ink.js"></script><script src="people.js"></script><script src="ships.js"></script><script src="places.js"></script><script src="parts.js"></script><script src="scenes.js"></script>
+<script>
+(function(){
+"use strict";
+var I=Ink,P=Parts,L=Places,$=function(i){return document.getElementById(i)};
+var fig=function(k,m,t){return "<figure>"+P.pic(k+":"+m,190,190,t)+"</figure>"};
+$("moods").innerHTML=fig("drake","happy","Your dragon, happy")+fig("drake","worried","Your dragon, worried")+fig("drake","hurt","Your dragon, hurt");
+$("colour").innerHTML=P.pic("capx:eirikur",250,325)+P.pic("cap:eirikur",250,325,"","col")+'<span class="btn sm">Colour him in</span>';
+$("colour").onclick=function(){var on=this.getAttribute("aria-pressed")!=="true";this.setAttribute("aria-pressed",on);this.querySelector("span").textContent=on?"Rub him out":"Colour him in"};
+$("bells").innerHTML=P.pic("bells:all",620,236,"The Bell asleep, cracking, and wide awake");
+$("shots").innerHTML=[["battle","The battle","The enemy shouts what comes next. Pick a card, then a part of their ship, and sink them.","wide"],["title","Title","Try the evening, the night and the storm."],["captains","Captains","Two to pick, and one not coloured in."],["map","Map","A painted chart, with danger marked in dots."],["encounter","Encounter","That was not a skerry."],["prize","The prize","Drag the slider, and watch the ship."],["feast","The feast","Choose how loudly to tell it."],["village","The village","Build a palisade. Then switch to evening."],["reward","Reward","Silver, timber and one new card."],["home","Washed home","Losing is a wet walk home, not a death."]].map(function(s){return '<a href="screens.html#'+s[0]+'" class="'+(s[3]||"")+'"><img src="shots/'+s[0]+'.jpg" alt="" width="1280" height="720" loading="lazy"><b>'+s[1]+"</b><span>"+s[2]+"</span></a>"}).join("");
+$("trio").innerHTML=["thorgrim","thora","eirikur"].map(function(c){var k=P.CAPS[c];return '<div><span style="display:block;background:repeating-conic-gradient(from 4deg at 50% 45%,rgba(255,255,255,.24) 0 11deg,transparent 11deg 22.500deg),'+P.STAT[k.s][1]+'">'+P.pic("cap:"+c,360,468,k.n)+'</span><div class="txt"><h3>'+k.n+"</h3><p>"+k.shape+"</p></div></div>"}).join("");
+$("hand").innerHTML=[["ram","thorgrim"],["arrows","thora"],["warcry","eirikur"],["shieldwall","thorgrim"]].map(function(c){return P.card(c[0],{cap:c[1]})}).join("");
+$("bits").innerHTML='<span class="mugs"><span>'+P.mug(1)+"</span><span>"+P.mug(1)+"</span><span>"+P.mug(0)+'</span></span><span style="width:84px">'+P.die(17)+"</span>"+P.item("pitch")+P.item("draught")+'<div class="say"><b class="shout">That sail is ugly!</b>4 to your Sail</div>'+["","hurt","out"].map(function(s,i){return P.mark("hull",[34,15,0][i],s)}).join("")+P.bar(31,40,0,200)+P.bar(20,40,1,200)+'<button class="btn go" type="button">End turn</button>';
+$("talk").innerHTML=[["Your boat will make lovely firewood!","thorgrim","My hat disagrees."],["Hey! I was holding that!","thora","I can sell you a new one."],["Our skald is better than your skald!","eirikur","Your skald asked me for a job."]].map(function(q){return '<div><div class="one">'+P.pic("boar:cross",104,104)+'<div class="bub">'+q[0]+'</div></div><div class="one me">'+P.pic("face:"+q[1],104,104,P.CAPS[q[1]].n)+'<div class="bub">'+q[2]+"</div></div></div>"}).join("");
+$("skies").innerHTML=[["day","Day"],["gold","Evening"],["night","Night"],["storm","Storm"]].map(function(t){return "<figure>"+P.pic("sky:"+t[0],320,220,t[1])+"<figcaption>"+t[1]+"</figcaption></figure>"}).join("");
+$("icons").innerHTML=["hull","sail","weapons","crew","cargo","str","dex","con","cha","luk","timber","silver","home","fight","port","storm","event","myth","raid","rival"].map(function(n){return "<span>"+P.icon(n,42)+"</span>"}).join("");
+var fonts=document.fonts?Promise.race([document.fonts.load("700 40px Skranji"),new Promise(function(r){setTimeout(r,2500)})]):Promise.resolve();
+fonts.then(function(){$("name").innerHTML=Scenes.logo()});
+P.fill();
+/* the sea behind the name */
+var cv=$("sea"),x=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)").matches,m={},seen=true;
+var K=Math.min(1.5,devicePixelRatio||1),load=function(n,w,h,b,box){return I.paint(I.svg(w,h,b,box),w,h,K).then(function(c){m[n]=c})};
+function size(){cv.width=Math.round(cv.clientWidth*K);cv.height=Math.round(cv.clientHeight*K)}
+function draw(ms){
+  var t=still?2:ms/1000,cw=cv.clientWidth,ch=cv.clientHeight,narrow=cw<760,k=Math.max(ch/900,narrow?0:cw/1600),W=cw/k;x.setTransform(K*k,0,0,K*k,0,0);x.translate(0,ch/k-900);
+  var up=900-ch/k;if(up<0||ch/k>900){x.fillStyle="#1C8FE0";x.fillRect(0,up,W,1000)}x.drawImage(m.sky,W-1600,0,1600,470);[[0,60,30,.8,7],[1,900,70,.6,4],[2,1300,20,.7,5]].forEach(function(q){x.drawImage(m["c"+q[0]],(q[1]+t*q[4])%(W+500)-460,q[2],460*q[3],230*q[3])});
+  var o={t:"day",y0:462,y1:850,curl:m.curl},s=narrow?430:720,cx=narrow?W*.54:W-410,by=(narrow?850:846)+Math.sin(t*1.3)*9;L.sea(x,W,t,Object.assign({b:4},o));x.save();x.translate(cx,by);x.rotate(Math.sin(t*.9)*.03);x.drawImage(m.ship,-s/2,-s*.9,s,s*.9);x.restore();L.sea(x,W,t,Object.assign({a:4},o));L.glints(x,W,t,480,880);
+}
+function loop(n){if(seen&&!document.hidden)draw(n);if(!still)requestAnimationFrame(loop)}
+Promise.all([load("sky",1600,470,L.sky("day",1600,470,1220,190,70)+L.hills("day",1600,466)),load("ship",760,684,Ships.ship({mark:"gull",crew:["birni","sigrun","hjalmar","asa"]}),"20 -60 1000 900"),load("curl",200,100,L.curl("day"),"0 -10 200 100")].concat([0,1,2].map(function(n){return load("c"+n,460,230,L.cloud("day",n),"-10 -20 460 230")}))).then(function(){size();addEventListener("resize",function(){size();draw(performance.now())});if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(cv);requestAnimationFrame(loop);document.documentElement.dataset.ready="look"}).catch(function(e){console.error(e)});
+})();
+</script>
+</body>
+</html>
