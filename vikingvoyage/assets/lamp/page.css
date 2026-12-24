@@ -1,0 +1,6 @@
+/* Lamplight: the pages that explain the look. */
+html{background:#0F1822;scroll-behavior:smooth}body{margin:0;color:#E4DAC4;font:500 20px/1.42 var(--text);overflow-x:hidden}a{color:inherit}
+.w{width:min(1180px,100% - 40px);margin-inline:auto}h1,h2,h3{font-family:var(--head);margin:0;line-height:1;text-wrap:balance;color:#FFF1D2}h2{font-weight:900;font-size:clamp(36px,5vw,58px)}h3{font-weight:700;font-size:28px}p{margin:0;max-width:60ch;text-wrap:pretty}
+.band{padding:clamp(52px,7vw,96px) 0;position:relative}.band>.w>p{margin-top:14px;font-size:22px}.bone{background:var(--paper);color:var(--ink)}.bone h2,.bone h3{color:var(--ink)}
+figure{margin:0}figcaption{margin-top:10px;font-size:17px;line-height:1.25;max-width:34ch}
+footer{padding:34px 0 46px;border-top:2px solid #2B3642}footer a{margin-right:24px;font-weight:700;color:var(--lamp)}

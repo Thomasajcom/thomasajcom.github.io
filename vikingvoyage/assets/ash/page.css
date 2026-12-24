@@ -1,0 +1,3 @@
+/* Ash and Gold: the pages that explain the look (index.html, cards.html). */
+html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ash);font:500 20px/1.5 var(--text);overflow-x:hidden}a{color:inherit}.w{width:min(1240px,100% - 44px);margin-inline:auto}h1,h2,h3{font-family:var(--head);font-weight:400;margin:0;line-height:1.05;text-wrap:balance;color:#fff3da}h2{font-size:clamp(38px,5vw,64px)}h3{font-size:28px}p{margin:0;max-width:60ch;text-wrap:pretty}img{display:block;max-width:100%}
+.band{padding:clamp(60px,8vw,120px) 0}.band>.w>h2+p{margin-top:16px;font-size:22px}footer{border-top:1px solid var(--line);padding:34px 0 50px}footer a{margin-right:26px;font:400 20px/1 var(--head);color:var(--gold)}

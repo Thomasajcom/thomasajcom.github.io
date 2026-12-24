@@ -29,6 +29,18 @@
       { name: "Cards and captains", tag: "New", note: "Every kind of card, in every state.", href: "../assets/tale/cards.html" },
       { name: "Every screen", tag: "New", note: "Title, map, feast, village and the rest, to click through.", href: "../assets/tale/screens.html#title" }
     ] },
+    { title: "The look: Lamplight", items: [
+      { name: "The look", tag: "New", note: "A painted night sea, and the only lamp on it. Start here.", href: "../assets/lamp/index.html" },
+      { name: "The battle", tag: "New", note: "What they do next hangs above their ship. Best on a computer.", href: "../assets/lamp/screens.html#battle" },
+      { name: "Cards and captains", tag: "New", note: "Every kind of card, in every state.", href: "../assets/lamp/cards.html" },
+      { name: "Every screen", tag: "New", note: "Title, map, feast, village and the rest, to click through.", href: "../assets/lamp/screens.html#title" }
+    ] },
+    { title: "The look: Ash and Gold", items: [
+      { name: "The look", tag: "New", note: "A small ship among enormous things. Dark and quiet. Start here.", href: "../assets/ash/index.html" },
+      { name: "The battle", tag: "New", note: "You stand behind your captain. Best on a computer.", href: "../assets/ash/screens.html#battle" },
+      { name: "Cards and captains", tag: "New", note: "Every kind of card, in every state.", href: "../assets/ash/cards.html" },
+      { name: "Every screen", tag: "New", note: "Title, map, feast, village and the rest, to click through.", href: "../assets/ash/screens.html#title" }
+    ] },
     { title: "Make", items: [
       { name: "Card Designer", tag: "Invite only", note: "Write cards and captains together. Saves by itself.", href: "https://claude.ai/artifact/KNoTUK3AfiKXu5S4rcuHaL" },
       { name: "Card Forge", tag: "Older", note: "The first card tool. Saves in your own browser.", href: LIVE + "cardcreator/" },
