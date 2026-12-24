@@ -299,8 +299,8 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     <li class="set">Each bonus belongs to its building. Help the healer, and you get something from the healer.</li>
     <li class="set">When your games are used up, the others still open, for fun only.</li>
     <li class="set">Every game counts a lot of things, the silly ones too.</li>
-    <li>Each game has a board with your friends on it. It gives nothing but bragging rights, and games played for fun count too.</li>
-    <li>Villagers are on the board as well, so it is never empty.</li>
+    <li class="set">Each game has a leaderboard with your friends on it. It gives nothing but bragging rights, and games played for fun count too.</li>
+    <li class="set">Villagers are on the leaderboard as well, so it is never empty.</li>
     <li>The bonus is easy to reach. The village record is there for players who want to be good at it.</li>
     <li class="set">The jetty is the exception. Fish as long as you like, as often as you like.</li>
     <li class="set">Fishing never helps the voyage. If it did, you would feel you had to do it.</li>
@@ -1999,7 +1999,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     var kinds = d.calm && S.g ? S.g.names.filter(function (k) { return S.g.seen[k]; }).length : 0, top = d.calm ? 17 : d.best, mine = d.calm ? kinds : best;
     var who = [["Gunnhild the goose", 1], ["Big Bjarne", .72], ["Olaf", .46], ["Halfdan, asleep", 0]].map(function (w) { return { n: w[0], v: Math.round(top * w[1]) }; }).concat({ n: "You", v: mine, you: 1 }).sort(function (a, b) { return b.v - a.v || (b.you ? 1 : -1); });
     $("#nums").innerHTML = "<div><h3>" + esc(d.b) + ": your numbers</h3><dl>" + rows.map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(String(r[1])) + "</dd></div>"; }).join("") + "</dl></div>" +
-      "<div><h3>" + (d.calm ? "Kinds in the catch book" : "Best among friends") + "</h3><ol>" + who.map(function (w, i) { return "<li" + (w.you ? ' class="you"' : "") + "><span>" + (i + 1) + ". " + esc(w.n) + "</span><b>" + w.v + "</b></li>"; }).join("") + '</ol><p class="aside">A sketch, with villagers standing in for your friends.</p></div>';
+      "<div><h3>" + (d.calm ? "Kinds in the catch book" : "Leaderboard") + "</h3><ol>" + who.map(function (w, i) { return "<li" + (w.you ? ' class="you"' : "") + "><span>" + (i + 1) + ". " + esc(w.n) + "</span><b>" + w.v + "</b></li>"; }).join("") + '</ol><p class="aside">A sketch, with villagers standing in for your friends.</p></div>';
   }
   function count() { note(); PLAYS[S.id] = (+PLAYS[S.id] || 0) + 1; store.set("vv-village-plays", JSON.stringify(PLAYS)); document.dispatchEvent(new Event("vv-played")); }
   function start() { stop(); fit(); S.g = fresh(S.id); S.mode = "verb"; S.t = 0; S.won = false; S.paid = paid(S.id); S.top = {}; S.banner = 0; S.cur = null; S.pid = null; S.pend = S.hover = null; S.keys = {}; S.ticks = 5; SND.thunk(); card(); hud(); cv.focus({ preventScroll: true }); go(); }
