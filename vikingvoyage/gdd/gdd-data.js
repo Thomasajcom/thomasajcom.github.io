@@ -299,6 +299,8 @@ window.GDD = {
           list: ["A potion that heals more", "A sturdier ship, for a bigger shield", "Sail coating that lets you act a little more often in a fight"], see: ["progression", "turn"] },
         { s: "decided", t: "Each small game gives its own better item.",
           list: ["Healer: healing", "Smithy: damage", "Palisade: a shield for the ship", "Watchtower: sail coating", "Prize hall: a curse cure", "Mead hall: clearing dead weight", "Lumber yard: just more timber"], see: ["progression"] },
+        { s: "decided", t: "These small games stay.", why: "They were tried as sketches, and they were fun.",
+          list: ["In the first version: lumber yard, healer, smithy, palisade, watchtower, prize hall, the mead hall and the jetty", "Later, with their buildings: goose pen, beehives, fish racks and rune-carver"], see: ["production"] },
         { s: "decided", t: "Every small game counts a lot of things: your best result, how often you played, and silly ones such as patients who walked out.", why: "It gives players a reason to come back that is not a bonus." },
         { s: "decided", t: "Each small game has a leaderboard with your friends. It gives nothing but bragging rights.", why: "If the board paid out, the games would become a chore." },
         { s: "decided", t: "Games played for fun count on the leaderboard too.", why: "With only one real try each visit, nobody could practise for a record." },
@@ -359,8 +361,9 @@ window.GDD = {
         { s: "risk", t: "A careful player may spend everything on defences, sail with no timber, and sink." },
         { s: "risk", t: "The small games can turn a visit into a list of chores. If players feel they must use up every game before they sail, the limit is too high or the bonuses are too good." },
         { s: "risk", t: "With only a few games each visit, players may pick the best bonus and not the game they like. The bonuses have to be worth about the same." },
+        { s: "risk", t: "The small games are fun the first time. They also have to be fun on the tenth visit." },
         { s: "risk", t: "On Xbox and PlayStation, every small game has to be fun with a controller. The sketches are made for a mouse, a finger or a keyboard.", see: ["interface"] },
-        { s: "open", t: "Which small games stay?", rec: "Play them all on the village page, and keep the ones you go back to. The page counts for you." }
+        { s: "open", t: "What happens to the bathhouse, now that it has no small game?", why: "It was an idea for a later building, so this can wait.", rec: "Leave it out. The mead hall already clears dead weight.", tag: "Later" }
       ],
       numbers: ["Plots in the village", "How often somebody turns up, how many, and how many may stay", "What each building supplies per voyage", "How often a visit brings a new want", "How much less a building gives while its want is unanswered", "Timber to build and to mend", "How strong an attack is, and how that grows with stored prizes", "How strong a foe must be to call you home", "How much your defences weaken a foe before the fjord", "How damaged the ship is after losing in the fjord", "How much each defence is worth", "How many buildings a lost attack wrecks", "How many of the games you can play each visit", "What each small game asks for, and how long it lasts", "How much better a better item is"]
     },
@@ -724,6 +727,7 @@ window.GDD = {
         { s: "decided", t: "Getting the same effect again adds turns. It never makes the effect stronger.", why: "No single trick can take over a fight, and it is easier to balance." },
         { s: "decided", t: "There are four lasting effects.", why: "You can learn them all in one evening. Each captain leans on one, and anybody can start a fire.",
           list: ["On fire: an area loses a little HP each turn", "Hooked: the ship cannot change range. Thorgrim's favourite", "Beyond repair: an area cannot be repaired. Thora's favourite", "Shaken: the ship hits less hard. Eirikur's favourite"], see: ["roster", "areas"] },
+        { s: "decided", t: "The Hull never catches fire. Only the other four areas can burn.", why: "A ship always goes down to a blow, never to a slow countdown.", see: ["areas"] },
         { s: "decided", t: "Repairing a burning area mends it and puts the fire out.", why: "There is nothing new to learn. It costs timber like any repair, so fire is worse when timber is low.", see: ["areas", "resources"] },
         { s: "decided", t: "Most fights are one against one." },
         { s: "decided", t: "The player cannot flee and cannot surrender. The decision to fight is made on the map.", see: ["stakes"] },
@@ -731,8 +735,7 @@ window.GDD = {
         { s: "risk", t: "About 25 card plays in a 2–3 minute fight is roughly six seconds per play, enemy turns included." },
         { s: "risk", t: "This is a large system. Do not claim 'simpler than FTL' until a playtester says so." },
         { s: "risk", t: "Every elite adds a few minutes. A route with several could push a voyage past the hour.", see: ["voyage", "map"] },
-        { s: "risk", t: "An area that is on fire and beyond repair cannot be put out. That pair could be too strong, on either side." },
-        { s: "open", t: "Can the Hull catch fire?", rec: "No. Only the other four areas burn, so a fire never sinks a ship by itself.", see: ["areas"] }
+        { s: "risk", t: "An area that is on fire and beyond repair cannot be put out. That pair could be too strong, on either side." }
       ],
       numbers: ["Turns in a normal fight", "How many turns each lasting effect adds", "How much HP a fire takes each turn", "How much less a shaken ship hits"]
     },
@@ -1130,12 +1133,14 @@ window.GDD = {
         { s: "decided", t: "Accessibility.",
           list: ["A readable roll and action log", "Colourblind-safe area indicators", "Scalable text", "Reduced-motion and speed options"] },
         { s: "decided", t: "Teaching happens by drip inside the first voyage's real fights: cards and energy, then range, then targeting, then crew stations. Whichever saga is chosen." },
+        { s: "decided", t: "The rest of the game is taught the same way, one new thing at a time. The first port explains repairs, for example.", why: "Nobody has to sit through a lesson before they can sail." },
+        { s: "decided", t: "The teaching can be turned off." },
+        { s: "risk", t: "A new player's first few fights have to be simple ones, whichever route they take.", see: ["map", "foes"] },
         { s: "risk", t: "Any view that looks like a simulation promises freedoms the rules will refuse." },
         { s: "risk", t: "Every enemy shows its next action and how hard it hits. With several ships, that is a lot to read at once.", see: ["enemies"] },
         { s: "open", t: "Art direction. Vellum & Iron, Stonecut, Tall Tale, Lamplight and Ash and Gold are candidates, and it may be none of them.", rec: "Nothing leads yet. Note what works and what does not in each one, piece by piece, before making the next." },
         { s: "open", t: "The renderer: 3D meshes on a fixed camera rail, or 2D. Settle it before ship art is made." },
         { s: "open", t: "The meta screens have no settled direction: pre-expedition flow, homecoming, map, port, events, rewards, summaries.", rec: "The drawn versions show what each screen has to hold, not how it should look." },
-        { s: "open", t: "How much the first voyage teaches beyond combat." },
         { s: "open", t: "Audio direction. Nothing is written yet." }
       ]
     },
@@ -1150,10 +1155,13 @@ window.GDD = {
         { s: "decided", t: "A defeat must visibly advance something: crew levels, recovered consumables, banked sagas.", see: ["defeat"] },
         { s: "decided", t: "The voyage log names what happened, and to whom." },
         { s: "decided", t: "An end-of-voyage summary lets the player say why the voyage went as it did. A finished expedition gets its own tally." },
+        { s: "decided", t: "The summary tells the story first. It shows your route on the map, with three or four moments marked on it.", why: "Nobody remembers a table. They remember who they beat, who they lost, and the 20 that saved them.", see: ["map"] },
+        { s: "decided", t: "The full numbers are one press away.", why: "A player who wants to get better can see what went wrong." },
+        { s: "risk", t: "The game has to work out which moments mattered. If it picks dull ones, the story falls flat." },
         { s: "risk", t: "A player can quit a losing fight and replay it knowing what is coming. Accepted as the price of crash safety." },
         { s: "risk", t: "A raid or finale is up to ten minutes with no save point inside it." },
-        { s: "open", t: "The save model: what belongs to the voyage, the expedition and the profile. Settle it before building the act structure." },
-        { s: "open", t: "What the voyage and expedition summaries contain." }
+        { s: "open", t: "The save model: what belongs to the voyage, the expedition and the profile. Settle it before building the act structure.", rec: "Voyage: the map, pursuit and what you met. Expedition: the ship, deck, crew, prizes and silver aboard. Profile: the village and everything else you keep.", see: ["progression"] },
+        { s: "open", t: "What does the summary of a whole expedition show?", rec: "All its voyages as one long saga, with the best moment from each.", see: ["expedition"] }
       ]
     },
 
@@ -1247,6 +1255,7 @@ window.GDD = {
         { s: "rejected", t: "Runestones for lost specialists, and your own wreck on the beach.", why: "The village grows through the people who arrive, not through losses at sea.", see: ["village"] },
         { s: "rejected", t: "Raiders showing their path into the village, with buildings moved to bend it.", why: "Defence is about what you build. The hard choice is where the timber goes.", see: ["village"] },
         { s: "rejected", t: "A code for sharing a voyage's map with a friend.", why: "One less thing to build, and every voyage stays your own.", see: ["map"] },
+        { s: "rejected", t: "Skipping a Viking across the fjord, as the bathhouse's small game.", why: "It was the one sketch that was not fun enough to keep.", see: ["village"] },
         { s: "rejected", t: "Buildings that help the buildings beside them.", why: "It complicates the village too much for what it adds.", see: ["village"] },
         { s: "rejected", t: "Passive items.", why: "Consumables are one-use and active. The starting loadout covers the passive niche." },
         { s: "rejected", t: "Flooding as a combat state.", why: "Too complex for what it adds.", tag: "Deferred" },

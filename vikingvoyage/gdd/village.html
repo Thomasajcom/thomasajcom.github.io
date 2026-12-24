@@ -292,7 +292,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   <div class="nums" id="nums"></div>
   <ul class="points">
     <li>One building, one game, one thing to do with your hands.</li>
-    <li>The first six are the buildings in the first version. The other five are ideas for new ones.</li>
+    <li class="set">All of these games stay. The first six belong to the buildings in the first version, and the other four come later.</li>
     <li class="set">The jetty and <a href="#evening">the mead hall</a> are there from the start.</li>
     <li class="set">You get one try per building each visit. Winning gives a small bonus. Losing or skipping costs nothing.</li>
     <li class="set">No game is the main one. A game you pick is fun, and a game you are sent to is a chore.</li>
@@ -318,7 +318,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     <div><dt>Mead hall: the morning-after brew</dt><dd>It clears more dead weight from your deck. And from your head.</dd></div>
     <div><dt>Lumber yard: more timber</dt><dd>Just more of it. Two kinds of timber would be one too many.</dd></div>
   </dl>
-  <p class="aside">These are sketches to see which games are fun. Every target and time is a placeholder. The page counts how often you play each one, and you can mark which to keep <a href="#ideas">further down</a>.</p>
+  <p class="aside">These are sketches of the games. Every target and time is a placeholder.</p>
 </section>
 
 <section id="evening">
@@ -1039,20 +1039,6 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 
   /* ═════════════ IDEAS TO PICK FROM ═════════════ */
   var IDEAS = [
-    ["The small games: which ones stay?", [
-      ["Lumber yard", "Slash the flying logs. Spare the hen.", "", "", "lumber"],
-      ["Smithy", "Hammer the smith’s beat back to him.", "", "", "smithy"],
-      ["Healer’s hut", "Pull it out without touching the sides.", "", "", "healer"],
-      ["Palisade", "Drop the logs straight. Mind the goat.", "", "", "palisade"],
-      ["Watchtower", "Find the raiders dressed as sheep.", "", "", "watch"],
-      ["Prize hall", "Slap the grabbing hands. Let the cat through.", "", "", "prize"],
-      ["Goose pen", "Herd the geese. Fear Gunnhild.", "", "", "geese"],
-      ["Beehives", "Gather honey and dodge the bees.", "", "", "bees"],
-      ["Bathhouse", "Skip a Viking across the fjord.", "", "", "bath"],
-      ["Fish racks", "Snowballs against thieving gulls.", "", "", "gulls"],
-      ["Rune-carver", "Carve the rune from memory.", "", "", "runes"],
-      ["The jetty", "Fish for as long as you like.", "", "", "jetty"]
-    ]],
     ["More games for the village", [
       ["The ice game", "Fling your people across the ice in a rough ball game against another village.", "Every owner becomes a player with their own habit. It needs good opponents to stay fresh.", "Medium to expensive."],
       ["The chieftain’s chair", "Settle your people’s quarrels and catch the liar.", "It gives the village the most character, but each case is only new once.", "Expensive. It is all writing."]
@@ -1079,7 +1065,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   var pickHTML = function (key, opts) { return '<fieldset class="pick" aria-label="' + esc(key) + '">' + opts.map(function (o) { return '<label><input type="radio" name="' + esc(key) + '" value="' + o + '"' + (picks[key] === o ? " checked" : "") + ">" + o + "</label>"; }).join("") + "</fieldset>"; };
   $("#ideaList").innerHTML = IDEAS.map(function (g) {
     return '<h3 class="group">' + g[0] + "</h3>" + g[1].map(function (i) {
-      return '<div class="idea"><div><h3>' + esc(i[0]) + "</h3><p>" + esc(i[1]) + "</p>" + (i[4] ? '<p class="meta" data-plays="' + i[4] + '"></p>' : '<p class="meta">' + esc(i[2]) + '</p><p class="meta"><b>To build:</b> ' + esc(i[3].charAt(0).toLowerCase() + i[3].slice(1)) + "</p>") + "</div>" + pickHTML(i[0], ["Keep", "Maybe", "Cut"]) + "</div>";
+      return '<div class="idea"><div><h3>' + esc(i[0]) + "</h3><p>" + esc(i[1]) + "</p>" + '<p class="meta">' + esc(i[2]) + '</p><p class="meta"><b>To build:</b> ' + esc(i[3].charAt(0).toLowerCase() + i[3].slice(1)) + "</p>" + "</div>" + pickHTML(i[0], ["Keep", "Maybe", "Cut"]) + "</div>";
     }).join("");
   }).join("");
 
@@ -1093,11 +1079,6 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     return '<div class="idea"><div><h3>' + esc(i.t) + "</h3>" + (i.rec ? '<p class="meta">Suggested: ' + esc(i.rec) + "</p>" : "") + "</div>" + pickHTML(i.t, ["Agree", "Talk"]) + "</div>";
   }).join("") + '<p class="aside">Numbers to set, once the rules are chosen: ' + esc(V.numbers.join(". ") + ".") + "</p>";
 
-  /* ── how often each small game was played, counted by the stage below ── */
-  var GAMELIST = IDEAS[0][1], plays = function () { var p = null; try { p = JSON.parse(store.get("vv-village-plays")); } catch (e) {} return p && typeof p === "object" ? p : {}; };
-  var played = function (n) { return "Played " + (n === 1 ? "once" : n === 2 ? "twice" : n + " times"); };
-  var showPlays = function () { var p = plays(); document.querySelectorAll("[data-plays]").forEach(function (e) { var n = +p[e.dataset.plays] || 0; e.textContent = n ? played(n) + "." : "Not played yet."; }); };
-  showPlays(); document.addEventListener("vv-played", showPlays);
 
   /* ── copy the picks ── */
   var order = IDEAS.reduce(function (a, g) { return a.concat(g[1].map(function (i) { return i[0]; })); }, []).concat(ASK.map(function (i) { return i.t; }));
@@ -1111,10 +1092,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     return "Village picks\n" + ["Keep", "Maybe", "Cut", "Agree", "Talk"].map(function (v) {
       var l = order.filter(function (k) { return picks[k] === v; });
       return l.length ? "\n" + v + ":\n" + l.map(function (k) { return "- " + k; }).join("\n") + "\n" : "";
-    }).join("") + (function () {
-      var p = plays(), l = GAMELIST.filter(function (i) { return +p[i[4]] > 0; }).sort(function (a, b) { return p[b[4]] - p[a[4]]; });
-      return l.length ? "\nMost played:\n" + l.map(function (i) { return "- " + i[0] + ": " + p[i[4]]; }).join("\n") + "\n" : "";
-    })();
+    }).join("");
   };
   $("#copy").addEventListener("click", function () {
     var t = asText(), b = $("#copy"), done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy my picks"; }, 1600); };
@@ -1680,77 +1658,6 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
       return g;
     } };
 
-  /* ── Bathhouse ── skip a hot Viking across a cold fjord */
-  GAMES.bath = { b: "Bathhouse", verb: "SKIP HIM!", kin: "skipping stones", unit: "metre", tap: 1,
-    how: "Tap to throw a steaming Viking into the cold fjord. Tap again each time he touches the water, and he skips like a stone.",
-    bonus: "a very clear head, which clears more dead weight than a plain one", goal: 130, best: 1700, fin: "SPLASH!",
-    win: "He wants to go again. He always wants to go again.", lose: "A short swim. He says it was refreshing.",
-    make: function () {
-      var g = { dur: 45, left: 45, score: 0, mode: "aim", t: 0, x: 0, h: 34, vx: 0, vh: 0, a: 0, tap: -9, lock: 0, late: 0, flops: 0, row: 0, over: false, things: [], cam: 0, rise: 0, slide: 0, face: "rapt", ang: 0, wet: [] };
-      var line0 = function () { return H * (tall ? .74 : .72); }, last = 700, KM = 25;
-      function lay() { while (last < g.x + W * 2) { last += rnd(650, 1150); g.things.push({ x: last, k: pick(["duck", "duck", "whale", "floe", "boat"]) }); } g.things = g.things.filter(function (o) { return o.x > g.x - W; }); }
-      lay(); var half = { duck: 30, whale: 74, floe: 86, boat: 56, ship: 150 };
-      g.pull = function () { return 980 + Math.min(3200, g.x / 22); };
-      g.angle = function () { return (36 + 27 * Math.sin(g.t * 2.5)) * Math.PI / 180; };
-      var ring = function (n) { SND.splash(); for (var i = 0; i < n; i++) g.wet.push({ x: g.x + rnd(-14, 14), h: 0, vx: g.vx * .4 + rnd(-90, 90), vh: rnd(120, 330), a: 1 }); };
-      function hop(q) {
-        g.late = 0; g.tap = -9; g.lock = 0; var x = W * .36, y = H * .27;
-        if (q === 2) { g.row++; g.vh = lim(Math.abs(g.vh) * .97, 330, 430); g.vx = Math.min(1300, g.vx + 14); if (g.row % 5 === 0) { g.vh = 640; g.vx = Math.min(1300, g.vx + 120); pop("HE FLIES!", W * .45, y - 40, RED, 44); SND.win(); shake(10); } else pop(g.row > 1 ? "PERFECT x" + g.row : "PERFECT!", x, y, RED, 24 + Math.min(14, g.row)); SND.note(Math.min(24, g.row * 2)); g.face = "cheer"; ring(8); shake(2); }
-        else if (q === 1) { g.row = 0; g.vh = lim(Math.abs(g.vh) * .84, 260, 420); g.vx *= .95; pop("Skip!", x, y, INK, 22); g.face = "rapt"; ring(10); }
-        else { g.row = 0; g.flops++; g.vh = lim(Math.abs(g.vh) * .5, 190, 330); g.vx *= .62; pop(pick(["Belly flop!", "SPLAT!", "Blub!"]), x, y, RED, 30); SND.splat(); g.face = "yell"; ring(22); shake(9); if (g.vx < 130 || g.flops > 3) { g.vh = 0; g.vx = 0; g.mode = "sink"; g.end = .9; } }
-        SND.pop();
-      }
-      g.down = function () {
-        if (g.mode === "aim") { var a = g.angle(); g.vx = Math.cos(a) * 690; g.vh = Math.sin(a) * 690; g.mode = "fly"; SND.yell(); pop("WAAAH!", W * .4, H * .3, RED, 34); shake(5); return; }
-        if (g.mode !== "fly" || g.slide > 0) return;
-        if (g.lock > 0) return; if (g.late > 0) { hop(g.late > .075 ? 2 : 1); return; } g.tap = g.t; g.lock = .45;
-      };
-      g.step = function (dt) {
-        g.t += dt; if (g.mode !== "aim") g.left = Math.max(.01, g.left - dt); g.lock = Math.max(0, g.lock - dt);
-        g.wet.forEach(function (w) { w.x += w.vx * dt; w.h += w.vh * dt; w.vh -= 900 * dt; w.a -= dt * 1.4; }); g.wet = g.wet.filter(function (w) { return w.a > 0 && w.h > -8; });
-        if (g.mode === "sink") { g.h -= 30 * dt; g.end -= dt; if (g.end <= 0) g.over = true; return; }
-        if (g.mode !== "fly") return;
-        g.x += g.vx * dt; g.score = Math.floor(g.x / KM); lay(); g.rise += ((Math.max(0, g.h - H * .42)) - g.rise) * Math.min(1, dt * 6);
-        if (g.left < 13 && !g.ship) { g.ship = 1; var sx0 = g.x + W * 1.4; g.things = g.things.filter(function (o) { return Math.abs(o.x - sx0) > 330; }); g.things.push({ x: sx0, k: "ship" }); }
-        if (g.slide > 0) { g.slide -= dt; g.ang = 0; if (g.slide <= 0) { g.vh = 330; SND.pop(); } return; }
-        if (g.late > 0) { g.late -= dt; g.h = 0; if (g.late <= 0) hop(0); return; }
-        g.vh -= g.pull() * dt; g.h += g.vh * dt; g.ang += dt * (g.vh > 0 ? 5 : 3);
-        if (g.h <= 0 && g.vh < 0) {
-          g.h = 0; var o = g.things.filter(function (o) { return !o.done && Math.abs(o.x - g.x) < half[o.k]; })[0];
-          if (o) { o.done = 1;
-            if (o.k === "ship") { g.vh = 1150; g.vx = 1300; pop("OFF THE SAIL!", W * .45, H * .36, RED, 46); SND.win(); SND.yell(); shake(14); g.face = "cheer"; g.late = 0; g.tap = -9; return; }
-            if (o.k === "whale") { g.vh = 820; g.vx = Math.min(860, g.vx + 60); pop("WHALE!", W * .4, H * .4, RED, 44); SND.win(); SND.splash(); ring(26); shake(12); g.face = "yell"; g.late = 0; g.tap = -9; return; }
-            if (o.k === "floe") { g.slide = .55; g.vx = Math.min(860, g.vx + 30); pop("Wheee!", W * .35, line0() - 60, SEA, 28); SND.swish(); g.face = "cheer"; return; }
-            if (o.k === "boat") { g.vh = 560; pop("MY NETS!", W * .4, line0() - 90, INK, 28); SND.pop(); SND.yell(); g.face = "cheer"; return; }
-            pop("QUACK!", W * .35, line0() - 60, INK, 26); SND.honk(); g.vx = Math.min(860, g.vx + 40); }
-          if (g.left < .02) { pop("KER-SPLASH!", W * .45, line0() - 70, RED, 46); SND.splat(); SND.splash(); ring(40); shake(14); g.face = "yell"; g.vx = 0; g.mode = "sink"; g.end = 1.1; return; }
-          var e = g.t - g.tap; if (e < .15) hop(e < .07 ? 2 : 1); else g.late = .11;
-        }
-      };
-      g.draw = function () {
-        var y0 = line0() + g.rise, i, x, sx = W * .3 - g.x, sky = c.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#8FB9CC"); sky.addColorStop(1, "#E4EDE6"); c.fillStyle = sky; c.fillRect(0, 0, W, H);
-        for (i = 0; i < 6; i++) { x = ((i * 230 - g.x * .12) % 1380 + 1380) % 1380 - 200; shape([[x - 150, y0], [x, y0 - 150 - (i * 47 % 70)], [x + 150, y0]], i % 2 ? "#7C98A0" : "#8CA7AC"); shape([[x - 24, y0 - 126 - (i * 47 % 70)], [x, y0 - 150 - (i * 47 % 70)], [x + 24, y0 - 126 - (i * 47 % 70)]], "#fff"); }
-        block(0, y0, W, H, 0, SEA); for (i = 0; i < 16; i++) { x = ((i * 97 - g.x) % (W + 100) + W + 100) % (W + 100) - 50; line([[x, y0 + 16 + (i % 4) * 22], [x + 26, y0 + 16 + (i % 4) * 22]], 3, "rgba(255,255,255,.28)"); }
-        if (g.x < W) { block(sx - 170, y0 - 74, 130, 90, 6, DARK); shape([[sx - 185, y0 - 74], [sx - 105, y0 - 124], [sx - 25, y0 - 74]], WOOD); for (i = 0; i < 3; i++) disc(sx - 105 + Math.sin(g.t * 2 + i) * 9, y0 - 132 - i * 20 - (g.t * 16 % 20), 9 + i * 4, "rgba(255,255,255,.65)"); block(sx - 60, y0 - 14, 76, 9, 3, WOOD); }
-        g.things.forEach(function (o) { var x = o.x + sx, b = Math.sin(g.t * 2 + o.x) * 3; if (x < -220 || x > W + 220) return;
-          if (o.k === "ship") { line([[x, y0 - 6 + b], [x, y0 - 176 + b]], 7, WOOD); for (var j = 0; j < 6; j++) block(x - 72 + j * 24, y0 - 168 + b, 24, 104, 0, j % 2 ? CREAM : RED); shape([[x - 150, y0 - 40 + b], [x - 120, y0 - 14 + b], [x + 120, y0 - 14 + b], [x + 152, y0 - 48 + b], [x + 118, y0 + 16 + b], [x - 118, y0 + 16 + b]], DARK); [-80, -40, 0, 40, 80].forEach(function (q, i) { head(x + q, y0 - 24 + b, 11, FOLK[i % FOLK.length], o.done ? "yell" : "bored"); disc(x + q + 18, y0 - 6 + b, 10, i % 2 ? GOLD : SEA); }); }
-          if (o.k === "duck") { oval(x, y0 - 6 + b, 16, 9, "#6B4F35"); disc(x + 13, y0 - 17 + b, 7, "#2F6B4F"); shape([[x + 18, y0 - 19 + b], [x + 27, y0 - 15 + b], [x + 18, y0 - 13 + b]], GOLD); }
-          if (o.k === "whale") { c.fillStyle = "#3E5866"; c.beginPath(); c.ellipse(x, y0 + 8, 78, 36, 0, Math.PI, 0); c.fill(); disc(x + 52, y0 - 6, 3.5, "#fff"); if (!o.done) line([[x, y0 - 30], [x - 8, y0 - 48 + b * 3]], 4, "#D6ECF2"), line([[x, y0 - 30], [x + 8, y0 - 48 + b * 3]], 4, "#D6ECF2"); }
-          if (o.k === "floe") { block(x - 86, y0 - 8 + b * .4, 172, 18, 6, "#F3FAFB"); block(x - 80, y0 + 6 + b * .4, 160, 10, 5, "#BFE0E6"); }
-          if (o.k === "boat") { shape([[x - 56, y0 - 14 + b], [x + 56, y0 - 14 + b], [x + 38, y0 + 10 + b], [x - 38, y0 + 10 + b]], DARK); head(x + 22, y0 - 30 + b, 13, FOLK[3], o.done ? "yell" : "bored"); line([[x - 40, y0 - 16 + b], [x - 10, y0 - 22 + b], [x + 6, y0 - 16 + b]], 5, "#D8D2C2"); }
-        });
-        g.wet.forEach(function (w) { c.globalAlpha = Math.max(0, w.a); disc(w.x + sx, y0 - w.h, 4, "#E9F6F8"); }); c.globalAlpha = 1;
-        var px = W * .3, py = y0 - g.h - 16;
-        if (g.mode === "fly" && g.vh < 0 && g.slide <= 0) { var due = (g.vh + Math.sqrt(g.vh * g.vh + 2 * g.pull() * g.h)) / g.pull(), k = lim(due / .5, 0, 1); c.strokeStyle = due < .09 ? RED : "#fff"; c.lineWidth = 4; c.beginPath(); c.ellipse(px, y0 + 4, 20 + 62 * k, 6 + 13 * k, 0, 0, 7); c.stroke(); } 
-        oval(px, y0 + 4, 20, 6, "rgba(0,0,0,.2)");
-        for (i = 1; i < 5 && g.mode === "fly"; i++) disc(px - i * 15 - 8, py + Math.sin(g.t * 9 + i) * 4 + i * 2, 11 - i * 2, "rgba(255,255,255," + (.5 - i * .1) + ")");
-        at(px, py, g.mode === "fly" ? g.ang : 0, 1, function () { line([[-9, 6], [-24, 14]], 8, "#E98F7C"); line([[-9, -5], [-25, -9]], 8, "#E98F7C"); line([[8, -10], [22, -22]], 7, "#E98F7C"); line([[8, 10], [22, 20]], 7, "#E98F7C"); oval(0, 0, 18, 15, "#F09E8A"); block(-14, -14, 14, 28, 5, "#fff"); line([[-9, -13], [-9, 13]], 2, SEA); head(22, 0, 14, { skin: "#F09E8A", hair: "#C9762F", beard: 1, lip: "#7A2A20" }, g.face); });
-        if (g.mode === "aim") { var a = g.angle(), L = 105; line([[px + 26, py - 12], [px + 26 + Math.cos(a) * L, py - 12 - Math.sin(a) * L]], 7, RED); shape([[px + 26 + Math.cos(a) * (L + 20), py - 12 - Math.sin(a) * (L + 20)], [px + 26 + Math.cos(a + .14) * L, py - 12 - Math.sin(a + .14) * L], [px + 26 + Math.cos(a - .14) * L, py - 12 - Math.sin(a - .14) * L]], RED); text("Tap to throw", W / 2, 44, 24, INK, CREAM); }
-        for (i = 0; i < 4; i++) if (g.mode !== "aim") disc(W - 24 - i * 22, 24, 7, i < g.flops ? RED : "rgba(255,255,255,.8)");
-      };
-      return g;
-    } };
-
   /* ── Fish racks ── thieves from above */
   GAMES.gulls = { b: "Fish racks", verb: "SAVE THE FISH!", kin: "Defender", unit: "point",
     how: "Slide to move, hold to throw snowballs. Stop the gulls before they grab a fish. If one gets away with it, hit it and catch what falls. Every fish left at the end pays. Keep moving: they aim.",
@@ -1968,7 +1875,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     } };
 
   /* ═════════════ THE STAGE ═════════════ one picture that every small game takes turns on */
-  var ORDER = ["lumber", "smithy", "healer", "palisade", "watch", "prize", "geese", "bees", "bath", "gulls", "runes"];
+  var ORDER = ["lumber", "smithy", "healer", "palisade", "watch", "prize", "geese", "bees", "gulls", "runes"];
   var cv = $("#play"), ctx = cv.getContext("2d"), box = $("#playBox"), still = matchMedia("(prefers-reduced-motion: reduce)");
   var S = { mode: "pick", id: "lumber", g: null, t: 0, keys: {}, cur: null, seen: true }, last = 0, going = false;
   var BEST = {}, WON = saved("vv-village-won"); (function () { var b = saved("vv-village-best"); ORDER.forEach(function (id) { if (+b[id] > 0) BEST[id] = +b[id]; }); })();
@@ -1995,7 +1902,6 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     prize: [["Sticky fingers on the prize", of("lost")], ["Gifts and cats slapped away", of("rude")]],
     geese: [["Geese brought home", of("penned")], ["Times Gunnhild caught you", of("bit")]],
     bees: [["Stings", of("stings")], ["Biggest load of honey", of("carry"), "top"]],
-    bath: [["Perfect skips in a row", of("row"), "top"], ["Belly flops", of("flops")]],
     gulls: [["Puffins hit", of("puffs")], ["Hits to the beard", of("hit")], ["Fish lost", function (g) { return 6 - g.fish(); }]],
     runes: [["Perfect runes", of("fine")], ["Runes Olaf laughed at", function (g) { return (g.good || []).filter(function (x) { return !x; }).length; }]],
     jetty: [["Things caught", of("score")]]
@@ -2015,7 +1921,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     $("#nums").innerHTML = "<div><h3>" + esc(d.b) + ": your numbers</h3><dl>" + rows.map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(String(r[1])) + "</dd></div>"; }).join("") + "</dl></div>" +
       "<div><h3>" + (d.calm ? "Kinds in the catch book" : "Leaderboard") + "</h3><ol>" + who.map(function (w, i) { return "<li" + (w.you ? ' class="you"' : "") + "><span>" + (i + 1) + ". " + esc(w.n) + "</span><b>" + w.v + "</b></li>"; }).join("") + '</ol><p class="aside">A sketch, with villagers standing in for your friends.</p></div>';
   }
-  function count() { note(); PLAYS[S.id] = (+PLAYS[S.id] || 0) + 1; store.set("vv-village-plays", JSON.stringify(PLAYS)); document.dispatchEvent(new Event("vv-played")); }
+  function count() { note(); PLAYS[S.id] = (+PLAYS[S.id] || 0) + 1; store.set("vv-village-plays", JSON.stringify(PLAYS)); }
   function start() { stop(); fit(); S.g = fresh(S.id); S.mode = "verb"; S.t = 0; S.won = false; S.paid = paid(S.id); S.top = {}; S.banner = 0; S.cur = null; S.pid = null; S.pend = S.hover = null; S.keys = {}; S.ticks = 5; SND.thunk(); card(); hud(); cv.focus({ preventScroll: true }); go(); }
   function finish() {
     var g = S.g, d = GAMES[S.id]; S.mode = "end"; S.keys = {}; count(); if (VISIT.limit && S.paid) { VISIT.used.push(S.id); keep(); }
@@ -2064,7 +1970,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     if (S.cur && S.mode === "play" && !d.tap) { c.strokeStyle = CREAM; c.lineWidth = 6; c.beginPath(); c.arc(S.cur.x, S.cur.y, 13, 0, 7); c.stroke(); c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); c.arc(S.cur.x, S.cur.y, 13, 0, 7); c.stroke(); }
     if (S.banner > 0) { var u = lim((1.5 - S.banner) * 7, 0, 1); c.globalAlpha = lim(S.banner * 3, 0, 1); at(W / 2, H * .3, -.04, .5 + u * .5, function () { block(-150, -30, 300, 60, 30, GOLD); text(S.paid ? "BONUS WON!" : "GOAL REACHED!", 0, 2, S.paid ? 36 : 31, INK); }); c.globalAlpha = 1; }
     if (S.mode === "verb") { var v = S.t / (d.calm ? 1.3 : .95), s = v < .18 ? mix(2.4, 1, v / .18) : 1 + v * .06, px = Math.min(tall ? 58 : 92, (W - 60) / (d.verb.length * .58)); c.fillStyle = "rgba(12,24,28," + (.62 * (v > .85 ? (1 - v) / .15 : 1)) + ")"; c.fillRect(0, 0, W, H); c.globalAlpha = lim(v * 9, 0, 1) * (v > .85 ? lim((1 - v) / .15, 0, 1) : 1); at(W / 2, H / 2, d.calm ? 0 : -.05, still.matches ? 1 : s, function () { text(d.verb, 0, 0, px, "#FFE28A", INK); }); c.globalAlpha = 1; }
-    if (S.mode === "wait") { c.globalAlpha = lim(S.t * 4, 0, 1); at(W / 2, H / 2, -.04, 1, function () { text(S.g.dur && S.g.left <= 0 ? "TIME!" : S.won && S.id !== "bath" ? "DONE!" : d.fin || "DONE!", 0, 0, tall ? 58 : 80, CREAM, INK); }); c.globalAlpha = 1; }
+    if (S.mode === "wait") { c.globalAlpha = lim(S.t * 4, 0, 1); at(W / 2, H / 2, -.04, 1, function () { text(S.g.dur && S.g.left <= 0 ? "TIME!" : S.won ? "DONE!" : d.fin || "DONE!", 0, 0, tall ? 58 : 80, CREAM, INK); }); c.globalAlpha = 1; }
   }
   function live() { return S.mode === "play" || S.mode === "verb" || S.mode === "wait"; }
   function tick(now) { var dt = Math.min(.034, (now - last) / 1000 || 0); last = now; going = false; if (S.seen) { step(dt); draw(); } if (live() && !going) { going = true; requestAnimationFrame(tick); } cv.classList.toggle("live", live()); }
@@ -2103,7 +2009,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   addEventListener("hashchange", linked);
 
   /* the tiles: one per building, each with a still from its own game */
-  var STILL = { lumber: 3.3, smithy: 1.6, healer: .1, palisade: 0, watch: 7, prize: 6, geese: 1.5, bees: 5, bath: 0, gulls: 3, runes: .3, jetty: 3 };
+  var STILL = { lumber: 3.3, smithy: 1.6, healer: .1, palisade: 0, watch: 7, prize: 6, geese: 1.5, bees: 5, gulls: 3, runes: .3, jetty: 3 };
   function still1(id, el) {
     var keep = [W, H, tall, c, FX.bits, FX.pops, FX.shake], rand = Math.random, seed = 7; for (var i = 0; i < id.length; i++) seed = seed * 31 + id.charCodeAt(i) | 0;
     Math.random = function () { seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -2112,7 +2018,6 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   }
   function pose(id, g) {
     if (id === "palisade") for (var i = 0; i < 6; i++) { g.now.t = Math.PI / 2 / g.now.sp + (i % 2 ? .05 : -.03); g.down(); }
-    if (id === "bath") { g.t = 1.2; g.down(); for (i = 0; i < 16; i++) g.step(.033); }
     if (id === "geese") { g.x = g.tx = 210; g.y = g.ty = 230; }
     if (id === "bees") { g.carry = 5; g.safe = 2.6; g.tx = g.x = 250; g.ty = g.y = 260; }
     if (id === "watch") { g.x = 410; g.y = 200; }

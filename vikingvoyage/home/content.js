@@ -535,13 +535,6 @@ window.HOME = {
    "wins": ""
   },
   {
-   "id": "bath",
-   "name": "Bathhouse",
-   "like": "skipping stones",
-   "how": "Tap to throw a steaming Viking into the cold fjord. Tap again each time he touches the water, and he skips like a stone.",
-   "wins": ""
-  },
-  {
    "id": "gulls",
    "name": "Fish racks",
    "like": "Defender",
