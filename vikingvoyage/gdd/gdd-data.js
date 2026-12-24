@@ -501,7 +501,8 @@ window.GDD = {
         { s: "risk", t: "Keep crew writing small but real: a name, a portrait, a role, a line or two. No companion arcs." },
         { s: "open", t: "Slot counts per area, and the rules for specialist capacity." },
         { s: "open", t: "Are artifacts limited by slots?" },
-        { s: "open", t: "The specialist roster. Navigator, shipwright, bowmaster, healer, trader and seer are examples only." },
+        { s: "open", t: "The specialist roster. The lookout is in. Navigator, shipwright, bowmaster, healer, trader and seer are examples only." },
+        { s: "open", t: "Is the lookout also the scout who reads the route map?", rec: "No, two people. One who does both would be a must-have in every crew.", see: ["map", "enemies"] },
         { s: "open", t: "The catalogue of modules and artifacts." }
       ],
       numbers: ["Hull HP by ship class", "Station slots per area, per class", "Cargo capacity", "What each upgrade moves"]
@@ -671,6 +672,7 @@ window.GDD = {
         { s: "decided", t: "Turn-based, with unlimited time to inspect before committing." },
         { s: "decided", t: "You command the ship, never individual Vikings. No boarding control." },
         { s: "decided", t: "Three ways to act, one energy pool: cards, the captain's ability, consumables.", see: ["turn"] },
+        { s: "decided", t: "Most of what you do in a fight is a card. A new action should be a card before it is a button.", see: ["deck"] },
         { s: "decided", t: "Time budget.",
           list: ["Normal fight: 2–4 minutes", "Raid and final battle: 8–10 minutes each"] },
         { s: "decided", t: "The voyage only fits its length if normal fights sit at 2–3 minutes.", see: ["voyage"] },
@@ -823,7 +825,7 @@ window.GDD = {
         { s: "decided", t: "Sail is deliberately harder to disable.", why: "It strips range control and traps the enemy for loot. Without a cost it would be the automatic opening." },
         { s: "decided", t: "While your own Crew area is disabled, you cannot use your captain's ability. Repair it and the ability is back.", why: "It is easy to understand, and you feel it at once.", see: ["captains"] },
         { s: "decided", t: "Broad defence is cards: brace, shieldwall, evade." },
-        { s: "decided", t: "Brace for impact and you take less damage, wherever the hit lands.", why: "You do not know which area it will hit, so the answer has to cover the whole ship.", see: ["enemies"] },
+        { s: "decided", t: "Brace is a card. You take less damage, wherever the hit lands.", why: "You do not know which area it will hit, so the answer has to cover the whole ship.", see: ["enemies"] },
         { s: "decided", t: "In-combat repair is an emergency that costs tempo. You choose the area, and even a disabled one can be repaired." },
         { s: "decided", t: "Every starting deck contains repair cards.", why: "Crew lives depend on repair. A deck without it would make crew loss a deckbuilding accident." },
         { s: "decided", t: "Every repair away from port uses repair supplies from cargo. No supplies, no repair.", see: ["resources"] },
@@ -836,8 +838,8 @@ window.GDD = {
         { s: "risk", t: "In a short fight, racing the Hull may always beat stripping areas. Taking a ship apart has to pay off inside 2–3 minutes." },
         { s: "risk", t: "The opposite can happen too. Hull damage lasts, so wrecking Weapons first may always be the safest opening." },
         { s: "risk", t: "A hit you could not place can disable an area and injure the specialist there. Bracing has to be a good enough answer.", see: ["crew"] },
-        { s: "open", t: "Is bracing a card, or something you can always do?", rec: "Always, for energy, but weaker than a defence card. Then nobody is stuck without an answer to a big hit.", see: ["turn"] },
-        { s: "open", t: "Can a specialist show you which area will be hit?", rec: "Yes, a lookout. Then you can protect that one area, which works better than bracing.", see: ["enemies", "ship"] },
+        { s: "open", t: "Does every starting deck contain a brace card?", rec: "Yes, just like repair cards. A big hit is coming sooner or later, and everybody needs an answer to it.", see: ["captains"] },
+        { s: "open", t: "Where does the card that protects one area come from?", rec: "The lookout brings it, as their signature card. It is only a guess without somebody who sees where the hit will land.", see: ["enemies", "deck"] },
         { s: "open", t: "How many damage states an area has, and where disable sits." }
       ],
       numbers: ["Damage bands", "Damage states per area and the disable threshold", "How much harder Sail is to disable", "Repair rates in combat versus port", "Enemy supply stocks"]
@@ -869,7 +871,10 @@ window.GDD = {
         { s: "decided", t: "Enemy actions are fully deterministic. Enemies never roll.", why: "A telegraphed attack means exactly what it says. Only the player has dice, and that edge is what makes symmetric rules survivable." },
         { s: "decided", t: "You always see what an enemy will do next, and how hard it will hit.", why: "You cannot flee, so every hit must be one you could see coming." },
         { s: "decided", t: "You do not see which part of your ship it will hit.", why: "Every hit stays tense, and there is less to read on screen.", see: ["areas"] },
+        { s: "decided", t: "With a lookout aboard, you do see it.", why: "It makes a lookout worth a place on the ship.", see: ["ship"] },
+        { s: "decided", t: "Knowing the area lets you protect just that part of the ship, which works better than bracing.", see: ["areas"] },
         { s: "decided", t: "Specialists let you see further ahead." },
+        { s: "risk", t: "The lookout can become a must-have in every crew. Every fight has to be fair without one.", see: ["ship"] },
         { s: "decided", t: "One action per enemy turn. An action may be 'take two actions next turn'." },
         { s: "decided", t: "Enemies hold no cards." },
         { s: "decided", t: "Fights get harder with depth through composition: tougher types, more elites, then several ships.", why: "More enemy hull makes fights longer, and the time budget has no room." },
