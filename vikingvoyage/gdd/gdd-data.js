@@ -267,6 +267,7 @@ window.GDD = {
         { s: "decided", t: "Games played for fun count on the leaderboard too.", why: "With only one real try each visit, nobody could practise for a record." },
         { s: "decided", t: "Villagers are on the leaderboard next to your friends.", why: "It is never empty, and losing to a goose is funny." },
         { s: "decided", t: "The mead hall is one of the small games. How loudly you tell the tale stays a quick choice at the feast.", why: "If a loud tale needed the game, everybody would have to play it." },
+        { s: "decided", t: "The mead hall and the jetty are in the village from the start.", why: "The feast needs a hall, and a new village has few other games to play." },
         { s: "decided", t: "None of the games at home is the main one. Players find favourites and go back to those.", why: "A game you pick is fun. A game you are sent to is a chore." },
         { s: "decided", t: "You can fish from a jetty for as long as you like, as often as you like. It never helps the voyage.", why: "If fishing paid, players would feel they had to do it." },
         { s: "decided", t: "After a voyage you hold a feast, and choose how loudly to tell the tale.", why: "The player picks the danger, so an attack never feels like bad luck." },
@@ -320,7 +321,6 @@ window.GDD = {
         { s: "risk", t: "A careful player may spend everything on defences, sail with no timber, and sink." },
         { s: "risk", t: "The small games can turn a visit into a list of chores. If players feel they must use up every game before they sail, the limit is too high or the bonuses are too good." },
         { s: "risk", t: "With only a few games each visit, players may pick the best bonus and not the game they like. The bonuses have to be worth about the same." },
-        { s: "open", t: "Are the mead hall and the jetty in the first version?", rec: "Yes, and both are there from the start. The feast needs a hall, and a new village has few other games to play.", see: ["production"] },
         { s: "open", t: "Which small games stay?", rec: "Play them all on the village page, and keep the ones you go back to. The page counts for you." }
       ],
       numbers: ["Plots in the village", "How often somebody turns up, how many, and how many may stay", "What each building supplies per voyage", "How often a visit brings a new want", "How much less a building gives while its want is unanswered", "Timber to build and to mend", "How strong an attack is, and how that grows with stored prizes", "How strong a foe must be to call you home", "How much your defences weaken a foe before the fjord", "How damaged the ship is after losing in the fjord", "How much each defence is worth", "How many buildings a lost attack wrecks", "How many of the games you can play each visit", "What each small game asks for, how long it lasts, and what winning gives"]
@@ -987,7 +987,7 @@ window.GDD = {
         { s: "decided", t: "After a won raid in the first version, the prize comes home and you can set out again. The sail home is skipped.", why: "Sail, raid, come home, build and set out again is a whole game, even before Act III exists.", see: ["expedition"] },
         { s: "decided", t: "In the first version, a prize's boon and drawback start on your next voyage, if you carry it. A stored prize gives neither.", why: "It gives players a real reason to risk carrying it.", see: ["prize"] },
         { s: "decided", t: "The first version has the whole village except rivals to hunt, with only a few buildings. The fjord fight is in.", why: "The fjord fight reuses the normal combat, so it costs little.", see: ["village"] },
-        { s: "decided", t: "The first version has the small games, with their numbers and the leaderboards.", see: ["village"] },
+        { s: "decided", t: "The first version has the small games, the mead hall and the jetty, with their numbers and the leaderboards.", see: ["village"] },
         { s: "decided", t: "The first version has six buildings.",
           list: ["Lumber yard", "Healer", "Smithy", "Palisade", "Watchtower", "Prize hall"], why: "They cover timber, healing, damage, two ways to defend, and a home for the prize.", see: ["village"] },
         { s: "decided", t: "Until rivals arrive, a stolen prize is won back by playing its saga again, even in the same expedition.", why: "With only a couple of sagas, there may be nothing else left to sail for.", see: ["expedition"] },
