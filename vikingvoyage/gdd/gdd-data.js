@@ -517,10 +517,13 @@ window.GDD = {
         { s: "decided", t: "Most upgrades are area-bound." },
         { s: "decided", t: "A major upgrade changes the ship and grants a card.", why: "If upgrades gave only cards, the build would be the deck and the vessel would be scenery." },
         { s: "decided", t: "A first voyage reaches the raid with 3–5 major upgrades and specialists. Small and legible." },
+        { s: "decided", t: "Each of the five areas has room for one upgrade.", why: "You see your whole ship at a glance, and swapping one out is a real choice.", see: ["areas"] },
+        { s: "decided", t: "Ports sell one or two upgrades, for silver.", why: "Silver has something big to go towards, and careful players still get to build their ship.", see: ["map", "resources"] },
+        { s: "decided", t: "The best upgrades come only from elites.", why: "Fighting somebody dangerous must be worth more than shopping.", see: ["events", "elites"] },
         { s: "decided", t: "A major upgrade can be replaced at any time. The old one is lost.", why: "Slots fill during the first voyage. Without replacement, the later voyages of a chain would have no ship-building left." },
         { s: "decided", t: "When an upgrade is replaced, the card it gave you leaves your deck.", why: "The card belongs to the upgrade, just as a crew card belongs to its specialist. Nobody can swap upgrades only to collect cards.", see: ["deck"] },
         { s: "decided", t: "Ordinary upgrades are pure benefits. Real drawbacks are kept for mythic artifacts and the prize." },
-        { s: "decided", t: "An area module fills a slot. Artifacts need no slot, and there is no limit to how many you carry.", why: "Finding one is always good news, and there is nothing to manage." },
+        { s: "decided", t: "Artifacts need no room on the ship, and there is no limit to how many you carry.", why: "Finding one is always good news, and there is nothing to manage." },
         { s: "decided", t: "Specialists are named individuals with a portrait and a role. They appear in the log and in events. You never control them directly." },
         { s: "decided", t: "Crew capacity is station slots. A full ship cannot recruit without letting someone go.", why: "That is the whole cost of crew. There is no upkeep.", see: ["crew"] },
         { s: "decided", t: "There is never room aboard for all six types, not even with upgrades.", why: "Who comes along is the choice. Playtests can change this.", see: ["crew"] },
@@ -537,7 +540,7 @@ window.GDD = {
         { s: "risk", t: "Keep crew writing small but real: a name, a portrait, a role, a line or two. No companion arcs." },
         { s: "open", t: "The catalogue of modules and artifacts." }
       ],
-      numbers: ["Hull HP by ship class", "Station slots per area, per class", "Cargo capacity", "What each upgrade moves"]
+      numbers: ["Hull HP by ship class", "Station slots per area, per class", "Cargo capacity", "What each upgrade moves", "What an upgrade costs at a port"]
     },
 
     {
@@ -547,7 +550,7 @@ window.GDD = {
         { s: "decided", t: "Four resources: hull condition, silver, cargo, pursuit." },
         { s: "decided", t: "Hull is the primary pressure and the only long-term attrition.", why: "Damage is hard to undo, so it shapes which route you dare take." },
         { s: "decided", t: "Silver is an abstract number, not cargo. It is spent at ports, at home between voyages, and at the salesman." },
-        { s: "decided", t: "Silver has three competing jobs: repair now, refit at home, or bank it for next time." },
+        { s: "decided", t: "Silver has four competing jobs: repair now, buy an upgrade, refit at home, or bank it for next time." },
         { s: "decided", t: "Cargo holds trade goods, salvage and repair supplies. The prize and the crew take no cargo space." },
         { s: "decided", t: "Repair supplies are timber. The village's lumber yard supplies it, and more can be found at sea.", see: ["village"] },
         { s: "decided", t: "Repair supplies are a material, not upkeep.", why: "They mend the ship and build the village. Running out ends nothing.", see: ["areas", "village"] },
@@ -575,7 +578,7 @@ window.GDD = {
         { s: "decided", t: "Eight node types.",
           list: [
             "Naval combat",
-            "Port or trader: repairs, card removal, hiring, trade",
+            "Port or trader: repairs, upgrades, card removal, hiring, trade",
             "Storm or dangerous passage: an encounter with hull and cargo at stake",
             "Story event",
             "Salvage or wreck",
@@ -663,7 +666,7 @@ window.GDD = {
         { s: "decided", t: "All sagas share the same enemies and encounters. Only the raid and the final battle bring their own enemy.", why: "Everything made for one saga then serves all of them.", see: ["enemies", "events"] },
         { s: "decided", t: "The sky shows both the weather and the time of day.", why: "Dawn and dusk are the same drawings in other colours, so they cost little." },
         { s: "decided", t: "Places and skies are scenery. Fog or rough water never changes the rules of a fight.", why: "Combat is complex enough as it is.", see: ["enemies", "rejected"] },
-        { s: "decided", t: "Ports have their own screen, the same in every saga.", why: "Repairs, hiring, trade and card removal need the room." },
+        { s: "decided", t: "Ports have their own screen, the same in every saga.", why: "Repairs, upgrades, hiring, trade and card removal need the room." },
         { s: "decided", t: "In raids only, the enemy can be something on shore: a fort or a watchtower.", why: "It makes a raid feel different without a land combat system.", see: ["voyage", "combat"] },
         { s: "decided", t: "A shore enemy works like a ship with no Sail. It cannot move, and you break its walls instead of its Hull.", see: ["enemies", "areas"] },
         { s: "risk", t: "One expedition can sail this sea four times. There must be enough fights and encounters to keep it fresh.", see: ["expedition", "events"] },
