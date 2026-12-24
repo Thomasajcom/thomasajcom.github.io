@@ -450,6 +450,7 @@ window.GDD = {
         { s: "decided", t: "More of the same can be found while playing. Every voyage recovers some, win or lose. Successful ones recover more." },
         { s: "decided", t: "The game starts with six kinds of one-use item. Each has a plain version and a better one.",
           list: ["Healing", "Damage", "A shield for the ship", "Sail coating, to act a little more often", "A curse cure", "Clearing junk cards"], see: ["turn", "village"] },
+        { s: "decided", t: "No voyage starts with free items. They come from your buildings, the small games, the salesman and the sea.", why: "Every item comes from something the player did.", see: ["village"] },
         { s: "decided", t: "The number of consumable slots is fixed. Everyone has the same number from the start.", why: "Every fight can be balanced for one number of items, and there is no unlock system to build." },
         { s: "decided", t: "Unlocked cards widen what a starting deck can be built from. They are discovered during voyages." },
         { s: "decided", t: "Before an expedition sails.",
@@ -467,8 +468,7 @@ window.GDD = {
         { s: "risk", t: "A new captain can start with a veteran crew and a full chest. Their first expedition may be too easy.", see: ["captains"] },
         { s: "risk", t: "Ship classes should differ by slots and statistics only. Bespoke rules per class are expensive." },
         { s: "open", t: "How do crew levels stay rewarding without making the game easy?", rec: "A level gives that specialist another card to choose from, at the same strength. More options, same power, and one strength to balance for.", see: ["deck"] },
-        { s: "open", t: "Each playthrough gives a set number of consumables. How many, when, and does the player choose them?", rec: "Your village decides. Each building offers its own kind, and the fixed slots set how many you can take. More turn up at sea.", see: ["village"] },
-        { s: "open", t: "How ship classes unlock, and how far they differ." },
+        { s: "open", t: "How ship classes unlock, and how far they differ.", why: "This can wait. The first version has only the longship.", rec: "Buy them with silver, once, for good. It gives players something big to save for.", see: ["production"], tag: "Later" },
         { s: "open", t: "The salesman's stock and prices." }
       ],
       numbers: ["Levels per specialist type, and what each adds", "Fights won per level, and whether that escalates", "How many consumable slots there are", "How many consumables turn up on a voyage"]
@@ -497,6 +497,7 @@ window.GDD = {
         { s: "decided", t: "A specialist who is lost is gone for good. The type can be hired again, at the level it has reached." },
         { s: "decided", t: "A specialist you let go at home settles in the village and opens a building.", why: "Making room aboard becomes a gift and not only a loss.", see: ["village"] },
         { s: "decided", t: "Losing a specialist should sting, but be rare." },
+        { s: "risk", t: "The first version has only one ship, so upgrades and crew have to make each voyage's ship feel different.", see: ["production"] },
         { s: "risk", t: "Keep crew writing small but real: a name, a portrait, a role, a line or two. No companion arcs." },
         { s: "open", t: "When an upgrade is replaced, does the card it granted leave the deck?" },
         { s: "open", t: "Slot counts per area, and the rules for specialist capacity." },
@@ -589,8 +590,11 @@ window.GDD = {
         { s: "decided", t: "The finished game has at least 100 encounters.", why: "Players should almost never meet the same one twice.", see: ["places"] },
         { s: "decided", t: "Some encounters have a choice that only one captain gets. It can go wrong too.", why: "It is a new way to try, not a safe one. The fairness rule still applies.", see: ["roster"] },
         { s: "decided", t: "Encounters with a choice for your captain may come back more often than the rest.", why: "They belong to that captain, so meeting them again feels right.", see: ["roster"] },
+        { s: "decided", t: "Encounters mix dry humour with grit.", why: "The joke comes first and the danger sits under it, so the dark moments hit harder." },
         { s: "decided", t: "The game remembers which encounters you have met, even in earlier expeditions, and picks new ones first.", why: "With pure chance, even 100 would soon repeat.", see: ["map"] },
         { s: "decided", t: "The first version starts with about 40 encounters.", why: "It gets the game to players sooner. The rest arrive on the way to the finished game.", see: ["production"] },
+        { s: "decided", t: "The mix for the first version.",
+          list: ["22 story events", "8 storms and passages", "6 wrecks", "4 mythic encounters"], see: ["map"] },
         { s: "risk", t: "Early players may meet all 40 and start seeing repeats. New encounters should arrive steadily after that.", see: ["production"] }
       ],
       numbers: ["Cards per reward offer", "The automatic resource trickle after a fight", "The reduced offer when an enemy escapes"]
@@ -1007,6 +1011,7 @@ window.GDD = {
         { s: "decided", t: "In the first version, a prize's boon and drawback start on your next voyage, if you carry it. A stored prize gives neither.", why: "It gives players a real reason to risk carrying it.", see: ["prize"] },
         { s: "decided", t: "The first version has the whole village except rivals to hunt, with only a few buildings. The fjord fight is in.", why: "The fjord fight reuses the normal combat, so it costs little.", see: ["village"] },
         { s: "decided", t: "The first version has the small games, the mead hall and the jetty, with their numbers and the leaderboards.", see: ["village"] },
+        { s: "decided", t: "The first version has one ship, the longship. The other ship classes come later.", why: "Three captains already make it play three ways, and every fight can be balanced around one ship.", see: ["ship", "progression"] },
         { s: "decided", t: "The first version has six buildings.",
           list: ["Lumber yard", "Healer", "Smithy", "Palisade", "Watchtower", "Prize hall"], why: "They cover timber, healing, damage, two ways to defend, and a home for the prize.", see: ["village"] },
         { s: "decided", t: "Until rivals arrive, a stolen prize is won back by playing its saga again, even in the same expedition.", why: "With only a couple of sagas, there may be nothing else left to sail for.", see: ["expedition"] },
