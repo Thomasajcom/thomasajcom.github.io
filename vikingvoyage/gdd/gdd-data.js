@@ -552,6 +552,8 @@ window.GDD = {
         { s: "decided", t: "Common: combat, events, ports, storms. Rare and exciting: salvage, rivals, mythic encounters, small raids." },
         { s: "decided", t: "Node type sets the place and the sky of a fight.", see: ["places"] },
         { s: "decided", t: "Act I: about 8 nodes. Difficulty rises with depth. Safe ports are guaranteed. Dangerous optional branches trade risk for reward." },
+        { s: "decided", t: "The voyage out has two safe ports: one around the middle, and one right before the raid.", why: "You can always repair before the boss, and you know when to save your silver.", see: ["resources", "voyage"] },
+        { s: "decided", t: "No route has more than two fights in a row.", why: "You always get a break to repair, trade or read something." },
         { s: "decided", t: "The voyage out never has more than one mythic encounter, and many voyages have none.", why: "There are only a few, and they should stay special.", see: ["events"] },
         { s: "decided", t: "Act III: 4–5 nodes, more mythic, shaped by the saga's prize. Slightly harder, while good preparation feels powerful." },
         { s: "decided", t: "Act III has exactly one haven. It repairs and refits, but cannot lift curses." },
@@ -559,7 +561,7 @@ window.GDD = {
         { s: "risk", t: "Eight node types is a lot for one person. Four need depth early; the rare four can each start as one strong example." },
         { s: "risk", t: "Every Act III node must land. It must not feel like recycled Act I fights." },
         { s: "risk", t: "Most nodes are fights and most choices offer two routes, so the map often decides which fight, not whether to fight." },
-        { s: "open", t: "Generation rules: spacing of ports, elites and events; duplicate prevention for everything but encounters; rarity of small raids." },
+        { s: "open", t: "Generation rules: where elites may appear, how repeated enemies are avoided, and how rare small raids are." },
         { s: "open", t: "What exactly a navigator reveals. Deliberately modest." },
         { s: "open", t: "Does the map show the range a fight will start at?", rec: "Yes. Enemy class is always shown before you commit, so the class can tell you." },
         { s: "open", t: "Specs for salvage, rival, mythic and small-raid nodes. Each is one line so far." },
@@ -736,6 +738,8 @@ window.GDD = {
         { s: "decided", t: "Each specialist type has a small set of cards, shared by everyone of that type. One is the signature card." },
         { s: "decided", t: "The set grows by one card with each level the type gains.", see: ["progression"] },
         { s: "decided", t: "A specialist always brings their signature card, plus your pick from the rest of the set.", see: ["ship"] },
+        { s: "decided", t: "When a type gains a level, you are offered the new card right after the fight, if its specialist is aboard.", why: "A new level is felt at once.", see: ["progression"] },
+        { s: "decided", t: "You can take it in place of one you picked, or keep things as they are. The signature card always stays." },
         { s: "decided", t: "Every specialist brings the same number of cards, whatever their level.", why: "A high level means a better choice, not a bigger deck.", see: ["progression"] },
         { s: "decided", t: "A crew card leaves the deck when its specialist is lost, and is drawn but unplayable while they are injured.", see: ["crew"] },
         { s: "decided", t: "When the draw pile empties, the discard pile reshuffles into it." },
@@ -744,7 +748,6 @@ window.GDD = {
         { s: "open", t: "What is outside a captain's strengths: only the worst statistic, or everything but the best?", rec: "Only the worst. The three middle ones keep decks varied, and somebody has to want Constitution cards.", see: ["dice"] },
         { s: "open", t: "Do card offers lean toward the captain's strengths?", rec: "Yes. Otherwise many offers hold nothing worth taking.", see: ["events"] },
         { s: "open", t: "Do most attack cards name the area they hit?", rec: "Yes. Then the hand decides the target, and free choice of area is a rare strength.", see: ["areas", "range"] },
-        { s: "open", t: "A crew type gains a level during a voyage. Can the specialist aboard use the new card at once?", rec: "Yes. You are offered it right after the fight, in place of one of the cards they brought. Then a new level is felt at once.", see: ["progression"] },
         { s: "open", t: "The card pool itself: how many cards, and what they are." }
       ],
       numbers: ["Minimum deck size", "How many cards a specialist brings", "How card costs are spread", "Card removal price, and whether it rises"]
@@ -841,7 +844,8 @@ window.GDD = {
       id: "crew", part: "combat", title: "Crew stations",
       sum: "When an area falls, the specialist stationed there is in danger.",
       items: [
-        { s: "decided", t: "Specialists stand at stations laid out per area: Hull, Sail, Weapons, Cargo. Slot counts vary by ship class, and upgrades can add more." },
+        { s: "decided", t: "Specialists stand at stations in three areas: Sail, Weapons and Cargo. Slot counts vary by ship class, and upgrades can add more." },
+        { s: "decided", t: "Nobody stands at the Hull. No place on the ship is always safe.", why: "The Hull cannot be disabled, because the ship sinks first. A specialist there would never be in danger." },
         { s: "decided", t: "The Crew area holds no stations. It is the general complement that drives repair speed." },
         { s: "decided", t: "Crew can be reassigned freely between fights, never during one." },
         { s: "decided", t: "Crew are in danger only when their area is fully disabled. They are injured, not killed." },
@@ -850,8 +854,7 @@ window.GDD = {
         { s: "decided", t: "Still injured when the fight ends: lost, unless a rescue roll saves them." },
         { s: "decided", t: "The rescue roll can only save. Charisma and a healer improve it.", why: "A death check would be the only punishing die in the game." },
         { s: "risk", t: "One area falling can cost the area, the specialist and their cards at once." },
-        { s: "risk", t: "Winning fast while someone is down is what kills them. If testers stall to patch a station, add a rescue window after the fight." },
-        { s: "open", t: "Hull has no disable state, so a Hull station is never in danger. Is that intended?" }
+        { s: "risk", t: "Winning fast while someone is down is what kills them. If testers stall to patch a station, add a rescue window after the fight." }
       ],
       numbers: ["Rescue odds and what improves them"]
     },
@@ -905,6 +908,9 @@ window.GDD = {
         { s: "decided", t: "Curses come from some prizes, mythic encounters, mythic artifacts and certain enemies.", see: ["prize"] },
         { s: "decided", t: "A mythic encounter can curse you even if it gives you nothing.", why: "Meeting something like that should be able to leave a mark. The choice still has to warn you.", see: ["events"] },
         { s: "decided", t: "Curses persist between nodes and across homecomings. They fade after a number of nodes, or are lifted by a consumable." },
+        { s: "decided", t: "No port can lift a curse.", why: "Curses fade by themselves, and a cure you find or win stays valuable.", see: ["map", "village"] },
+        { s: "decided", t: "A mythic artifact's curse stays for as long as you keep the artifact. It never fades and cannot be cured.", why: "The curse is the price. If it went away, taking the artifact would always be right.", see: ["ship"] },
+        { s: "decided", t: "You can throw a mythic artifact overboard. Its curse goes with it.", why: "You keep choosing whether it is worth it." },
         { s: "decided", t: "A curse that is a prize's drawback is never curable." },
         { s: "decided", t: "Certain enemy ships (fire ships, screamers, cursed vessels) jam junk cards into your deck mid-fight." },
         { s: "decided", t: "Junk cards are shuffled into the draw pile. Once drawn, they fill a hand slot and cannot be played." },
@@ -915,8 +921,6 @@ window.GDD = {
         { s: "decided", t: "Temporary conditions do not persist between fights." },
         { s: "risk", t: "Dead cards have four sources: junk cards, an injured specialist's cards, repair cards with no supplies, and range-locked cards at the wrong band. A whole hand can be unplayable. Each source must look different at a glance." },
         { s: "risk", t: "Junk cards never clear by themselves. A struggling player must always have an affordable way out." },
-        { s: "open", t: "Can ordinary ports lift curses? Only the haven is stated as unable." },
-        { s: "open", t: "A mythic artifact's curse can fade or be cured, which removes the artifact's cost. Should those curses be permanent?" },
         { s: "open", t: "A shipping name for negative cards." }
       ],
       numbers: ["Curse strengths, and how many nodes they last", "Junk cards per enemy action", "Energy cost to destroy a junk card"]
