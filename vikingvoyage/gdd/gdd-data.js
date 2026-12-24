@@ -488,6 +488,7 @@ window.GDD = {
         { s: "decided", t: "A major upgrade changes the ship and grants a card.", why: "If upgrades gave only cards, the build would be the deck and the vessel would be scenery." },
         { s: "decided", t: "A first voyage reaches the raid with 3–5 major upgrades and specialists. Small and legible." },
         { s: "decided", t: "A major upgrade can be replaced at any time. The old one is lost.", why: "Slots fill during the first voyage. Without replacement, the later voyages of a chain would have no ship-building left." },
+        { s: "decided", t: "When an upgrade is replaced, the card it gave you leaves your deck.", why: "The card belongs to the upgrade, just as a crew card belongs to its specialist. Nobody can swap upgrades only to collect cards.", see: ["deck"] },
         { s: "decided", t: "Ordinary upgrades are pure benefits. Their cost is the slot. Real drawbacks are kept for mythic artifacts and the prize." },
         { s: "decided", t: "Specialists are named individuals with a portrait and a role. They appear in the log and in events. You never control them directly." },
         { s: "decided", t: "Crew capacity is station slots. A full ship cannot recruit without letting someone go.", why: "That is the whole cost of crew. There is no upkeep.", see: ["crew"] },
@@ -498,7 +499,6 @@ window.GDD = {
         { s: "decided", t: "Losing a specialist should sting, but be rare." },
         { s: "risk", t: "The first version has only one ship, so upgrades and crew have to make each voyage's ship feel different.", see: ["production"] },
         { s: "risk", t: "Keep crew writing small but real: a name, a portrait, a role, a line or two. No companion arcs." },
-        { s: "open", t: "When an upgrade is replaced, does the card it granted leave the deck?" },
         { s: "open", t: "Slot counts per area, and the rules for specialist capacity." },
         { s: "open", t: "Are artifacts limited by slots?" },
         { s: "open", t: "The specialist roster. Navigator, shipwright, bowmaster, healer, trader and seer are examples only." },
@@ -735,6 +735,8 @@ window.GDD = {
         { s: "decided", t: "The deck has a minimum size you cannot trim below by choice. Losing a specialist may drop it lower." },
         { s: "decided", t: "Each specialist type has a small set of cards, shared by everyone of that type. One is the signature card." },
         { s: "decided", t: "The set grows by one card with each level the type gains.", see: ["progression"] },
+        { s: "decided", t: "A specialist always brings their signature card, plus your pick from the rest of the set.", see: ["ship"] },
+        { s: "decided", t: "Every specialist brings the same number of cards, whatever their level.", why: "A high level means a better choice, not a bigger deck.", see: ["progression"] },
         { s: "decided", t: "A crew card leaves the deck when its specialist is lost, and is drawn but unplayable while they are injured.", see: ["crew"] },
         { s: "decided", t: "When the draw pile empties, the discard pile reshuffles into it." },
         { s: "risk", t: "Synergy is implicit. The card face must make range, statistic and focus readable at once, or players never see the deck they are building." },
@@ -742,10 +744,10 @@ window.GDD = {
         { s: "open", t: "What is outside a captain's strengths: only the worst statistic, or everything but the best?", rec: "Only the worst. The three middle ones keep decks varied, and somebody has to want Constitution cards.", see: ["dice"] },
         { s: "open", t: "Do card offers lean toward the captain's strengths?", rec: "Yes. Otherwise many offers hold nothing worth taking.", see: ["events"] },
         { s: "open", t: "Do most attack cards name the area they hit?", rec: "Yes. Then the hand decides the target, and free choice of area is a rare strength.", see: ["areas", "range"] },
-        { s: "open", t: "When a specialist comes aboard, which of their cards join your deck?", rec: "Always the signature card, and your pick of the rest. A higher level gives you more to pick from, never more cards.", see: ["ship", "progression"] },
+        { s: "open", t: "A crew type gains a level during a voyage. Can the specialist aboard use the new card at once?", rec: "Yes. You are offered it right after the fight, in place of one of the cards they brought. Then a new level is felt at once.", see: ["progression"] },
         { s: "open", t: "The card pool itself: how many cards, and what they are." }
       ],
-      numbers: ["Minimum deck size", "How card costs are spread", "Card removal price, and whether it rises"]
+      numbers: ["Minimum deck size", "How many cards a specialist brings", "How card costs are spread", "Card removal price, and whether it rises"]
     },
 
     {
