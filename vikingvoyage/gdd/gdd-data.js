@@ -194,12 +194,17 @@ window.GDD = {
         ] },
         { name: "The Banner", role: "The second saga", fields: [
           ["Stolen from", "A king's fleet."],
-          ["What it does", "It is about luck. The details are still open."]
+          ["Always on", "A roll of 19 counts as a 20 too."],
+          ["When you raise it", "Your next card counts as a 20, so it happens twice."],
+          ["Drawback", "One of your specialists has to hold it. Any hit on the area where they stand injures them, even if the area still works."]
         ] }
       ],
       items: [
         { s: "decided", t: "The Bell is the first saga to be designed and built.", why: "You always see an enemy's next action. Cancelling it is easy to understand, and it helps all three captains.", see: ["enemies", "prize"] },
         { s: "decided", t: "The second saga is the Banner, stolen from a king's fleet. It is about luck.", why: "The Bell holds enemies back. The Banner makes your own cards more exciting, so the two feel different.", see: ["dice", "production"] },
+        { s: "decided", t: "With the banner aboard, a roll of 19 counts as a 20 too.", why: "Twice as many cards happen a second time, and that is the best moment in a fight.", see: ["dice"] },
+        { s: "decided", t: "Raise the banner, and your next card counts as a 20.", why: "Once per fight, you choose which card happens twice.", see: ["prize"] },
+        { s: "decided", t: "One of your specialists has to hold the banner. Any hit on the area where they stand injures them, even if the area still works.", why: "It puts somebody you chose in danger, and leaves every captain's way to win alone.", see: ["crew"] },
         { s: "decided", t: "The boss of the Bell's raid is a hired Viking captain.", why: "It is a proper ship fight, and he can believably give up. He is only there for the silver.", see: ["enemies"] },
         { s: "decided", t: "The watchtower has to be fought. The choice comes after it.", why: "It is the one fight against something on shore, so nobody should miss it.", see: ["places"] },
         { s: "decided", t: "The storehouse holds silver, timber, and a choice between a few cards or items.", why: "Timber mends the ship and builds the village, so it is always tempting.", see: ["resources", "events"] },
@@ -209,9 +214,11 @@ window.GDD = {
         { s: "risk", t: "The boon takes enemy actions away and the weight gives them back. If the two cancel out, the prize feels like nothing." },
         { s: "risk", t: "The bell removes enemy actions for free, and ordinary fights are short. They must still be dangerous with it aboard.", see: ["combat"] },
         { s: "risk", t: "A raid on a fleet suggests several ships in one fight, and that is the last part of combat to be built.", see: ["production", "enemies"] },
-        { s: "open", t: "What does the banner do, all the time and when you raise it?", rec: "A roll of 19 counts as a 20 too. Raise it, and your next card counts as a 20.", see: ["dice", "prize"] },
-        { s: "open", t: "What is the banner's drawback?", rec: "One of your specialists has to hold it. Any hit on the area where they stand injures them, even if the area still works.", see: ["crew", "prize"] },
-        { s: "open", t: "The Banner's raid: the fight on the way in, the choice after it, and the boss.", see: ["places", "enemies"] },
+        { s: "risk", t: "With the banner aboard, a 20 could stop feeling rare.", see: ["dice"] },
+        { s: "risk", t: "With no specialists aboard, the banner costs nothing to carry." },
+        { s: "risk", t: "Players will raise the banner for their strongest card. That must not end a boss fight by itself.", see: ["deck"] },
+        { s: "open", t: "When does the specialist holding the banner recover, and can they be lost for good?", why: "Normally people recover when their area works again. Here the area may never have stopped working.", rec: "They are hurt until the fight ends, then fine again. The banner alone never costs you a specialist.", see: ["crew"] },
+        { s: "open", t: "The Banner's raid: the fight on the way in, the choice after it, and the boss.", rec: "Fight the guard ship. Then stop one of two ships from helping the king: the archers or the supply ship. The king himself is the boss.", see: ["places", "enemies"] },
         { s: "open", t: "The hired captain's name, and the one thing his ship does that no other ship does.", rec: "Tie it to the prize he guards. The monks ring the bell for him, and he acts twice on his next turn.", see: ["enemies"], tag: "Later" },
         { s: "open", t: "Who chases you home with the bell, and what is its final battle?", see: ["resources"], tag: "Act III" },
         { s: "open", t: "The third prize, with its boon and drawback.", why: "This can wait. The first version has only two sagas.", rec: "A sword from a burial mound, which hits the Hull harder. Its drawback may not close off a captain's way to win.", see: ["roster"], tag: "Later" }
@@ -450,7 +457,7 @@ window.GDD = {
       sum: "Captains and crew never get stronger. You get more to choose from.",
       items: [
         { s: "decided", t: "What persists across expeditions.",
-          list: ["Crew type levels", "The village", "The consumable chest", "Banked silver", "Unlocked cards", "Saga completions, per captain", "Ship classes", "Captains"] },
+          list: ["Crew type levels", "The village", "The consumable chest", "Banked silver", "Unlocked cards", "Saga completions, per captain", "How each captain's fights with elites ended", "Ship classes", "Captains"] },
         { s: "decided", t: "Silver is the only currency that persists. There is no rank ladder." },
         { s: "decided", t: "All captains share the silver, the chest and the crew levels.", why: "Trying a new captain should not mean starting from nothing.", see: ["captains", "village"] },
         { s: "decided", t: "Captains never gain raw statistics." },
@@ -603,11 +610,12 @@ window.GDD = {
         { s: "decided", t: "Cards are the main reward. Nearly every source grants one.", see: ["deck"] },
         { s: "decided", t: "Hull is never handed back for free after a fight. It is patched with supplies, or mended at a port for silver." },
         { s: "decided", t: "Elites offer a choice among major modules, rare artifacts and exceptional specialists." },
-        { s: "decided", t: "Most enemies are disposable. Named rivals recur within one expedition only, unless they hold a prize stolen from your village.", why: "No memory between expeditions, no saved grudges, and nothing extra to balance." },
+        { s: "decided", t: "Most enemies are disposable. Named rivals recur within one expedition only, unless they hold a prize stolen from your village.", why: "Elites are the ones who remember you from one expedition to the next.", see: ["elites", "village"] },
         { s: "decided", t: "A rival appears when a named enemy escaped an earlier fight, or a named character from an event returns as a fight." },
         { s: "decided", t: "Sparing a surrendered enemy yields intact cargo. Finishing them yields salvage. Different loot, not less, and no lasting consequence." },
         { s: "risk", t: "Events are the largest content commitment. Budget for rewrites once playtests show which ones read as arbitrary." },
         { s: "risk", t: "With flat card power and full slots, the later voyages of a chain may offer few rewards worth wanting." },
+        { s: "open", t: "Is a rival simply an elite who has met you before?", rec: "Yes. Ordinary enemies have no names and elites never escape, so nobody else is left to become a rival. One idea replaces two.", see: ["elites", "map"] },
         { s: "open", t: "How many rivals may recur in one expedition, and whether a rival can become an ally." },
         { s: "decided", t: "The finished game has at least 100 encounters.", why: "Players should almost never meet the same one twice.", see: ["places"] },
         { s: "decided", t: "Some encounters have a choice that only one captain gets. It can go wrong too.", why: "It is a new way to try, not a safe one. The fairness rule still applies.", see: ["roster"] },
@@ -885,7 +893,7 @@ window.GDD = {
         { s: "decided", t: "The Crew area holds no stations. It is the general complement that drives repair speed." },
         { s: "decided", t: "Where a specialist stands changes only the danger they are in. Nobody works better in one place than another.", why: "You put the people you need most where they are safest. That is choice enough." },
         { s: "decided", t: "Crew can be reassigned freely between fights, never during one." },
-        { s: "decided", t: "Crew are in danger only when their area is disabled. They are injured, not killed." },
+        { s: "decided", t: "Crew are in danger only when their area is disabled. They are injured, not killed.", why: "Whoever holds the banner is the one exception.", see: ["sagas"] },
         { s: "decided", t: "While a specialist is injured, their cards are still drawn but cannot be played." },
         { s: "decided", t: "They recover as soon as their area works again." },
         { s: "decided", t: "Still injured when the fight ends: lost, unless a rescue roll saves them." },
@@ -919,14 +927,11 @@ window.GDD = {
         { s: "decided", t: "Disabling areas never beats an enemy that does not leave.", why: "If it will not go away, you have to finish it: sink it, or make it yield.", see: ["places"] },
         { s: "decided", t: "Ship class shows which enemies flee. Scouting confirms it." },
         { s: "decided", t: "Only elites and bosses have crewed stations. Wreck a station and they lose the ability it gave." },
-        { s: "decided", t: "Every elite is somebody with a name of their own.", why: "An elite should feel very special." },
-        { s: "decided", t: "Elite names are never too silly.", see: ["pitch"] },
-        { s: "decided", t: "An elite belongs to one of the ten ordinary types, but is harder.", why: "You recognise the type and know roughly what is coming.", see: ["foes"] },
-        { s: "decided", t: "Each elite has one special trick that the ordinary type does not have." },
-        { s: "open", t: "What is each elite's trick?", rec: "One elite for each of the ten types. Each trick works from a station, so there is always a way to stop it." },
-        { s: "open", t: "What are the elites called?", rec: "Settle how serious the game is first.", see: ["pitch"] },
-        { s: "open", t: "Can you meet the same elite twice in one expedition?", rec: "No. Somebody with a name should not come back an hour after you beat them." },
-        { s: "decided", t: "The map always marks an elite. Scouting reveals the trick." },
+        { s: "decided", t: "The map always marks an elite. Scouting reveals the trick.", see: ["elites"] },
+        { s: "decided", t: "Every enemy says something when a fight starts. Most lines are shared by the whole type." },
+        { s: "decided", t: "Elites and bosses have lines about your captain, your loot and your specialists.", why: "They noticed who you are and what you carry, so the fight feels personal.", see: ["elites", "roster", "prize"] },
+        { s: "decided", t: "What enemies say is text only, for now." },
+        { s: "risk", t: "A line heard too often gets tiresome. Every type needs several." },
         { s: "decided", t: "Surrender is damage first, then a demand. Once a ship is damaged enough, a demand can be made, and a Charisma roll decides it.", why: "It follows the dice rule: a refused demand costs nothing but its energy." },
         { s: "decided", t: "Damaged enough means the Crew area is disabled, or the Hull is nearly gone." },
         { s: "decided", t: "Charisma effects deal damage too, to the enemy's Crew area.", why: "Taunts, threats and verses hit their people. The Crew area is the enemy's nerve, with no extra bar on screen.", see: ["areas"] },
@@ -948,7 +953,7 @@ window.GDD = {
         { s: "decided", t: "It hits its favourite area most of the time, but not always.", why: "You can make a good guess. Only the scout knows for sure.", see: ["ship"] },
         { s: "risk", t: "The more often an enemy hits its favourite, the less a scout tells you in a fight. The scout must still be worth a place aboard." }
       ],
-      numbers: ["How low Hull must be before a demand can be made", "The tougher surrender threshold for a boss", "Turns before a neutralised ship withdraws", "How often an enemy hits its favourite area"]
+      numbers: ["How low Hull must be before a demand can be made", "The tougher surrender threshold for a boss", "Turns before a neutralised ship withdraws", "How often an enemy hits its favourite area", "How many opening lines each type, elite and boss has"]
     },
 
     {
@@ -984,6 +989,38 @@ window.GDD = {
         { s: "risk", t: "Archers can cost you your captain's ability, because they aim for the Crew. They must not be the nastiest fight for a deck that is slow to close in.", see: ["areas"] }
       ],
       numbers: ["Damage, HP and supplies for each of the ten types"]
+    },
+
+    {
+      id: "elites", part: "combat", title: "Elites",
+      sum: "Harder enemies with a name, a trick and a good memory.",
+      items: [
+        { s: "decided", t: "Every elite is somebody with a name of their own.", why: "An elite should feel very special." },
+        { s: "decided", t: "Elite names are never too silly.", see: ["pitch"] },
+        { s: "decided", t: "An elite belongs to one of the ten ordinary types, but is harder.", why: "You recognise the type and know roughly what is coming.", see: ["foes"] },
+        { s: "decided", t: "Each elite has one special trick that the ordinary type does not have." },
+        { s: "decided", t: "Each trick works from one area of the elite's ship. Disable that area and the trick stops.", why: "There is always an answer, if you can reach it.", see: ["enemies", "areas"] },
+        { s: "decided", t: "The first version has five elites.", why: "They change how you play the most, and you only meet a few on each voyage.", see: ["production"],
+          list: [
+            "Whaler: once the rope is in you, you cannot leave Close. Stopped at the Weapons",
+            "Merchant: pays another ship to join the fight. Stopped at the Cargo, which costs you the loot",
+            "Zealot: the first time the ship should sink, it does not. Stopped at the Cargo",
+            "King's man: the shields never drop, but one gap moves around each turn. Stopped at the Weapons",
+            "Outlaw: answers with a quick hit every few cards you play. Stopped at the Sail"
+          ] },
+        { s: "decided", t: "The other five types get their elites later.", tag: "Later" },
+        { s: "decided", t: "You never meet the same elite twice in one expedition.", why: "Beating somebody with a name should mean something." },
+        { s: "decided", t: "An elite you have beaten can return in a later expedition, against the same captain." },
+        { s: "decided", t: "A returning elite carries a new title that shows how you beat them. One if you sank them, another if they yielded.", why: "Your captain's past wins stay visible in the world. Elites never leave, so there is no third way to beat one." },
+        { s: "decided", t: "A returning elite is no harder to beat. Only the title and the words change.", why: "Winning should not be punished." },
+        { s: "decided", t: "A returning elite remembers you, and says so when the fight starts.", see: ["enemies"] },
+        { s: "decided", t: "An elite who sank you remembers it too. They return with a prouder title, and they gloat.", why: "It gives you somebody to pay back, and makes a defeat part of the story.", see: ["defeat"] },
+        { s: "open", t: "What are the elites and their titles called?", rec: "Settle how serious the game is first. The Drowned and the Humbled are examples of the kind of title.", see: ["pitch"] },
+        { s: "open", t: "What are the other five elites' tricks?", tag: "Later",
+          rec: "Raider: hits harder every turn. Archer: whatever it hits burns until you repair it. Berserker: skips the howling. Fire ship: takes a piece of you along if it sinks at Close. Wrecker: bolts what it breaks off you onto its own ship." },
+        { s: "risk", t: "A long expedition can use up all five elites. Later voyages would then have none, and no elite rewards.", see: ["events"] }
+      ],
+      numbers: ["How much harder an elite is than its type", "How many cards you can play before the outlaw answers"]
     },
 
     {
