@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T22:13:33+00:00",
+ "generatedAt": "2026-12-24T22:23:00+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -132,9 +132,15 @@
     "workRef": "origin/master",
     "url": "https://github.com/Thomasajcom/Giftory",
     "base": "master",
-    "version": "1.1.1",
-    "lastCommitAt": "2026-12-14T06:58:54+00:00",
+    "version": "1.1.2",
+    "lastCommitAt": "2026-12-24T22:22:14+00:00",
     "merged": [
+     {
+      "number": 183,
+      "title": "Larger text, Voice Control, safer forms and a Haptics switch",
+      "mergedAt": "2026-12-24T22:22:15+00:00",
+      "base": "master"
+     },
      {
       "number": 162,
       "title": "App Store screenshots: a colour behind every device, and two new frames for reminders and a person's page",
@@ -160,21 +166,12 @@
       "base": "master"
      }
     ],
-    "open": [
-     {
-      "number": 183,
-      "title": "Larger text, Voice Control, safer forms and a Haptics switch",
-      "draft": false,
-      "createdAt": "2026-12-24T21:25:17+00:00",
-      "branch": "next/first-batch",
-      "base": "master"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "master",
      "uncommitted": 0,
      "uncommittedHours": null,
-     "behind": 0,
+     "behind": 5,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -201,6 +198,11 @@
      "level": "warn",
      "kind": "release",
      "text": "1.1.1 has build 5302 uploaded but is not submitted for review."
+    },
+    {
+     "level": "warn",
+     "kind": "repo",
+     "text": "Local master is 5 commits behind GitHub."
     }
    ],
    "errors": [],
@@ -313,8 +315,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's master matches GitHub",
-     "state": "pass",
-     "detail": ""
+     "state": "fail",
+     "detail": "5 behind, 0 ahead."
     },
     {
      "key": "pushed",
@@ -373,9 +375,9 @@
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     },
     {
-     "priority": 5,
-     "title": "Review “Larger text, Voice Control, safer forms and a Haptics switch” in Presang",
-     "why": "#183 has been open since 2026-12-24."
+     "priority": 4,
+     "title": "Sync Presang's local master",
+     "why": "It is 5 commits behind GitHub."
     }
    ],
    "numbers": {
