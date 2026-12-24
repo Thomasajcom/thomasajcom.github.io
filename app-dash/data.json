@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T23:46:33+00:00",
+ "generatedAt": "2026-12-24T09:05:48+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3347,6 +3347,14 @@
     ],
     "open": [
      {
+      "number": 122,
+      "title": "Your place is kept, mistakes can be put right, and large text and VoiceOver work",
+      "draft": false,
+      "createdAt": "2026-12-24T09:05:14+00:00",
+      "branch": "fixes/next-release-best-in-class",
+      "base": "main"
+     },
+     {
       "number": 121,
       "title": "A dog, a viking or somebody's gran can show the exercises, with a switch to keep it serious",
       "draft": false,
@@ -3550,7 +3558,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Review “A dog, a viking or somebody's gran can show the exercises, with a switch to keep it serious” in Extra Gear",
+     "title": "Go through the 2 open pull requests in Extra Gear",
      "why": "#121 has been open since 2026-12-23."
     }
    ],
