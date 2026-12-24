@@ -416,6 +416,7 @@ window.GDD = {
         { s: "decided", t: "Each passive bends a different resource: cargo for Thorgrim, repair supplies for Thora, crew for Eirikur." },
         { s: "decided", t: "Eirikur's roll always matters. When a ship cannot surrender yet, the verse does more Crew damage instead.", why: "Early in a fight no ship is damaged enough. Without this his roll would usually do nothing." },
         { s: "decided", t: "Thorgrim's harpoon changes the range without a card. Everyone else needs a range card for that.", why: "He hunted whales from an open boat. Choosing the distance is his whole trade.", see: ["range"] },
+        { s: "decided", t: "The harpoon still hauls a ship in when Thorgrim's own Sail is disabled.", why: "The rope does the work, not the sail.", see: ["range"] },
         { s: "decided", t: "Thora's ability is precise at any range. Everyone else must close to reliably hit the area they choose.", why: "Stripping a ship needs dependable aim, and she spent a life learning where rigging fails.", see: ["range", "areas"] },
         { s: "decided", t: "Eirikur's verse is a demand for surrender that is always to hand. Other captains need a Charisma card to make one.", see: ["enemies"] },
         { s: "decided", t: "Thorgrim and Thora are available from the start. Eirikur arrives later.", see: ["captains"] },
@@ -425,7 +426,6 @@ window.GDD = {
         { s: "risk", t: "Needle's Eye can damage two areas in one action. Keep its numbers small." },
         { s: "risk", t: "Eirikur's passive stacks with Charisma, which already improves the rescue roll. He may lose almost no crew." },
         { s: "open", t: "The greater effect of each ability, on its Luck roll." },
-        { s: "open", t: "Can Cold Iron still haul a ship in when Thorgrim's own Sail is disabled?", rec: "Yes. The rope does the work, not the sail. It keeps him in the fight when he is stuck at Far.", see: ["range"] },
         { s: "open", t: "The three base decks." },
         { s: "open", t: "A line or two of story for each captain, and their portraits." },
         { s: "open", t: "The home settlement's name." }
@@ -799,7 +799,7 @@ window.GDD = {
         { s: "decided", t: "Range cards always do something else too: strike and close, fire and pull away.", why: "It kills the empty tug-of-war where both ships shove at the distance and nothing happens." },
         { s: "decided", t: "Holding range is also a card. A family of Constitution cards denies enemy movement.", why: "A statistic never blocks anything by itself. It makes the cards that block better." },
         { s: "decided", t: "Enemy range moves are ordinary telegraphed actions." },
-        { s: "decided", t: "Either side can flip the range until its Sail is disabled. A ship with a disabled Sail cannot change range at all.", why: "With two bands, one move turns the fight around. Wrecking the rigging is how the tug-of-war ends.", see: ["areas"] },
+        { s: "decided", t: "Either side can flip the range until its Sail is disabled. After that it cannot change range at all, except with Thorgrim's harpoon.", why: "With two bands, one move turns the fight around. Wrecking the rigging is how the tug-of-war ends.", see: ["areas"] },
         { s: "decided", t: "The enemy's type sets where a fight starts. Raiders might ambush at Close; archers might open at Far.", see: ["enemies"] },
         { s: "decided", t: "Some fights have several enemy ships, each at its own range. There is no hard cap on their number.", see: ["interface"] },
         { s: "decided", t: "Being outnumbered is meant to feel dire." },
@@ -828,6 +828,7 @@ window.GDD = {
           ] },
         { s: "decided", t: "Every other area has two states: working or disabled. It works as normal until it is disabled.", why: "It is as simple as it gets. You always know what works and what does not." },
         { s: "decided", t: "Hull has no disable state. Its state is the HP pool." },
+        { s: "decided", t: "HP is shown outright. There are no marks to count.", see: ["interface"] },
         { s: "decided", t: "Your own disabled Weapons make your attacks weaker, never useless.", why: "Nobody can flee. If both ships lost every attack, the fight could never end.", see: ["enemies"] },
         { s: "decided", t: "Sail is deliberately harder to disable.", why: "It strips range control and traps the enemy for loot. Without a cost it would be the automatic opening." },
         { s: "decided", t: "While your own Crew area is disabled, you cannot use your captain's ability. Repair it and the ability is back.", why: "It is easy to understand, and you feel it at once.", see: ["captains"] },
@@ -848,7 +849,7 @@ window.GDD = {
         { s: "risk", t: "The opposite can happen too. Hull damage lasts, so wrecking Weapons first may always be the safest opening." },
         { s: "risk", t: "A hit you could not place can disable an area and injure the specialist there. Bracing has to be a good enough answer.", see: ["crew"] },
         { s: "risk", t: "An area goes from working to disabled with no step between. Without a warning, that can feel sudden.", see: ["interface"] },
-        { s: "open", t: "Can you see how much more an area can take?", rec: "Yes, on both ships, as a few small marks beside each area. Then every hit visibly does something, and you know what is about to go.", see: ["interface"] }
+        { s: "open", t: "Do the Sail, Weapons, Cargo and Crew show their HP too, or only the Hull?", rec: "All of them. Then every hit visibly does something, and you know what is about to go.", see: ["interface"] }
       ],
       numbers: ["Damage bands", "How much damage each area takes before it is disabled", "How much harder Sail is to disable", "Repair rates in combat versus port", "Enemy supply stocks"]
     },
