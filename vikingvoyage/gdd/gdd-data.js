@@ -181,7 +181,7 @@ window.GDD = {
 
     {
       id: "sagas", part: "game", title: "Saga by saga",
-      sum: "The Bell comes first. The other two are not designed yet.",
+      sum: "The Bell comes first, then the Banner. The third is not designed yet.",
       profiles: [
         { name: "The Bell", role: "The first saga", fields: [
           ["Stolen from", "A monastery up a river, guarded by a watchtower."],
@@ -191,10 +191,15 @@ window.GDD = {
           ["The approach", "Fight the watchtower. Then go straight for the bell, or loot the storehouse first and face a boss who is ready for you."],
           ["The boss", "A Viking captain the monks pay to keep other Vikings out."],
           ["If he yields", "He hands over the bell."]
+        ] },
+        { name: "The Banner", role: "The second saga", fields: [
+          ["Stolen from", "A king's fleet."],
+          ["What it does", "It is about luck. The details are still open."]
         ] }
       ],
       items: [
         { s: "decided", t: "The Bell is the first saga to be designed and built.", why: "You always see an enemy's next action. Cancelling it is easy to understand, and it helps all three captains.", see: ["enemies", "prize"] },
+        { s: "decided", t: "The second saga is the Banner, stolen from a king's fleet. It is about luck.", why: "The Bell holds enemies back. The Banner makes your own cards more exciting, so the two feel different.", see: ["dice", "production"] },
         { s: "decided", t: "The boss of the Bell's raid is a hired Viking captain.", why: "It is a proper ship fight, and he can believably give up. He is only there for the silver.", see: ["enemies"] },
         { s: "decided", t: "The watchtower has to be fought. The choice comes after it.", why: "It is the one fight against something on shore, so nobody should miss it.", see: ["places"] },
         { s: "decided", t: "The storehouse holds silver, timber, and a choice between a few cards or items.", why: "Timber mends the ship and builds the village, so it is always tempting.", see: ["resources", "events"] },
@@ -203,9 +208,13 @@ window.GDD = {
         { s: "risk", t: "The storehouse is rich. If raised shields cost less than it gives, everybody loots it and there is no choice left." },
         { s: "risk", t: "The boon takes enemy actions away and the weight gives them back. If the two cancel out, the prize feels like nothing." },
         { s: "risk", t: "The bell removes enemy actions for free, and ordinary fights are short. They must still be dangerous with it aboard.", see: ["combat"] },
+        { s: "risk", t: "A raid on a fleet suggests several ships in one fight, and that is the last part of combat to be built.", see: ["production", "enemies"] },
+        { s: "open", t: "What does the banner do, all the time and when you raise it?", rec: "A roll of 19 counts as a 20 too. Raise it, and your next card counts as a 20.", see: ["dice", "prize"] },
+        { s: "open", t: "What is the banner's drawback?", rec: "One of your specialists has to hold it. Any hit on the area where they stand injures them, even if the area still works.", see: ["crew", "prize"] },
+        { s: "open", t: "The Banner's raid: the fight on the way in, the choice after it, and the boss.", see: ["places", "enemies"] },
         { s: "open", t: "The hired captain's name, and the one thing his ship does that no other ship does.", rec: "Tie it to the prize he guards. The monks ring the bell for him, and he acts twice on his next turn.", see: ["enemies"], tag: "Later" },
         { s: "open", t: "Who chases you home with the bell, and what is its final battle?", see: ["resources"], tag: "Act III" },
-        { s: "open", t: "The other two prizes, with their boons and drawbacks.", rec: "A banner from a king's fleet, which helps your dice. A sword from a burial mound, which hits the Hull harder. Neither drawback may close off a captain's way to win.", see: ["roster"] }
+        { s: "open", t: "The third prize, with its boon and drawback.", why: "This can wait. The first version has only two sagas.", rec: "A sword from a burial mound, which hits the Hull harder. Its drawback may not close off a captain's way to win.", see: ["roster"], tag: "Later" }
       ],
       numbers: ["How much the bell slows the ship, at each stage", "How much the storehouse holds", "How much the boss's raised shields take off your blows"]
     },
@@ -1093,7 +1102,7 @@ window.GDD = {
         { s: "decided", t: "The finished game is everything in this document. Nothing is optional." },
         { s: "decided", t: "It reaches players in stages, through Steam Early Access.", why: "Early Access changes the order players receive the game, not what the game is." },
         { s: "decided", t: "The first version.",
-          list: ["Three captains", "The village", "A couple of sagas", "Act I: the voyage out", "Act II: the raid"], see: ["roster", "voyage"] },
+          list: ["Three captains", "The village", "Two sagas", "Act I: the voyage out", "Act II: the raid"], see: ["roster", "voyage"] },
         { s: "decided", t: "Features still to come, such as Act III, are described clearly to players." },
         { s: "decided", t: "After a won raid in the first version, the prize comes home and you can set out again. The sail home is skipped.", why: "Sail, raid, come home, build and set out again is a whole game, even before Act III exists.", see: ["expedition"] },
         { s: "decided", t: "In the first version, a prize's boon and drawback start on your next voyage, if you carry it. A stored prize gives neither.", why: "It gives players a real reason to risk carrying it.", see: ["prize"] },
@@ -1102,7 +1111,9 @@ window.GDD = {
         { s: "decided", t: "The first version has one ship, the longship. The other ship classes come later.", why: "Three captains already make it play three ways, and every fight can be balanced around one ship.", see: ["ship", "progression"] },
         { s: "decided", t: "The first version has six buildings.",
           list: ["Lumber yard", "Healer", "Smithy", "Palisade", "Watchtower", "Prize hall"], why: "They cover timber, healing, damage, two ways to defend, and a home for the prize.", see: ["village"] },
-        { s: "decided", t: "Until rivals arrive, a stolen prize is won back by playing its saga again, even in the same expedition.", why: "With only a couple of sagas, there may be nothing else left to sail for.", see: ["expedition"] },
+        { s: "decided", t: "The first version's two sagas are the Bell and the Banner.", see: ["sagas"] },
+        { s: "decided", t: "The game is built around Thorgrim first, sailing for the Bell.", why: "Sinking ships is the simplest way to win. The basic fight can be played before anything else is ready.", see: ["roster", "sagas"] },
+        { s: "decided", t: "Until rivals arrive, a stolen prize is won back by playing its saga again, even in the same expedition.", why: "With only two sagas, there may be nothing else left to sail for.", see: ["expedition"] },
         { s: "decided", t: "Whether to build more before the Early Access release is decided once the first version is playable." },
         { s: "decided", t: "No cut order and no fallback scope. Everything ships by the full release." },
         { s: "decided", t: "No testing until the design is locked." },
@@ -1146,10 +1157,9 @@ window.GDD = {
           ] },
         { s: "decided", t: "Having no reputation system is the largest single scope saving.", see: ["rejected"] },
         { s: "risk", t: "A solo build of this size is a multi-year effort." },
+        { s: "risk", t: "Thorgrim needs neither surrender nor taking ships apart. Both get tested late, so watch them closely when Thora and Eirikur arrive.", see: ["roster"] },
         { s: "risk", t: "The first version stops at the raid. It leaves out Act III, the most original and least proven idea, so players first judge the more familiar half." },
-        { s: "open", t: "Which sagas are in the first version, besides the Bell?", see: ["sagas"] },
         { s: "open", t: "When does the game come to Xbox and PlayStation?", why: "This can wait. Nothing in the first version depends on it.", rec: "After the full release on PC. One person cannot launch on three systems at once.", see: ["interface"], tag: "Later" },
-        { s: "open", t: "The first captain to build against. The first saga is the Bell.", see: ["sagas"] },
         { s: "open", t: "A per-saga content checklist: event counts, enemy counts, boss definitions." }
       ]
     },
