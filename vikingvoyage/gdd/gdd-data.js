@@ -374,8 +374,8 @@ window.GDD = {
         { s: "risk", t: "The captain-select screen must show how each one plays, not only their numbers." },
         { s: "open", t: "The Constitution and Luck captains, and any beyond five." },
         { s: "open", t: "How exactly a Luck captain bends the dice. A reroll is one example." },
-        { s: "open", t: "The starting-deck limits.", rec: "A maximum deck size, and minimum counts by role: attack, defence, healing." },
-        { s: "open", t: "Should a captain's passive be able to grant limited field repair?", rec: "Yes, as a way to tell captains apart." }
+        { s: "open", t: "How freely can you change a starting deck?", rec: "Swap cards one for one, so the size never changes. Some always stay: a few attacks, a brace card and the repair cards." },
+        { s: "open", t: "Can Thora mend her ship between fights without a shipwright?", rec: "Yes, a little. It suits a sailmaker, and it tells her apart from the others.", see: ["roster", "areas"] }
       ],
       numbers: ["Finished expeditions needed for a new captain", "Starting deck size and make-up per captain"]
     },
@@ -747,6 +747,8 @@ window.GDD = {
           list: ["Range band", "Captain statistic", "Crew", "Targeting focus"] },
         { s: "decided", t: "An attack card says which area it hits. Only a few let you choose.", why: "You read your hand and see what you can do this turn. A free choice is something special.", see: ["areas", "range"] },
         { s: "decided", t: "No separate keyword or tag system." },
+        { s: "decided", t: "Only cards that use a captain's worst statistic are outside their strengths. The three middle ones are fair game.", why: "Decks stay varied, and two expeditions with the same captain can feel different.", see: ["dice", "roster"] },
+        { s: "decided", t: "Card offers lean a little toward what your captain is good at.", why: "Most offers then hold something you want, and a surprise can still turn up.", see: ["events"] },
         { s: "decided", t: "Declining a card reward is always free." },
         { s: "decided", t: "Ports offer cheap, frequent card removal." },
         { s: "decided", t: "The deck has a minimum size you cannot trim below by choice. Losing a specialist may drop it lower." },
@@ -760,11 +762,9 @@ window.GDD = {
         { s: "decided", t: "When the draw pile empties, the discard pile reshuffles into it." },
         { s: "risk", t: "Synergy is implicit. The card face must make range, statistic and focus readable at once, or players never see the deck they are building." },
         { s: "risk", t: "Cheap removal plus unlimited replays invites trimming to crew cards and spamming them. Minimum deck size is the only guard. If testers converge on identical minimum decks, it is too low." },
-        { s: "open", t: "What is outside a captain's strengths: only the worst statistic, or everything but the best?", rec: "Only the worst. The three middle ones keep decks varied, and somebody has to want Constitution cards.", see: ["dice"] },
-        { s: "open", t: "Do card offers lean toward the captain's strengths?", rec: "Yes. Otherwise many offers hold nothing worth taking.", see: ["events"] },
         { s: "open", t: "The card pool itself: how many cards, and what they are." }
       ],
-      numbers: ["Minimum deck size", "How many cards a specialist brings", "How card costs are spread", "Card removal price, and whether it rises"]
+      numbers: ["Minimum deck size", "How strongly card offers lean toward the captain", "How many cards a specialist brings", "How card costs are spread", "Card removal price, and whether it rises"]
     },
 
     {
@@ -924,9 +924,12 @@ window.GDD = {
         { s: "risk", t: "Zealots, elites and bosses never withdraw, so stripping them is not a win. Thora is worst at Strength, so she needs Dexterity cards that damage the Hull.", see: ["roster", "deck"] },
         { s: "decided", t: "The first version has six ordinary types of enemy. Elites and bosses come on top.", why: "You meet about half of them on a voyage, so the next voyage feels different.", see: ["map", "production"] },
         { s: "open", t: "Which six types? Ten drafts are waiting on the Enemy ideas page.", rec: "Raiders, archers, merchants, zealots, berserkers and fire ships. Each punishes a different habit, half start at Close, and half never leave." },
-        { s: "open", t: "How does an enemy choose which area to hit?" }
+        { s: "decided", t: "Each type of enemy has a favourite area to hit.", why: "Players who learn the enemies can guess what is coming, even without a scout.", see: ["areas", "ship"] },
+        { s: "decided", t: "It hits its favourite area most of the time, but not always.", why: "You can make a good guess. Only the scout knows for sure.", see: ["ship"] },
+        { s: "risk", t: "The more often an enemy hits its favourite, the less a scout tells you in a fight. The scout must still be worth a place aboard." },
+        { s: "open", t: "What is each type's favourite area?", rec: "Raiders: Cargo. Archers: Crew. Merchants: Weapons. Zealots and berserkers: Hull. Fire ships: Sail. Every area is somebody's favourite." }
       ],
-      numbers: ["How low Hull must be before a demand can be made", "The tougher surrender threshold for a boss", "Turns before a neutralised ship withdraws"]
+      numbers: ["How low Hull must be before a demand can be made", "The tougher surrender threshold for a boss", "Turns before a neutralised ship withdraws", "How often an enemy hits its favourite area"]
     },
 
     {
