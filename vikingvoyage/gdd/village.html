@@ -175,6 +175,12 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 .hallctl .mute[aria-pressed=true]{background:transparent;border-color:var(--line);color:inherit}
 .tile{align-content:start}
 .topbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.visit{border:0;padding:0;margin:18px 0 0}
+.visit legend{padding:0;font-weight:600}
+.visit .opts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px}
+.visit label{display:inline-flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
+.visit input{accent-color:var(--sea);width:18px;height:18px;margin:0}
+.tile.fun canvas{opacity:.45}
 .unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .hall{position:relative}
 
@@ -255,7 +261,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 
 <section id="games">
   <h2>What you play at home</h2>
-  <p class="lead">Every building has its own small game. None of them is the main one. Find a favourite, and come back to it. Win, and you get a small bonus. Lose, and you lose nothing.</p>
+  <p class="lead">Every building has its own small game. None of them is the main one. You only have time for a few each visit, so pick the ones you like. Win, and you get a small bonus. Lose, and you lose nothing.</p>
   <div class="hall" id="stage">
     <div class="hud"><span class="candle" id="playTime" aria-hidden="true"><i></i></span><span id="playScore"></span></div>
     <div class="hallbox small" id="playBox">
@@ -267,14 +273,20 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   </div>
   <div class="book" id="book" hidden></div>
   <div class="tiles" id="tiles"></div>
-  <div class="tally"><p id="tally"></p><button class="btn" type="button" id="again" hidden>Start a new visit</button></div>
+  <fieldset class="visit" id="visit">
+    <legend>Try it with a limit</legend>
+    <div class="opts"><label><input type="radio" name="limit" value="0">No limit</label><label><input type="radio" name="limit" value="2">2 games a visit</label><label><input type="radio" name="limit" value="3">3 games</label><label><input type="radio" name="limit" value="4">4 games</label></div>
+    <div class="tally"><p id="tally" aria-live="polite"></p><button class="btn" type="button" id="again" hidden>Start a new visit</button></div>
+  </fieldset>
   <ul class="points">
     <li>One building, one game, one thing to do with your hands.</li>
     <li>The first six are the buildings in the first version. The other five are ideas for new ones.</li>
     <li class="set">You get one try per building each visit. Winning gives a small bonus. Losing or skipping costs nothing.</li>
     <li class="set">No game is the main one. A game you pick is fun, and a game you are sent to is a chore.</li>
-    <li>You can win several bonuses but bring only one to sea. Then playing your favourite is always enough.</li>
-    <li>After your one try you can keep playing, just for fun.</li>
+    <li class="set">You can only play a few of them each visit, and every one can win you a bonus.</li>
+    <li class="set">After your one try you can keep playing that game, just for fun.</li>
+    <li>Win any game, then choose from the bonuses your buildings offer. If each game had its own, players would pick the bonus and not the game.</li>
+    <li>When your games are used up, the others still open for fun.</li>
     <li>The bonus is easy to reach. The village record is there for players who want to be good at it.</li>
     <li class="set">The jetty is the exception. Fish as long as you like, as often as you like.</li>
     <li class="set">Fishing never helps the voyage. If it did, you would feel you had to do it.</li>
@@ -306,7 +318,8 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     <li>Your guests are the people who live in your village, and whoever has come to hear the tale.</li>
     <li>Happy guests leave timber and one-use items for the next voyage.</li>
     <li>The better you served them, the more they will believe.</li>
-    <li>Here the boast decides how loud the tale is. In the real game that should stay a quick choice, or everybody would have to play this.</li>
+    <li class="set">This is one of the small games, so nobody has to play it. How loudly you tell the tale stays a quick choice at the feast.</li>
+    <li>In this sketch the boast decides how loud the tale is. The real game needs another prize for a good boast.</li>
     <li>A brawl ends the evening early. You never lose anything you already had.</li>
     <li>It takes a few minutes, and skipping it costs nothing.</li>
   </ul>
@@ -506,6 +519,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   <h2>What could go wrong</h2>
   <ul class="points">
     <li>The small games turn into a list to tick off. Playing one favourite, or none, has to feel like enough.</li>
+    <li>With only a few games per visit, players may pick the best bonus and not the game they like. The bonuses must never decide it.</li>
     <li>A game gets dull once your hands have learned it. The good ones have to stay funny the tenth time.</li>
     <li>The village steals the show. A visit that takes longer than a few fights has grown too big.</li>
     <li>Ignored wants pile up until the village is weak and the player stops caring.</li>
@@ -1011,8 +1025,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
       ["Rune-carver", "Carve the rune from memory.", "", "", "runes"],
       ["The jetty", "Fish for as long as you like.", "", "", "jetty"]
     ]],
-    ["Longer games for the village", [
-      ["The mead hall", "Slide drinks down the table to shouting guests, then tell the tale as big as you dare.", "It is busy, funny, and every building changes it. It must stay a choice, like the others.", "Medium. One table, simple rules, and the fun is in the feel."],
+    ["More games for the village", [
       ["The ice game", "Fling your people across the ice in a rough ball game against another village.", "Every owner becomes a player with their own habit. It needs good opponents to stay fresh.", "Medium to expensive."],
       ["The chieftain’s chair", "Settle your people’s quarrels and catch the liar.", "It gives the village the most character, but each case is only new once.", "Expensive. It is all writing."]
     ]],
@@ -1940,21 +1953,25 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   }
   function fresh(id) { var g; SND.quiet(function () { g = GAMES[id].make(); }); return g; }
   var PLAYS = saved("vv-village-plays");
+  /* one visit: how many games you may play for a bonus, and which ones you already did. A limit of 0 means none */
+  var VISIT = saved("vv-village-visit"); VISIT = { limit: [2, 3, 4].indexOf(+VISIT.limit) > -1 ? +VISIT.limit : 0, used: Array.isArray(VISIT.used) ? VISIT.used.filter(function (id) { return ORDER.indexOf(id) > -1; }) : [] };
+  function keep() { store.set("vv-village-visit", JSON.stringify(VISIT)); store.set("vv-village-won", JSON.stringify(WON)); }
+  var paid = function (id) { return !VISIT.limit || (VISIT.used.indexOf(id) < 0 && VISIT.used.length < VISIT.limit); };
   function count() { PLAYS[S.id] = (+PLAYS[S.id] || 0) + 1; store.set("vv-village-plays", JSON.stringify(PLAYS)); document.dispatchEvent(new Event("vv-played")); }
-  function start() { stop(); fit(); S.g = fresh(S.id); S.mode = "verb"; S.t = 0; S.won = false; S.banner = 0; S.cur = null; S.pid = null; S.pend = S.hover = null; S.keys = {}; S.ticks = 5; SND.thunk(); card(); hud(); cv.focus({ preventScroll: true }); go(); }
+  function start() { stop(); fit(); S.g = fresh(S.id); S.mode = "verb"; S.t = 0; S.won = false; S.paid = paid(S.id); S.banner = 0; S.cur = null; S.pid = null; S.pend = S.hover = null; S.keys = {}; S.ticks = 5; SND.thunk(); card(); hud(); cv.focus({ preventScroll: true }); go(); }
   function finish() {
-    var g = S.g, d = GAMES[S.id]; S.mode = "end"; S.keys = {}; count();
+    var g = S.g, d = GAMES[S.id]; S.mode = "end"; S.keys = {}; count(); if (VISIT.limit && S.paid) { VISIT.used.push(S.id); keep(); }
     if (!d.calm) { S.record = g.score > (BEST[S.id] || 0); if (S.record) { S.old = BEST[S.id] || 0; BEST[S.id] = g.score; store.set("vv-village-best", JSON.stringify(BEST)); } if (S.won) SND.win(); else SND.done(); }
     card("end"); hud(); tiles();
   }
   function card(kind) {
     var el = $("#playOver"), d = GAMES[S.id], g = S.g; el.hidden = !kind; $("#playStop").style.visibility = kind ? "hidden" : "visible"; if (!kind) return;
     var h, p, b;
-    if (kind === "intro") { h = d.b; p = "<p>" + esc(d.how) + "</p>" + (d.calm ? "<p class=\"small\">No clock and no goal. Stay as long as you like.</p>" : '<p class="small"><b>' + "Goal: " + esc(unit(d, d.goal)) + ".</b> Bonus: " + esc(d.bonus) + ". Record: " + d.best + ".</p>"); b = [["Play", start]]; }
+    if (kind === "intro") { h = d.b; p = "<p>" + esc(d.how) + "</p>" + (d.calm ? "<p class=\"small\">No clock and no goal. Stay as long as you like.</p>" : '<p class="small"><b>' + "Goal: " + esc(unit(d, d.goal)) + ".</b> Bonus: " + esc(d.bonus) + ". Record: " + d.best + "." + (paid(S.id) ? "" : " <b>Just for fun now, with no bonus.</b>") + "</p>"); b = [["Play", start]]; }
     else if (d.calm) { h = "You pack up the rod"; p = "<p>" + esc(g.quip()) + " The fish will be here next time.</p>"; b = [["Cast again", start]]; }
     else {
-      var top = g.score > d.best, q = g.quip ? g.quip() : ""; h = top ? "A new village record!" : S.won ? "Bonus won!" : unit(d, g.score);
-      p = "<p>" + (S.won || top ? "<b>" + esc(unit(d, g.score)) + ".</b> " : "") + esc([q, S.won ? d.win : g.sad && g.sad() || d.lose].filter(Boolean).join(" ")) + "</p>" + '<p class="small">' + (S.won ? "You get " + esc(d.bonus) + "." : "No harm done. The bonus takes " + esc(unit(d, d.goal)) + ".") + (S.record && S.old ? " Your best so far." : "") + (S.won && !top ? " The record is " + d.best + "." : "") + "</p>"; b = [["Play again", start], ["Next building", function () { var i = ORDER.indexOf(S.id); choose(ORDER[(i + 1) % ORDER.length]); $("#playOver button").focus({ preventScroll: true }); }]];
+      var top = g.score > d.best, q = g.quip ? g.quip() : ""; h = top ? "A new village record!" : S.won ? S.paid ? "Bonus won!" : "You did it!" : unit(d, g.score);
+      p = "<p>" + (S.won || top ? "<b>" + esc(unit(d, g.score)) + ".</b> " : "") + esc([q, S.won ? d.win : g.sad && g.sad() || d.lose].filter(Boolean).join(" ")) + "</p>" + '<p class="small">' + (!S.paid ? "That one was just for fun." : S.won ? "You get " + esc(d.bonus) + "." : "No harm done. The bonus takes " + esc(unit(d, d.goal)) + "." + (VISIT.limit ? " Play on, just for fun." : "")) + (S.record && S.old ? " Your best so far." : "") + (S.won && !top ? " The record is " + d.best + "." : "") + "</p>"; b = [["Play again", start], ["Next building", function () { var i = ORDER.indexOf(S.id); choose(ORDER[(i + 1) % ORDER.length]); $("#playOver button").focus({ preventScroll: true }); }]];
     }
     if (kind === "end") $("#playSay").textContent = h + ". " + p.replace(/<[^>]+>/g, "");
     el.innerHTML = "<h3>" + esc(h) + "</h3>" + p + '<div class="btns"></div>';
@@ -1962,7 +1979,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   }
   function hud() {
     var d = GAMES[S.id], g = S.g, on = S.mode === "play" || S.mode === "verb" || S.mode === "end";
-    $("#playScore").textContent = d.calm ? (g ? g.names.filter(function (n) { return g.seen[n]; }).length + " of " + g.names.length + " in the catch book" : "") : on && g ? S.won ? unit(d, g.score) + ", bonus won" : g.score + " of " + unit(d, d.goal) : "Your best: " + (BEST[S.id] || 0);
+    $("#playScore").textContent = d.calm ? (g ? g.names.filter(function (n) { return g.seen[n]; }).length + " of " + g.names.length + " in the catch book" : "") : on && g ? S.won ? unit(d, g.score) + (S.paid ? ", bonus won" : ", just for fun") : g.score + " of " + unit(d, d.goal) : "Your best: " + (BEST[S.id] || 0);
     var f = !g || d.calm ? null : g.dur ? g.left / g.dur : g.part === undefined || g.part === null ? null : 1 - g.part; $("#playTime").style.visibility = f === null ? "hidden" : "visible"; if (f !== null) { $("#playTime i").style.transform = "scaleX(" + lim(f, 0, 1) + ")"; $("#playTime").classList.toggle("late", !!g.dur && g.left < 5); }
   }
 
@@ -1977,7 +1994,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     g.step(dt);
     if (g.changed) { g.changed = false; book(); }
     if (!d.calm) {
-      if (!S.won && g.score >= d.goal) { S.won = true; S.banner = 1.5; SND.win(); burst(W / 2, H * .3, GOLD, 30, 320); WON[S.id] = 1; store.set("vv-village-won", JSON.stringify(WON)); }
+      if (!S.won && g.score >= d.goal) { S.won = true; S.banner = 1.5; SND.win(); burst(W / 2, H * .3, GOLD, 30, 320); if (S.paid) { WON[S.id] = 1; keep(); } }
       if (g.dur && g.left < S.ticks && S.ticks > 0) { S.ticks--; SND.note(12); }
       if (g.over || (g.dur && g.left <= 0)) { S.mode = "wait"; S.t = 0; if (g.up) g.up(); }
     }
@@ -1987,7 +2004,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
     if (!S.g || !W) return; c = ctx; c.save(); if (FX.shake && !still.matches) c.translate(rnd(-1, 1) * FX.shake, rnd(-1, 1) * FX.shake);
     S.g.draw(); fxDraw(); c.restore(); c.globalAlpha = 1; var d = GAMES[S.id];
     if (S.cur && S.mode === "play" && !d.tap) { c.strokeStyle = CREAM; c.lineWidth = 6; c.beginPath(); c.arc(S.cur.x, S.cur.y, 13, 0, 7); c.stroke(); c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); c.arc(S.cur.x, S.cur.y, 13, 0, 7); c.stroke(); }
-    if (S.banner > 0) { var u = lim((1.5 - S.banner) * 7, 0, 1); c.globalAlpha = lim(S.banner * 3, 0, 1); at(W / 2, H * .3, -.04, .5 + u * .5, function () { block(-150, -30, 300, 60, 30, GOLD); text("BONUS WON!", 0, 2, 36, INK); }); c.globalAlpha = 1; }
+    if (S.banner > 0) { var u = lim((1.5 - S.banner) * 7, 0, 1); c.globalAlpha = lim(S.banner * 3, 0, 1); at(W / 2, H * .3, -.04, .5 + u * .5, function () { block(-150, -30, 300, 60, 30, GOLD); text(S.paid ? "BONUS WON!" : "GOAL REACHED!", 0, 2, S.paid ? 36 : 31, INK); }); c.globalAlpha = 1; }
     if (S.mode === "verb") { var v = S.t / (d.calm ? 1.3 : .95), s = v < .18 ? mix(2.4, 1, v / .18) : 1 + v * .06, px = Math.min(tall ? 58 : 92, (W - 60) / (d.verb.length * .58)); c.fillStyle = "rgba(12,24,28," + (.62 * (v > .85 ? (1 - v) / .15 : 1)) + ")"; c.fillRect(0, 0, W, H); c.globalAlpha = lim(v * 9, 0, 1) * (v > .85 ? lim((1 - v) / .15, 0, 1) : 1); at(W / 2, H / 2, d.calm ? 0 : -.05, still.matches ? 1 : s, function () { text(d.verb, 0, 0, px, "#FFE28A", INK); }); c.globalAlpha = 1; }
     if (S.mode === "wait") { c.globalAlpha = lim(S.t * 4, 0, 1); at(W / 2, H / 2, -.04, 1, function () { text(S.g.dur && S.g.left <= 0 ? "TIME!" : S.won && S.id !== "bath" ? "DONE!" : d.fin || "DONE!", 0, 0, tall ? 58 : 80, CREAM, INK); }); c.globalAlpha = 1; }
   }
@@ -2043,12 +2060,15 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   $("#tiles").innerHTML = ORDER.concat("jetty").map(function (id) { var d = GAMES[id]; return '<button type="button" class="tile" data-g="' + id + '"><canvas aria-hidden="true"></canvas><b>' + esc(d.b) + "</b><span>" + esc(d.calm ? "Fish for as long as you like" : "Like " + d.kin) + '</span><em></em></button>'; }).join("");
   $("#tiles").addEventListener("click", function (e) { var b = e.target.closest(".tile"); if (b) { choose(b.dataset.g, true); $("#playOver button").focus({ preventScroll: true }); } });
   function tiles() {
-    document.querySelectorAll("#tiles .tile").forEach(function (b) { var id = b.dataset.g; b.setAttribute("aria-pressed", String(id === S.id)); b.querySelector("em").textContent = GAMES[id].calm ? "" : WON[id] ? "Bonus won" : ""; });
+    document.querySelectorAll("#tiles .tile").forEach(function (b) { var id = b.dataset.g; b.setAttribute("aria-pressed", String(id === S.id)); b.querySelector("em").textContent = GAMES[id].calm ? "" : WON[id] ? "Bonus won" : VISIT.limit && VISIT.used.indexOf(id) > -1 ? "Played" : ""; b.classList.toggle("fun", !GAMES[id].calm && !WON[id] && !paid(id)); });
     var top = ORDER.concat("jetty").filter(function (id) { return +PLAYS[id] > 0; }).sort(function (a, b) { return PLAYS[b] - PLAYS[a]; });
-    $("#tally").textContent = top.length && PLAYS[top[0]] > 1 && PLAYS[top[0]] !== PLAYS[top[1]] ? "Your favourite so far: " + GAMES[top[0]].b + ", played " + (PLAYS[top[0]] === 2 ? "twice" : PLAYS[top[0]] + " times") + "." : "In the real game you get one try per building each visit. Here you can play as often as you like.";
-    $("#again").hidden = !ORDER.some(function (id) { return WON[id]; });
+    var left = VISIT.limit - VISIT.used.length;
+    $("#tally").textContent = VISIT.limit ? (left > 0 ? left + (left === 1 ? " game" : " games") + " left this visit. Which will it be?" : "No more bonuses this visit. Everything still opens for fun.") : top.length && PLAYS[top[0]] > 1 && PLAYS[top[0]] !== PLAYS[top[1]] ? "Your favourite so far: " + GAMES[top[0]].b + ", played " + (PLAYS[top[0]] === 2 ? "twice" : PLAYS[top[0]] + " times") + "." : "Play as often as you like. Or set a limit, and see which games you choose.";
+    $("#again").hidden = !VISIT.used.length && !ORDER.some(function (id) { return WON[id]; });
   }
-  $("#again").addEventListener("click", function () { WON = {}; store.set("vv-village-won", "{}"); tiles(); $("#tiles .tile").focus({ preventScroll: true }); });
+  function visit(n) { WON = {}; VISIT = { limit: n, used: [] }; keep(); tiles(); if (!live()) choose(S.id); }
+  document.querySelectorAll("#visit input").forEach(function (r) { r.checked = +r.value === VISIT.limit; r.addEventListener("change", function () { visit(+r.value); }); });
+  $("#again").addEventListener("click", function () { visit(VISIT.limit); $("#tiles .tile").focus({ preventScroll: true }); });
   function book() {
     var d = GAMES[S.id], el = $("#book"), g = S.g; el.hidden = !d.calm; if (!d.calm || !g) return;
     el.innerHTML = "<h3>The catch book</h3><ul>" + g.names.map(function (n) { var kg = g.seen[n]; return kg ? "<li><b>" + esc(n) + "</b> " + (kg < 1 ? Math.round(kg * 1000) + " g" : +kg + " kg") + "</li>" : '<li class="no">' + esc(g.clue[n] || "On the sea bed") + "</li>"; }).join("") + "</ul>"; hud();
