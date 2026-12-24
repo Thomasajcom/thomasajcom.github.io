@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Viking Voyage — place study: the skerries, four ways</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../cards/cards.css">
+<link rel="stylesheet" href="places.css">
+</head>
+<body>
+<nav id="bar" aria-label="Views">
+  <div id="tabs" role="group" aria-label="Choose a view"></div>
+  <p id="say"></p>
+  <div id="rng" role="group" aria-label="Range"></div>
+</nav>
+<div id="fit"><main id="stage"></main></div>
+<!-- A look-and-feel study, not a build. Every name, line and number on it is a placeholder. -->
+<script src="drawings.js"></script>
+<script src="places.js"></script>
+<script>
+(function () {
+  const A = window.VV.Art, PL = window.PLACES, $ = (s, r) => (r || document).querySelector(s);
+  const VIEWS = {
+    clear: { tab: 'Clear fight', say: 'The place is scenery. It never changes the rules.' },
+    fog: { tab: 'Fog fight', say: 'The same place under a different sky. It plays exactly the same.' },
+    encounter: { tab: 'Encounter', say: 'The same place with no enemy. The hand gives way to a choice.' },
+    page: { tab: 'Saga page', say: 'For a few encounters: the ship goes away and the page takes over.' }
+  };
+  const S = { view: 'clear', range: 'far' };
+
+  /* ── a fight ── */
+  const POSE = { close: { cx: 740, water: 372, w: 540 }, far: { cx: 860, water: 232, w: 270 } };
+  const ANCHOR = { sail: [300, 150], weapons: [150, 286], crew: [436, 262], cargo: [372, 276], hull: [300, 322] };
+  const MARK = {
+    enemy: {
+      close: { sail: [1000, 162], crew: [1010, 232], cargo: [1000, 302], weapons: [486, 262], hull: [540, 404] },
+      far: { sail: [1040, 118], crew: [1052, 184], cargo: [1040, 250], weapons: [676, 156], hull: [690, 262] }
+    },
+    player: { weapons: [800, 456], sail: [800, 510], crew: [646, 522], cargo: [954, 522], hull: [800, 564] }
+  };
+  const HP = { enemy: { sail: [22, 22], crew: [13, 18], cargo: [12, 12], weapons: [18, 18] }, player: { weapons: [16, 16], sail: [9, 20], crew: [16, 16], cargo: [12, 12] } };
+  const NAME = { hull: 'Hull', sail: 'Sail', weapons: 'Weapons', crew: 'Crew', cargo: 'Cargo' };
+  const HULL = { enemy: [38, 44], player: [29, 40] };
+
+  const CARDS = [
+    { id: 'arrows', t: 'Loose Arrows', s: 'DEX', best: 'far', far: 4, close: 3, a: 'Crew', b: '<b>+1</b> damage.' },
+    { id: 'rigging', t: 'Cut the Rigging', s: 'DEX', best: 'close', far: 4, close: 5, a: 'Sail', b: '<b>+2</b> damage.' },
+    { id: 'spearmen', t: 'Pin the Spearmen', s: 'DEX', far: 4, close: 4, a: 'Weapons', b: '<b>+2</b> damage.' },
+    { id: 'caulk', t: 'Caulk the Breach', s: 'CON', text: 'Repair <b>6</b> <b>Hull</b>. Uses timber.', b: 'Repair <b>3</b> more.' },
+    { id: 'shieldwall', t: 'Shieldwall', s: 'CON', text: 'Block <b>5</b> damage until your next turn.', b: 'Block <b>2</b> more.' }
+  ];
+  function card(c) {
+    const odds = { DEX: [25, 45, 30], CON: [50, 30, 20] }[c.s];
+    const sure = c.text || `Deal <b>${c[S.range]}</b> to <b>${c.a}</b>.`;
+    const band = (b) => `<div class="vvc-band on ${c.best === b ? 'best' : ''} ${S.range === b ? 'here' : ''}">${b}</div>`;
+    return `<div class="hc"><article class="vvc vvc--hand" style="--plate:var(--stat-${c.s.toLowerCase()})"><span class="vvc-bar"></span><div class="vvc-in">
+      <div class="vvc-head"><div class="vvc-cost">1</div><div class="vvc-titles"><div class="vvc-title${c.t.length > 15 ? ' long' : ''}">${c.t}</div></div><div class="vvc-stat"><span>${c.s}</span></div></div>
+      <div class="vvc-art">${A.vignette(c.id)}</div><div class="vvc-range">${band('far')}${band('close')}</div>
+      <div class="vvc-rules"><div class="vvc-sure"><div class="vvc-lbl">Sure</div><p>${sure}</p></div>
+        <div class="vvc-split"><i></i><span class="vvc-d20">d20</span><i></i></div>
+        <div class="vvc-roll"><p><span class="vvc-tgt">${c.s} ${c.s === 'DEX' ? 6 : 11}+</span>${c.b}</p></div>
+        <div class="vvc-odds"><div class="vvc-meter"><i class="m-miss" style="width:${odds[0]}%"></i><i class="m-bon" style="width:${odds[1]}%"></i><i class="m-grt" style="width:${odds[2]}%"></i></div>
+          <div class="vvc-okeys"><span><b>${odds[1]}%</b> bonus</span><span><b>${odds[2]}%</b> greater</span></div></div></div>
+      </div></article></div>`;
+  }
+  const leader = (quiet) => `<div id="leader" class="vvl vvl--rail"><div class="vvl-img">${A.emblem('thora')}</div>
+    <div class="vvl-who"><div class="a">Thora</div><div class="b">Wool-Wind</div></div>
+    ${quiet ? '' : `<div class="vvl-ab"><div class="vvl-abhead"><span class="vvc-cost">2</span><span class="vvl-abname">Needle’s Eye</span><span class="vvl-once">1&times;/turn</span></div><p class="vvl-abtx">Strike any one area for <b>5</b>, from any range.</p></div>`}</div>`;
+
+  function marks(side) {
+    const at = side === 'enemy' ? MARK.enemy[S.range] : MARK.player;
+    return Object.keys(at).map((a) => {
+      const [v, m] = a === 'hull' ? HULL[side] : HP[side][a], st = v / m <= 0.5 ? 'damaged' : 'sound';
+      return `<div class="mk mk--${side}" data-area="${a}" data-state="${st}" style="left:${at[a][0]}px;top:${at[a][1]}px"><span class="mk-ic">${A.GLYPH[a]}</span>
+        <span class="mk-mid"><span class="mk-name">${NAME[a]}</span><span class="mk-bar"><i style="width:${(v / m) * 100}%"></i></span></span><span class="mk-num">${v}</span>${st === 'damaged' ? '<span class="mk-st">Damaged</span>' : ''}</div>`;
+    }).join('');
+  }
+  const me = `<div id="me" class="pnl"><div class="pnl-h"><b>Your longship</b><span>Thora Wool-Wind</span></div>
+    <div class="hull"><label>Hull</label><div class="bar"><i style="width:${(HULL.player[0] / HULL.player[1]) * 100}%"></i></div><b>${HULL.player[0]}<small>/${HULL.player[1]}</small></b></div>
+    <div class="facts"><span>${A.GLYPH.timber}<b>3</b> timber</span><span class="warnf">Sail damaged</span></div></div>`;
+  const top = (sub, mid) => `<div id="top"><div class="brand">The Skerries <small>${sub}</small></div><div id="timeline">${mid || ''}</div><div class="tools"><span>Log</span><span>Deck</span><span>Map</span></div></div>`;
+  const scene = (kind, ahead, over) => {
+    const f = kind === 'fog', P = PL.skerries;
+    return `<div id="scene" class="is-${kind}">${PL.sky(kind)}${P.far()}${f ? PL.fog('far') : ''}
+      ${S.range === 'far' && f ? ahead + PL.fog('mid') + P.mid() : P.mid() + (f ? PL.fog('mid') : '') + ahead}
+      ${f ? PL.fog('near') : ''}<div id="myDeck">${A.deck()}</div>${P.near()}${over}</div>`;
+  };
+
+  function fight(kind) {
+    const f = kind === 'fog', p = POSE[S.range], w = p.w * 0.86, left = p.cx - w / 2, tp = p.water - w * 0.55, k = w / 600;
+    const hit = S.range === 'far' ? 6 : 3;
+    const lines = Object.keys(ANCHOR).map((a) => { const [x, y] = MARK.enemy[S.range][a], ax = left + ANCHOR[a][0] * k, ay = tp + ANCHOR[a][1] * k; return `<line x1="${x}" y1="${y}" x2="${ax}" y2="${ay}"/><circle cx="${ax}" cy="${ay}" r="3.5"/>`; }).join('');
+    const ship = `<div class="rung rung--far ${S.range === 'far' ? 'on' : ''}"><span>Far</span></div><div class="rung rung--close ${S.range === 'close' ? 'on' : ''}"><span>Close</span></div>
+      <div id="foeShip" class="at-${S.range}" style="left:${left}px;top:${tp}px;width:${w}px">${A.ship('diamonds')}</div>`;
+    const foe = `<div id="foe" class="pnl"><div class="pnl-h"><b>Bowmen of the Sound</b><span>Archers · leave when disarmed</span></div>
+      <div class="hull"><label>Hull</label><div class="bar"><i style="width:${(HULL.enemy[0] / HULL.enemy[1]) * 100}%"></i></div><b>${HULL.enemy[0]}<small>/${HULL.enemy[1]}</small></b></div>
+      <div class="intent"><div class="intent-h">Their next action</div><div class="act"><span class="act-ic">${A.GLYPH.attack}</span><div><div class="act-n">Arrows Over the Water</div>
+        <div class="act-m"><b>${hit}</b> to your <b>Crew</b></div></div></div></div></div>`;
+    const turns = ['captain', 'enemy', 'captain', 'enemy', 'captain', 'enemy'].map((w2, i) => `<div class="tl tl--${w2 === 'captain' ? 'player' : 'enemy'} ${i ? '' : 'now'}">${A.seal(w2, 'thora')}<span>${i ? (w2 === 'captain' ? 'You' : 'Them') : 'Now'}</span></div>`).join('<i class="tl-sep"></i>');
+    return top(f ? 'Fog' : 'Clear', turns) + scene(kind, ship, `<svg id="lines" viewBox="0 0 1600 590">${lines}</svg>${marks('enemy')}${marks('player')}${foe}${me}`)
+      + `<div id="tray">${leader()}<div id="hand">${CARDS.map((c) => card(c)).join('')}</div>
+        <div id="side"><div class="coins"><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="en-n"><b>3</b>/3 energy</div><div id="end">End turn</div></div></div>`;
+  }
+
+  /* ── an encounter, in the same water ── */
+  const choice = (t, d, tag, cls) => `<button type="button" class="pick"><b>${t}</b><span>${d}</span>${tag ? `<em class="${cls || ''}">${tag}</em>` : ''}</button>`;
+  function encounter() {
+    return top('Encounter') + scene('clear', PL.wreck(), me)
+      + `<div id="tray" class="tale">${leader(true)}
+        <div id="told"><h2>A Knarr on the Rocks</h2><p>A trading ship lies broken-backed on the stone. One man stands above the wreck and waves his cloak.</p>
+          <p>Behind the rocks a second boat is drawn up. Its planks are dry.</p></div>
+        <div id="picks">${choice('Take the man aboard', 'He is shouting something. The wind has it.', 'May become a fight', 'bad')}
+          ${choice('Strip the wreck for timber', 'The swell will push you at the stone all the while.', 'Risks your Hull', 'warn')}
+          ${choice('Sail on', 'He goes on waving for a long time.')}</div></div>`;
+  }
+
+  /* ── a saga page ── */
+  function page() {
+    return `<div id="book"><figure>${PL.serpent()}</figure><section><div class="kick">Mythic encounter</div><h1>The Skerries That Breathe</h1>
+      <p class="first">The old men give this water no name. Your lead line finds the bottom at nine fathoms, and it is warm.</p>
+      <p>Then the rocks to port go under, slowly, all together. The rocks to starboard rise.</p><p>Nobody at the oars says a word.</p>
+      <div class="picks">${choice('Row between the coils, and make no sound', 'Thirty oars. One of them always creaks.', 'Risks your Hull', 'warn')}
+        ${choice('Give it the best of what you carry', 'A thing this old has been fed before.', 'Costs cargo', 'warn')}
+        ${choice('Ship the oars and wait', 'It may only be turning over in its sleep.')}</div></section></div>`;
+  }
+
+  function draw() {
+    $('#stage').innerHTML = S.view === 'encounter' ? encounter() : S.view === 'page' ? page() : fight(S.view);
+    $('#stage').dataset.view = S.view;
+    $('#tabs').innerHTML = Object.entries(VIEWS).map(([k, v], i) => `<button type="button" data-v="${k}" aria-pressed="${k === S.view}"><i>${i + 1}</i>${v.tab}</button>`).join('');
+    $('#say').textContent = VIEWS[S.view].say;
+    const isFight = S.view === 'clear' || S.view === 'fog';
+    $('#rng').innerHTML = isFight ? ['far', 'close'].map((r) => `<button type="button" data-r="${r}" aria-pressed="${r === S.range}">${r}</button>`).join('') : '';
+    history.replaceState(null, '', '#' + S.view + (isFight ? '-' + S.range : ''));
+  }
+  function read() {
+    const [v, r] = location.hash.slice(1).split('-');
+    if (VIEWS[v]) S.view = v;
+    if (r === 'far' || r === 'close') S.range = r;
+  }
+  function fit() {
+    const b = $('#bar').offsetHeight, k = Math.min(innerWidth / 1600, (innerHeight - b) / 900), f = $('#fit');
+    f.style.top = b + 'px';
+    $('#stage').style.transform = `translateX(-50%) scale(${k})`;
+  }
+  $('#bar').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.v) S.view = b.dataset.v; else S.range = b.dataset.r;
+    draw(); fit();
+  });
+  addEventListener('keydown', (e) => { const v = Object.keys(VIEWS)[+e.key - 1]; if (v) { S.view = v; draw(); fit(); } });
+  addEventListener('hashchange', () => { read(); draw(); fit(); });
+  addEventListener('resize', fit);
+  read(); draw(); fit();
+})();
+</script>
+</body>
+</html>

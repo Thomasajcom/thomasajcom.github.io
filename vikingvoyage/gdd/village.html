@@ -252,7 +252,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
 
 <header class="top wrap">
   <div class="top-row">
-    <a href="index.html#village">← The design document</a>
+    <a href="../">← Viking Voyage</a>
     <div class="topbtns"><button class="theme mute" type="button"></button><button class="theme" id="theme" type="button" aria-label="Switch between light and dark">Dark</button></div>
   </div>
   <h1>The village</h1>
@@ -2098,6 +2098,9 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   var mutes = document.querySelectorAll(".mute"), muteText = function () { mutes.forEach(function (b) { b.textContent = SND.isOff() ? "Sound off" : "Sound on"; b.setAttribute("aria-pressed", String(!SND.isOff())); }); };
   mutes.forEach(function (b) { b.addEventListener("click", function () { SND.set(!SND.isOff()); muteText(); SND.pop(); if (live()) cv.focus({ preventScroll: true }); }); }); muteText();
   $("#goFish").addEventListener("click", function (e) { e.preventDefault(); choose("jetty", true); });
+  /* village.html#game-geese opens straight on that game */
+  var linked = function () { var id = location.hash.replace("#game-", ""); if (location.hash.indexOf("#game-") === 0 && GAMES.hasOwnProperty(id)) { if (live()) stop(); choose(id); $("#stage").scrollIntoView({ block: "center" }); } };
+  addEventListener("hashchange", linked);
 
   /* the tiles: one per building, each with a still from its own game */
   var STILL = { lumber: 3.3, smithy: 1.6, healer: .1, palisade: 0, watch: 7, prize: 6, geese: 1.5, bees: 5, bath: 0, gulls: 3, runes: .3, jetty: 3 };
@@ -2137,7 +2140,7 @@ h3{font:700 1.1rem/1.25 var(--display);margin:0}
   new ResizeObserver(function () { var w = box.clientWidth; if (w && w !== S.w) { S.w = w; fit(); draw(); } }).observe(box);
   if (window.IntersectionObserver) new IntersectionObserver(function (l) { S.seen = l[l.length - 1].isIntersecting; }).observe(box);
   function paintAll() { FONT = getComputedStyle(document.documentElement).getPropertyValue("--display") || "sans-serif"; document.querySelectorAll("#tiles .tile").forEach(function (b) { still1(b.dataset.g, b.querySelector("canvas")); }); draw(); }
-  choose("lumber"); paintAll(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(paintAll);
+  choose("lumber"); linked(); addEventListener("load", linked); paintAll(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(paintAll);
   window.villageSound = SND; /* the mead hall borrows it */
   cv.game = { S: S, GAMES: GAMES, ORDER: ORDER, choose: choose, start: start, step: step, draw: draw, quiet: SND.quiet, size: function (t) { tall = t; W = t ? 420 : 800; H = t ? 600 : 450; c = ctx; }, dims: function () { return [W, H, tall]; }, fx: FX }; /* for checking the sketch from a script */
 })();

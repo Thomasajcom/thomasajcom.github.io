@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viking Voyage</title>
+<meta name="description" content="A game about one longship. Steal a saga's prize, carry it home, and decide whether to sail again.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Viking Voyage">
+<meta property="og:description" content="A game about one longship. Steal a saga's prize, carry it home, and decide whether to sail again.">
+<meta property="og:url" content="https://thomasaj.com/vikingvoyage/">
+<meta property="og:image" content="https://thomasaj.com/vikingvoyage/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="home/home.css">
+<script>
+/* No look is chosen for the game yet, so a new visitor gets a random one. A look you pick yourself is remembered,
+   and ?look=tale (lamp, ash, tide, ring) links straight to one. This sits in the head so the page never flashes. */
+(function () {
+  var all = ["tale", "lamp", "ash", "tide", "ring"], q = new URLSearchParams(location.search).get("look"), kept = null;
+  try { kept = localStorage.getItem("vv-look"); } catch (e) {}
+  var id = all.indexOf(q) > -1 ? q : all.indexOf(kept) > -1 ? kept : all[Math.floor(Math.random() * all.length)];
+  document.documentElement.dataset.look = id;
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#voyage">Skip to the voyage</a>
+
+<header class="bar">
+  <nav aria-label="On this page">
+    <a href="#voyage">Voyage</a><a href="#contents">Contents</a><a href="#tools">Tools</a>
+  </nav>
+  <label class="lookpick"><span>Look</span><select id="look"></select></label>
+</header>
+
+<main>
+<section class="hero">
+  <h1 class="sr">Viking Voyage</h1>
+  <a class="shot" data-screen="title" href="#"><img data-shot="title" alt="The title screen: Viking Voyage, with a longship at sea" width="1600" height="900" fetchpriority="high"></a>
+  <div class="say">
+    <p class="pitch" id="pitch">Captain a longship. Steal a saga's prize. Carry it home. Then decide whether to set out again with everything you now carry.</p>
+    <div class="more">
+      <p>Viking Voyage is a game for one player on PC, about ship battles played with cards and dice, and a village that grows between voyages. One voyage takes about an hour.</p>
+      <p>It is still being designed, so there is no finished game yet. There are pieces of it you can already play.</p>
+      <p class="btns"><a class="btn" href="https://thomasaj.com/vikingvoyage/gdd/opusplaytest/">Play a test fight</a><a class="btn quiet" href="#voyage">See a voyage</a></p>
+    </div>
+  </div>
+  <div class="looks">
+    <h2>Five ways it could look</h2>
+    <p>None of them is chosen. Pick one, and the whole page changes with it.</p>
+    <div class="lookrow" id="looks" role="group" aria-label="Choose a look"></div>
+  </div>
+</section>
+
+<section class="voyage" id="voyage">
+  <h2>One voyage, start to finish</h2>
+  <p class="lead">Every picture is a mock-up. Click one to open that screen and try it.</p>
+
+  <div class="act">
+    <h3 class="port">At home</h3>
+    <article>
+      <a class="shot" data-screen="captains" href="#"><img data-shot="captains" alt="Choosing a captain" width="1600" height="900" loading="lazy"></a>
+      <div><h4>Pick a captain, and something to steal</h4>
+        <p>Thorgrim sinks ships. Thora takes them apart. Eirikur talks their crews into giving up.</p>
+        <p>Every voyage is a saga with one prize at its heart, such as a monastery's bell or a king's banner. You know what the prize will do for you. You find out later what it costs.</p>
+        <p class="try"><a href="#c-captains">Meet the captains</a><a href="#c-prizes">See the prizes</a></p></div>
+    </article>
+  </div>
+
+  <div class="act">
+    <h3 class="leg">Act I: the voyage out</h3>
+    <article>
+      <a class="shot" data-screen="map" href="#"><img data-shot="map" alt="A map of routes across the sea" width="1600" height="900" loading="lazy"></a>
+      <div><h4>Choose your route</h4>
+        <p>About eight stops lie between you and the prize. The map shows roughly what waits at each: a fight, a port, a storm, something stranger.</p>
+        <p>You can never flee a fight. So you always see how dangerous one is before you sail into it.</p>
+        <p class="try"><a href="assets/map/index.html">Sail a sample map</a><a href="#c-stops">What the stops are</a></p></div>
+    </article>
+    <article>
+      <a class="shot" data-screen="encounter" href="#"><img data-shot="encounter" alt="Something huge in the water, and three ways to answer it" width="1600" height="900" loading="lazy"></a>
+      <div><h4>Meet what is out there</h4>
+        <p>Storms, wrecks, strangers in trouble, and now and then something from the old stories. You make a choice and live with it.</p>
+        <p>If a choice is dangerous, the words will warn you. Read them.</p>
+        <p class="try"><a href="#c-encounters">Try some encounters</a></p></div>
+    </article>
+    <article>
+      <a class="shot" data-screen="battle" href="#"><img data-shot="battle" alt="Two longships in battle, with a hand of cards below" width="1600" height="900" loading="lazy"></a>
+      <div><h4>Fight, ship against ship</h4>
+        <p>You take turns, and you fight with cards. Every card does one thing for certain, then rolls a die for something extra. Dice only ever help you. Roll a 20 and the whole card happens again.</p>
+        <p>Sink them, wreck them until they leave, or make them surrender. They can do most of that to you too.</p>
+        <p class="try"><a href="https://thomasaj.com/vikingvoyage/gdd/opusplaytest/">Play a test fight</a><a href="https://thomasaj.com/vikingvoyage/gdd/fableplaytest/">Play the other one</a><a href="#c-cards">Browse the cards</a><a href="#c-enemies">Meet the enemies</a></p></div>
+    </article>
+    <article>
+      <a class="shot" data-screen="reward" href="#"><img data-shot="reward" alt="What floated up after the fight: silver, timber and a choice of cards" width="1600" height="900" loading="lazy"></a>
+      <div><h4>Take what floats</h4>
+        <p>An ordinary win brings loot, then a card to take or leave. The strongest enemies carry the best things, and you only find out what when they are beaten.</p>
+        <p>People come aboard as well: a scout, a healer, a smith. There is never room for all of them. Your captain never gets stronger. You get more to choose from.</p>
+        <p class="try"><a href="#c-ship">The ship and its crew</a></p></div>
+    </article>
+  </div>
+
+  <div class="act">
+    <h3 class="peak">Act II: the raid</h3>
+    <article>
+      <a class="shot" data-screen="prize" href="#"><img data-shot="prize" alt="The Bell, taken from the monastery" width="1600" height="900" loading="lazy"></a>
+      <div><h4>Take the prize</h4>
+        <p>Every raid is a fight on the way in, then a choice, then the boss. For the Bell, you fight the watchtower first. Then you go straight for the bell, or loot the storehouse and face a boss who is ready for you.</p>
+        <p>With the Bell aboard, the enemy's first action in every fight never happens.</p>
+        <p class="try"><a href="assets/places/bell-raid.html">See the raid in three pictures</a></p></div>
+    </article>
+  </div>
+
+  <div class="act">
+    <h3 class="leg">Act III: the chase home</h3>
+    <article class="words">
+      <div><h4>Get home with it <span class="tag">Comes later</span></h4>
+        <p>Now somebody is chasing you, and the prize starts to show its price. The Bell is heavy, so enemies act more often. Four or five stops, one safe haven, and one last battle before you are home.</p>
+        <p>The first version of the game skips this part. Win the raid, and the prize comes home with you.</p></div>
+    </article>
+    <article>
+      <a class="shot" data-screen="home" href="#"><img data-shot="home" alt="The captain washed ashore, alone" width="1600" height="900" loading="lazy"></a>
+      <div><h4>Or wash ashore without it</h4>
+        <p>Nobody dies in this game. If the ship sinks, your captain walks home wet. The ship, the crew and everything valuable aboard are gone, apart from a few things that wash up beside you.</p>
+        <p>What you left at home is still there, and every saga you have already brought home still counts.</p></div>
+    </article>
+  </div>
+
+  <div class="act">
+    <h3 class="port">Home again</h3>
+    <article>
+      <a class="shot" data-screen="feast" href="#"><img data-shot="feast" alt="A feast in the hall, with the captain telling the tale" width="1600" height="900" loading="lazy"></a>
+      <div><h4>Tell the tale</h4>
+        <p>There is a feast, and you decide how loudly to tell what happened. A louder tale brings more people to your village. It also brings a stronger enemy to its shore.</p>
+        <p class="try"><a href="gdd/village.html#evening">Host an evening in the mead hall</a></p></div>
+    </article>
+    <article>
+      <a class="shot" data-screen="village" href="#"><img data-shot="village" alt="The village by the fjord" width="1600" height="900" loading="lazy"></a>
+      <div><h4>Build the village</h4>
+        <p>Newcomers bring a trade, and every trade is a building. You build with timber, the same timber that mends your ship. A safer village means a harder voyage.</p>
+        <p>Each building has a small game of its own. Play your favourites, or none.</p>
+        <p class="try"><a href="gdd/village.html#games">Play the small games</a><a href="gdd/village.html#game-jetty">Just go fishing</a><a href="#c-village">All the buildings</a></p></div>
+    </article>
+    <article class="words">
+      <div><h4>Stop here, or set out again</h4>
+        <p>Stop, and everything you brought home is safe. Or sail for the next saga with the same ship, the same crew, and the price of every prize you carry.</p>
+        <p>Bring home all three prizes, in any order, and one last saga opens. Do it all in one unbroken journey, and you reach the true ending.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="contents" id="contents">
+  <h2>Everything in the game</h2>
+  <p class="lead">Open whatever makes you curious. Much of it is still an idea, and every number will change.</p>
+  <div class="find"><label for="q">Find</label><input id="q" type="search" placeholder="geese, harpoon, fog…" autocomplete="off"><button type="button" class="btn quiet" id="all" aria-expanded="false">Open all</button><p id="found" role="status"></p></div>
+  <div id="list"></div>
+</section>
+
+<section class="toolbox" id="tools">
+  <h2>Tools and pages</h2>
+  <p class="lead">Everything made around the game so far.</p>
+  <div id="toolgroups"></div>
+</section>
+</main>
+
+<footer><p>Viking Voyage is made by Thomas. If something here makes you want to talk about it, message him.</p><p id="when"></p></footer>
+
+<noscript><p class="nojs">This page needs JavaScript for its pictures and lists. The <a href="gdd/">design document</a> does too.</p></noscript>
+<script src="home/content.js"></script>
+<script src="home/tools.js"></script>
+<script src="home/home.js"></script>
+</body>
+</html>
