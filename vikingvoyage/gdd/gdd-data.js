@@ -510,7 +510,12 @@ window.GDD = {
         { s: "decided", t: "He has a few random things for sale, and they change each visit.", why: "There is always a reason to look, and sometimes a lucky find." },
         { s: "decided", t: "A card bought from the salesman joins your deck for this expedition only.", why: "Silver always has a use, and unlocking cards for good stays something you do at sea.", see: ["deck"] },
         { s: "decided", t: "The village is also the home screen. It holds everything you do before sailing.",
-          list: ["Captain select", "The deck builder", "The consumable chest", "The travelling salesman", "The hall of prizes"], see: ["village"] },
+          list: ["Your ship, where you get ready to sail", "The travelling salesman", "The hall of prizes"], see: ["village"] },
+        { s: "decided", t: "You click your ship to get ready to sail. Everything is on one screen, with a button to set out.", why: "It is quick, and you cannot forget anything.",
+          list: ["Your captain", "The cards you add to the base deck", "The one-use items you take", "How much silver you take"], see: ["village", "interface"] },
+        { s: "risk", t: "That screen holds a lot. It has to stay easy to read.", see: ["interface"] },
+        { s: "open", t: "Where do you choose the saga?", rec: "On the same screen, first. When you set out again, the captain is already fixed, so the saga is the main choice left.", see: ["expedition", "endings"] },
+        { s: "open", t: "Where do you meet the travelling salesman?", rec: "At the jetty, in the picture of the village. You buy from him before you get ready, and you can see at a glance that he is there.", see: ["village"] },
         { s: "decided", t: "The game has achievements on Steam, Xbox and PlayStation. They never unlock anything in the game.", why: "If one unlocked something useful, players would chase it and stop playing for fun." },
         { s: "decided", t: "One difficulty. No selector, no tiers, no scaling to player power." },
         { s: "decided", t: "The game gets easier as items, silver and crew choices add up. This is intended.", why: "Accumulating is how a player earns the harder sagas and the convergence." },
@@ -843,6 +848,8 @@ window.GDD = {
         { s: "decided", t: "Only cards that use a captain's worst statistic are outside their strengths. The three middle ones are fair game.", why: "Decks stay varied, and two expeditions with the same captain can feel different.", see: ["dice", "roster"] },
         { s: "decided", t: "Card offers lean a little toward what your captain is good at.", why: "Most offers then hold something you want, and a surprise can still turn up.", see: ["events"] },
         { s: "decided", t: "A captain's own cards are only ever in their base deck. Every card you find comes from the pool all captains share.", why: "Their own cards stay special.", see: ["captains"] },
+        { s: "decided", t: "The first version's shared pool has about 40 cards.", why: "Enough that two voyages offer different cards, and few enough to test properly.", see: ["production"] },
+        { s: "decided", t: "They are split equally over Strength, Dexterity, Constitution and Charisma. No card is based on Luck.", why: "Every captain finds as much to use as the others.", see: ["dice"] },
         { s: "decided", t: "Declining a card reward is always free." },
         { s: "decided", t: "Ports offer cheap, frequent card removal." },
         { s: "decided", t: "A port can remove any card, base deck included. Even a brace or a repair card.", why: "At sea the deck is yours to shape.", see: ["captains"] },
@@ -858,7 +865,7 @@ window.GDD = {
         { s: "risk", t: "Synergy is implicit. The card face must make range, statistic and focus readable at once, or players never see the deck they are building." },
         { s: "risk", t: "A player can remove their last brace or repair card without seeing what it means. The port has to make that clear first.", see: ["areas"] },
         { s: "risk", t: "Cheap removal plus unlimited replays invites trimming to crew cards and spamming them. Minimum deck size is the only guard. If testers converge on identical minimum decks, it is too low." },
-        { s: "open", t: "The card pool itself: how many cards, and what they are." }
+        { s: "open", t: "Which cards are in the shared pool." }
       ],
       numbers: ["Minimum deck size", "How strongly card offers lean toward the captain", "How many cards a specialist brings", "How card costs are spread", "Card removal price, and whether it rises"]
     },
@@ -1071,6 +1078,7 @@ window.GDD = {
       items: [
         { s: "decided", t: "Every elite is somebody with a name of their own.", why: "An elite should feel very special." },
         { s: "decided", t: "Elite names are never too silly.", see: ["pitch"] },
+        { s: "decided", t: "Until the names are written, each elite is called by its type, such as the elite whaler.", see: ["foes"] },
         { s: "decided", t: "An elite belongs to one of the ten ordinary types, but is harder.", why: "You recognise the type and know roughly what is coming.", see: ["foes"] },
         { s: "decided", t: "Each elite has one special trick that the ordinary type does not have." },
         { s: "decided", t: "Each trick works from one area of the elite's ship. Disable that area and the trick stops.", why: "There is always an answer, if you can reach it.", see: ["enemies", "areas"] },
@@ -1090,7 +1098,7 @@ window.GDD = {
         { s: "decided", t: "A returning elite is no harder to beat. Only the title and the words change.", why: "Winning should not be punished." },
         { s: "decided", t: "A returning elite remembers you, and says so when the fight starts.", see: ["enemies"] },
         { s: "decided", t: "An elite who sank you remembers it too. They return with a prouder title, and they gloat.", why: "It gives you somebody to pay back, and makes a defeat part of the story.", see: ["defeat"] },
-        { s: "open", t: "What are the elites and their titles called?", rec: "Serious names with a dry edge. The Drowned and the Humbled are examples of the kind of title.", see: ["pitch"] },
+        { s: "open", t: "What are the elites and their titles called?", why: "The names can wait. The tricks are what matters first.", rec: "Serious names with a dry edge. The Drowned and the Humbled are examples of the kind of title.", see: ["pitch"], tag: "Later" },
         { s: "open", t: "What are the other five elites' tricks?", tag: "Later",
           rec: "Raider: hits harder every turn. Archer: whatever it hits burns until you repair it. Berserker: skips the howling. Fire ship: takes a piece of you along if it sinks at Close. Wrecker: bolts what it breaks off you onto its own ship." },
         { s: "risk", t: "A long expedition can use up all five elites, and attacks on the village use them faster. Later voyages would then have none, and no elite rewards.", see: ["events", "village"] }
