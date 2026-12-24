@@ -512,10 +512,11 @@ window.GDD = {
         { s: "decided", t: "The village is also the home screen. It holds everything you do before sailing.",
           list: ["Your ship, where you get ready to sail", "The travelling salesman", "The hall of prizes"], see: ["village"] },
         { s: "decided", t: "You click your ship to get ready to sail. Everything is on one screen, with a button to set out.", why: "It is quick, and you cannot forget anything.",
-          list: ["Your captain", "The cards you add to the base deck", "The one-use items you take", "How much silver you take"], see: ["village", "interface"] },
+          list: ["The saga", "Your captain", "The cards you add to the base deck", "The one-use items you take", "How much silver you take"], see: ["village", "interface"] },
         { s: "risk", t: "That screen holds a lot. It has to stay easy to read.", see: ["interface"] },
-        { s: "open", t: "Where do you choose the saga?", rec: "On the same screen, first. When you set out again, the captain is already fixed, so the saga is the main choice left.", see: ["expedition", "endings"] },
-        { s: "open", t: "Where do you meet the travelling salesman?", rec: "At the jetty, in the picture of the village. You buy from him before you get ready, and you can see at a glance that he is there.", see: ["village"] },
+        { s: "decided", t: "The saga comes first on that screen.", why: "When you set out again, the captain is already fixed. The saga is then the main choice left.", see: ["expedition", "endings"] },
+        { s: "decided", t: "The travelling salesman stands at the jetty, in the picture of the village.", why: "You see at a glance that he is there, and he gives the village some life.", see: ["village"] },
+        { s: "risk", t: "A player can forget the salesman and sail off. He has to be hard to miss." },
         { s: "decided", t: "The game has achievements on Steam, Xbox and PlayStation. They never unlock anything in the game.", why: "If one unlocked something useful, players would chase it and stop playing for fun." },
         { s: "decided", t: "One difficulty. No selector, no tiers, no scaling to player power." },
         { s: "decided", t: "The game gets easier as items, silver and crew choices add up. This is intended.", why: "Accumulating is how a player earns the harder sagas and the convergence." },
@@ -603,7 +604,7 @@ window.GDD = {
       items: [
         { s: "decided", t: "Four resources: hull condition, silver, cargo, pursuit." },
         { s: "decided", t: "Hull is the primary pressure and the only long-term attrition.", why: "Damage is hard to undo, so it shapes which route you dare take." },
-        { s: "decided", t: "Silver is an abstract number, not cargo. It is spent at ports, at home between voyages, and at the salesman." },
+        { s: "decided", t: "Silver is an abstract number, not cargo. It is spent at ports, at home between voyages, at the salesman, and on one card.", see: ["pool"] },
         { s: "decided", t: "Silver has four competing jobs: repair now, buy an upgrade, refit at home, or bank it for next time." },
         { s: "decided", t: "Cargo holds trade goods, salvage and repair supplies. The prize and the crew take no cargo space." },
         { s: "decided", t: "Repair supplies are timber. The village's lumber yard supplies it, and more can be found at sea.", see: ["village"] },
@@ -825,7 +826,7 @@ window.GDD = {
         { s: "risk", t: "All pressure comes from the enemy, because dice never punish. Design them accordingly." },
         { s: "risk", t: "Luck must be worth having without becoming the stat everyone needs." },
         { s: "risk", t: "A second die on every landed bonus adds waiting to fights that must take 2–3 minutes. Keep that roll fast." },
-        { s: "risk", t: "Constitution is the classic dead stat. If six interesting Constitution cards cannot be written, fold it into Hull, knowing that orphans a captain." },
+        { s: "risk", t: "Constitution is the classic dead stat. If testers never pick its cards, fold it into Hull, knowing that orphans a captain." },
         { s: "risk", t: "Some cards could do little the second time, like closing in when you are already Close. Every card needs something that counts twice.", see: ["range", "deck"] }
       ],
       numbers: ["The Luck roll's target for the greater effect", "The cap below certainty", "How much range and enemy state shift the odds"]
@@ -848,7 +849,7 @@ window.GDD = {
         { s: "decided", t: "Only cards that use a captain's worst statistic are outside their strengths. The three middle ones are fair game.", why: "Decks stay varied, and two expeditions with the same captain can feel different.", see: ["dice", "roster"] },
         { s: "decided", t: "Card offers lean a little toward what your captain is good at.", why: "Most offers then hold something you want, and a surprise can still turn up.", see: ["events"] },
         { s: "decided", t: "A captain's own cards are only ever in their base deck. Every card you find comes from the pool all captains share.", why: "Their own cards stay special.", see: ["captains"] },
-        { s: "decided", t: "The first version's shared pool has about 40 cards.", why: "Enough that two voyages offer different cards, and few enough to test properly.", see: ["production"] },
+        { s: "decided", t: "The first version's shared pool has about 40 cards.", why: "Enough that two voyages offer different cards, and few enough to test properly.", see: ["pool", "production"] },
         { s: "decided", t: "They are split equally over Strength, Dexterity, Constitution and Charisma. No card is based on Luck.", why: "Every captain finds as much to use as the others.", see: ["dice"] },
         { s: "decided", t: "Declining a card reward is always free." },
         { s: "decided", t: "Ports offer cheap, frequent card removal." },
@@ -864,10 +865,31 @@ window.GDD = {
         { s: "decided", t: "When the draw pile empties, the discard pile reshuffles into it." },
         { s: "risk", t: "Synergy is implicit. The card face must make range, statistic and focus readable at once, or players never see the deck they are building." },
         { s: "risk", t: "A player can remove their last brace or repair card without seeing what it means. The port has to make that clear first.", see: ["areas"] },
-        { s: "risk", t: "Cheap removal plus unlimited replays invites trimming to crew cards and spamming them. Minimum deck size is the only guard. If testers converge on identical minimum decks, it is too low." },
-        { s: "open", t: "Which cards are in the shared pool." }
+        { s: "risk", t: "Cheap removal plus unlimited replays invites trimming to crew cards and spamming them. Minimum deck size is the only guard. If testers converge on identical minimum decks, it is too low." }
       ],
       numbers: ["Minimum deck size", "How strongly card offers lean toward the captain", "How many cards a specialist brings", "How card costs are spread", "Card removal price, and whether it rises"]
+    },
+
+    {
+      id: "pool", part: "combat", title: "The shared card pool",
+      sum: "Forty cards any captain can find at sea.",
+      items: [
+        { s: "decided", t: "The first set has 40 cards, ten for each of the four statistics.", why: "It is a starting point. Testing decides what stays and what changes.", see: ["deck", "dice"] },
+        { s: "decided", t: "Strength cards break things.",
+          list: ["Ramming Stroke: go to Close, hit the Hull", "Stones from the Hold: hit the Hull, harder at Close", "Long Axes: a big hit on the Crew, only at Close", "Splinter the Mast: hit the Sail, harder at Close", "Anchor Through the Deck: hit the Cargo and the Hull, only at Close", "Hack the Rail: hit the Weapons, and your next attack this turn hits harder", "Boulder and Sling: hit the Hull, harder at Far", "Shoulder Them Off: go to Far, hit the Hull", "Finish It: hit the Hull, much harder if it is nearly gone", "The Same Plank Twice: hit the Hull, harder if you already hit it this turn"] },
+        { s: "decided", t: "Dexterity cards pick a ship apart.",
+          list: ["The Chosen Mark: hit any area you choose, harder at Close", "Tar and Torch: hit the Sail and set it on fire, harder at Close", "Cut the Steering Oar: hit the Sail, and their next turn comes later", "Pick Your Man: hit the Crew, harder at Far", "Foul the Joints: hit the Weapons, which are then beyond repair for a while", "Slip Away: go to Far, soften hits", "In Under Their Guard: go to Close, hit the Weapons", "Below the Waterline: hit the Hull, harder at Far", "Empty the Quivers: hit Sail, Weapons and Crew a little each, only at Far", "Quick Hands: draw two cards and put one back, for no energy"] },
+        { s: "decided", t: "Constitution cards hold on.",
+          list: ["Shieldwall: soften hits", "Caulk the Breach: repair the Hull", "Dig In the Oars: nobody can change range, and hits are softened", "Boathooks: hook them and hit the Weapons, only at Close", "All Hands Mending: repair two areas", "Wet Hides: soften hits and put out every fire aboard", "Give It Back: soften hits, and hit their Weapons when they strike you", "Pull Back and Mend: go to Far, repair one area", "Shields Forward: go to Close, soften hits", "Outlast Them: soften hits for two turns"] },
+        { s: "decided", t: "Charisma cards break their nerve, or lift your own crew.",
+          list: ["Show Them the Wreckage: hit the Crew, harder for each area you have disabled", "Throw Down Your Oars: hit the Crew, and the roll can make them surrender", "Say Nothing: leave them shaken, for no energy", "Sing the Stroke: draw a card, and your next roll is higher", "Buy One of Them: pay silver for a big hit on the Crew", "Dare Them Closer: go to Close, hit the Crew and leave them shaken", "A Word to the Helmsman: hit the Crew, harder at Far, and their next turn comes later", "Hold Your Nerve: soften hits, draw a card", "Leave the Cargo: hit the Crew, and if they withdraw, their loot stays behind", "Give the Word: your attacks hit harder this turn, draw a card"] },
+        { s: "decided", t: "Buy One of Them is the only card that costs silver.", why: "It is a choice no other card gives you: win this fight now, or spend the silver at the next port.", see: ["resources"] },
+        { s: "decided", t: "Leave the Cargo is the only card that stops a withdrawing enemy from taking its loot.", why: "It rewards a player who strips ships instead of sinking them.", see: ["enemies"] },
+        { s: "risk", t: "Quick Hands and Say Nothing cost no energy, so they always fit in a turn. They have to stay small.", see: ["turn"] },
+        { s: "risk", t: "A rich captain could buy their way through every fight. The price of Buy One of Them has to hurt.", see: ["resources"] },
+        { s: "risk", t: "Leave the Cargo weakens the choice between trapping a ship and disarming it. If everybody takes it, it is too good.", see: ["enemies"] }
+      ],
+      numbers: ["The energy cost, damage and roll effects of each card in the pool", "The silver price of Buy One of Them"]
     },
 
     {
@@ -1001,7 +1023,7 @@ window.GDD = {
         { s: "decided", t: "Fights get harder with depth through composition: tougher types, more elites, then several ships.", why: "More enemy hull makes fights longer, and the time budget has no room." },
         { s: "decided", t: "Three ways to win: sink them, force a surrender, or neutralise them until they withdraw." },
         { s: "decided", t: "Neutralised means Weapons disabled. All of an enemy's offence lives there, card-jamming included." },
-        { s: "decided", t: "Most neutralised enemies withdraw after a few turns and take their loot. With their Sail wrecked, they cannot leave.", see: ["foes"] },
+        { s: "decided", t: "Most neutralised enemies withdraw after a few turns and take their loot. With their Sail wrecked, they cannot leave.", see: ["foes", "pool"] },
         { s: "decided", t: "You still get the full card pick when an enemy withdraws.", why: "It is a real way to win, and the one Thora uses most.", see: ["events", "roster"] },
         { s: "decided", t: "Zealots, berserkers, fire ships, elites and bosses never withdraw." },
         { s: "decided", t: "Zealots, elites and bosses repair and re-arm, so neutralising them only buys time." },
@@ -1289,7 +1311,9 @@ window.GDD = {
         { s: "risk", t: "Thorgrim needs neither surrender nor taking ships apart. Both get tested late, so watch them closely when Thora and Eirikur arrive.", see: ["roster"] },
         { s: "risk", t: "The first version stops at the raid. It leaves out Act III, the most original and least proven idea, so players first judge the more familiar half." },
         { s: "open", t: "When does the game come to Xbox and PlayStation?", why: "This can wait. Nothing in the first version depends on it.", rec: "After the full release on PC. One person cannot launch on three systems at once.", see: ["interface"], tag: "Later" },
-        { s: "open", t: "A per-saga content checklist: event counts, enemy counts, boss definitions." }
+        { s: "decided", t: "Each saga needs six things of its own.", why: "Everything else at sea is shared, so a new saga stays small enough for one person to make.",
+          list: ["A prize", "A place for the raid", "A fight on the way in", "A choice after it", "A boss", "Their own lines to say"], see: ["sagas", "places", "endings"] },
+        { s: "risk", t: "Two sagas can feel alike until the raid. The map, the fights and the encounters have to change enough between voyages.", see: ["map", "events"] }
       ]
     },
 
