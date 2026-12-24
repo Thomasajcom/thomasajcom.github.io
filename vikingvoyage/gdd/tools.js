@@ -47,6 +47,12 @@
       { name: "Cards and captains", tag: "New", note: "Every kind of card, in every state.", href: "../assets/tide/cards.html" },
       { name: "Every screen", tag: "New", note: "Title, map, feast, village and the rest, to click through.", href: "../assets/tide/screens.html#title" }
     ] },
+    { title: "The look: Ringbreaker", items: [
+      { name: "The look", tag: "New", note: "A burning tree on every horizon, and the serpent that let go. Start here.", href: "../assets/ring/index.html" },
+      { name: "The battle", tag: "New", note: "Warm light is you. Cold light is them. Best on a computer.", href: "../assets/ring/screens.html#battle" },
+      { name: "Cards and captains", tag: "New", note: "Every kind of card, in every state.", href: "../assets/ring/cards.html" },
+      { name: "Every screen", tag: "New", note: "Title, map, feast, village and the rest, to click through.", href: "../assets/ring/screens.html#title" }
+    ] },
     { title: "Make", items: [
       { name: "Card Designer", tag: "Invite only", note: "Write cards and captains together. Saves by itself.", href: "https://claude.ai/artifact/KNoTUK3AfiKXu5S4rcuHaL" },
       { name: "Card Forge", tag: "Older", note: "The first card tool. Saves in your own browser.", href: LIVE + "cardcreator/" },

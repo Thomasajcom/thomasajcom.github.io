@@ -922,7 +922,9 @@ window.GDD = {
         { s: "risk", t: "The Crew area must be tough enough that breaking it is not the fastest win every time." },
         { s: "risk", t: "Each raid needs a surrender ending written, and tuning so that it is not the easy route." },
         { s: "risk", t: "Zealots, elites and bosses never withdraw, so stripping them is not a win. Thora is worst at Strength, so she needs Dexterity cards that damage the Hull.", see: ["roster", "deck"] },
-        { s: "open", t: "The enemy roster, archetypes, preferred ranges and targeting logic." }
+        { s: "decided", t: "The first version has six ordinary types of enemy. Elites and bosses come on top.", why: "You meet about half of them on a voyage, so the next voyage feels different.", see: ["map", "production"] },
+        { s: "open", t: "Which six types? Ten drafts are waiting on the Enemy ideas page.", rec: "Raiders, archers, merchants, zealots, berserkers and fire ships. Each punishes a different habit, half start at Close, and half never leave." },
+        { s: "open", t: "How does an enemy choose which area to hit?" }
       ],
       numbers: ["How low Hull must be before a demand can be made", "The tougher surrender threshold for a boss", "Turns before a neutralised ship withdraws"]
     },
