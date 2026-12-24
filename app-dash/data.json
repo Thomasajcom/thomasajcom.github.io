@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T22:23:42+00:00",
+ "generatedAt": "2026-12-24T23:46:46+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -166,7 +166,16 @@
       "base": "master"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 184,
+      "title": "Presang Plus is one purchase, with no subscription",
+      "draft": false,
+      "createdAt": "2026-12-24T23:44:46+00:00",
+      "branch": "plus-once",
+      "base": "master"
+     }
+    ],
     "local": {
      "branch": "master",
      "uncommitted": 0,
@@ -179,7 +188,7 @@
      "aheadOfBase": 0,
      "comparedTo": "master",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 1
     }
    },
    "readiness": {
@@ -368,22 +377,27 @@
      "priority": 2,
      "title": "Test build 5302 of Presang 1.1.1, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+    },
+    {
+     "priority": 5,
+     "title": "Review “Presang Plus is one purchase, with no subscription” in Presang",
+     "why": "#184 has been open since 2026-12-24."
     }
    ],
    "numbers": {
     "currency": "NOK",
     "asOf": "2026-12-23",
     "week": {
-     "downloads": 5,
-     "redownloads": 4,
-     "updates": 3,
+     "downloads": 4,
+     "redownloads": 3,
+     "updates": 1,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 16,
+     "downloads": 15,
      "redownloads": 8,
-     "updates": 17,
+     "updates": 14,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -402,10 +416,6 @@
        7
       ],
       [
-       "DE",
-       2
-      ],
-      [
        "IT",
        2
       ],
@@ -415,6 +425,10 @@
       ],
       [
        "CA",
+       1
+      ],
+      [
+       "DE",
        1
       ],
       [
@@ -1015,15 +1029,15 @@
     "currency": "NOK",
     "asOf": "2026-12-23",
     "week": {
-     "downloads": 2,
-     "redownloads": 18,
-     "updates": 4,
+     "downloads": 1,
+     "redownloads": 15,
+     "updates": 3,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 28,
-     "redownloads": 101,
+     "downloads": 24,
+     "redownloads": 98,
      "updates": 22,
      "purchases": 0,
      "proceeds": 0.0
@@ -1033,22 +1047,18 @@
      "redownloads": 12129,
      "updates": 11574,
      "purchases": 75,
-     "proceeds": 2445.34
+     "proceeds": 2448.78
     },
     "since": 2016,
     "countries": {
      "month": [
       [
        "US",
-       7
+       6
       ],
       [
        "SE",
        4
-      ],
-      [
-       "ES",
-       3
       ],
       [
        "FR",
@@ -1067,7 +1077,7 @@
        2
       ],
       [
-       "GB",
+       "ES",
        1
       ],
       [
@@ -1660,7 +1670,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 119,
+      "title": "One purchase, paid once: no more yearly and monthly plans",
+      "draft": false,
+      "createdAt": "2026-12-24T23:18:25+00:00",
+      "branch": "forever-only",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -1673,7 +1692,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 6
+     "worktrees": 7
     }
    },
    "readiness": {
@@ -1862,6 +1881,11 @@
      "priority": 2,
      "title": "Test build 14 of Flat Is Fine 1.1.0, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+    },
+    {
+     "priority": 5,
+     "title": "Review “One purchase, paid once: no more yearly and monthly plans” in Flat Is Fine",
+     "why": "#119 has been open since 2026-12-24."
     }
    ],
    "numbers": {
@@ -2330,7 +2354,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 143,
+      "title": "Regrocer Pro is one purchase, with no subscription",
+      "draft": false,
+      "createdAt": "2026-12-24T22:37:06+00:00",
+      "branch": "pro-once",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2343,7 +2376,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 1
     }
    },
    "readiness": {
@@ -2367,7 +2400,7 @@
      {
       "key": "purchases",
       "title": "Create the purchases the app sells",
-      "detail": "3 of 3 are not on App Store Connect: lifetime, monthly, yearly."
+      "detail": "2 of 3 are not on App Store Connect: monthly, yearly."
      }
     ],
     "attached": false
@@ -2430,7 +2463,7 @@
     {
      "key": "familySharing",
      "label": "Family Sharing",
-     "has": false
+     "has": true
     },
     {
      "key": "purchases",
@@ -2563,6 +2596,11 @@
      "priority": 2,
      "title": "Test build 2 of Regrocer 1.0",
      "why": "The build is on TestFlight. Submitting waits for the setup."
+    },
+    {
+     "priority": 5,
+     "title": "Review “Regrocer Pro is one purchase, with no subscription” in Regrocer",
+     "why": "#143 has been open since 2026-12-24."
     }
    ],
    "numbers": null,
@@ -2832,7 +2870,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 61,
+      "title": "Little Knots Pro is one purchase, with no subscription",
+      "draft": false,
+      "createdAt": "2026-12-24T23:23:10+00:00",
+      "branch": "lifetime-only",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2845,7 +2892,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 1
     }
    },
    "readiness": {
@@ -3034,6 +3081,11 @@
      "priority": 2,
      "title": "Test build 29 of Little Knots 1.1.0, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+    },
+    {
+     "priority": 5,
+     "title": "Review “Little Knots Pro is one purchase, with no subscription” in Little Knots",
+     "why": "#61 has been open since 2026-12-24."
     }
    ],
    "numbers": {
@@ -3401,7 +3453,16 @@
       "base": "main"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 126,
+      "title": "Extra Gear Pro: a plan that follows your race, what you moved, and the whole cast, for one purchase",
+      "draft": false,
+      "createdAt": "2026-12-24T22:30:58+00:00",
+      "branch": "extra-gear-pro",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -3594,7 +3655,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “Extra Gear Pro: a plan that follows your race, what you moved, and the whole cast, for one purchase” in Extra Gear",
+     "why": "#126 has been open since 2026-12-24."
+    }
+   ],
    "numbers": null,
    "aso": null
   },
@@ -3882,7 +3949,7 @@
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 3,
+     "downloads": 2,
      "redownloads": 2,
      "updates": 0,
      "purchases": 0,
@@ -3900,10 +3967,6 @@
      "month": [
       [
        "IN",
-       1
-      ],
-      [
-       "RU",
        1
       ],
       [
