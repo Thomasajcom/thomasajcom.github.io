@@ -417,7 +417,7 @@ window.GDD = {
         { s: "decided", t: "Eirikur's roll always matters. When a ship cannot surrender yet, the verse does more Crew damage instead.", why: "Early in a fight no ship is damaged enough. Without this his roll would usually do nothing." },
         { s: "decided", t: "Thorgrim's harpoon changes the range without a card. Everyone else needs a range card for that.", why: "He hunted whales from an open boat. Choosing the distance is his whole trade.", see: ["range"] },
         { s: "decided", t: "The harpoon still hauls a ship in when Thorgrim's own Sail is disabled.", why: "The rope does the work, not the sail.", see: ["range"] },
-        { s: "decided", t: "Thora's ability is precise at any range. Everyone else must close to reliably hit the area they choose.", why: "Stripping a ship needs dependable aim, and she spent a life learning where rigging fails.", see: ["range", "areas"] },
+        { s: "decided", t: "Thora's ability is precise at any range. She picks the area, while other captains hit what their cards name.", why: "Stripping a ship needs dependable aim, and she spent a life learning where rigging fails.", see: ["range", "areas"] },
         { s: "decided", t: "Eirikur's verse is a demand for surrender that is always to hand. Other captains need a Charisma card to make one.", see: ["enemies"] },
         { s: "decided", t: "Thorgrim and Thora are available from the start. Eirikur arrives later.", see: ["captains"] },
         { s: "risk", t: "One use of Cold Iron always brings a Far ship to Close. The enemy roster needs ships that hurt at Close, or nothing can keep him off.", see: ["enemies"] },
@@ -739,6 +739,7 @@ window.GDD = {
         { s: "decided", t: "The card pool is universal. No saga-specific cards." },
         { s: "decided", t: "With power flat, coherence is the game. Cards relate along four axes.",
           list: ["Range band", "Captain statistic", "Crew", "Targeting focus"] },
+        { s: "decided", t: "An attack card says which area it hits. Only a few let you choose.", why: "You read your hand and see what you can do this turn. A free choice is something special.", see: ["areas", "range"] },
         { s: "decided", t: "No separate keyword or tag system." },
         { s: "decided", t: "Declining a card reward is always free." },
         { s: "decided", t: "Ports offer cheap, frequent card removal." },
@@ -755,7 +756,6 @@ window.GDD = {
         { s: "risk", t: "Cheap removal plus unlimited replays invites trimming to crew cards and spamming them. Minimum deck size is the only guard. If testers converge on identical minimum decks, it is too low." },
         { s: "open", t: "What is outside a captain's strengths: only the worst statistic, or everything but the best?", rec: "Only the worst. The three middle ones keep decks varied, and somebody has to want Constitution cards.", see: ["dice"] },
         { s: "open", t: "Do card offers lean toward the captain's strengths?", rec: "Yes. Otherwise many offers hold nothing worth taking.", see: ["events"] },
-        { s: "open", t: "Do most attack cards name the area they hit?", rec: "Yes. Then the hand decides the target, and free choice of area is a rare strength.", see: ["areas", "range"] },
         { s: "open", t: "The card pool itself: how many cards, and what they are." }
       ],
       numbers: ["Minimum deck size", "How many cards a specialist brings", "How card costs are spread", "Card removal price, and whether it rises"]
@@ -793,7 +793,7 @@ window.GDD = {
       items: [
         { s: "decided", t: "Two range bands: Close and Far. Facing is not modelled.", why: "Decks want to be close or want to be far. A middle band nobody builds for only adds travel, and every card would need a third behaviour." },
         { s: "decided", t: "Most cards work at either range, stronger at one. Some work at only one." },
-        { s: "decided", t: "Close range grants precision: you reliably hit the area you choose." },
+        { s: "decided", t: "Close range grants precision: a card reliably hits the area it names.", see: ["deck"] },
         { s: "decided", t: "Your preferred range is a property of your deck, not a universal rule.", why: "Both sides fight for their own band, and neither band is simply better." },
         { s: "decided", t: "Every range change is a card. There is no separate move action." },
         { s: "decided", t: "Range cards always do something else too: strike and close, fire and pull away.", why: "It kills the empty tug-of-war where both ships shove at the distance and nothing happens." },
@@ -807,7 +807,8 @@ window.GDD = {
         { s: "risk", t: "With no middle band, one move takes a deck from its best range to its worst." },
         { s: "risk", t: "A deck built for one range can be denied it on the first turn, in a fight it cannot flee." },
         { s: "risk", t: "Sail is now an even more tempting first target. Its extra toughness has to carry more weight.", see: ["areas"] },
-        { s: "risk", t: "The fight over range must never settle into a stalemate." }
+        { s: "risk", t: "The fight over range must never settle into a stalemate." },
+        { s: "open", t: "Does a card always hit the area it names, even at Far?", rec: "Yes. A card should always do what it says. Range then changes how hard it hits, and never what it hits.", see: ["deck", "dice"] }
       ],
       numbers: ["How sharply being denied your range punishes"]
     },
@@ -826,9 +827,9 @@ window.GDD = {
             "Crew: slower repairs, no special actions, and open to a demand for surrender",
             "Cargo: destroys repair supplies and loot"
           ] },
-        { s: "decided", t: "Every other area has two states: working or disabled. It works as normal until it is disabled.", why: "It is as simple as it gets. You always know what works and what does not." },
+        { s: "decided", t: "The other four areas each have their own HP. An area works as normal until its HP reaches zero, and then it is disabled.", why: "It is as simple as it gets. You always know what works and what does not." },
         { s: "decided", t: "Hull has no disable state. Its state is the HP pool." },
-        { s: "decided", t: "HP is shown outright. There are no marks to count.", see: ["interface"] },
+        { s: "decided", t: "The HP of every area is shown outright. There are no marks to count.", why: "Every hit visibly does something, and you know what is about to go.", see: ["interface"] },
         { s: "decided", t: "Your own disabled Weapons make your attacks weaker, never useless.", why: "Nobody can flee. If both ships lost every attack, the fight could never end.", see: ["enemies"] },
         { s: "decided", t: "Sail is deliberately harder to disable.", why: "It strips range control and traps the enemy for loot. Without a cost it would be the automatic opening." },
         { s: "decided", t: "While your own Crew area is disabled, you cannot use your captain's ability. Repair it and the ability is back.", why: "It is easy to understand, and you feel it at once.", see: ["captains"] },
@@ -842,16 +843,15 @@ window.GDD = {
         { s: "decided", t: "Repairing between fights on the map also needs the right specialist." },
         { s: "decided", t: "Ports and the haven repair fully, for silver. No specialist or supplies needed." },
         { s: "decided", t: "Enemies spend their own finite supplies, so their repair is limited." },
-        { s: "decided", t: "Hull HP and area damage persist between fights." },
+        { s: "decided", t: "The HP of every area carries over from fight to fight." },
         { s: "risk", t: "Burning an enemy's hold cripples their repairs at the cost of loot. The same can be done to you." },
         { s: "risk", t: "Check in playtests that Sail's toughness really deters opening on it." },
         { s: "risk", t: "In a short fight, racing the Hull may always beat stripping areas. Taking a ship apart has to pay off inside 2–3 minutes." },
         { s: "risk", t: "The opposite can happen too. Hull damage lasts, so wrecking Weapons first may always be the safest opening." },
         { s: "risk", t: "A hit you could not place can disable an area and injure the specialist there. Bracing has to be a good enough answer.", see: ["crew"] },
-        { s: "risk", t: "An area goes from working to disabled with no step between. Without a warning, that can feel sudden.", see: ["interface"] },
-        { s: "open", t: "Do the Sail, Weapons, Cargo and Crew show their HP too, or only the Hull?", rec: "All of them. Then every hit visibly does something, and you know what is about to go.", see: ["interface"] }
+        { s: "open", t: "When does a disabled area work again?", rec: "As soon as it has any HP. Then one repair card always does something you can feel. It is also easy to knock out again.", see: ["crew"] }
       ],
-      numbers: ["Damage bands", "How much damage each area takes before it is disabled", "How much harder Sail is to disable", "Repair rates in combat versus port", "Enemy supply stocks"]
+      numbers: ["Damage bands", "HP of the Sail, Weapons, Cargo and Crew", "How much harder Sail is to disable", "Repair rates in combat versus port", "Enemy supply stocks"]
     },
 
     {
