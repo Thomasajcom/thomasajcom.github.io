@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Viking Voyage — the raid for the Bell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Alegreya:ital,wght@0,400;0,700;1,400&family=Alegreya+Sans+SC:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../cards/cards.css">
+<link rel="stylesheet" href="places.css">
+<style>
+/* places.css pins its stage to the window; this page is an ordinary page that scrolls */
+html,body{height:auto;overflow:auto}
+body{--gold:#c99244;--gold-hi:#e8c179;padding:28px clamp(12px,3vw,44px) 56px;color:#cfc3a6;font-family:'Alegreya',Georgia,serif}
+.wrap{max-width:1500px;margin:0 auto}
+h1,h2{font-family:'IM Fell English SC',serif;font-weight:400;color:#f1e7cf;margin:0;line-height:1.05}
+h1{font-size:clamp(32px,4vw,44px)}h2{font-size:clamp(25px,3vw,32px)}
+p{margin:6px 0 0;font-size:19px;line-height:1.4;max-width:64ch}
+section{margin-top:38px}
+.frame{container-type:inline-size;position:relative;aspect-ratio:1600/590;overflow:hidden;border:2px solid #000;outline:1px solid #6b5836;margin-top:14px}
+.sc{position:absolute;left:0;top:0;width:1600px;height:590px;transform-origin:0 0;overflow:hidden}
+.sc>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sc::after{content:'';position:absolute;inset:0;pointer-events:none;background-image:var(--grain);opacity:.2;mix-blend-mode:multiply;box-shadow:inset 0 0 120px rgba(40,28,10,.4)}
+.mine{position:absolute;left:440px;top:331px;width:720px}
+.boss{position:absolute;left:572px;top:80px;width:456px}
+.mine svg,.boss svg{width:100%;display:block;overflow:visible}
+.wv{animation:none}
+.ship .p-sail--damaged,.ship .p-sail--disabled,.ship .p-fire,.ship .p-holes,.ship .sb{display:none}
+/* the same marker as in a fight, with the name only */
+.lb{position:absolute;z-index:2;transform:translate(-50%,-50%);display:flex;align-items:center;gap:9px;padding:6px 14px 6px 10px;white-space:nowrap;color:var(--ink);background:radial-gradient(90% 120% at 50% 20%,var(--vellum-hi),var(--vellum) 60%,var(--vellum-lo));border:2px solid var(--ink);border-radius:4px;box-shadow:0 0 0 1px rgba(239,230,209,.7),0 5px 10px -3px rgba(0,0,0,.5);font-family:'Alegreya Sans SC',sans-serif;font-weight:800;font-size:19px;letter-spacing:.09em;line-height:1}
+.lb svg{width:24px;height:24px}
+.sc>svg.ln{z-index:1}.ln line{stroke:#14100c;stroke-width:2;stroke-dasharray:2 5}.ln circle{fill:#14100c;stroke:#efe6d1;stroke-width:1.6}
+#pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-top:14px}
+#pick button{position:relative;cursor:pointer;text-align:left;padding:14px 20px 15px;color:#d3c7aa;background:linear-gradient(#2d2519,#221b12);border:2px solid rgba(201,146,68,.45);border-radius:5px}
+#pick button:hover{border-color:var(--gold-hi)}
+#pick button[aria-pressed="true"]{border-color:var(--gold-hi);background:linear-gradient(#43361f,#2f2516)}
+#pick button:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px}
+#pick b{display:block;font-family:'IM Fell English SC',serif;font-weight:400;font-size:27px;line-height:1.1;color:#f6edd7}
+#pick span{display:block;margin-top:3px;font-size:18px;line-height:1.3}
+</style>
+</head>
+<body><div class="wrap">
+<h1>The raid for the Bell</h1>
+<p>An approach, then the boss, then the prize. Every raid has this shape.</p>
+
+<section aria-labelledby="h1b"><h2 id="h1b">1. The watchtower</h2>
+<p>A chain closes the river, so you have to fight the tower. It works like a ship with no Sail, and you break its Walls instead of its Hull.</p>
+<div class="frame" id="f1"></div></section>
+
+<section aria-labelledby="h2b"><h2 id="h2b">2. The choice</h2>
+<p>The storehouse is on one bank, the bell on the other. Pick one and see what it does to the boss.</p>
+<div class="frame" id="f2"></div>
+<div id="pick" role="group" aria-label="Your choice"></div></section>
+
+<section aria-labelledby="h3b"><h2 id="h3b">3. The hired captain</h2>
+<p id="say" aria-live="polite"></p>
+<div class="frame" id="f3"></div></section>
+</div>
+<!-- A look-and-feel study, not a build. -->
+<script src="drawings.js"></script>
+<script src="places.js"></script>
+<script src="bell-raid.js"></script>
+<script>
+(function () {
+  const A = window.VV.Art, PL = window.PLACES, B = window.BELL, $ = (s) => document.querySelector(s);
+  const LIGHT = 'cold', deck = `<div class="mine">${A.deck()}</div>`;
+  /* a label, and where on the drawing it points */
+  const label = ([text, icon, x, y, tx, ty]) => [`<div class="lb" style="left:${x}px;top:${y}px">${icon ? A.GLYPH[icon] : ''}${text}</div>`, tx == null ? '' : `<line x1="${x}" y1="${y}" x2="${tx}" y2="${ty}"/><circle cx="${tx}" cy="${ty}" r="5"/>`];
+  const labels = (list) => { const l = list.map(label); return `<svg class="ln" viewBox="0 0 1600 590" aria-hidden="true">${l.map((a) => a[1]).join('')}</svg>` + l.map((a) => a[0]).join(''); };
+  const put = (id, place, ahead, list) => { $(id).innerHTML = `<div class="sc">${PL.view(place, LIGHT, ahead, deck)}${labels(list)}</div>`; };
+  let loot = location.hash === '#loot';
+
+  function draw() {
+    put('#f1', B.BEND, '', [['Weapons', 'weapons', 1240, 110, 1096, 132], ['Walls', null, 900, 186, 1026, 212], ['Crew', 'crew', 820, 250, 958, 268], ['Cargo', 'cargo', 1290, 226, 1168, 270]]);
+    put('#f2', B.landing(false), '', [['The storehouse', null, 316, 126], ['The bell', null, 1072, 104, 1200, 128]]);
+    put('#f3', B.landing(loot), `<div class="boss ship-wrap">${B.bossShip(loot)}</div>`, []);
+    $('#pick').innerHTML = [[false, 'Go straight for the bell', 'He has no time to get ready.'], [true, 'Loot the storehouse first', 'Silver, timber, and your pick of a few cards or items. But he will be ready.']]
+      .map(([v, t, d]) => `<button type="button" data-v="${v ? 1 : ''}" aria-pressed="${v === loot}"><b>${t}</b><span>${d}</span></button>`).join('');
+    $('#say').textContent = loot ? 'He saw the smoke, so he is ready. His shields are up, and your first blows do less.' : 'You are here before he can get ready. His shields still hang on the rail.';
+    fit();
+  }
+  function fit() { document.querySelectorAll('.frame').forEach((f) => { f.firstElementChild.style.transform = `scale(${f.clientWidth / 1600})`; }); }
+  $('#pick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; loot = !!b.dataset.v; history.replaceState(null, '', loot ? '#loot' : '#bell'); draw(); $(`#pick [data-v="${loot ? 1 : ''}"]`).focus(); });
+  addEventListener('resize', fit);
+  draw();
+})();
+</script>
+</body>
+</html>

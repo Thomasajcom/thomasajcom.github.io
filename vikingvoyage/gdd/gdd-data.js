@@ -13,7 +13,6 @@
  *               see  ids of related modules
  *               tag  a small label, e.g. "Deferred"
  *   numbers — quantities that still need a value. Never invent one here.
- *   page     — optional page of its own for ideas not yet decided: { href, label, note }
  *   profiles — optional side-by-side panels, e.g. captains: { name, role, fields: [[label, text]] }
  *
  * Decided = chosen, not yet played.   Played = proven in a running game.
@@ -263,7 +262,6 @@ window.GDD = {
     {
       id: "village", part: "game", title: "The village",
       sum: "The home your voyages build, and the place your prizes have to be defended.",
-      page: { href: "village.html", label: "Open the village page", note: "ideas, with games to play" },
       items: [
         { s: "decided", t: "Your home settlement is a village that grows between voyages.", why: "It turns what you bring home into something you can see.", see: ["roster"] },
         { s: "decided", t: "The voyage stays the main game. A visit to the village takes 10–15 minutes at most, and often no time at all.", why: "It is the breath between voyages." },

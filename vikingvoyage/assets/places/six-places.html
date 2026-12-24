@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Viking Voyage — the six shared places</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Alegreya:ital,wght@0,400;0,700;1,400&family=Alegreya+Sans+SC:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../cards/cards.css">
+<link rel="stylesheet" href="places.css">
+<style>
+/* the study pins its stage to the window; this page is an ordinary page that scrolls */
+html,body{height:auto;overflow:auto}
+body{padding:28px clamp(16px,3vw,44px) 48px;color:#cfc3a6;font-family:'Alegreya',Georgia,serif}
+header{display:flex;flex-wrap:wrap;align-items:end;gap:14px 32px;margin-bottom:22px}
+h1,h2,figcaption{font-family:'IM Fell English SC',serif;font-weight:400;color:#f1e7cf;margin:0}
+h1{font-size:40px;line-height:1}h2{font-size:30px;margin:40px 0 6px}
+p{margin:6px 0 0;font-size:18px;line-height:1.4;max-width:62ch}
+header>div:first-child{flex:1 1 420px}
+#pal{display:flex;flex-wrap:wrap;gap:6px}
+#pal button{cursor:pointer;padding:8px 14px;background:#1d1811;border:1px solid #4a3d29;border-radius:4px;color:#d9cdb0;font-family:'Alegreya Sans SC',sans-serif;font-weight:700;font-size:15px;letter-spacing:.05em}
+#pal button[aria-pressed="true"]{background:#e8c179;border-color:#e8c179;color:#1a150f}
+#pal button:focus-visible{outline:3px solid #e8c179;outline-offset:2px}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+#two{grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));margin-top:16px}
+figure{margin:0}
+figcaption{font-size:25px;margin-top:9px}
+/* each frame is a 1600×590 scene, scaled to its column */
+.frame{container-type:inline-size;position:relative;aspect-ratio:1600/590;overflow:hidden;border:2px solid #000;outline:1px solid #6b5836}
+.frame .sc{position:absolute;left:0;top:0;width:1600px;height:590px;transform-origin:0 0;overflow:hidden}
+.sc>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sc::after{content:'';position:absolute;inset:0;pointer-events:none;background-image:var(--grain);opacity:.2;mix-blend-mode:multiply;box-shadow:inset 0 0 120px rgba(40,28,10,.4)}
+.foe{position:absolute;left:744px;top:104px;width:232px}.foe svg,.mine svg{width:100%;display:block;overflow:visible}
+.mine{position:absolute;left:440px;top:331px;width:720px}
+.wv{animation:none}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>The six shared places</h1><p>Every saga sails through these. Each is shown as in a fight: your deck in front, an enemy at Far.</p></div>
+  <div id="pal" role="group" aria-label="Light"></div>
+</header>
+<div class="grid" id="six"></div>
+<h2>The same fjord in another light</h2>
+<p>One drawing, recoloured. The sky shows the weather and the time of day.</p>
+<div class="grid" id="two"></div>
+<script src="drawings.js"></script>
+<script src="places.js"></script>
+<script>
+(function () {
+  const A = window.VV.Art, PL = window.PLACES, $ = (s) => document.querySelector(s);
+  const NAMES = { day: 'Day', cold: 'Cold morning', dusk: 'Dusk' };
+  let pal = NAMES[location.hash.slice(1)] ? location.hash.slice(1) : 'day';
+  const frame = (id, p, cap) => `<figure><div class="frame"><div class="sc">${PL.view(id, p, `<div class="foe ship-wrap">${A.ship('stripes')}</div>`, `<div class="mine">${A.deck()}</div>`)}</div></div><figcaption>${cap}</figcaption></figure>`;
+  function fit() { document.querySelectorAll('.frame').forEach((f) => { f.firstElementChild.style.transform = `scale(${f.clientWidth / 1600})`; }); }
+  function draw() {
+    $('#pal').innerHTML = Object.entries(NAMES).map(([k, v]) => `<button type="button" data-p="${k}" aria-pressed="${k === pal}">${v}</button>`).join('');
+    $('#six').innerHTML = Object.entries(PL.list).map(([id, [name]]) => frame(id, pal, name)).join('');
+    fit();
+  }
+  $('#pal').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; pal = b.dataset.p; history.replaceState(null, '', '#' + pal); draw(); $(`#pal [data-p="${pal}"]`).focus(); });
+  $('#two').innerHTML = ['cold', 'dusk'].map((p) => frame('fjord', p, NAMES[p])).join('');
+  addEventListener('resize', fit);
+  draw();
+})();
+</script>
+</body>
+</html>

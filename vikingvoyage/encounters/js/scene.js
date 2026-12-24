@@ -1,0 +1,80 @@
+/* Encounter Designer: the picture. A place, a light, some weather, and what lies
+ * ahead, seen from your own deck. The places are the game's six shared ones
+ * (assets/places). Each finished view becomes one image, so a page of them stays light. */
+(function () {
+  const PL = window.PLACES, A = window.VV.Art, k = PL.kit, { P, L, C, INK, MAD, GRN, VEL, HI, WOOD, waveRow } = k;
+  const SKIN = '#d8c69c', STONE = '#4c5d57', LIT = '#8aa096';
+  const foam = (x0, x1, y, o = 1) => P(waveRow(x0, x1, y, 20, 4), null, HI, 3, `opacity="${o}"`);
+  /* somebody standing, feet at x,y */
+  const man = (x, y, s, coat, arm) => `<g transform="translate(${x},${y}) scale(${s})">` + P('M-11,0 C-13,-22 -10,-34 0,-40 C10,-34 13,-22 11,0Z', coat, INK, 2.2) + C(0, -48, 7.5, SKIN, INK, 2) + P('M-8,-50 q8,-13 16,0Z', INK) + (arm === 'up' ? L(7, -32, 22, -56, INK, 4) : arm === 'both' ? L(7, -32, 20, -54, INK, 4) + L(-7, -32, -20, -54, INK, 4) : arm === 'out' ? L(6, -30, 26, -30, INK, 4) : '') + '</g>';
+  const rowboat = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})">` + P('M-92,-26 C-84,4 -40,16 0,16 C40,16 84,4 92,-26 C70,-10 34,-4 0,-4 C-34,-4 -70,-10 -92,-26Z', INK) + P('M-78,-10 C-46,6 46,6 78,-10', null, VEL, 1.8, 'opacity=".6"') + '</g>';
+  const horse = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})">` + [[-32, -44, -36, 0], [-20, -42, -18, 0], [32, -44, 28, 0], [44, -46, 48, 0]].map((l) => L(...l, INK, 9)).join('') + P('M50,-66 C70,-58 68,-34 60,-18', null, INK, 8) + P('M-44,-50 C-50,-74 -58,-90 -68,-100 L-60,-118 C-42,-108 -30,-90 -20,-74 C4,-70 44,-82 54,-62 C58,-44 44,-36 20,-38 C-4,-40 -34,-34 -44,-50Z', WOOD, INK, 2.8) + P('M-58,-118 C-74,-114 -90,-96 -98,-82 C-96,-74 -86,-72 -80,-78 C-72,-84 -62,-86 -54,-94Z', WOOD, INK, 2.8) + P('M-60,-124 L-50,-112 L-62,-108Z', INK) + P('M-54,-114 C-36,-104 -24,-88 -16,-74', null, INK, 7) + C(-74, -98, 2.6, INK) + '</g>';
+  const dog = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})">` + P('M18,-6 C32,-10 34,-24 28,-32', null, INK, 5) + P('M-14,0 C-16,-18 -12,-34 -4,-42 C10,-40 22,-18 22,0Z', '#6b5236', INK, 2.6) + P('M-10,-62 C-2,-68 10,-64 10,-52 C10,-42 0,-38 -8,-42 L-26,-44 C-30,-48 -26,-52 -20,-52Z', '#6b5236', INK, 2.6) + P('M4,-64 C14,-62 16,-48 10,-42 C6,-48 2,-56 4,-64Z', INK) + C(-8, -53, 2, INK) + C(-27, -48, 2.6, INK) + '</g>';
+  const chest = (x, y, s, r) => `<g transform="translate(${x},${y}) rotate(${r || 0}) scale(${s})"><rect x="-24" y="-18" width="48" height="30" rx="3" fill="${WOOD}" stroke="${INK}" stroke-width="2.6"/>` + L(-24, -6, 24, -6, INK, 2) + `<rect x="-5" y="-10" width="10" height="10" fill="${INK}"/></g>`;
+  const barrel = (x, y, s, r) => `<g transform="translate(${x},${y}) rotate(${r || 0}) scale(${s})"><ellipse rx="22" ry="14" fill="${WOOD}" stroke="${INK}" stroke-width="2.6"/>` + L(-10, -12, -10, 12, INK, 2) + L(10, -12, 10, 12, INK, 2) + '</g>';
+  const flame = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})">` + P('M-18,0 C-26,-20 -8,-26 -10,-46 C4,-36 4,-26 8,-22 C10,-30 14,-34 14,-40 C26,-22 24,-8 16,0Z', MAD, INK, 2) + P('M-8,0 C-10,-12 0,-16 0,-26 C8,-18 12,-8 8,0Z', '#e5a540') + '</g>';
+  const rockAt = (x, y, w, h) => P(`M${x},${y} L${x + w * 0.1},${y - h * 0.5} L${x + w * 0.24},${y - h * 0.62} L${x + w * 0.38},${y - h} L${x + w * 0.62},${y - h * 0.94} L${x + w * 0.76},${y - h * 0.6} L${x + w * 0.92},${y - h * 0.42} L${x + w},${y}Z`, STONE, INK, 2.8) + P(`M${x + w * 0.1},${y - h * 0.5} L${x + w * 0.24},${y - h * 0.62} L${x + w * 0.38},${y - h} L${x + w * 0.44},${y - h * 0.97} L${x + w * 0.33},${y - 3} L${x + w * 0.05},${y - 3}Z`, LIT) + foam(x - 14, x + w + 14, y + 4);
+  const wave = (x, y, s, flip) => `<g transform="translate(${x},${y}) scale(${flip ? -s : s},${s})">` + P('M-330,60 C-220,40 -150,-30 -70,-120 C-20,-176 70,-196 130,-150 C164,-122 160,-86 130,-78 C134,-104 104,-122 70,-108 C20,-88 20,-10 90,60Z', '#2f5560', INK, 3.4) + P('M-250,48 C-150,20 -80,-60 -20,-120 M-170,50 C-90,20 -40,-40 14,-96 M-90,54 C-40,30 -10,0 10,-40', null, '#8fb0a4', 3, 'opacity=".8"') + P('M-70,-120 C-20,-176 70,-196 130,-150 C164,-122 160,-86 130,-78 C140,-100 128,-128 96,-138 C40,-152 -20,-130 -70,-120Z', HI, INK, 2) + [[150, -70, 6], [166, -92, 4], [140, -50, 4], [172, -60, 3]].map(([a, b, r]) => C(a, b, r, HI, INK, 1.2)).join('') + '</g>';
+  const at = (html, x, y, w, h) => html.replace('<svg ', `<svg x="${x}" y="${y}" width="${w}" height="${h}" `);
+
+  /* What can lie ahead. Each sits on the water between the horizon (190) and your prow (345). */
+  const AHEAD = {
+    none: ['Empty sea', () => ''],
+    ship: ['A ship', () => at(A.ship('stripes'), 690, 92, 300, 210)],
+    traders: ['A trader and its boat', () => at(A.ship('plain'), 780, 100, 250, 175) + rowboat(620, 300, 0.8) + man(612, 296, 0.8, GRN, 'up') + foam(540, 700, 314)],
+    wreck: ['A wreck on the rocks', () => PL.wreck()],
+    boat: ['A small boat, one man', () => rowboat(800, 292, 1.15) + man(790, 288, 1.15, MAD, 'up') + L(850, 284, 912, 246, INK, 4) + foam(676, 924, 312)],
+    empty: ['A boat with nobody in it', () => rowboat(800, 286, 1.2) + L(752, 280, 706, 320, INK, 4) + L(846, 280, 890, 322, INK, 4) + foam(676, 924, 306)],
+    raft: ['People on a raft', () => P('M640,300 L960,292 L980,314 L626,322Z', WOOD, INK, 3) + [664, 712, 762, 812, 862, 914].map((x) => L(x, 299, x - 4, 320, INK, 1.8)).join('') + L(800, 300, 812, 190, INK, 6) + P('M812,196 L880,214 L870,262 L812,250Z', HI, INK, 2.4) + man(700, 302, 0.9, GRN, 'both') + man(752, 300, 0.8, '#7a5a34') + man(910, 298, 0.95, MAD, 'up') + foam(610, 1000, 326)],
+    nets: ['Fishing boats and a net', () => rowboat(620, 286, 0.95) + rowboat(984, 286, 0.95) + man(600, 282, 0.9, MAD, 'out') + man(646, 282, 0.85, '#7a5a34', 'out') + man(960, 282, 0.9, GRN) + man(1006, 282, 0.85, '#6b4a5a', 'up') + P('M690,268 C740,330 870,330 914,268', null, INK, 3) + P('M690,268 C740,300 870,300 914,268 M704,284 l22,26 M734,296 l22,28 M768,302 l16,26 M804,303 l-2,28 M838,300 l-16,28 M872,292 l-22,30 M900,280 l-22,28', null, INK, 1.5, 'opacity=".75"') + foam(530, 720, 302) + foam(890, 1080, 302)],
+    folk: ['People on the shore', () => rockAt(560, 306, 480, 44) + [[640, 272, MAD], [684, 266, '#7a5a34'], [724, 264, GRN], [770, 262, '#6b4a5a'], [900, 266, MAD]].map(([x, y, c], i) => man(x, y, 0.95, c, i === 4 ? 'up' : '')).join('') + chest(830, 256, 0.8) + chest(952, 270, 0.7)],
+    hall: ['A lone hall, smoke rising', () => rockAt(560, 312, 480, 74) + P('M700,244 L700,208 L790,164 L880,208 L880,244Z', '#6b5236', INK, 3) + P('M686,212 L790,158 L894,212', null, INK, 8) + P('M776,244 L776,212 L804,212 L804,244Z', INK) + k.smoke(790, 158, 1.2)],
+    smoke: ['Smoke from a bare rock', () => rockAt(600, 314, 420, 104) + k.smoke(808, 210, 1.7)],
+    fire: ['A fire on a rock', () => rockAt(610, 314, 400, 92) + flame(806, 226, 1.4) + k.smoke(806, 164, 1.3) + man(870, 236, 0.85, '#5c5346')],
+    stone: ['A standing stone', () => rockAt(620, 314, 380, 60) + P('M768,258 L762,164 C768,138 812,132 826,152 L838,258Z', LIT, INK, 3.4) + P('M784,170 L790,248 M784,182 l20,12 M786,206 l20,-12 M788,224 l20,12 M812,168 L818,248', null, MAD, 4) + P('M740,250 c10,-14 24,-14 30,-4 c-8,8 -20,10 -30,4Z M734,246 l8,2', INK)],
+    cave: ['A cave in the cliff', () => P('M560,306 L584,210 L640,160 L700,120 L800,96 L900,122 L968,170 L1020,226 L1050,306Z', STONE, INK, 3.4) + P('M584,210 L640,160 L700,120 L716,150 L668,214 L640,300 L566,300Z', LIT) + P('M712,306 C708,220 760,180 806,180 C856,180 904,222 900,306Z', '#0c1213', INK, 3) + C(780, 268, 5, '#e5a540') + C(812, 268, 5, '#e5a540') + foam(546, 1066, 310)],
+    chests: ['Chests and barrels', () => chest(660, 290, 1.15, -8) + barrel(760, 304, 1.1, 10) + chest(870, 286, 1, 9) + barrel(956, 306, 1, -14) + P('M690,286 C720,306 734,306 742,300 M782,300 C820,314 840,300 848,292 M894,290 C916,310 930,310 936,306', null, INK, 3) + foam(624, 1000, 316)],
+    ribs: ['An old ship in the mud', () => P('M600,316 C700,284 900,284 1010,316Z', '#7d6a4a', INK, 2.6) + P('M640,300 C720,318 880,318 968,298', null, INK, 9) + [[668, 60], [716, 82], [768, 94], [822, 94], [874, 82], [924, 60]].map(([x, h], i) => P(`M${x},306 c${i < 3 ? -18 : 18},${-h * 0.4} ${i < 3 ? -12 : 12},${-h * 0.8} ${i < 3 ? 8 : -8},${-h}`, null, INK, 8)).join('') + P('M968,298 C1004,276 1006,236 986,206 C982,196 992,188 1000,196', null, INK, 9)],
+    burning: ['A ship on fire', () => at(A.ship('plain'), 700, 122, 260, 182) + [[760, 262, 1.3], [812, 250, 1.8], [870, 262, 1.4], [836, 190, 1.2], [790, 200, 1]].map((f) => flame(...f)).join('') + k.smoke(830, 120, 1.8) + L(730, 316, 930, 316, '#c9735f', 4, 'stroke-dasharray="18 10"')],
+    whale: ['A whale', () => P('M590,300 C640,214 780,196 880,246 C920,266 944,286 960,300Z', '#2b3b44', INK, 3) + P('M620,290 C680,232 780,222 860,256', null, '#7d93a0', 4, 'opacity=".7"') + P('M1000,300 C1004,262 1014,246 1034,232 C1012,222 990,206 984,186 C1012,186 1036,200 1046,222 C1056,200 1080,186 1108,188 C1100,208 1080,224 1058,232 C1060,256 1050,280 1048,300Z', '#2b3b44', INK, 3) + C(650, 282, 4, HI) + P('M700,216 C694,176 676,160 656,164 M704,216 C704,170 724,156 744,164', null, HI, 5) + L(800, 214, 822, 160, INK, 4) + P('M822,160 l-9,10 l14,4Z', INK) + foam(570, 1080, 304)],
+    ice: ['Ice', () => P('M600,304 L630,196 L676,150 L704,190 L752,108 L812,64 L850,140 L900,170 L936,250 L960,304Z', '#eef3f2', INK, 3) + P('M752,108 L812,64 L850,140 L900,170 L936,250 L960,304 L820,304 L838,206 L796,150Z', '#a9c0cc') + P('M630,196 L676,150 L690,240 L660,304 M796,150 L770,300', null, '#6f8aa3', 2) + P('M1010,308 L1030,266 L1070,250 L1096,308Z M500,312 L520,282 L556,276 L580,312Z', '#dfe8ea', INK, 2.4) + foam(490, 1110, 312)],
+    whirl: ['A whirlpool', () => [[290, 62], [226, 47], [164, 33], [104, 20], [48, 9]].map(([a, b], i) => `<ellipse cx="800" cy="${290 + i * 3}" rx="${a}" ry="${b}" fill="${['#3d6570', '#335863', '#284854', '#1c3540', '#0f1f26'][i]}" stroke="${HI}" stroke-width="${3 - i * 0.3}" stroke-dasharray="${70 - i * 10} ${12 + i * 2}"/>`).join('') + `<g transform="translate(930,274) rotate(24)"><rect x="-26" y="-6" width="52" height="10" fill="${WOOD}" stroke="${INK}" stroke-width="2"/></g>`],
+    wave: ['A great wave', () => wave(640, 300, 1.1) + wave(1130, 312, 0.8, true)],
+    lights: ['Lights on the water', () => [[600, 246, 7], [668, 280, 10], [742, 236, 8], [806, 270, 12], [884, 242, 8], [950, 284, 10], [1012, 250, 7]].map(([x, y, r]) => C(x, y, r * 3, '#f0dfa0') .replace('/>', ' opacity=".28"/>') + C(x, y, r, '#fff6cf', '#b98d2e', 1.6) + L(x, y + r + 8, x, y + r + 34, '#f0dfa0', 4, 'opacity=".5" stroke-dasharray="5 6"')).join('')],
+    raven: ['A raven', () => P('M742,214 C770,186 806,182 836,196 C858,160 912,132 966,136 C940,158 926,190 886,214 C866,232 824,236 792,228 L738,250 L752,226 L716,222Z', INK) + C(764, 208, 3.4, HI) + P('M838,198 C822,164 790,138 744,132 C762,154 768,184 796,208Z', INK) + P('M850,196 C880,172 910,158 938,150', null, '#6b7b80', 2.4) + C(734, 228, 6, '#e5c04c', INK, 1.6)],
+    loom: ['Three women at a loom', () => rockAt(570, 314, 470, 56) + L(730, 262, 736, 140, INK, 6) + L(880, 262, 874, 140, INK, 6) + L(716, 144, 894, 144, INK, 7) + `<rect x="742" y="150" width="126" height="52" fill="${HI}" stroke="${INK}" stroke-width="2"/>` + P('M764,180 C772,194 838,194 848,176 C852,170 846,166 844,172 C832,182 780,182 768,172 C764,168 760,172 764,180Z', INK) + P('M788,156 h36 q5,10 0,20 h-36 q-5,-10 0,-20Z', MAD) + L(797, 157, 797, 175, HI, 3) + L(815, 157, 815, 175, HI, 3) + [750, 772, 794, 816, 838, 860].map((x) => L(x, 202, x, 246, INK, 1.4) + C(x, 249, 4, LIT, INK, 1.4)).join('') + man(690, 264, 1.05, '#33434f', 'out') + man(922, 264, 1.05, '#6b4a5a') + man(656, 268, 0.95, MAD)],
+    horse: ['A raft with a horse on it', () => P('M610,300 L990,292 L1010,314 L596,322Z', WOOD, INK, 3) + [640, 700, 760, 820, 880, 940].map((x) => L(x, 299, x - 4, 320, INK, 1.8)).join('') + man(646, 300, 0.85, GRN) + man(684, 299, 0.85, '#7a5a34') + man(742, 298, 0.85, MAD) + horse(896, 296, 1.05) + foam(580, 1024, 328)],
+    dog: ['A boat with a dog in it', () => rowboat(800, 288, 1.25) + dog(846, 276, 1.15) + L(884, 268, 930, 316, INK, 5) + foam(668, 932, 310)],
+    post: ['Somebody tied to a post', () => L(800, 312, 800, 176, INK, 13) + L(800, 312, 800, 178, WOOD, 7) + man(800, 300, 1.35, '#7a5a34') + [252, 264, 276].map((y) => L(784, y, 816, y - 2, VEL, 3.4)).join('') + P('M770,222 L830,218 L832,240 L772,244Z', HI, INK, 2.4) + P('M780,234 l5,-8 l5,7 l6,-9 l5,8 l6,-8 l6,7', null, MAD, 2.6) + foam(700, 900, 298) + foam(730, 870, 310)],
+    mast: ['A mast above the water', () => L(796, 312, 822, 92, INK, 11) + L(740, 148, 886, 136, INK, 7) + P('M746,150 C770,190 800,180 816,158 C836,186 862,176 880,140', VEL, INK, 2.4) + P('M822,92 L866,84 L856,98 L868,110 L823,108Z', MAD, INK, 2) + P('M800,276 C880,300 960,296 1040,270', null, INK, 3.4) + L(1040, 306, 1040, 252, INK, 11) + foam(700, 900, 314) + foam(740, 850, 326)],
+    knots: ['A woman with a knotted rope', () => rockAt(620, 314, 380, 74) + man(740, 246, 1.25, '#6b4a5a', 'out') + P('M734,184 C714,176 700,186 676,176 M736,190 C716,190 702,200 682,194', null, INK, 3.4) + P('M776,206 C796,230 814,232 832,220 C856,206 876,226 898,252 C908,266 914,286 916,306', null, INK, 7) + P('M776,206 C796,230 814,232 832,220 C856,206 876,226 898,252 C908,266 914,286 916,306', null, VEL, 3.4) + [[804, 229], [850, 216], [898, 252]].map(([x, y], i) => C(x, y, 8 + i * 2.5, i === 2 ? MAD : VEL, INK, 2.8)).join('')],
+    serpent: ['The sea serpent (full page)', () => at(PL.serpent(), 430, -60, 740, 730)]
+  };
+
+  const Sc = (VD.Sc = { AHEAD: Object.keys(AHEAD).map((id) => ({ id, name: AHEAD[id][0] })) });
+  const box = `<rect x="-20" y="-20" width="1640" height="640"`;
+  function rain() { let o = ''; for (let i = 0; i < 70; i++) { const x = (i * 197) % 1660, y = (i * 113) % 560; o += L(x, y, x - 16, y + 46, '#dfe9ea', 1.8, 'opacity=".5"'); } return o; }
+  const wrap = (s) => k.svg(s, '');
+  function layers(place, weather) {
+    const p = PL.list[place][1];
+    if (weather === 'fog') return { far: () => wrap(`<rect width="1600" height="192" fill="#cdcdbd" opacity=".62"/>`) + p.far() + PL.fog('far'), mid: () => p.mid() + PL.fog('mid'), near: () => p.near() + PL.fog('near') };
+    if (weather === 'storm') return { far: () => wrap(`<rect width="1600" height="192" fill="#22313a" opacity=".72"/>` + P('M-20,40 C180,90 340,20 560,64 C800,110 980,30 1220,74 C1400,104 1520,60 1620,80 L1620,-10 L-20,-10Z', '#16232b', null, 0, 'opacity=".7"') + P('M1180,70 L1150,116 L1172,118 L1140,176', null, '#fff3c0', 4)) + p.far(), mid: () => p.mid(), near: () => p.near() + wrap(box + ' fill="#1a2c38" opacity=".34"/>' + rain()) };
+    return p;
+  }
+  /* mythic encounters are an illustrated page, so the deck is left out and the view is closer */
+  function draw(e) {
+    const a = AHEAD[e.ahead] || AHEAD.none, page = e.kind === 'mythic', place = PL.list[e.place] ? e.place : 'open-sea';
+    if (e.ahead === 'serpent' && page) return PL.serpent();
+    const inner = PL.view(layers(place, e.weather), e.light, wrap(a[1]()), page ? '' : at(A.deck(), 440, 331, 720, 360));
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${page ? '455 40 690 440' : '0 0 1600 590'}" width="${page ? 1035 : 1600}" height="${page ? 660 : 590}"><style>.p-sail--damaged,.p-sail--disabled,.p-holes,.p-fire{display:none}</style><svg width="1600" height="590" viewBox="0 0 1600 590">${inner}</svg></svg>`;
+  }
+  const made = new Map();
+  Sc.url = (e, place) => {
+    const o = { place: place || e.places[0] || 'open-sea', light: e.light, weather: e.weather, ahead: AHEAD[e.ahead] ? e.ahead : 'none', kind: e.kind === 'mythic' ? 'mythic' : '' }, key = Object.values(o).join('|');
+    if (!made.has(key)) {
+      const t = document.createElement('template'); t.innerHTML = draw(o);
+      made.set(key, URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(t.content.firstElementChild)], { type: 'image/svg+xml' })));
+    }
+    return made.get(key);
+  };
+})();

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Voyage maps</title>
+<meta name="claude:search" content="Sample route maps for a Viking sea roguelite: a branching chart from home to the raid and back again. Tap the next stop to sail a route, undo, or draw a new map. Every fight shows the range it starts at, and some routes have fewer fights than others. Lists every map rule and whether this map keeps it. Similar to a Slay the Spire or FTL map generator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sea:#0c4a57;--deep:#083841;--line:#9fd0d3;--ink:#fff;--soft:#cfe6e6;--red:#ff6a4d;--port:#ffd84a;--dark:#06262d;--land:#6f8f4e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sea);color:var(--ink);font:500 17px/1.45 'Alegreya Sans','Segoe UI',sans-serif;overflow-x:clip}
+header,main,footer{padding-inline:max(16px,calc((100vw - 1200px)/2))}
+header{padding-top:22px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+h1{font-size:40px;line-height:1.05;font-weight:800;margin:0}
+h2{font-size:26px;line-height:1.1;font-weight:800;margin:0 0 12px}
+p{margin:6px 0 0;max-width:62ch;color:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+button{font:700 17px/1.2 'Alegreya Sans','Segoe UI',sans-serif;color:inherit;cursor:pointer}
+.tools button{min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--line);background:none}
+.tools button:hover{background:var(--deep)}
+.tools .go{background:var(--port);border-color:var(--port);color:var(--dark)}
+.tools .go:hover{background:#ffe78a}
+.tools button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--port);outline-offset:3px}
+#chart{position:relative;margin-top:26px}
+#chart>svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.stop{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;display:grid;place-items:center}
+.stop i{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--dark);border:3px solid var(--sea)}
+.stop svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.stop b{position:absolute;top:43px;left:50%;transform:translateX(-50%);font-size:14px;line-height:1.05;font-weight:700;white-space:nowrap;text-shadow:0 0 4px var(--sea),0 0 4px var(--sea),0 0 4px var(--sea)}
+.stop small{display:block;text-align:center;font-size:13px;font-weight:500;color:var(--soft);line-height:1.1}
+.fight i,.elite i,.final i,.raid i{background:var(--red);border-radius:9px;transform:rotate(45deg);width:33px;height:33px}
+.fight svg,.elite svg,.final svg,.raid svg{transform:rotate(-45deg)}
+.elite i{outline:3px solid var(--red);outline-offset:1px}
+.raid i,.final i{width:42px;height:42px}
+.port i,.home i{background:var(--port);border-radius:7px}
+.stop:not(.can):not(.done){cursor:default}
+.can i{box-shadow:0 0 0 4px var(--port)}
+.fight.can i,.elite.can i,.final.can i,.raid.can i{box-shadow:0 0 0 4px var(--port)}
+.done i{background:var(--dark);color:var(--ink);outline-color:var(--dark)}
+.lost{opacity:.38}
+.trip{background:var(--deep);border-radius:12px;padding:16px 18px;margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px}
+.trip b{display:block;font-size:34px;line-height:1;font-weight:800}
+.trip span{color:var(--soft);display:block;margin-top:5px;line-height:1.25}
+.trip #way{grid-column:1/-1;color:var(--ink);margin:0;max-width:none}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:30px 48px;margin-top:38px;padding-bottom:56px}
+ul{list-style:none;margin:0;padding:0}
+li{padding:9px 0 9px 34px;position:relative;border-top:1px solid #2b6d78;line-height:1.3}
+li::before{content:"";position:absolute;left:4px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--line)}
+.yes::before{background:none;border:solid var(--port);border-width:0 4px 4px 0;border-radius:0;width:8px;height:15px;top:9px;left:7px;transform:rotate(42deg)}
+.no::before{background:var(--red);border-radius:0;width:20px;height:4px;top:19px;left:1px;transform:rotate(45deg)}
+.no::after{content:"";position:absolute;background:var(--red);width:20px;height:4px;top:19px;left:1px;transform:rotate(-45deg)}
+@media(max-width:640px){h1{font-size:34px}.trip b{font-size:28px}.trip span{font-size:15px}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Voyage map <span id="name"></span></h1><p>Every map here is drawn by the rules in the design. Tap a ringed stop to sail there. This is a working drawing, not a look for the game.</p></div>
+  <div class="tools"><button id="back">Undo</button><button id="again">Start over</button><button id="new" class="go">New map</button></div>
+</header>
+<main>
+  <div id="chart"></div>
+  <section class="trip" aria-live="polite"><div><b id="n1"></b><span>fights on a route, elites included</span></div><div><b id="n2"></b><span>story events, storms, wrecks and mythic encounters on a route</span></div><div><b id="n3"></b><span id="t3"></span></div><p id="way"></p></section>
+  <div class="cols">
+    <section><h2>Does this map keep the rules?</h2><ul id="rules"></ul></section>
+    <section><h2>What I made up to draw it</h2><ul>
+      <li>One or two elites on the way out, and none on the way home.</li>
+      <li>A mythic encounter on a third of the voyages out, and on most ways home.</li>
+      <li>Stops side by side always include at least one fight and one other stop.</li>
+      <li>The haven is the second or third stop on the way home.</li>
+      <li>The raid and the final battle count as fights when checking for two in a row.</li>
+      <li>A rival is an elite you have met before, so none is marked here. Small coastal raids come later.</li>
+    </ul></section>
+  </div>
+</main>
+<script src="map.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
