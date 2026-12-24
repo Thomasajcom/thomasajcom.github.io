@@ -583,7 +583,11 @@ window.GDD = {
         { s: "risk", t: "Events are the largest content commitment. Budget for rewrites once playtests show which ones read as arbitrary." },
         { s: "risk", t: "With flat card power and full slots, the later voyages of a chain may offer few rewards worth wanting." },
         { s: "open", t: "How many rivals may recur in one expedition, and whether a rival can become an ally." },
-        { s: "open", t: "How many events the game needs." }
+        { s: "decided", t: "At least 100 encounters for release.", why: "Players should almost never meet the same one twice.", see: ["places"] },
+        { s: "decided", t: "Some encounters have a choice that only one captain gets. It can go wrong too.", why: "It is a new way to try, not a safe one. The fairness rule still applies.", see: ["roster"] },
+        { s: "decided", t: "Encounters with a choice for your captain may come back more often than the rest.", why: "They belong to that captain, so meeting them again feels right.", see: ["roster"] },
+        { s: "open", t: "How does the game avoid repeats?", rec: "It remembers which encounters you have met, even in earlier expeditions, and always picks a new one first. With pure chance, even 100 would soon repeat.", see: ["map"] },
+        { s: "open", t: "Does the first version need all 100 encounters?", rec: "Yes. Its players sail the same waters most often, and most encounters need writing, not new art.", see: ["production"] }
       ],
       numbers: ["Cards per reward offer", "The automatic resource trickle after a fight", "The reduced offer when an enemy escapes"]
     },
