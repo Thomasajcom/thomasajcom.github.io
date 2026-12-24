@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T09:11:44+00:00",
+ "generatedAt": "2026-12-24T20:38:23+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -366,25 +366,25 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-22",
+    "asOf": "2026-12-23",
     "week": {
      "downloads": 5,
      "redownloads": 4,
-     "updates": 2,
+     "updates": 3,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 16,
      "redownloads": 8,
-     "updates": 16,
+     "updates": 17,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
      "downloads": 507,
      "redownloads": 114,
-     "updates": 121,
+     "updates": 122,
      "purchases": 1,
      "proceeds": 0.0
     },
@@ -479,17 +479,17 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-23T12:12:34Z",
+    "asOf": "2026-12-24T07:15:40Z",
     "onStore": true,
     "tracked": true,
     "keywords": 379,
     "searched": 214,
     "stores": 20,
-    "ranked": 26,
+    "ranked": 27,
     "top10": 1,
     "top3": 1,
-    "visibility": 14.48,
-    "change7": 20,
+    "visibility": 14.35,
+    "change7": 23,
     "change30": null,
     "best": [
      {
@@ -501,46 +501,46 @@
      {
       "keyword": "gaveliste",
       "store": "no",
-      "rank": 17,
+      "rank": 21,
       "popularity": 32
      },
      {
       "keyword": "gift list",
-      "store": "gb",
-      "rank": 59,
-      "popularity": 51
+      "store": "au",
+      "rank": 71,
+      "popularity": 45
      }
     ],
     "up": [
      {
       "keyword": "gift list",
-      "store": "gb",
-      "rank": 59,
-      "was": 175,
-      "popularity": 51
+      "store": "au",
+      "rank": 71,
+      "was": 0,
+      "popularity": 45
      },
      {
-      "keyword": "ギフト",
-      "store": "jp",
-      "rank": 63,
-      "was": 0,
-      "popularity": 47
+      "keyword": "gift list",
+      "store": "gb",
+      "rank": 81,
+      "was": 178,
+      "popularity": 51
      }
     ],
     "down": [
      {
-      "keyword": "lista regali",
-      "store": "it",
-      "rank": 74,
-      "was": 56,
-      "popularity": 30
-     },
-     {
       "keyword": "kringle",
       "store": "au",
-      "rank": 79,
-      "was": 59,
+      "rank": 80,
+      "was": 61,
       "popularity": 24
+     },
+     {
+      "keyword": "lista regali",
+      "store": "it",
+      "rank": 70,
+      "was": 63,
+      "popularity": 30
      }
     ],
     "top10List": [
@@ -554,6 +554,7 @@
      "presang @ca",
      "presang @cn",
      "presang @de",
+     "presang @dk",
      "presang @es",
      "presang @fr",
      "presang @it",
@@ -580,7 +581,7 @@
     "next": {
      "priority": 3,
      "title": "Push “gaveliste” into the top 10 in Norway",
-     "why": "Presang is #17 for it (popularity 32), in the title. More ratings in that store is the next lever.",
+     "why": "Presang is #21 for it (popularity 32), in the title. More ratings in that store is the next lever.",
      "store": "no"
     }
    }
@@ -1006,24 +1007,24 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-22",
+    "asOf": "2026-12-23",
     "week": {
      "downloads": 2,
-     "redownloads": 15,
+     "redownloads": 18,
      "updates": 4,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 28,
-     "redownloads": 98,
+     "redownloads": 101,
      "updates": 22,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
      "downloads": 11585,
-     "redownloads": 12126,
+     "redownloads": 12129,
      "updates": 11574,
      "purchases": 75,
      "proceeds": 2445.34
@@ -1135,17 +1136,17 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-23T14:01:14Z",
+    "asOf": "2026-12-24T07:25:47Z",
     "onStore": true,
     "tracked": true,
     "keywords": 823,
     "searched": 342,
     "stores": 20,
-    "ranked": 58,
+    "ranked": 57,
     "top10": 1,
     "top3": 0,
-    "visibility": 26.24,
-    "change7": -7,
+    "visibility": 28.26,
+    "change7": 4,
     "change30": null,
     "best": [
      {
@@ -1155,48 +1156,48 @@
       "popularity": 28
      },
      {
-      "keyword": "porcentagem",
-      "store": "br",
+      "keyword": "percentage calculator",
+      "store": "us",
       "rank": 12,
-      "popularity": 32
+      "popularity": 40
      },
      {
-      "keyword": "prozentrechner",
-      "store": "de",
-      "rank": 18,
-      "popularity": 35
+      "keyword": "porcentagem",
+      "store": "br",
+      "rank": 11,
+      "popularity": 32
      }
     ],
     "up": [
      {
       "keyword": "免税",
       "store": "cn",
-      "rank": 50,
-      "was": 134,
+      "rank": 52,
+      "was": 111,
       "popularity": 51
      },
      {
-      "keyword": "porcentagem",
-      "store": "br",
-      "rank": 12,
-      "was": 16,
-      "popularity": 32
+      "keyword": "pourcentage",
+      "store": "fr",
+      "rank": 70,
+      "was": 206,
+      "popularity": 36
      }
     ],
     "down": [
      {
-      "keyword": "kalkulator",
-      "store": "no",
-      "rank": 131,
-      "was": 70,
-      "popularity": 66
+      "keyword": "prozentrechner",
+      "store": "de",
+      "rank": 21,
+      "was": 13,
+      "popularity": 35
      },
      {
-      "keyword": "打折",
-      "store": "cn",
-      "rank": 0,
-      "was": 30,
-      "popularity": 21
+      "keyword": "calcul tva",
+      "store": "fr",
+      "rank": 137,
+      "was": 75,
+      "popularity": 39
      }
     ],
     "top10List": [
@@ -1207,12 +1208,12 @@
      "calcolatrice percentuale @it",
      "dekningsbidrag @no",
      "dækningsbidrag @dk",
+     "fortjeneste @no",
      "gratuidad @es",
      "juomaraha @fi",
      "kateprosentti @fi",
      "mva kalkulator @no",
      "percent calculator @cn",
-     "percent calculator @us",
      "procent calculator @nl",
      "procent räknare @se",
      "procent van @nl",
@@ -1236,7 +1237,6 @@
      "verhouding @nl",
      "winstmarge @nl",
      "利润率 @cn",
-     "利益率の電卓 @jp",
      "小费与利润率 @cn",
      "掛け率 @jp"
     ],
@@ -1860,7 +1860,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-22",
+    "asOf": "2026-12-23",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -1909,7 +1909,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-23T14:55:35Z",
+    "asOf": "2026-12-24T07:29:11Z",
     "onStore": true,
     "tracked": true,
     "keywords": 572,
@@ -3032,7 +3032,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-22",
+    "asOf": "2026-12-23",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -3081,7 +3081,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-23T14:47:05Z",
+    "asOf": "2026-12-24T07:27:44Z",
     "onStore": true,
     "tracked": true,
     "keywords": 745,
@@ -3090,11 +3090,26 @@
     "ranked": 4,
     "top10": 0,
     "top3": 0,
-    "visibility": 0,
+    "visibility": 0.7,
     "change7": null,
-    "change30": -100,
-    "best": [],
-    "up": [],
+    "change30": null,
+    "best": [
+     {
+      "keyword": "memory book",
+      "store": "us",
+      "rank": 27,
+      "popularity": 19
+     }
+    ],
+    "up": [
+     {
+      "keyword": "memory book",
+      "store": "us",
+      "rank": 27,
+      "was": 0,
+      "popularity": 19
+     }
+    ],
     "down": [],
     "top10List": [],
     "top10Rare": [
@@ -3146,28 +3161,29 @@
     "notes": [
      "The first build. Strength training for people whose main sport is something else.",
      "• YOUR SPORT. Pick running, cycling, swimming or triathlon. Extra Gear lights up the muscles that sport needs on a body, and you add or remove what you like. Want arms anyway? Tap them.",
-     "• TWO QUESTIONS. Where are you, and what does your sport ask of you today. Train in one place only, say so, and it is one question.",
-     "• ONE SHORT PLAN. Up to six exercises, machines first at the gym, each with a moving picture and, under it, where to find it and three steps, one at a time. Hard run today means no leg work. Hard swim today means nothing for the shoulders. Any exercise can be swapped for another, and you can add more.",
+     "• TWO QUESTIONS. Where are you, and what does your sport ask of you today. Train in one place only, and it is one.",
+     "• ONE SHORT PLAN. Up to six exercises, machines first at the gym, each with a moving picture, where to find it and three steps. Hard run today means no leg work. Hard swim today means nothing for the shoulders. Swap any exercise, or add more.",
      "• YOUR GYMS. A machine your gym does not have, or an exercise you would rather not do there? Leave it out and it is not suggested there again. Put it back when you like. Name your gyms and pick the one you are at.",
      "• YOUR WHOLE PLAN. The Plan tab shows every session made from your choices. Swipe between them: the muscles each one reaches, and every exercise and piece of equipment as a picture.",
      "• EVERY EXERCISE. Browse all 34, with the muscles each one works and how much skill it takes. Each one keeps your numbers: times done, heaviest weight, what you did last time.",
      "• INJURY PREVENTION. Neck, knees, shins, Achilles, hips, hamstrings, lower back or shoulders: pick what you want to stay ahead of trouble in, and each session gets an exercise or two for it. Never on the day your sport needs them.",
      "• TELL IT ANYTHING. Write \"sore knee, only 20 minutes\" and the plan bends around it. It is read on your iPhone and goes nowhere.",
-     "• ONE TAP PER SET. Each exercise shows its target: last time's weight, a step heavier when you made every rep without going all out. The numbers start there, so you only change them when today is different.",
+     "• ONE TAP PER SET. Each exercise shows its target: last time's weight, a step heavier when you made every rep without going all out. Change it only when today is different.",
      "• A REST YOU CAN SEE. Put the phone on the floor: the seconds fill the screen, and all of it lights up when it is time to go. The screen stays on while you train. Get the next weight ready while you wait. In another app, or with the phone locked, a notification can tell you when the rest ends.",
      "• PICK UP WHERE YOU WERE. Take a call or change the music. The exercise, the rest and your answers are there when you come back.",
      "• HOW HARD. Easy, good, hard or all out, one tap after a set. A set that went all out keeps the weight next time.",
+     "• WHO SHOWS IT. A dog, somebody's gran, a viking, a skeleton, a chicken: twelve characters can show you the exercises. The moves are the same, the breaks between sets are not. Rather have it plain? Keep it serious, in Settings.",
      "• A CHEER FOR EACH SET. And a weight heavier than ever is a new best.",
      "• PUT IT RIGHT. Change any set you logged, today or last week, and open today's workout again if you logged it too early.",
      "• KILOS OR POUNDS. Kilos and kilometres, or pounds and miles. Weights go up in steps the equipment has, and you can pick another.",
      "• EACH ARM. Log left and right apart, or skip a side.",
      "• NOTES. Write down the seat, the pad or the height of the box once. It is there next time at that gym.",
-     "• THE END OF A WORKOUT. Your sets, the weight moved and minutes, and any new best. Tap the body where you felt it most, and History keeps it.",
+     "• THE END OF A WORKOUT. Your sets, the weight moved, any new best. Tap the body where you felt it most, and History keeps it.",
      "• ON THE BODY. The first screen shows what comes next, your last workout and your load, each lit on a body.",
      "• HISTORY AND STATS. This month as a calendar, workouts per week, and what got heavier.",
      "• WHERE THE WORK WENT. One body beside the list of muscles. Each is bright when the work is fresh and fades over 10 days without it.",
      "• LIGHT, DARK, YOUR COLOUR. Follow your iPhone, or pick for yourself. Five colours.",
-     "• YOUR RUNS, RIDES AND SWIMS. With Apple Health, they show up next to your strength days, in the calendar and on the first screen. Reading them is one switch. Saving your strength sessions to Health is another, off until you turn it on.",
+     "• YOUR RUNS, RIDES AND SWIMS. With Apple Health, they show up next to your strength days. Saving your strength sessions to Health is a switch of its own, off until you turn it on.",
      "• YOUR LOG IS YOURS. Save a copy as a file, and bring it back when you like.",
      "• FOR MORE EYES AND HANDS. Works with VoiceOver, Voice Control, Switch Control and large text.",
      "• SIRI. Ask \"What's my workout in Extra Gear\" and it reads you the plan. Hold the icon to start one."
@@ -3183,8 +3199,14 @@
     "url": "https://github.com/Thomasajcom/also-lift",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-24T09:07:49+00:00",
+    "lastCommitAt": "2026-12-24T20:37:23+00:00",
     "merged": [
+     {
+      "number": 121,
+      "title": "A dog, a viking or somebody's gran can show the exercises, with a switch to keep it serious",
+      "mergedAt": "2026-12-24T20:37:24+00:00",
+      "base": "main"
+     },
      {
       "number": 122,
       "title": "Your place is kept, mistakes can be put right, and large text and VoiceOver work",
@@ -3354,16 +3376,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 121,
-      "title": "A dog, a viking or somebody's gran can show the exercises, with a switch to keep it serious",
-      "draft": false,
-      "createdAt": "2026-12-23T23:46:16+00:00",
-      "branch": "figure-cast",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -3556,13 +3569,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “A dog, a viking or somebody's gran can show the exercises, with a switch to keep it serious” in Extra Gear",
-     "why": "#121 has been open since 2026-12-23."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   },
@@ -3841,7 +3848,7 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-22",
+    "asOf": "2026-12-23",
     "week": {
      "downloads": 0,
      "redownloads": 2,
@@ -3930,7 +3937,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-23T16:11:55Z",
+    "asOf": "2026-12-24T07:31:57Z",
     "onStore": true,
     "tracked": true,
     "keywords": 246,
