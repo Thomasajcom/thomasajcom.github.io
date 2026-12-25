@@ -25,7 +25,7 @@ window.GDD = {
   meta: {
     title: "Viking Voyage",
     kind: "Game design document",
-    revised: "2026-12-24",
+    revised: "2026-12-25",
     pitch: "Captain a longship. Steal a saga's prize. Carry it home. Then decide whether to set out again with everything you now carry.",
     facts: [
       ["Genre", "Viking naval roguelite"],
@@ -775,6 +775,8 @@ window.GDD = {
         { s: "decided", t: "Time budget.",
           list: ["Normal fight: 2–4 minutes", "Elite fight: 4–6 minutes", "Raid and final battle: 8–10 minutes each"] },
         { s: "decided", t: "The voyage only fits its length if normal fights sit at 2–3 minutes.", see: ["voyage"] },
+        { s: "decided", t: "Numbers start small. The first enemy hits for 1.", why: "Small numbers are easy to read, they never bloat, and the start is gentle.", see: ["foes", "production"] },
+        { s: "risk", t: "With numbers this small, one point is a lot. A bonus of 1 doubles a hit of 1, and a brace cancels it.", see: ["dice", "areas"] },
         { s: "decided", t: "Lasting effects in a fight count down. Each one shows how many turns are left.", why: "One small number is easy to read." },
         { s: "decided", t: "Getting the same effect again adds turns. It never makes the effect stronger.", why: "No single trick can take over a fight, and it is easier to balance." },
         { s: "decided", t: "There are four lasting effects.", why: "You can learn them all in one evening. Each captain leans on one, and anybody can start a fire.",
@@ -924,12 +926,14 @@ window.GDD = {
       sum: "Fast ships act often with small hands. Slow ships act rarely with big ones.",
       items: [
         { s: "decided", t: "Draw to a full hand each turn: five at baseline. Unplayed cards are discarded." },
-        { s: "decided", t: "Cards cost 0–3 energy. Unspent energy does not carry over." },
+        { s: "decided", t: "Cards cost 0–2 energy. Unspent energy does not carry over.", why: "A fast ship has 2 energy, and it has to be able to play every card." },
         { s: "decided", t: "Energy is never reduced by damage or any condition.", why: "A wrecked ship still has a full set of choices. This is the strongest anti-spiral guard in the design." },
         { s: "decided", t: "The player always acts first. No initiative roll; enemies are stronger to compensate." },
         { s: "decided", t: "After that, a visible timeline driven by Speed sets the turn order." },
         { s: "decided", t: "The Speed trade: a faster build acts more often, with a smaller hand and less energy each turn.", why: "Speed buys timing, never resources. Neither build is stronger." },
-        { s: "decided", t: "Speed comes in two or three fixed steps, each with a hand-picked hand size and energy. An upgrade moves a whole step.", why: "With whole cards and whole energy, a sliding scale cannot stay fair." },
+        { s: "decided", t: "There are two speeds, normal and fast. An upgrade moves a whole step.", why: "With whole cards and whole energy, a sliding scale cannot stay fair." },
+        { s: "decided", t: "First values for the two speeds.", why: "Both get the same energy over time, so neither is stronger.",
+          list: ["Normal: 5 cards and 3 energy", "Fast: 3 cards and 2 energy, with three turns for every two normal ones"] },
         { s: "decided", t: "Only build Speed (ship class plus upgrades) sets hand and energy. Sail damage and card effects change turn timing only.", why: "A wrecked sail genuinely hurts, and no hand ever resizes mid-fight." },
         { s: "decided", t: "Enemy Speed has no hand or energy cost. A fast enemy simply acts more often." },
         { s: "decided", t: "The captain's ability is always available, costs energy, and works once per turn. It is priced to use most of a turn's energy.", why: "No turn is ever dead, even with a hand that cannot be played.", see: ["captains"] },
@@ -940,9 +944,8 @@ window.GDD = {
         { s: "risk", t: "Two uses of the ability must never strictly beat one use plus cards." },
         { s: "risk", t: "A small hand suffers far more from cards you cannot play. One of them in three is a third of the turn.", see: ["clutter"] },
         { s: "risk", t: "Speed means two things: smaller turns for you, simply more turns for an enemy. The interface must not imply they match." },
-        { s: "risk", t: "A Speed step with less than 3 energy can never play a 3-cost card. Check this when the steps are set." }
       ],
-      numbers: ["How many Speed steps: two or three", "Hand size and energy at each step", "Baseline energy", "Consumable energy costs", "Timeline granularity"]
+      numbers: ["Consumable energy costs", "Timeline granularity"]
     },
 
     {
@@ -988,7 +991,8 @@ window.GDD = {
         { s: "decided", t: "The other four areas each have their own HP. An area works as normal until its HP reaches zero, and then it is disabled.", why: "It is as simple as it gets. You always know what works and what does not." },
         { s: "decided", t: "Hull has no disable state. Its state is the HP pool." },
         { s: "decided", t: "A disabled area works again as soon as it has any HP.", why: "One repair card always does something you can feel.", see: ["crew"] },
-        { s: "open", t: "What happens when an area that is already disabled is hit?", rec: "Nothing. Enemies pick another area, and the game warns you before you waste a card on one of theirs.", see: ["enemies"] },
+        { s: "decided", t: "An area that is already disabled cannot be hit. Enemies pick another one, and you cannot choose it.", why: "No hit is ever wasted, on either side.", see: ["enemies"] },
+        { s: "open", t: "Can you still play a card that also does something else, when the area it hits is already disabled?", why: "A ship can be asked to surrender once its Crew area is disabled, but every demand also hits the Crew. The range card everybody has also hits the Sail.", rec: "Yes. Only the damage is lost, and the rest of the card works. A card that does nothing but hit that area cannot be played.", see: ["roster", "range", "enemies"] },
         { s: "decided", t: "The HP of every area is shown outright. There are no marks to count.", why: "Every hit visibly does something, and you know what is about to go.", see: ["interface"] },
         { s: "decided", t: "Your own disabled Weapons make your attacks weaker, never useless.", why: "Nobody can flee. If both ships lost every attack, the fight could never end.", see: ["enemies"] },
         { s: "decided", t: "Sail is deliberately harder to disable.", why: "It strips range control and traps the enemy for loot. Without a cost it would be the automatic opening." },
@@ -1060,6 +1064,7 @@ window.GDD = {
         { s: "decided", t: "Only elites and bosses have crewed stations. Wreck a station and they lose the ability it gave." },
         { s: "decided", t: "The map always marks an elite. Scouting reveals the trick.", see: ["elites"] },
         { s: "decided", t: "Every enemy says something when a fight starts. Most lines are shared by the whole type." },
+        { s: "decided", t: "Each ordinary type has four opening lines.", why: "With ten types, you rarely hear the same line twice in one expedition.", see: ["foes"] },
         { s: "decided", t: "Elites and bosses have lines about your captain, your loot and your specialists.", why: "They noticed who you are and what you carry, so the fight feels personal.", see: ["elites", "roster", "prize"] },
         { s: "decided", t: "What enemies say is text only, for now." },
         { s: "risk", t: "A line heard too often gets tiresome. Every type needs several." },
@@ -1084,7 +1089,7 @@ window.GDD = {
         { s: "decided", t: "It hits its favourite area most of the time, but not always.", why: "You can make a good guess. Only the scout knows for sure.", see: ["ship"] },
         { s: "risk", t: "The more often an enemy hits its favourite, the less a scout tells you in a fight. The scout must still be worth a place aboard." }
       ],
-      numbers: ["How low Hull must be before a demand can be made", "The tougher surrender threshold for a boss", "Turns before a neutralised ship withdraws", "How often an enemy hits its favourite area", "How many opening lines each type, elite and boss has"]
+      numbers: ["How low Hull must be before a demand can be made", "The tougher surrender threshold for a boss", "Turns before a neutralised ship withdraws", "How often an enemy hits its favourite area", "How many opening lines each elite and boss has"]
     },
 
     {
@@ -1176,7 +1181,8 @@ window.GDD = {
         { s: "decided", t: "Three ways to be rid of dead weight.", why: "The energy cost is optional. A forced cost would let an enemy drain your energy, which no condition may do.",
           list: ["Pay energy when you discard it in combat", "Pay silver at a port", "Spend a consumable that clears it"] },
         { s: "decided", t: "Temporary conditions do not persist between fights." },
-        { s: "risk", t: "Cards you cannot play have four sources: dead weight, an injured specialist's cards, repair cards with no supplies, and range-locked cards at the wrong band. A whole hand can be unplayable. Each source must look different at a glance." },
+        { s: "risk", t: "A card can be unplayable for five reasons, and a whole hand at once. Each reason must look different at a glance.",
+          list: ["Dead weight", "An injured specialist", "No supplies for a repair", "The wrong range", "An area that is already disabled"] },
         { s: "risk", t: "Dead weight never clears by itself. A struggling player must always have an affordable way out." }
       ],
       numbers: ["Curse strengths, and how many nodes they last", "Dead weight cards per enemy action", "Energy cost to destroy a dead weight card"]
@@ -1297,8 +1303,8 @@ window.GDD = {
         { s: "decided", t: "No cut order and no fallback scope. Everything ships by the full release." },
         { s: "decided", t: "No testing until the design is locked." },
         { s: "decided", t: "The design is locked when everything the first version needs has an answer. Three things may stay open.",
-          list: ["Questions about later stages", "The look, and whether the game is 3D or flat", "Numbers that the basic fight does not need"], see: ["interface"] },
-        { s: "decided", t: "The numbers for the basic fight get a first guess before anything is built. The rest wait until there is something to play.", why: "Nothing can be played without them, and only play can show whether they are right.", see: ["combat", "turn", "areas"] },
+          list: ["Questions about later stages", "The look, and whether the game is 3D or flat", "Numbers"], see: ["interface"] },
+        { s: "decided", t: "Numbers are tuned after a full build. Until then they are placeholders.", why: "Only play can show whether a number is right.", see: ["combat"] },
         { s: "decided", t: "The first playable fight is made of plain shapes.", why: "If it is fun when it is plain, it is fun. The look can take the time it needs.", see: ["interface"] },
         { s: "risk", t: "Plain shapes cannot show whether the sea feels dark and gruelling. Do not judge the mood from the first fight.", see: ["pitch"] },
         { s: "decided", t: "The heaviest content costs, in order.",

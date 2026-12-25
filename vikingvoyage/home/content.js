@@ -1,6 +1,6 @@
 /* Made by home/build.mjs. Do not edit: change the design, or the script, and run it again. */
 window.HOME = {
- "revised": "2026-12-24",
+ "revised": "2026-12-25",
  "pitch": "Captain a longship. Steal a saga's prize. Carry it home. Then decide whether to set out again with everything you now carry.",
  "captains": [
   {
