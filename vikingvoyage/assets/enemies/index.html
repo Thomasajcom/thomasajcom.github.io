@@ -32,7 +32,11 @@ ol .huge svg,ol .hit svg{color:var(--red)}
 ol b{display:block;font-size:16px;margin-bottom:2px}
 dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 14px}
 dt{font-weight:800}dd{margin:0}
+.says span{display:block}.says small{font-size:15px;color:var(--soft);white-space:nowrap}
 :focus-visible{outline:3px solid var(--port);outline-offset:2px}
+#the-elites{padding-block:36px 0}#the-elites>p{margin:8px 0 0;max-width:66ch;color:var(--soft)}
+#elites{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:20px;margin-top:22px}
+#elites section{background:var(--deep);border-radius:12px;padding:20px 22px}h3{font-size:25px;line-height:1.1;font-weight:800;margin:0}
 main{padding-bottom:50px}
 @media(max-width:800px){article{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){ol{grid-auto-flow:row}ol li{display:grid;grid-template-columns:34px minmax(0,1fr)}ol svg{grid-row:span 2}dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:8px}h1{font-size:34px}}
@@ -41,8 +45,10 @@ main{padding-bottom:50px}
 <body>
 <header><h1>The ten enemies</h1><p>Every ordinary enemy in the first version. Each one repeats the same moves, punishes a different habit, and usually hits its favourite part of your ship. How hard they hit gets decided later.</p></header>
 <nav id="jump" aria-label="Enemies"></nav>
-<main><div id="list"></div></main>
+<main><div id="list"></div>
+<div id="the-elites"><h2>What the elites say</h2><p>Five of the ten types have an elite in the first version. Each opens with the most personal line that fits: your history first, then your prize, your captain and your specialist. The rest can come later in the fight. Their names are not written yet.</p><div id="elites"></div></div></main>
 <script src="enemies.js"></script>
+<script src="elites.js"></script>
 <script src="art.js"></script>
 <script src="page.js"></script>
 </body>
