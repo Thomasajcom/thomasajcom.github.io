@@ -548,27 +548,47 @@ window.HOME = {
   [
    "Whaler",
    "Once the rope is in you, you cannot leave Close.",
-   "Stopped at the Weapons."
+   "Stopped at the Weapons.",
+   [
+    "Once the rope is in, nobody leaves.",
+    "I have buried bigger. Out here it takes no digging."
+   ]
   ],
   [
    "Merchant",
    "Pays another ship to join the fight.",
-   "Stopped at the Cargo, which costs you the loot."
+   "Stopped at the Cargo, which costs you the loot.",
+   [
+    "I don’t fight. I pay people.",
+    "Everything has a price. Yours was lower than I expected."
+   ]
   ],
   [
    "Zealot",
    "The first time the ship should sink, it does not.",
-   "Stopped at the Cargo."
+   "Stopped at the Cargo.",
+   [
+    "You will have to sink us twice.",
+    "We were told you would come. We were told how it ends."
+   ]
   ],
   [
    "King's man",
    "The shields never drop, but one gap moves around each turn.",
-   "Stopped at the Weapons."
+   "Stopped at the Weapons.",
+   [
+    "There is always one gap. Never in the same place twice.",
+    "I have nothing against you. It is not that kind of work."
+   ]
   ],
   [
    "Outlaw",
    "Answers with a quick hit every few cards you play.",
-   "Stopped at the Sail."
+   "Stopped at the Sail.",
+   [
+    "The more you do, the more we hit you. So sit still.",
+    "Three kings have outlawed us. We are hoping for a fourth."
+   ]
   ]
  ],
  "people": [
