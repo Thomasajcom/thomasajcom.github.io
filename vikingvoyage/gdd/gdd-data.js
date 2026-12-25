@@ -478,7 +478,7 @@ window.GDD = {
         { s: "decided", t: "Eirikur's own cards break a crew.",
           list: ["War Cry: hit the Crew, harder at Close", "Offer Terms: a light Crew hit that can make them surrender", "Rouse the Rowers: draw more cards", "Name Their Dead: hit the Crew and leave them shaken", "Sing the Shields Up: softens hits, more if they are shaken", "Everything We Can Throw: hit the Hull at either range"], see: ["captains", "deck"] },
         { s: "decided", t: "These decks are a first set. Testing decides what changes." },
-        { s: "open", t: "A line or two of story for each captain, and their portraits." },
+        { s: "open", t: "A line or two of story for each captain, and their portraits.", why: "This waits for another pass on the captains, once there is a game to play.", tag: "Later" },
       ],
       numbers: ["How much Thora can mend without a shipwright", "Energy cost of each ability", "How much harder Cold Iron hits at Close", "How much extra salvage Thorgrim takes", "How many supplies Thora's repairs save", "How much Eirikur improves the rescue roll"]
     },
@@ -846,7 +846,9 @@ window.GDD = {
         { s: "decided", t: "The card pool is universal. No saga-specific cards." },
         { s: "decided", t: "With power flat, coherence is the game. Cards relate along four axes.",
           list: ["Range band", "Captain statistic", "Crew", "Targeting focus"] },
-        { s: "decided", t: "An attack card says which area it hits. Only a few let you choose.", why: "You read your hand and see what you can do this turn. A free choice is something special.", see: ["areas", "range"] },
+        { s: "decided", t: "Only a few attack cards aim at one fixed area, such as a fire arrow for the Sail." },
+        { s: "decided", t: "A card that aims at one area hits it harder. It is useless if that area is disabled, or if the enemy does not have it.", why: "It is a sharp tool for one job. A fort, for example, has no Sail.", see: ["areas", "places"] },
+        { s: "open", t: "What do all the other attack cards hit?", why: "Many cards in the current lists aim at one area. They get reworked once this is settled.", rec: "An area you choose when you play the card.", see: ["areas", "pool", "roster"] },
         { s: "decided", t: "No separate keyword or tag system." },
         { s: "decided", t: "Only cards that use a captain's worst statistic are outside their strengths. The three middle ones are fair game.", why: "Decks stay varied, and two expeditions with the same captain can feel different.", see: ["dice", "roster"] },
         { s: "decided", t: "Card offers lean a little toward what your captain is good at.", why: "Most offers then hold something you want, and a surprise can still turn up.", see: ["events"] },
@@ -992,7 +994,7 @@ window.GDD = {
         { s: "decided", t: "Hull has no disable state. Its state is the HP pool." },
         { s: "decided", t: "A disabled area works again as soon as it has any HP.", why: "One repair card always does something you can feel.", see: ["crew"] },
         { s: "decided", t: "An area that is already disabled cannot be hit. Enemies pick another one, and you cannot choose it.", why: "No hit is ever wasted, on either side.", see: ["enemies"] },
-        { s: "open", t: "Can you still play a card that also does something else, when the area it hits is already disabled?", why: "A ship can be asked to surrender once its Crew area is disabled, but every demand also hits the Crew. The range card everybody has also hits the Sail.", rec: "Yes. Only the damage is lost, and the rest of the card works. A card that does nothing but hit that area cannot be played.", see: ["roster", "range", "enemies"] },
+        { s: "open", t: "How do you demand surrender once their Crew area is already disabled?", why: "That is when a demand works, but every demand also hits the Crew.", rec: "A demand does not aim at the Crew. It can always be made, and it hurts the Crew only if it still can.", see: ["roster", "enemies"] },
         { s: "decided", t: "The HP of every area is shown outright. There are no marks to count.", why: "Every hit visibly does something, and you know what is about to go.", see: ["interface"] },
         { s: "decided", t: "Your own disabled Weapons make your attacks weaker, never useless.", why: "Nobody can flee. If both ships lost every attack, the fight could never end.", see: ["enemies"] },
         { s: "decided", t: "Sail is deliberately harder to disable.", why: "It strips range control and traps the enemy for loot. Without a cost it would be the automatic opening." },
@@ -1064,7 +1066,11 @@ window.GDD = {
         { s: "decided", t: "Only elites and bosses have crewed stations. Wreck a station and they lose the ability it gave." },
         { s: "decided", t: "The map always marks an elite. Scouting reveals the trick.", see: ["elites"] },
         { s: "decided", t: "Every enemy says something when a fight starts. Most lines are shared by the whole type." },
+        { s: "decided", t: "Enemies can also speak on their own turns, not only when a fight starts." },
+        { s: "open", t: "When does an enemy speak during a fight?", why: "Speaking every turn wears the lines out fast.", rec: "Only when something happens: a heavy blow is coming, you have disabled one of its areas, or it is about to lose." },
+        { s: "open", t: "Can a line give away which area an enemy will hit next?", rec: "No. Only the scout shows that, and a line that tells you would make the scout worth less.", see: ["crew"] },
         { s: "decided", t: "Each ordinary type has four opening lines.", why: "With ten types, you rarely hear the same line twice in one expedition.", see: ["foes"] },
+        { s: "decided", t: "The first of the four is always a true hint about how that enemy fights.", why: "A player who listens gets a small edge. The scout's hints are always true as well.", see: ["foes", "events"] },
         { s: "decided", t: "Elites and bosses have lines about your captain, your loot and your specialists.", why: "They noticed who you are and what you carry, so the fight feels personal.", see: ["elites", "roster", "prize"] },
         { s: "decided", t: "What enemies say is text only, for now." },
         { s: "risk", t: "A line heard too often gets tiresome. Every type needs several." },
@@ -1089,7 +1095,7 @@ window.GDD = {
         { s: "decided", t: "It hits its favourite area most of the time, but not always.", why: "You can make a good guess. Only the scout knows for sure.", see: ["ship"] },
         { s: "risk", t: "The more often an enemy hits its favourite, the less a scout tells you in a fight. The scout must still be worth a place aboard." }
       ],
-      numbers: ["How low Hull must be before a demand can be made", "The tougher surrender threshold for a boss", "Turns before a neutralised ship withdraws", "How often an enemy hits its favourite area", "How many opening lines each elite and boss has"]
+      numbers: ["How low Hull must be before a demand can be made", "The tougher surrender threshold for a boss", "Turns before a neutralised ship withdraws", "How often an enemy hits its favourite area", "How many lines each boss has", "How many lines each ordinary type has for the rest of a fight"]
     },
 
     {
@@ -1152,6 +1158,10 @@ window.GDD = {
         { s: "decided", t: "A returning elite carries a new title that shows how you beat them. One if you sank them, another if they yielded.", why: "Your captain's past wins stay visible in the world. Elites never leave, so there is no third way to beat one." },
         { s: "decided", t: "A returning elite is no harder to beat. Only the title and the words change.", why: "Winning should not be punished." },
         { s: "decided", t: "A returning elite remembers you, and says so when the fight starts.", see: ["enemies"] },
+        { s: "decided", t: "Each elite has eleven lines, 55 in the first version.", why: "Each one has an opinion about a single type of specialist, which says more about them than a remark on everybody aboard.", see: ["enemies"],
+          list: ["Two about themselves", "One for each of the three captains", "One for each of the two prizes", "One about a type of specialist", "Three for when they return: you sank them, they yielded, or they sank you"] },
+        { s: "decided", t: "An elite opens with the most personal line that fits. The others can come later in the fight.", why: "Somebody who sank you should always mention it.",
+          list: ["First, your history with them", "Then the prize you carry", "Then your captain", "Then your specialist"] },
         { s: "decided", t: "An elite who sank you remembers it too. They return with a prouder title, and they gloat.", why: "It gives you somebody to pay back, and makes a defeat part of the story.", see: ["defeat"] },
         { s: "open", t: "What are the elites and their titles called?", why: "The names can wait. The tricks are what matters first.", rec: "Serious names with a dry edge. The Drowned and the Humbled are examples of the kind of title.", see: ["pitch"], tag: "Later" },
         { s: "open", t: "What are the other five elites' tricks?", tag: "Later",
@@ -1182,7 +1192,7 @@ window.GDD = {
           list: ["Pay energy when you discard it in combat", "Pay silver at a port", "Spend a consumable that clears it"] },
         { s: "decided", t: "Temporary conditions do not persist between fights." },
         { s: "risk", t: "A card can be unplayable for five reasons, and a whole hand at once. Each reason must look different at a glance.",
-          list: ["Dead weight", "An injured specialist", "No supplies for a repair", "The wrong range", "An area that is already disabled"] },
+          list: ["Dead weight", "An injured specialist", "No supplies for a repair", "The wrong range", "An area that is already disabled, or that the enemy does not have"] },
         { s: "risk", t: "Dead weight never clears by itself. A struggling player must always have an affordable way out." }
       ],
       numbers: ["Curse strengths, and how many nodes they last", "Dead weight cards per enemy action", "Energy cost to destroy a dead weight card"]
@@ -1302,8 +1312,9 @@ window.GDD = {
         { s: "decided", t: "Whether to build more before the Early Access release is decided once the first version is playable." },
         { s: "decided", t: "No cut order and no fallback scope. Everything ships by the full release." },
         { s: "decided", t: "No testing until the design is locked." },
-        { s: "decided", t: "The design is locked when everything the first version needs has an answer. Three things may stay open.",
-          list: ["Questions about later stages", "The look, and whether the game is 3D or flat", "Numbers"], see: ["interface"] },
+        { s: "decided", t: "The design is locked when everything the first version needs has an answer. Four things may stay open.",
+          list: ["Questions about later stages", "The captains' stories and portraits", "The look, and whether the game is 3D or flat", "Numbers"], see: ["interface"] },
+        { s: "decided", t: "The whole design is audited before anything is built.", why: "A mistake is cheap to fix on a page and expensive to fix in a game." },
         { s: "decided", t: "Numbers are tuned after a full build. Until then they are placeholders.", why: "Only play can show whether a number is right.", see: ["combat"] },
         { s: "decided", t: "The first playable fight is made of plain shapes.", why: "If it is fun when it is plain, it is fun. The look can take the time it needs.", see: ["interface"] },
         { s: "risk", t: "Plain shapes cannot show whether the sea feels dark and gruelling. Do not judge the mood from the first fight.", see: ["pitch"] },

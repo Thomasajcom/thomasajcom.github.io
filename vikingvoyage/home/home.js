@@ -44,26 +44,27 @@
     if (c.close === "no") return "Only at Far"; if (c.far === "no") return "Only at Close";
     return c.close === "best" ? "Better at Close" : c.far === "best" ? "Better at Far" : "Any distance";
   }
-  function card(c) {
+  function card(c, from) {
     return '<div class="item card" data-f>' + (c.art ? '<span class="pic"><img src="home/' + esc(c.art) + '" alt="" loading="lazy" width="320" height="140"></span>' : "") +
       '<div class="top"><h5>' + esc(c.name) + '</h5><span class="cost" title="Energy it costs"><span class="sr">Costs </span>' + esc(c.cost) + "</span></div><ul><li>" + esc(c.sure) + "</li>" +
       (c.bonus ? "<li><b>If the roll lands:</b> " + esc(c.bonus) + "</li>" : "") + (c.greater ? "<li><b>If luck helps too:</b> " + esc(c.greater) + "</li>" : "") +
-      '</ul><p class="q">' + esc(c.line) + '</p><p class="where">' + esc(STAT[c.stat] || "") + ". " + range(c) + ".</p></div>";
+      '</ul><p class="q">' + esc(c.line) + '</p><p class="where">' + esc(from || "") + esc(STAT[c.stat] || "") + ". " + range(c) + ".</p></div>";
   }
   function cards() {
     var of = function (w) { return H.cards.filter(function (c) { return c.who === w; }); };
     return "<p>Every card does its first line for certain. Then you roll a die for the rest. Costs and damage are first guesses.</p>" +
-      map(H.captains, function (c) { var l = of(c.id); return l.length ? "<h4>For " + esc(CAP[c.id] || c.name) + "</h4>" + grid(map(l, card)) : ""; }) + "<h4>In every captain's deck</h4>" + grid(map(of("").filter(function (c) { return !c.found && !c.crew; }), card)) +
-      "<h4>Found at sea, by any captain</h4>" + grid(map(Object.keys(STAT), function (k) { return map(of("").filter(function (c) { return c.found && c.stat === k; }), card); })) +
+      map(H.captains, function (c) { var l = of(c.id); return l.length ? "<h4>For " + esc(CAP[c.id] || c.name) + "</h4>" + grid(map(l, function (c) { return card(c); })) : ""; }) + "<h4>In every captain's deck</h4>" + grid(map(of("").filter(function (c) { return !c.found && !c.crew && !c.up; }), function (c) { return card(c); })) +
+      "<h4>Found at sea, by any captain</h4>" + grid(map(Object.keys(STAT), function (k) { return map(of("").filter(function (c) { return c.found && c.stat === k; }), function (c) { return card(c); }); })) +
       map(H.crew, function (w, i) {
         var l = H.cards.filter(function (c) { return c.crew === w[0]; });
-        return l.length ? "<h4>From the " + esc(w[0].toLowerCase()) + "</h4>" + (i ? "" : "<p>Everybody who comes aboard brings two cards: the first one here, and one you pick from the rest.</p>") + grid(map(l, card)) : "";
+        return l.length ? "<h4>From the " + esc(w[0].toLowerCase()) + "</h4>" + (i ? "" : "<p>Everybody who comes aboard brings two cards: the first one here, and one you pick from the rest.</p>") + grid(map(l, function (c) { return card(c); })) : "";
       }) +
+      (function (l) { return l.length ? "<h4>From ship upgrades</h4><p>Every upgrade changes the ship and adds its own card to your deck. The iron prow gives you Ramming Stroke.</p>" + grid(map(l, function (c) { return card(c, "Comes with: " + c.up.toLowerCase() + ". "); })) : ""; })(H.cards.filter(function (c) { return c.up; })) +
       "<h4>Four lasting effects</h4><p>Some cards leave something behind. It counts down, a turn at a time.</p>" + pairs(H.effects);
   }
   function foe(e) {
     return '<div class="item foe" data-f><span class="pic" data-foe="' + esc(e.id) + '" style="aspect-ratio:640/380"></span><h5>' + esc(e.name) + '</h5><p class="tags"><span class="tag">Starts ' + (e.start === "Close" ? "close" : "far away") + '</span><span class="tag">' + (e.leaves ? "Leaves when beaten back" : "Never leaves") + '</span></p><p class="q">' + esc(e.line) + "</p><ol>" +
-      map(e.loop, function (t) { return "<li><b>" + esc(t[1]) + ".</b> " + esc(t[2]) + "</li>"; }) + "</ol>" + fields([["Aims for", e.target], ["Punishes", e.habit], ["How you win", e.win]]) + "</div>";
+      map(e.loop, function (t) { return "<li><b>" + esc(t[1]) + ".</b> " + esc(t[2]) + "</li>"; }) + "</ol>" + fields([["Says", e.says.map(function (t) { return "\u201c" + t + "\u201d"; }).join(" ")], ["Aims for", e.target], ["Punishes", e.habit], ["How you win", e.win]]) + "</div>";
   }
   /* an encounter plays right here: open a choice to see how it goes, and carry on from there */
   function step(e, id, seen) {
