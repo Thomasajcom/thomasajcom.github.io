@@ -238,8 +238,9 @@ window.GDD = {
         { s: "open", t: "The hired captain's name, and the one thing his ship does that no other ship does.", rec: "Tie it to the prize he guards. The monks ring the bell for him, and he acts twice on his next turn.", see: ["enemies"], tag: "Later" },
         { s: "open", t: "Who chases you home with the bell, and what is its final battle?", see: ["resources"], tag: "Act III" },
         { s: "open", t: "The third prize, with its boon and drawback.", why: "This can wait. The first version has only two sagas.", rec: "A sword from a burial mound, which hits the Hull harder. Its drawback may not close off a captain's way to win.", see: ["roster"], tag: "Later" },
-        { s: "open", t: "How do the watchtower and the guard ship fight?", why: "Neither has a list of moves yet.", rec: "The watchtower fights like archers who cannot move. The guard ship is ordinary king's men.", see: ["foes", "places"] },
-        { s: "open", t: "What are the moves of the hired captain and the king?", why: "Every ordinary enemy has a list of moves. The two bosses have none.", rec: "Three or four moves each, written together with their special action.", see: ["foes"] },
+        { s: "decided", t: "Every enemy in a raid has moves of its own: the watchtower, the guard ship and both bosses.", why: "A raid is special, and has to feel special.", see: ["foes", "places"] },
+        { s: "decided", t: "Their moves are designed while playtesting.", see: ["production"] },
+        { s: "open", t: "What are the moves of the four raid enemies, and what guards each boss's Hull?", why: "This waits for playtesting.", see: ["foes", "areas"], tag: "Later" },
         { s: "open", t: "What happens to the banner when its holder is hurt?", rec: "It stays up, and nobody else has to hold it for the rest of that fight.", see: ["crew"] }
       ],
       numbers: ["How much the bell slows the ship, at each stage", "How much the storehouse holds", "How much the boss's raised shields take off your blows", "How often the archers' arrows hit, and how hard", "How much the supply ship repairs"]
@@ -902,9 +903,12 @@ window.GDD = {
         { s: "risk", t: "Synergy is implicit. The card face must make range, statistic and focus readable at once, or players never see the deck they are building." },
         { s: "risk", t: "A player can remove their last brace or repair card without seeing what it means. The port has to make that clear first.", see: ["areas"] },
         { s: "risk", t: "Cheap removal plus unlimited replays invites trimming to crew cards and spamming them. Minimum deck size is the only guard. If testers converge on identical minimum decks, it is too low." },
-        { s: "open", t: "Can you play a card when only half of it can happen?", why: "Rake the Oar-Bank also brings you closer, so it can be worth playing when there is no Sail to hit.", rec: "Yes, if any part of its sure effect can happen. The rest is skipped, and one card never hits the same area twice.", see: ["areas"] },
+        { s: "decided", t: "The words on a card are its rules. The game reads the card and does what it says.", why: "New cards can do new things without a new rule for the whole game.", see: ["pool", "crewcards", "production"] },
+        { s: "decided", t: "If a card says 'do X and Y', you can only play it when X can happen.", see: ["clutter"] },
+        { s: "open", t: "Is a full stop on a card different from 'and'?", why: "Sixteen cards change range first, such as 'Close in. Deal 3 to Hull.' If closing in always has to happen, Thorgrim cannot play Ramming Stroke when he is already at Close.", rec: "Yes. After a full stop, each part happens if it can. 'And' is for cards with a price, such as Melt It Down.", see: ["range", "roster"] },
+        { s: "risk", t: "The same words must always mean the same thing. One loose sentence on a card becomes a bug or an argument.", see: ["pool"] },
         { s: "open", t: "Can a deck hold the same card twice?", why: "With four copies of Quick Hands, a turn may never end.", rec: "No, except the two copies of Mend and Splice. A reward never offers a card you already have.", see: ["pool"] },
-        { s: "open", t: "What counts as an attack?", why: "Some cards make your next attack stronger. It is not clear whether the harpoon counts, or a card that hits three areas.", rec: "Any card or ability that is sure to do damage. The extra damage lands once, on one area you choose.", see: ["crewcards"] }
+        { s: "open", t: "What does the word attack mean on a card?", why: "Ten cards use it. It is not clear whether the harpoon counts, or a card that hits three areas.", rec: "Any card or ability that is sure to do damage. The extra damage lands once, on one area you choose.", see: ["crewcards"] }
       ],
       numbers: ["Minimum deck size", "How strongly card offers lean toward the captain", "How card costs are spread", "Card removal price, and whether it rises"]
     },
@@ -1030,7 +1034,7 @@ window.GDD = {
           list: [
             "Hull: lowers Hull HP, the path to sinking",
             "Sail: less Speed, no range changes and no withdrawing",
-            "Weapons: weaker attacks",
+            "Weapons: an ordinary enemy cannot attack. You, elites and bosses hit weaker",
             "Crew: slower repairs, no special actions, and open to a demand for surrender",
             "Cargo: destroys repair supplies and loot"
           ] },
@@ -1107,12 +1111,12 @@ window.GDD = {
         { s: "decided", t: "Enemies hold no cards." },
         { s: "decided", t: "Fights get harder with depth through composition: tougher types, more elites, then several ships.", why: "More enemy hull makes fights longer, and the time budget has no room." },
         { s: "decided", t: "Three ways to win: sink them, force a surrender, or neutralise them until they withdraw." },
-        { s: "decided", t: "Neutralised means Weapons disabled. All of an enemy's offence lives there, card-jamming included." },
+        { s: "decided", t: "Neutralised means Weapons disabled. All of an ordinary enemy's offence lives there, card-jamming included." },
         { s: "decided", t: "Most neutralised enemies withdraw after a few turns and take their loot. With their Sail wrecked, they cannot leave.", see: ["foes", "pool"] },
         { s: "decided", t: "You still get the full card pick when an enemy withdraws.", why: "It is a real way to win, and the one Thora uses most.", see: ["events", "roster"] },
         { s: "decided", t: "Raiders, zealots, berserkers, fire ships, elites and bosses never withdraw." },
         { s: "decided", t: "Elites and bosses repair and re-arm, so disabling their Weapons only buys time." },
-        { s: "decided", t: "Disabling areas never beats an enemy that does not leave.", why: "If it will not go away, you have to finish it: sink it, or make it yield.", see: ["places"] },
+        { s: "decided", t: "Disabling areas never beats an elite or a boss.", why: "If it will not go away, you have to finish it: sink it, or make it yield.", see: ["places"] },
         { s: "decided", t: "Ship class shows which enemies flee. Scouting confirms it." },
         { s: "decided", t: "Only elites and bosses have crewed stations. Wreck a station and they lose the ability it gave." },
         { s: "decided", t: "The map always marks an elite. Scouting reveals the trick.", see: ["elites"] },
@@ -1147,7 +1151,8 @@ window.GDD = {
         { s: "decided", t: "Each type of enemy has a favourite area to hit.", why: "Players who learn the enemies can guess what is coming, even without a scout.", see: ["areas", "ship", "foes"] },
         { s: "decided", t: "It hits its favourite area most of the time, but not always.", why: "You can make a good guess. Only the scout knows for sure.", see: ["ship"] },
         { s: "risk", t: "The more often an enemy hits its favourite, the less a scout tells you in a fight. The scout must still be worth a place aboard." },
-        { s: "open", t: "What does an enemy do when its Weapons are disabled and it cannot leave?", why: "It is harmless, so you can wait for as long as you like and mend your whole ship.", rec: "An ordinary ship gives up when its countdown to leaving ends. Elites and bosses still attack, only weaker.", see: ["areas", "crewcards"] },
+        { s: "decided", t: "An ordinary ship that can neither attack nor leave gives up after a few turns. You get the loot.", why: "Otherwise you could wait beside it and mend your whole ship for free.", see: ["areas", "foes"] },
+        { s: "decided", t: "Elites and bosses still attack with disabled Weapons, only weaker.", why: "They are never harmless.", see: ["areas", "elites"] },
         { s: "open", t: "What does an enemy with a disabled Crew stop doing?", why: "The rule says 'no special actions', and nothing says which moves are special.", rec: "It does nothing on a turn that is not an attack or a repair. An elite's trick stops only at its own area.", see: ["areas", "elites"] },
         { s: "open", t: "What does an enemy do when its move cannot reach you?", why: "Go back to Far after the whalers' harpoon, and both their big attacks miss.", rec: "Its next move is the one that brings it back into reach. Every attack reaches both ranges unless it says otherwise.", see: ["foes", "range"] }
       ],
@@ -1384,8 +1389,8 @@ window.GDD = {
         { s: "decided", t: "Whether to build more before the Early Access release is decided once the first version is playable." },
         { s: "decided", t: "No cut order and no fallback scope. Everything ships by the full release." },
         { s: "decided", t: "No testing until the design is locked." },
-        { s: "decided", t: "The design is locked when everything the first version needs has an answer. Five things may stay open.",
-          list: ["Questions about later stages", "Written details, such as which encounters stay and what the scout says", "The captains' stories and portraits, and anything only Thora or Eirikur needs", "The look, and whether the game is 3D or flat", "Numbers"], see: ["interface"] },
+        { s: "decided", t: "The design is locked when everything the first version needs has an answer. Six things may stay open.",
+          list: ["Questions about later stages", "Written details, such as which encounters stay and what the scout says", "The captains' stories and portraits, and anything only Thora or Eirikur needs", "The moves of the enemies in the raids", "The look, and whether the game is 3D or flat", "Numbers"], see: ["interface"] },
         { s: "decided", t: "Written details are finished once playtesting has started.", why: "Playing shows which ones the game needs, and which ones miss.", see: ["events"] },
         { s: "decided", t: "The whole design is audited before anything is built.", why: "A mistake is cheap to fix on a page and expensive to fix in a game." },
         { s: "decided", t: "Numbers are tuned after a full build. Until then they are placeholders.", why: "Only play can show whether a number is right.", see: ["combat"] },
