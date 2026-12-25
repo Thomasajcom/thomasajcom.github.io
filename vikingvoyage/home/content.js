@@ -746,7 +746,7 @@ window.HOME = {
    "id": "raiders",
    "name": "Raiders",
    "start": "Close",
-   "leaves": true,
+   "leaves": false,
    "line": "They were on their way home. Then they saw you.",
    "says": [
     "Keep your lives. We want the hold.",
@@ -782,7 +782,7 @@ window.HOME = {
    ],
    "target": "Cargo. They came for your things.",
    "habit": "Slow starts. There is no quiet turn to set things up.",
-   "win": "Trade blows and win. Or wreck their Weapons and let them slink off.",
+   "win": "Trade blows and win. They have only a Hull, so there is nothing else to aim for.",
    "who": "Fair for all three captains. This is the fight that teaches the game."
   },
   {
