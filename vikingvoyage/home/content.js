@@ -26,7 +26,7 @@ window.HOME = {
     ],
     [
      "Passive: Nothing Wasted",
-     "A ship you sink gives up more salvage."
+     "A ship you sink gives up more timber."
     ],
     [
      "Available",
@@ -270,7 +270,7 @@ window.HOME = {
    "The first hit in every fight is softened.",
    "Hull",
    "Lock Shields",
-   "Softens hits, more so at Close."
+   "Blocks damage, more so at Close."
   ],
   [
    "Iron prow",
@@ -333,7 +333,7 @@ window.HOME = {
    "Some loot and timber survives a disabled Cargo area.",
    "Cargo",
    "Barrels on Deck",
-   "Softens hits, but costs a little Cargo HP."
+   "Blocks damage, but costs a little Cargo HP."
   ],
   [
    "A berth in the hold",
@@ -407,7 +407,7 @@ window.HOME = {
   ],
   [
    "The drowned man's hand",
-   "Ships you sink give up both cargo and salvage.",
+   "Ships you sink give up both trade goods and timber.",
    "Your Luck is dulled."
   ],
   [
@@ -858,7 +858,7 @@ window.HOME = {
     [
      "brace",
      "Hide behind the cargo",
-     "Takes less damage for a turn."
+     "Blocks some damage."
     ],
     [
      "hit",
@@ -1025,7 +1025,7 @@ window.HOME = {
     [
      "brace",
      "Shields up",
-     "Takes much less damage for a turn."
+     "Blocks a lot of damage."
     ],
     [
      "huge",
@@ -2711,7 +2711,7 @@ window.HOME = {
    "stat": "CON",
    "close": "yes",
    "far": "yes",
-   "sure": "Deal 1 to an area you choose, and 1 more for each hit you softened since your last turn.",
+   "sure": "Deal 1 to an area you choose, and 1 more for each hit you blocked since your last turn.",
    "bonus": "+1 damage.",
    "greater": "Block 1.",
    "line": "They had counted on that one.",
