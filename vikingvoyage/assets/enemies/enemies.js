@@ -1,20 +1,20 @@
 /* The ten ordinary enemies, with pictures. The rules live in gdd/gdd-data.js, module "foes": change them there first.
  *
  *   start   where the fight begins: Close or Far
- *   leaves  true: it withdraws once its Weapons are wrecked. false: it has to be finished
+ *   leaves  true: it withdraws once its Weapons are wrecked. false: it has to be sunk or made to yield
  *   loop    what it does, turn after turn: [kind, name, what it means for you]
  *   target  the area it hits most of the time
  *   says    its four opening lines. The first is always a true hint about how it fights
  *   fight   five more, for when it attacks, you disable an area, it is about to lose, and it leaves or gives up
  */
 globalThis.ENEMIES = [
-  { id: 'raiders', name: 'Raiders', start: 'Close', leaves: true, line: 'They were on their way home. Then they saw you.',
+  { id: 'raiders', name: 'Raiders', start: 'Close', leaves: false, line: 'They were on their way home. Then they saw you.',
     says: ['Keep your lives. We want the hold.', 'We were nearly home. This won’t take long.', 'Nothing personal. It has been a thin summer.', 'You sit heavy in the water. Let us help.'],
     fight: { attack: ['That was the polite one.', 'Put your back into it.'], area: 'We can get home without that.', losing: 'Tell them at home it was a storm.', end: 'Keep it. Keep all of it.' },
     loop: [['hit', 'Axes over the rail', 'A solid hit.'], ['hit', 'Axes again', 'Another solid hit.'], ['move', 'Shove closer', 'Comes to Close if you got away, with a light hit.']],
     target: 'Cargo. They came for your things.',
     habit: 'Slow starts. There is no quiet turn to set things up.',
-    win: 'Trade blows and win. Or wreck their Weapons and let them slink off.',
+    win: 'Trade blows and win. They have only a Hull, so there is nothing else to aim for.',
     who: 'Fair for all three captains. This is the fight that teaches the game.' },
   { id: 'archers', name: 'Archers', start: 'Far', leaves: true, line: 'The first arrow misses. It was only finding the distance.',
     says: ['Count their heads. One arrow each.', 'No closer. We can talk from here.', 'The wind is good. Begin.', 'That one only measured the distance.'],
