@@ -754,6 +754,15 @@ window.HOME = {
     "Nothing personal. It has been a thin summer.",
     "You sit heavy in the water. Let us help."
    ],
+   "fight": {
+    "attack": [
+     "That was the polite one.",
+     "Put your back into it."
+    ],
+    "area": "We can get home without that.",
+    "losing": "Tell them at home it was a storm.",
+    "end": "Keep it. Keep all of it."
+   },
    "loop": [
     [
      "hit",
@@ -788,6 +797,15 @@ window.HOME = {
     "The wind is good. Begin.",
     "That one only measured the distance."
    ],
+   "fight": {
+    "attack": [
+     "Same wind. Again.",
+     "Breathe out. Then let go."
+    ],
+    "area": "Step over it and keep shooting.",
+    "losing": "Count the arrows. Count them again.",
+    "end": "Keep the arrows. You have most of them already."
+   },
    "loop": [
     [
      "hit",
@@ -822,6 +840,15 @@ window.HOME = {
     "I have buried two partners over less than this.",
     "Put the spears down, and we’ll call it a misunderstanding."
    ],
+   "fight": {
+    "attack": [
+     "That one comes out of my share.",
+     "That was a good barrel."
+    ],
+    "area": "I am writing that down.",
+    "losing": "Let us talk about a price.",
+    "end": "I have had worse days. Not many."
+   },
    "loop": [
     [
      "hit",
@@ -856,6 +883,15 @@ window.HOME = {
     "The sea is only a door.",
     "We prayed for a ship. Here it is."
    ],
+   "fight": {
+    "attack": [
+     "This is a kindness.",
+     "Do not be afraid. It helps nobody."
+    ],
+    "area": "That can be mended. Can you?",
+    "losing": "Nearly home. Sing.",
+    "end": "We were told we would win. We will have to ask again."
+   },
    "loop": [
     [
      "hit",
@@ -890,6 +926,15 @@ window.HOME = {
     "I bit through the last one.",
     "We left our names ashore."
    ],
+   "fight": {
+    "attack": [
+     "Now.",
+     "You are still standing. Good."
+    ],
+    "area": "I can’t feel that.",
+    "losing": "Don’t stop now.",
+    "end": "It has gone quiet. Where are we?"
+   },
    "loop": [
     [
      "quiet",
@@ -924,6 +969,15 @@ window.HOME = {
     "They said two men would be enough. They did not say for what.",
     "Handsome sail. How dry is it?"
    ],
+   "fight": {
+    "attack": [
+     "It’s supposed to do that.",
+     "Blow on it."
+    ],
+    "area": "Was that ours?",
+    "losing": "You said you could swim.",
+    "end": "We give up. Have you any water?"
+   },
    "loop": [
     [
      "move",
@@ -958,6 +1012,15 @@ window.HOME = {
     "Lay down your weapons. We count them afterwards.",
     "Make it last until sundown. We’re paid by the day."
    ],
+   "fight": {
+    "attack": [
+     "One step. Strike. One step back.",
+     "Like the drill. Only once."
+    ],
+    "area": "Somebody will have to pay for that.",
+    "losing": "Does anybody know what he pays the widows?",
+    "end": "That’s sundown. Near enough."
+   },
    "loop": [
     [
      "brace",
@@ -987,6 +1050,15 @@ window.HOME = {
     "They fight hardest just before the end. Be patient.",
     "Save the skin if you can."
    ],
+   "fight": {
+    "attack": [
+     "Steady. Same as the big ones.",
+     "Mind your fingers. The rope takes those too."
+    ],
+    "area": "We have hunted with less.",
+    "losing": "So this is what it feels like.",
+    "end": "Cut the line. Let this one go."
+   },
    "loop": [
     [
      "move",
@@ -1021,6 +1093,15 @@ window.HOME = {
     "The rocks usually do this part for us.",
     "We don’t sink ships. We take them apart."
    ],
+   "fight": {
+    "attack": [
+     "Get the iron under it. Lean.",
+     "Leave the nails. We can use the nails."
+    ],
+    "area": "Don’t throw that away. It’s still wood.",
+    "losing": "Look at her. She’d fetch nothing now.",
+    "end": "Too much work. Find us a dead one."
+   },
    "loop": [
     [
      "hit",
@@ -1055,6 +1136,15 @@ window.HOME = {
     "There used to be more of us. Mind yourselves.",
     "Look behind you. Now the other side."
    ],
+   "fight": {
+    "attack": [
+     "In and out. Don’t stop to look.",
+     "One from me. One from my cousin."
+    ],
+    "area": "Which of you was watching that?",
+    "losing": "If we drown, I’m telling Mother it was you.",
+    "end": "We were just leaving. We’re always just leaving."
+   },
    "loop": [
     [
      "move",
