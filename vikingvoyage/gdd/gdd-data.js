@@ -126,7 +126,7 @@ window.GDD = {
       sum: "At every homecoming: set out again with the same ship, or conclude.",
       items: [
         { s: "decided", t: "An expedition is one captain's unbroken chain of voyages." },
-        { s: "decided", t: "At each homecoming you choose: set out for another saga with the same ship, or conclude and bank everything." },
+        { s: "decided", t: "At each homecoming you choose: set out for another saga with the same ship, or conclude and end the expedition." },
         { s: "decided", t: "A one-saga expedition is the default. Chaining is opt-in, every time." },
         { s: "decided", t: "Only one expedition is at sea at a time. You cannot switch captains until it ends.", why: "All captains share the village, the silver and the chest. Two ships at sea could spend the same things.", see: ["progression", "save"] },
         { s: "decided", t: "You can give up an expedition. It counts as a defeat.", why: "Nobody is stuck with a captain they are tired of, and giving up is never a way to save things from a sinking ship.", see: ["defeat"] },
@@ -143,7 +143,7 @@ window.GDD = {
         { s: "decided", t: "Home is the best port in the game.",
           list: ["Full repair and refit, for silver", "The travelling salesman", "Re-equip consumables from the chest", "Free crew reassignment", "Choose how much silver to take along"] },
         { s: "decided", t: "You add cards to the base deck only before an expedition. Mid-chain the deck changes through rewards, cards bought at home, and paid removal." },
-        { s: "decided", t: "Each saga at most once per expedition, unless its voyage was cancelled to defend the village. The chain is three sagas in any order, then the convergence.", see: ["village", "production"] },
+        { s: "decided", t: "Each saga at most once per expedition, unless its voyage was cancelled to defend the village or its prize was stolen. The chain is three sagas in any order, then the convergence.", see: ["village", "production"] },
         { s: "decided", t: "Defeat at sea ends the expedition. No checkpoints, no retries.", see: ["defeat"] },
         { s: "decided", t: "Finishing the third saga while chained leads straight into the convergence as the final voyage.", see: ["endings"] },
         { s: "risk", t: "A defeat on the fourth voyage forfeits hours of play. Banking at every homecoming and save-and-quit are the counterweights and must be protected." },
@@ -153,6 +153,10 @@ window.GDD = {
         { s: "risk", t: "A chained ship may outgrow the sagas. There is a warning sign for a chain that is too hard, but none yet for one that is too easy.", see: ["stakes"] },
         { s: "risk", t: "One drawback is mild on purpose. Three together must still be heavy, because nothing else makes a long chain harder.", see: ["prize"] },
         { s: "open", t: "After the third saga, is there a homecoming with repairs and the choice to conclude before the convergence begins?" },
+        { s: "open", t: "What do you win when you already have the prize?", why: "The first version has two sagas, so you will soon play one again.", rec: "Silver and timber. There is only ever one of each prize, and the saga still counts for that captain.", see: ["endings", "production"] },
+        { s: "open", t: "What stops a player from giving up at once, again and again?", why: "Each time, the village makes new items, the small games give a bonus, and the next captain comes closer.", rec: "If you give up before the middle port, home is exactly as you left it. Being sunk always counts as a voyage.", see: ["village", "captains"] },
+        { s: "open", t: "Why would anybody conclude?", why: "Everything it protects is already safe at home, so setting out again is almost always better.", rec: "Concluding pays: each upgrade and artifact aboard turns into silver.", see: ["defeat"] },
+        { s: "open", t: "What happens when there is no saga left to play?", why: "In the first version that comes after two voyages.", rec: "You conclude, and the expedition is told as one long saga.", see: ["production", "save"] }
       ],
       numbers: ["Home repair and refit prices between voyages"]
     },
@@ -233,7 +237,10 @@ window.GDD = {
         { s: "risk", t: "Players will raise the banner for their strongest card. That must not end a boss fight by itself.", see: ["deck"] },
         { s: "open", t: "The hired captain's name, and the one thing his ship does that no other ship does.", rec: "Tie it to the prize he guards. The monks ring the bell for him, and he acts twice on his next turn.", see: ["enemies"], tag: "Later" },
         { s: "open", t: "Who chases you home with the bell, and what is its final battle?", see: ["resources"], tag: "Act III" },
-        { s: "open", t: "The third prize, with its boon and drawback.", why: "This can wait. The first version has only two sagas.", rec: "A sword from a burial mound, which hits the Hull harder. Its drawback may not close off a captain's way to win.", see: ["roster"], tag: "Later" }
+        { s: "open", t: "The third prize, with its boon and drawback.", why: "This can wait. The first version has only two sagas.", rec: "A sword from a burial mound, which hits the Hull harder. Its drawback may not close off a captain's way to win.", see: ["roster"], tag: "Later" },
+        { s: "open", t: "How do the watchtower and the guard ship fight?", why: "Neither has a list of moves yet.", rec: "The watchtower fights like archers who cannot move. The guard ship is ordinary king's men.", see: ["foes", "places"] },
+        { s: "open", t: "What are the moves of the hired captain and the king?", why: "Every ordinary enemy has a list of moves. The two bosses have none.", rec: "Three or four moves each, written together with their special action.", see: ["foes"] },
+        { s: "open", t: "What happens to the banner when its holder is hurt?", rec: "It stays up, and nobody else has to hold it for the rest of that fight.", see: ["crew"] }
       ],
       numbers: ["How much the bell slows the ship, at each stage", "How much the storehouse holds", "How much the boss's raised shields take off your blows", "How often the archers' arrows hit, and how hard", "How much the supply ship repairs"]
     },
@@ -246,7 +253,7 @@ window.GDD = {
         { s: "decided", t: "Defeat means the ship is lost at sea: its Hull HP reached zero." },
         { s: "decided", t: "Defeat at sea ends the expedition, wherever in the chain it happens. A fight in the village's own fjord is the one exception.", see: ["village"] },
         { s: "decided", t: "Kept on defeat.",
-          list: ["Crew levels earned", "A few of the items aboard", "Every saga already brought home", "Silver you left at home", "The village, and every prize stored in it"] },
+          list: ["Crew levels earned", "A few of the items aboard", "Every saga already brought home", "Unlocked cards", "Silver you left at home", "The village, and every prize stored in it"] },
         { s: "decided", t: "Lost on defeat.",
           list: ["The ship build and its upgrades", "Specialists", "Cargo", "Any prize aboard", "All silver aboard: what you took and what you earned", "The rest of the items aboard"] },
         { s: "decided", t: "Silver only becomes safe at a homecoming.", why: "It gives 'set out again or conclude' a real stake, and stops defeat being cheap." },
@@ -318,7 +325,7 @@ window.GDD = {
         { s: "decided", t: "You can fish from a jetty for as long as you like, as often as you like. It never helps the voyage.", why: "If fishing paid, players would feel they had to do it." },
         { s: "decided", t: "After a voyage you hold a feast, and choose how loudly to tell the tale.", why: "The player picks the danger, so an attack never feels like bad luck." },
         { s: "decided", t: "A louder tale brings more people and a stronger foe." },
-        { s: "decided", t: "Skip a visit and the quiet tale is told for you.", why: "It brings the fewest people and the weakest attack, so skipping is always safe." },
+        { s: "decided", t: "Skip a visit and the quiet tale is told for you.", why: "It brings the fewest people and the weakest attack, so skipping is never worse than a quiet tale." },
         { s: "decided", t: "A loud tale needs a prize stored in the village.", why: "Attacks only come for a stored prize, so without one a loud tale would bring people at no risk." },
         { s: "decided", t: "Some buildings help your voyages. Others help the village." },
         { s: "decided", t: "Buildings supply your voyages. The lumber yard gives timber, and others give their own kinds of consumable.", see: ["resources", "turn"] },
@@ -372,7 +379,16 @@ window.GDD = {
         { s: "risk", t: "On Xbox and PlayStation, every small game has to be fun with a controller. The sketches are made for a mouse, a finger or a keyboard.", see: ["interface"] },
         { s: "risk", t: "The village's name is typed by the player. If the leaderboard ever shows it to friends, rude names need a filter." },
         { s: "risk", t: "The Old Norse names need checking by somebody who knows the language before players see them." },
-        { s: "risk", t: "A picture you only look at can feel less like home than a place you live in. The people in it have to look alive." }
+        { s: "risk", t: "A picture you only look at can feel less like home than a place you live in. The people in it have to look alive." },
+        { s: "open", t: "Are you home after losing in the fjord?", why: "It does not count as a homecoming. With no silver and no timber, you could neither sail nor conclude.", rec: "Yes. You get a normal visit, and the village mends your ship just enough to sail.", see: ["expedition"] },
+        { s: "open", t: "Can you mend before the fight in the fjord?", why: "You may come home with a ship that is almost sinking.", rec: "A little, for free. The village patches you up as you arrive.", see: ["expedition"] },
+        { s: "open", t: "What counts as an exploit, and who comes because of it?", why: "Exploits bring people. Nothing says what an exploit is, or which trade a newcomer has.", rec: "A raid won, an elite beaten or something mythic met. A newcomer always has a trade you lack, and the first is a shipwright.", see: ["events"] },
+        { s: "open", t: "When can a stored prize come back aboard?", rec: "You choose once every visit, before the feast, also after a defeat. The choice holds until the next visit.", see: ["expedition"] },
+        { s: "open", t: "Can the same building be built twice?", why: "Once everybody has come, a loud tale brings nothing but danger.", rec: "No. When everybody has come, a loud tale brings an item instead.", see: ["production"] },
+        { s: "open", t: "Does every voyage bring an attack while a prize is at home?", rec: "Yes, one. The feast shows who is coming." },
+        { s: "open", t: "Who chooses for you when you skip a visit?", why: "Somebody has to decide about prizes and newcomers.", rec: "Nobody. Prizes stay where they are, and newcomers wait for your next visit." },
+        { s: "open", t: "Can you always reach a wanted thing or a taken person on the next voyage?", why: "If it is on a route you did not take, the building gives less through bad luck.", rec: "Yes. It is on the next map, at a stop you can still reach after your first few choices.", see: ["map"] },
+        { s: "open", t: "Does the attack still come if your voyage ends early?", rec: "Not if you are home before it lands.", see: ["expedition"] }
       ],
       numbers: ["Plots in the village", "How often somebody turns up, how many, and how many may stay", "What each building supplies per voyage", "How often a visit brings a new want", "How much less a building gives while its want is unanswered", "Timber to build and to mend", "How strong an attack is, and how that grows with stored prizes", "How strong a foe must be to call you home", "How much your defences weaken a foe before the fjord", "How damaged the ship is after losing in the fjord", "How much each defence is worth", "How many buildings a lost attack wrecks", "How many of the games you can play each visit", "What each small game asks for, and how long it lasts", "How much better a better item is"]
     },
@@ -481,6 +497,9 @@ window.GDD = {
           list: ["War Cry: hit the Crew, harder at Close", "Offer Terms: a light Crew hit that can make them surrender", "Rouse the Rowers: draw more cards", "Name Their Dead: hit the Crew and leave them shaken", "Sing the Shields Up: softens hits, more if they are shaken", "Everything We Can Throw: hit the Hull at either range"], see: ["captains", "deck"] },
         { s: "decided", t: "These decks are a first set. Testing decides what changes." },
         { s: "open", t: "A line or two of story for each captain, and their portraits.", why: "This waits for another pass on the captains, once there is a game to play.", tag: "Later" },
+        { s: "open", t: "What should the harpoon do at Close, while something guards the Hull?", why: "There is nothing to haul and it does no damage, so the ability can do nothing at all.", rec: "It hits the area that guards the Hull.", see: ["areas", "elites"] },
+        { s: "open", t: "Should Rake the Oar-Bank hit an area you choose?", why: "It is one of Thorgrim's own cards, and most ordinary enemies have no Sail.", rec: "Yes, and it hits the Sail harder.", see: ["foes"] },
+        { s: "open", t: "Should the roll on Cold Iron also do a little more damage?", why: "It stops a ship from pulling away, and only two of the ten enemies ever try to.", rec: "Yes. Then the captain's best roll always gives something.", see: ["foes"] }
       ],
       numbers: ["How much Thora can mend without a shipwright", "Energy cost of each ability", "How much harder Cold Iron hits at Close", "How much extra salvage Thorgrim takes", "How many supplies Thora's repairs save", "How much Eirikur improves the rescue roll"]
     },
@@ -512,7 +531,7 @@ window.GDD = {
         { s: "decided", t: "He has a few random things for sale, and they change each visit.", why: "There is always a reason to look, and sometimes a lucky find." },
         { s: "decided", t: "A card bought from the salesman joins your deck for this expedition only.", why: "Silver always has a use, and unlocking cards for good stays something you do at sea.", see: ["deck"] },
         { s: "decided", t: "The village is also the home screen. It holds everything you do before sailing.",
-          list: ["Your ship, where you get ready to sail", "The travelling salesman", "The hall of prizes"], see: ["village"] },
+          list: ["Your ship, where you get ready to sail", "The travelling salesman", "Your stored prizes"], see: ["village"] },
         { s: "decided", t: "You click your ship to get ready to sail. Everything is on one screen, with a button to set out.", why: "It is quick, and you cannot forget anything.",
           list: ["The saga", "Your captain", "The cards you add to the base deck", "The one-use items you take", "How much silver you take"], see: ["village", "interface"] },
         { s: "risk", t: "That screen holds a lot. It has to stay easy to read.", see: ["interface"] },
@@ -527,7 +546,10 @@ window.GDD = {
         { s: "risk", t: "The difficulty curve is inverted. A newcomer meets the harshest version: level-one crew, an empty chest, no silver. The retention risk lives in the first voyages." },
         { s: "risk", t: "A new captain can start with a full chest, a full purse and every crew card to choose from. Their first expedition may be too easy.", see: ["captains"] },
         { s: "risk", t: "Ship classes should differ by slots and statistics only. Bespoke rules per class are expensive." },
-        { s: "open", t: "How ship classes unlock, and how far they differ.", why: "This can wait. The first version has only the longship.", rec: "Buy them with silver, once, for good. It gives players something big to save for.", see: ["production"], tag: "Later" }
+        { s: "open", t: "How ship classes unlock, and how far they differ.", why: "This can wait. The first version has only the longship.", rec: "Buy them with silver, once, for good. It gives players something big to save for.", see: ["production"], tag: "Later" },
+        { s: "open", t: "What happens when you find an item and your slots are full?", rec: "Swap it, or pack it away. A packed item cannot be used on this voyage, and goes in the chest when you come home.", see: ["defeat"] },
+        { s: "open", t: "When is a card unlocked for good?", why: "It could be when you see it, take it or bring it home.", rec: "When you take it, even if you sink later.", see: ["defeat", "deck"] },
+        { s: "open", t: "What does a healing item heal?", why: "It could mend the ship, or help somebody aboard.", rec: "One injured specialist. They can act again at once, and cannot be lost after this fight.", see: ["crew"] }
       ],
       numbers: ["Fights won per level, and whether that escalates", "How many consumable slots there are", "How many consumables turn up on a voyage", "How many things the salesman has, and what they cost"]
     },
@@ -567,7 +589,8 @@ window.GDD = {
         { s: "risk", t: "The first version has only one ship, so upgrades and crew have to make each voyage's ship feel different.", see: ["production"] },
         { s: "risk", t: "With no limit, a long expedition can pile up artifacts and become too easy. The drawbacks of the prizes aboard have to keep up.", see: ["expedition"] },
         { s: "risk", t: "Keep crew writing small but real: a name, a portrait, a role, a line or two. No companion arcs." },
-        { s: "decided", t: "The first set of upgrades and artifacts has a section of its own.", see: ["upgrades"] }
+        { s: "decided", t: "The first set of upgrades and artifacts has a section of its own.", see: ["upgrades"] },
+        { s: "open", t: "You replace the upgrade that made room for somebody. What happens to them?", why: "The same goes for cargo.", rec: "You choose who or what goes before you swap.", see: ["upgrades"] }
       ],
       numbers: ["Hull HP by ship class", "Station slots per area, per class", "Cargo capacity", "What each upgrade moves", "What an upgrade costs at a port"]
     },
@@ -595,7 +618,8 @@ window.GDD = {
         { s: "decided", t: "The eight ordinary artifacts come only from elites.", why: "Fights never give ship upgrades, so elites need a reward nobody else has.", see: ["events", "elites"] },
         { s: "risk", t: "The raven does part of a specialist's job. Specialists must still be worth their place aboard.", see: ["enemies"] },
         { s: "risk", t: "The thread takes the edge off defeat, and that edge is what makes a long expedition exciting. It has to be very rare.", see: ["defeat", "stakes"] },
-        { s: "risk", t: "In each area, the upgrade that only adds HP may be the dull but safe pick. The other two have to tempt.", see: ["areas"] }
+        { s: "risk", t: "In each area, the upgrade that only adds HP may be the dull but safe pick. The other two have to tempt.", see: ["areas"] },
+        { s: "open", t: "Should Ramming Stroke leave the shared pool?", why: "The Iron prow gives the same card, so its card is nothing special.", rec: "Yes, with another Strength card in its place.", see: ["pool"] }
       ],
       numbers: ["The energy cost and statistic of each upgrade's card"]
     },
@@ -605,7 +629,7 @@ window.GDD = {
       sum: "Hull is the pressure. Silver, cargo and pursuit shape it.",
       items: [
         { s: "decided", t: "Four resources: hull condition, silver, cargo, pursuit." },
-        { s: "decided", t: "Hull is the primary pressure and the only long-term attrition.", why: "Damage is hard to undo, so it shapes which route you dare take." },
+        { s: "decided", t: "Hull damage is the main pressure over a whole voyage.", why: "Damage is hard to undo, so it shapes which route you dare take." },
         { s: "decided", t: "Silver is an abstract number, not cargo. It is spent at ports, at home between voyages, at the salesman, and on one card.", see: ["pool"] },
         { s: "decided", t: "Silver has four competing jobs: repair now, buy an upgrade, refit at home, or bank it for next time." },
         { s: "decided", t: "Cargo holds trade goods, salvage and repair supplies. The prize and the crew take no cargo space." },
@@ -617,7 +641,9 @@ window.GDD = {
         { s: "decided", t: "No reputation, no food, no hunger.", see: ["rejected"] },
         { s: "risk", t: "Pursuit is close to FTL's rebel fleet. Give it saga flavour: a named pursuer, the drawback feeding the chase." },
         { s: "risk", t: "Repair supplies behave much like the food resource that was rejected: a stock in the hold that depletes and burns. Watch that they never become a chore." },
-        { s: "open", t: "How many versions of the final battle each saga needs." }
+        { s: "open", t: "How many versions of the final battle each saga needs." },
+        { s: "open", t: "Is there a pile of timber at home?", why: "Timber builds the village and mends the ship. Nothing says where it is kept, or how much you take.", rec: "Yes, and it works like silver: all captains share it, it is never lost at home, and you choose how much to load.", see: ["village", "progression"] },
+        { s: "open", t: "What are salvage and trade goods for?", why: "Thorgrim's passive gives more salvage, and salvage does nothing yet.", rec: "Salvage is timber. Trade goods are sold for silver, at ports and at home.", see: ["roster", "events"] }
       ],
       numbers: ["Pursuit starting value and number of steps", "Supply capacity", "Supplies used per repair"]
     },
@@ -702,7 +728,8 @@ window.GDD = {
         { s: "decided", t: "The first version starts with about 40 encounters.", why: "It gets the game to players sooner. The rest arrive on the way to the finished game.", see: ["production"] },
         { s: "decided", t: "The mix for the first version.",
           list: ["22 story events", "8 storms and passages", "6 wrecks", "4 mythic encounters"], see: ["map"] },
-        { s: "risk", t: "Early players may meet all 40 and start seeing repeats. New encounters should arrive steadily after that.", see: ["production"] }
+        { s: "risk", t: "Early players may meet all 40 and start seeing repeats. New encounters should arrive steadily after that.", see: ["production"] },
+        { s: "open", t: "What makes a specialist from an elite exceptional?", why: "Everybody of the same type works the same.", rec: "Nothing, so drop it. Elites offer a choice between rare artifacts.", see: ["crew"] }
       ],
       numbers: ["Cards per reward offer", "How much loot a fight gives"]
     },
@@ -725,7 +752,7 @@ window.GDD = {
         { s: "decided", t: "Places and skies are scenery. Fog or rough water never changes the rules of a fight.", why: "Combat is complex enough as it is.", see: ["enemies", "rejected"] },
         { s: "decided", t: "Ports have their own screen, the same in every saga.", why: "Repairs, upgrades, hiring, trade and card removal need the room." },
         { s: "decided", t: "In raids only, the enemy can be something on shore: a fort or a watchtower.", why: "It makes a raid feel different without a land combat system.", see: ["voyage", "combat"] },
-        { s: "decided", t: "A shore enemy works like a ship with no Sail. It cannot move, and you break its walls instead of its Hull.", see: ["enemies", "areas"] },
+        { s: "decided", t: "A shore enemy cannot move, and you break its walls instead of its Hull.", see: ["enemies", "areas"] },
         { s: "risk", t: "One expedition can sail this sea four times. There must be enough fights and encounters to keep it fresh.", see: ["expedition", "events"] },
         { s: "risk", t: "The view from the deck may feel the same after many encounters. What lies ahead has to change each time." },
         { s: "open", t: "What does Cold Iron do to a fort, which cannot be hauled?", rec: "It hauls your own ship in to Close.", see: ["roster"], tag: "Later" }
@@ -791,7 +818,8 @@ window.GDD = {
         { s: "risk", t: "About 25 card plays in a 2–3 minute fight is roughly six seconds per play, enemy turns included." },
         { s: "risk", t: "This is a large system. Do not claim 'simpler than FTL' until a playtester says so." },
         { s: "risk", t: "Every elite adds a few minutes. A route with several could push a voyage past the hour.", see: ["voyage", "map"] },
-        { s: "risk", t: "An area that is on fire and beyond repair cannot be put out. That pair could be too strong, on either side." }
+        { s: "risk", t: "An area that is on fire and beyond repair cannot be put out. That pair could be too strong, on either side." },
+        { s: "open", t: "On whose turns does a lasting effect count down?", why: "Ships act at different speeds. 'Until your next turn' can be over before the enemy has acted.", rec: "On the turns of the ship it is on. Nothing that lasts until your next turn ends before the enemy has acted once.", see: ["turn"] }
       ],
       numbers: ["Turns in a normal fight", "How many turns each lasting effect adds", "How much HP a fire takes each turn", "How much less a shaken ship hits"]
     },
@@ -831,7 +859,8 @@ window.GDD = {
         { s: "risk", t: "Luck must be worth having without becoming the stat everyone needs." },
         { s: "risk", t: "A second die on every landed bonus adds waiting to fights that must take 2–3 minutes. Keep that roll fast." },
         { s: "risk", t: "Constitution is the classic dead stat. If testers never pick its cards, fold it into Hull, knowing that orphans a captain." },
-        { s: "risk", t: "Some cards could do little the second time, like closing in when you are already Close. Every card needs something that counts twice.", see: ["range", "deck"] }
+        { s: "risk", t: "Some cards could do little the second time, like closing in when you are already Close. Every card needs something that counts twice.", see: ["range", "deck"] },
+        { s: "open", t: "When a 20 plays a card again, do you choose again?", why: "The first hit may have disabled the area you chose.", rec: "Yes, you make all its choices again. Only the first die can give a 20, not the one for Luck.", see: ["areas"] }
       ],
       numbers: ["The Luck roll's target for the greater effect", "The cap below certainty", "How much range and enemy state shift the odds"]
     },
@@ -871,7 +900,10 @@ window.GDD = {
         { s: "decided", t: "When the draw pile empties, the discard pile reshuffles into it." },
         { s: "risk", t: "Synergy is implicit. The card face must make range, statistic and focus readable at once, or players never see the deck they are building." },
         { s: "risk", t: "A player can remove their last brace or repair card without seeing what it means. The port has to make that clear first.", see: ["areas"] },
-        { s: "risk", t: "Cheap removal plus unlimited replays invites trimming to crew cards and spamming them. Minimum deck size is the only guard. If testers converge on identical minimum decks, it is too low." }
+        { s: "risk", t: "Cheap removal plus unlimited replays invites trimming to crew cards and spamming them. Minimum deck size is the only guard. If testers converge on identical minimum decks, it is too low." },
+        { s: "open", t: "Can you play a card when only half of it can happen?", why: "Rake the Oar-Bank also brings you closer, so it can be worth playing when there is no Sail to hit.", rec: "Yes, if any part of its sure effect can happen. The rest is skipped, and one card never hits the same area twice.", see: ["areas"] },
+        { s: "open", t: "Can a deck hold the same card twice?", why: "With four copies of Quick Hands, a turn may never end.", rec: "No, except the two copies of Mend and Splice. A reward never offers a card you already have.", see: ["pool"] },
+        { s: "open", t: "What counts as an attack?", why: "Some cards make your next attack stronger. It is not clear whether the harpoon counts, or a card that hits three areas.", rec: "Any card or ability that is sure to do damage. The extra damage lands once, on one area you choose.", see: ["crewcards"] }
       ],
       numbers: ["Minimum deck size", "How strongly card offers lean toward the captain", "How card costs are spread", "Card removal price, and whether it rises"]
     },
@@ -940,7 +972,7 @@ window.GDD = {
           list: ["Normal: 5 cards and 3 energy", "Fast: 3 cards and 2 energy, with three turns for every two normal ones"] },
         { s: "decided", t: "Only build Speed (ship class plus upgrades) sets hand and energy. Sail damage and card effects change turn timing only.", why: "A wrecked sail genuinely hurts, and no hand ever resizes mid-fight." },
         { s: "decided", t: "Enemy Speed has no hand or energy cost. A fast enemy simply acts more often." },
-        { s: "decided", t: "The captain's ability is always available, costs energy, and works once per turn. It is priced to use most of a turn's energy.", why: "No turn is ever dead, even with a hand that cannot be played.", see: ["captains"] },
+        { s: "decided", t: "The captain's ability is there every turn while your Crew area works. It costs energy, and works once per turn. It is priced to use most of a turn's energy.", why: "No turn is ever dead, even with a hand that cannot be played.", see: ["captains"] },
         { s: "decided", t: "A fast captain using the ability every turn is an accepted way to play, not an exploit." },
         { s: "decided", t: "Consumables sit in their own slots, cost energy from the same pool, and are gone for good once used.", why: "A reusable, always-available effect would beat the same effect printed on a card.", see: ["progression"] },
         { s: "decided", t: "No limit on consumables per fight beyond stock and energy." },
@@ -948,6 +980,8 @@ window.GDD = {
         { s: "risk", t: "Two uses of the ability must never strictly beat one use plus cards." },
         { s: "risk", t: "A small hand suffers far more from cards you cannot play. One of them in three is a third of the turn.", see: ["clutter"] },
         { s: "risk", t: "Speed means two things: smaller turns for you, simply more turns for an enemy. The interface must not imply they match." },
+        { s: "open", t: "How far can a turn be moved?", why: "Several cards bring your turn forward or push theirs back. Used together, the enemy might never act.", rec: "No ship ever acts more than twice in a row.", see: ["combat"] },
+        { s: "open", t: "Do two things that slow you add up?", why: "A wrecked Sail and the Bell's weight both slow you.", rec: "No. You are one step slower, in timing only.", see: ["sagas"] }
       ],
       numbers: ["Consumable energy costs", "Timeline granularity"]
     },
@@ -973,7 +1007,8 @@ window.GDD = {
         { s: "risk", t: "A deck built for one range can be denied it on the first turn, in a fight it cannot flee." },
         { s: "risk", t: "Sail is now an even more tempting first target. Its extra toughness has to carry more weight.", see: ["areas"] },
         { s: "risk", t: "The fight over range must never settle into a stalemate." },
-        { s: "risk", t: "Being Close has no advantage of its own. Close-range cards have to be worth the trip.", see: ["deck"] }
+        { s: "risk", t: "Being Close has no advantage of its own. Close-range cards have to be worth the trip.", see: ["deck"] },
+        { s: "open", t: "With several enemy ships, which one does your card work on?", why: "Each ship has its own range, and every card is written for one enemy.", rec: "The one you are focused on, unless the card says otherwise.", see: ["interface"] }
       ],
       numbers: ["How sharply being denied your range punishes"]
     },
@@ -988,7 +1023,7 @@ window.GDD = {
         { s: "decided", t: "A ship with only a Hull cannot be beaten back or trapped. You sink it, or make it yield.", see: ["enemies"] },
         { s: "decided", t: "On elites and bosses, one area has to be disabled before the Hull can be hit. Their ship shows which.", why: "Hitting the Hull every time does not beat the hardest fights.", see: ["elites"] },
         { s: "decided", t: "Every other Hull can be hit from the start.", why: "Fights stay short, and Thorgrim stays the captain who simply sinks ships.", see: ["roster"] },
-        { s: "decided", t: "Both sides follow the same damage rules. Weapons are the one exception." },
+        { s: "decided", t: "Both sides follow the same damage rules. The exceptions are Weapons, and the guarded Hull of elites and bosses." },
         { s: "decided", t: "Only Hull hits sink a ship. Hitting any other area damages that area and nothing else.", why: "Every attack is a choice: advance the kill, or strip a capability. Never both." },
         { s: "decided", t: "What each target does. Hits on the Hull count at once. The other effects start when the area is disabled.",
           list: [
@@ -1015,7 +1050,7 @@ window.GDD = {
         { s: "decided", t: "Every starting deck contains a brace card.", why: "A big hit is coming sooner or later, and everybody needs an answer to it.", see: ["captains"] },
         { s: "decided", t: "The scout's signature card protects one area.", why: "The person who sees the hit coming is the one who shouts the warning.", see: ["enemies", "crewcards"] },
         { s: "decided", t: "Every starting deck contains repair cards.", why: "Crew lives depend on repair. A deck without it would make crew loss a deckbuilding accident." },
-        { s: "decided", t: "Every repair away from port uses repair supplies from cargo. No supplies, no repair.", see: ["resources"] },
+        { s: "decided", t: "Every repair away from port uses repair supplies from cargo, unless the card says otherwise. No supplies, no repair.", see: ["resources"] },
         { s: "decided", t: "Repairing between fights on the map also needs a shipwright. Thora can do a little without one.", see: ["roster", "ship"] },
         { s: "decided", t: "Ports and the haven repair fully, for silver. No specialist or supplies needed." },
         { s: "decided", t: "Enemies spend their own finite supplies, so their repair is limited." },
@@ -1025,7 +1060,10 @@ window.GDD = {
         { s: "risk", t: "In a short fight, racing the Hull may always beat stripping areas. Taking a ship apart has to pay off inside 2–3 minutes." },
         { s: "risk", t: "The opposite can happen too. Hull damage lasts, so wrecking Weapons first may always be the safest opening." },
         { s: "risk", t: "A hit you could not place can disable an area and injure the specialist there. Bracing has to be a good enough answer.", see: ["crew"] },
-        { s: "risk", t: "One cheap repair undoes a disabled area, for enemies too. That could spoil Thora's way to win, so enemies must use up their supplies soon enough.", see: ["enemies", "roster"] }
+        { s: "risk", t: "One cheap repair undoes a disabled area, for enemies too. That could spoil Thora's way to win, so enemies must use up their supplies soon enough.", see: ["enemies", "roster"] },
+        { s: "open", t: "Is a block used up, or does it soften every hit?", why: "The basics say 'softens hits' and the cards say 'Block 1 damage'. Against two small hits, those are very different.", rec: "Used up. It takes damage until it is gone or your next turn starts. Enemy shields work the same way.", see: ["captains", "foes"] },
+        { s: "open", t: "Should the Hull's guard be a different area from the trick's?", why: "The elite zealot refuses to sink while the Cargo works, and you must break the Cargo before you can sink them. So the trick can never happen.", rec: "Yes. Whaler and merchant: Sail. Zealot and king's man: Crew. Outlaw: Cargo.", see: ["elites"] },
+        { s: "open", t: "What happens to an area that is still disabled after a fight?", why: "It could destroy the new loot, or hurt the same specialist again. Nobody can hit it either, so it would be the safest place to stand.", rec: "After the rescue roll, every disabled area is patched up to 1 HP for free.", see: ["crew"] }
       ],
       numbers: ["Damage bands", "HP of the Sail, Weapons, Cargo and Crew", "How much harder Sail is to disable", "Repair rates in combat versus port", "Enemy supply stocks"]
     },
@@ -1046,7 +1084,8 @@ window.GDD = {
         { s: "decided", t: "The rescue roll can only save. Charisma and a healer improve it.", why: "A death check would be the only punishing die in the game." },
         { s: "risk", t: "The Sail is the hardest area to disable, so it may always be the best place to stand. How often enemies hit each area has to even that out.", see: ["areas", "enemies"] },
         { s: "risk", t: "One area falling can cost the area, the specialist and their cards at once." },
-        { s: "risk", t: "Winning fast while someone is down is what kills them. If testers stall to patch a station, add a rescue window after the fight." }
+        { s: "risk", t: "Winning fast while someone is down is what kills them. If testers stall to patch a station, add a rescue window after the fight." },
+        { s: "open", t: "Should the people you hire always be called specialists?", why: "Crew is also an area of the ship, and hitting it never hurts them.", rec: "Yes. Crew is then only the area.", see: ["areas"] }
       ],
       numbers: ["Rescue odds and what improves them"]
     },
@@ -1105,7 +1144,10 @@ window.GDD = {
         { s: "risk", t: "Some enemies never withdraw, so stripping them is not a win. Thora is worst at Strength, so Open a Seam has to be strong enough to sink them.", see: ["roster", "deck"] },
         { s: "decided", t: "Each type of enemy has a favourite area to hit.", why: "Players who learn the enemies can guess what is coming, even without a scout.", see: ["areas", "ship", "foes"] },
         { s: "decided", t: "It hits its favourite area most of the time, but not always.", why: "You can make a good guess. Only the scout knows for sure.", see: ["ship"] },
-        { s: "risk", t: "The more often an enemy hits its favourite, the less a scout tells you in a fight. The scout must still be worth a place aboard." }
+        { s: "risk", t: "The more often an enemy hits its favourite, the less a scout tells you in a fight. The scout must still be worth a place aboard." },
+        { s: "open", t: "What does an enemy do when its Weapons are disabled and it cannot leave?", why: "It is harmless, so you can wait for as long as you like and mend your whole ship.", rec: "An ordinary ship gives up when its countdown to leaving ends. Elites and bosses still attack, only weaker.", see: ["areas", "crewcards"] },
+        { s: "open", t: "What does an enemy with a disabled Crew stop doing?", why: "The rule says 'no special actions', and nothing says which moves are special.", rec: "It does nothing on a turn that is not an attack or a repair. An elite's trick stops only at its own area.", see: ["areas", "elites"] },
+        { s: "open", t: "What does an enemy do when its move cannot reach you?", why: "Go back to Far after the whalers' harpoon, and both their big attacks miss.", rec: "Its next move is the one that brings it back into reach. Every attack reaches both ranges unless it says otherwise.", see: ["foes", "range"] }
       ],
       numbers: ["How low Hull must be before a demand can be made", "The tougher surrender threshold for a boss", "Turns before a neutralised ship withdraws", "How often an enemy hits its favourite area", "How many lines each boss has"]
     },
@@ -1129,7 +1171,7 @@ window.GDD = {
           list: ["Throw a barrel: a weak hit", "Hide behind the cargo: takes less damage for a turn", "Throw something heavier: a middling hit"] },
         { s: "decided", t: "Zealots start at Close and never leave. They aim for the Hull.", why: "They punish stopping halfway. Wrecking their Cargo ends the repairs.",
           list: ["Strike: a solid hit", "Strike: another one", "Pray and patch: repairs their worst area, while supplies last"] },
-        { s: "decided", t: "Berserkers start at Close and never leave. They aim for the Hull.", why: "They punish playing your brace card too early. The quiet turns are your chance to wreck their Weapons.",
+        { s: "decided", t: "Berserkers start at Close and never leave. They aim for the Hull.", why: "They punish wasting time. The quiet turns are your chance to wreck their Weapons.",
           list: ["Howl: nothing happens yet", "Bite the shields: acts twice next turn", "Everything at once: two huge hits"] },
         { s: "decided", t: "Fire ships start at Far and never leave. They aim for the Sail.", why: "They punish letting trouble come to you. Only two men are aboard, and they give up gladly.", see: ["clutter"],
           list: ["Drift in: comes to Close", "Burn: smoke fills your deck with dead weight, only at Close", "Flare up: a hit, and more dead weight"] },
@@ -1143,7 +1185,10 @@ window.GDD = {
           list: ["Dart in: a light hit, now at Close", "Dart out: a light hit, back at Far", "Arrows in passing: a light hit"] },
         { s: "decided", t: "The whalers can haul you in even when their Sail is disabled. Disable their Weapons to stop it.", why: "The rope does the work, not the sail. Thorgrim's harpoon follows the same rule.", see: ["range", "roster"] },
         { s: "risk", t: "With ten types you meet each one less often, so they take longer to learn. Each must be easy to recognise at a glance." },
-        { s: "risk", t: "Archers can cost you your captain's ability, because they aim for the Crew. They must not be the nastiest fight for a deck that is slow to close in.", see: ["areas"] }
+        { s: "risk", t: "Archers can cost you your captain's ability, because they aim for the Crew. They must not be the nastiest fight for a deck that is slow to close in.", see: ["areas"] },
+        { s: "open", t: "Should merchants have a Sail instead of a Cargo?", why: "You trap a merchant by wrecking its Sail, and it has none. You also choose every target now, so nobody hits the Cargo by mistake.", rec: "Yes: Hull, Sail and Weapons. Wreck the Sail first, or the loot sails off.", see: ["areas", "enemies"] },
+        { s: "open", t: "What should the fire ship's third move do?", why: "Flare up works from Far, so keeping the fire ship away does not stop it. And none of the ten enemies ever sets you on fire.", rec: "It works only at Close and sets an area on fire. The two men give up if their Sail is disabled at Far.", see: ["clutter", "combat"] },
+        { s: "open", t: "Which types do you meet early?", why: "Merchants have more areas than berserkers, and berserkers are far more dangerous.", rec: "Early: raiders, merchants, wreckers and outlaws. Late: zealots and berserkers. The rest can come at any time.", see: ["map", "areas"] }
       ],
       numbers: ["Damage, HP and supplies for each of the ten types"]
     },
@@ -1183,7 +1228,12 @@ window.GDD = {
         { s: "open", t: "What are the elites and their titles called?", why: "The names can wait. The tricks are what matters first.", rec: "Serious names with a dry edge. The Drowned and the Humbled are examples of the kind of title.", see: ["pitch"], tag: "Later" },
         { s: "open", t: "What are the other five elites' tricks?", tag: "Later",
           rec: "Raider: hits harder every turn. Archer: whatever it hits burns until you repair it. Berserker: skips the howling. Fire ship: takes a piece of you along if it sinks at Close. Wrecker: bolts what it breaks off you onto its own ship." },
-        { s: "risk", t: "A long expedition can use up all five elites, and attacks on the village use them faster. Later voyages would then have none, and no elite rewards.", see: ["events", "village"] }
+        { s: "risk", t: "A long expedition can use up all five elites, and attacks on the village use them faster. Later voyages would then have none, and no elite rewards.", see: ["events", "village"] },
+        { s: "open", t: "When does the merchant's hired ship arrive?", rec: "Once, on a turn you can see coming. Disable the Cargo before that and nobody comes. It leaves when the merchant is beaten.", see: ["range"] },
+        { s: "open", t: "Where can the gap in the king's man's shields be?", why: "If it lands on an area you cannot hit, your whole turn does nothing.", rec: "Always on an area you can hit, and you see where it goes next.", see: ["areas"] },
+        { s: "open", t: "What does the elite whaler's trick do to Thorgrim?", why: "It keeps you at Close, which is where Thorgrim wants to be.", rec: "While the rope is in you, their knives also hit harder.", see: ["roster"] },
+        { s: "open", t: "When does an elite repair?", why: "Elites can repair, but only the zealots have a repair among their moves.", rec: "When an area is disabled, their next move is a repair, while supplies last.", see: ["enemies"] },
+        { s: "open", t: "You win back a stolen prize, and then meet the thief. What then?", rec: "Whichever comes first returns the prize. After that, the thief is an ordinary elite.", see: ["village", "production"] }
       ],
       numbers: ["How much harder an elite is than its type", "How many cards you can play before the outlaw answers"]
     },
@@ -1203,13 +1253,13 @@ window.GDD = {
         { s: "decided", t: "Useless cards that clog your deck are called dead weight.", why: "The name says exactly what they do." },
         { s: "decided", t: "Certain enemy ships (fire ships, screamers, cursed vessels) jam dead weight into your deck mid-fight." },
         { s: "decided", t: "Dead weight is shuffled into the draw pile. Once drawn, it fills a hand slot and cannot be played." },
-        { s: "decided", t: "Disable the jammer's Weapons and the jamming stops." },
+        { s: "decided", t: "Disable the jammer's Weapons and the jamming stops. A fire ship has none, so keep it from reaching you." },
         { s: "decided", t: "Dead weight stays until removed, across fights and homecomings." },
-        { s: "decided", t: "Three ways to be rid of dead weight.", why: "The energy cost is optional. A forced cost would let an enemy drain your energy, which no condition may do.",
-          list: ["Pay energy when you discard it in combat", "Pay silver at a port", "Spend a consumable that clears it"] },
+        { s: "decided", t: "Four ways to be rid of dead weight.", why: "The energy cost is optional. A forced cost would let an enemy drain your energy, which no condition may do.",
+          list: ["Pay energy when you discard it in combat", "Pay silver at a port", "Spend a consumable that clears it", "Play the smith's Melt It Down"] },
         { s: "decided", t: "Temporary conditions do not persist between fights." },
-        { s: "risk", t: "A card can be unplayable for five reasons, and a whole hand at once. Each reason must look different at a glance.",
-          list: ["Dead weight", "An injured specialist", "No supplies for a repair", "The wrong range", "An area that is already disabled, or that the enemy does not have"] },
+        { s: "risk", t: "A card can be unplayable for several reasons, and a whole hand at once. Each reason must look different at a glance.",
+          list: ["Dead weight", "An injured specialist", "No supplies for a repair", "The wrong range", "An area that is already disabled, or that the enemy does not have", "A Hull that is still guarded"] },
         { s: "risk", t: "Dead weight never clears by itself. A struggling player must always have an affordable way out." }
       ],
       numbers: ["Curse strengths, and how many nodes they last", "Dead weight cards per enemy action", "Energy cost to destroy a dead weight card"]
@@ -1303,7 +1353,8 @@ window.GDD = {
         { s: "risk", t: "A player can quit a losing fight and replay it knowing what is coming. Accepted as the price of crash safety." },
         { s: "risk", t: "A raid or finale is up to ten minutes with no save point inside it." },
         { s: "decided", t: "Three separate games can be saved on one computer.", why: "Somebody else can play too, and you can start over without losing your village." },
-        { s: "decided", t: "A saved game is one village, with at most one expedition at sea.", see: ["village", "expedition", "progression"] }
+        { s: "decided", t: "A saved game is one village, with at most one expedition at sea.", see: ["village", "expedition", "progression"] },
+        { s: "open", t: "When exactly does the game save?", why: "If it only saves between stops, closing the game takes back a bad choice.", rec: "After every fight, and as soon as a choice or a result is shown. Only a fight is ever played again.", see: ["events", "village"] }
       ]
     },
 
@@ -1322,7 +1373,7 @@ window.GDD = {
         { s: "decided", t: "The first version has the small games, the mead hall and the jetty, with their numbers and the leaderboards.", see: ["village"] },
         { s: "decided", t: "The first version has one ship, the longship. The other ship classes come later.", why: "Three captains already make it play three ways, and every fight can be balanced around one ship.", see: ["ship", "progression"] },
         { s: "decided", t: "The first version has six buildings.",
-          list: ["Lumber yard", "Healer", "Smithy", "Palisade", "Watchtower", "Prize hall"], why: "They cover timber, healing, damage, two ways to defend, and a home for the prize.", see: ["village"] },
+          list: ["Lumber yard", "Healer", "Smithy", "Palisade", "Watchtower", "Prize hall"], why: "They cover timber, healing, damage, two ways to defend, and a cure for curses.", see: ["village"] },
         { s: "decided", t: "The first version's two sagas are the Bell and the Banner.", see: ["sagas"] },
         { s: "decided", t: "The game is built around Thorgrim first, sailing for the Bell.", why: "Sinking ships is the simplest way to win. The basic fight can be played before anything else is ready.", see: ["roster", "sagas"] },
         { s: "decided", t: "Thora and Eirikur wait until the game works with Thorgrim. They are adapted to it then.", why: "One captain is enough to find out whether a fight is fun.", see: ["roster"] },
@@ -1382,7 +1433,9 @@ window.GDD = {
         { s: "open", t: "When does the game come to Xbox and PlayStation?", why: "This can wait. Nothing in the first version depends on it.", rec: "After the full release on PC. One person cannot launch on three systems at once.", see: ["interface"], tag: "Later" },
         { s: "decided", t: "Each saga needs six things of its own.", why: "Everything else at sea is shared, so a new saga stays small enough for one person to make.",
           list: ["A prize", "A place for the raid", "A fight on the way in", "A choice after it", "A boss", "Their own lines to say"], see: ["sagas", "places", "endings"] },
-        { s: "risk", t: "Two sagas can feel alike until the raid. The map, the fights and the encounters have to change enough between voyages.", see: ["map", "events"] }
+        { s: "risk", t: "Two sagas can feel alike until the raid. The map, the fights and the encounters have to change enough between voyages.", see: ["map", "events"] },
+        { s: "open", t: "When do you learn a prize's drawback in the first version?", why: "It shows itself on the sail home, and the first version skips that.", rec: "When you bring the prize home, before you choose to carry it or store it.", see: ["prize"] },
+        { s: "open", t: "In what order is the first version built?", why: "The build order has Act III second, and the first version has no Act III. The village is missing from it.", rec: "The fight with Thorgrim, the voyage out, the Bell's raid, coming home, specialists and upgrades, the village, the Banner, then the other two captains." }
       ]
     },
 

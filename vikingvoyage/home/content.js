@@ -953,8 +953,8 @@ window.HOME = {
     ]
    ],
    "target": "Hull.",
-   "habit": "Playing your brace card too early.",
-   "win": "Wreck their Weapons during the quiet turns, and save a brace for the third.",
+   "habit": "Wasting the two quiet turns.",
+   "win": "Wreck their Weapons during the quiet turns. If you can’t, brace on the third.",
    "who": "Best for Thora, who can reach the Weapons in time. Eirikur’s insults barely touch them."
   },
   {
