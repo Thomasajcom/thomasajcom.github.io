@@ -155,7 +155,7 @@ window.GDD = {
         { s: "open", t: "After the third saga, is there a homecoming with repairs and the choice to conclude before the convergence begins?" },
         { s: "open", t: "What do you win when you already have the prize?", why: "The first version has two sagas, so you will soon play one again.", rec: "Silver and timber. There is only ever one of each prize, and the saga still counts for that captain.", see: ["endings", "production"] },
         { s: "open", t: "What stops a player from giving up at once, again and again?", why: "Each time, the village makes new items, the small games give a bonus, and the next captain comes closer.", rec: "If you give up before the middle port, home is exactly as you left it. Being sunk always counts as a voyage.", see: ["village", "captains"] },
-        { s: "open", t: "Why would anybody conclude?", why: "Everything it protects is already safe at home, so setting out again is almost always better.", rec: "Concluding pays: each upgrade and artifact aboard turns into silver.", see: ["defeat"] },
+        { s: "open", t: "Why would anybody conclude?", why: "Everything it protects is already safe at home, so setting out again is almost always better. This is on hold.", rec: "Concluding pays: each upgrade and artifact aboard turns into silver.", see: ["defeat"], tag: "Later" },
         { s: "open", t: "What happens when there is no saga left to play?", why: "In the first version that comes after two voyages.", rec: "You conclude, and the expedition is told as one long saga.", see: ["production", "save"] }
       ],
       numbers: ["Home repair and refit prices between voyages"]
@@ -880,7 +880,7 @@ window.GDD = {
         { s: "decided", t: "With power flat, coherence is the game. Cards relate along four axes.",
           list: ["Range band", "Captain statistic", "Crew", "Targeting focus"] },
         { s: "decided", t: "Only a few attack cards aim at one fixed area, such as a fire arrow for the Sail." },
-        { s: "decided", t: "A card that aims at one area hits it harder. It is useless if that area is disabled, or if the enemy does not have it.", why: "It is a sharp tool for one job. A fort, for example, has no Sail.", see: ["areas", "places"] },
+        { s: "decided", t: "A card that aims at one area hits it harder. That hit does nothing if the area is disabled, or if the enemy does not have it.", why: "It is a sharp tool for one job. A fort, for example, has no Sail.", see: ["areas", "places"] },
         { s: "decided", t: "Every other attack card hits an area you choose when you play it.", why: "Every attack is a decision.", see: ["areas"] },
         { s: "decided", t: "No separate keyword or tag system." },
         { s: "decided", t: "Only cards that use a captain's worst statistic are outside their strengths. The three middle ones are fair game.", why: "Decks stay varied, and two expeditions with the same captain can feel different.", see: ["dice", "roster"] },
@@ -905,7 +905,8 @@ window.GDD = {
         { s: "risk", t: "Cheap removal plus unlimited replays invites trimming to crew cards and spamming them. Minimum deck size is the only guard. If testers converge on identical minimum decks, it is too low." },
         { s: "decided", t: "The words on a card are its rules. The game reads the card and does what it says.", why: "New cards can do new things without a new rule for the whole game.", see: ["pool", "crewcards", "production"] },
         { s: "decided", t: "If a card says 'do X and Y', you can only play it when X can happen.", see: ["clutter"] },
-        { s: "open", t: "Is a full stop on a card different from 'and'?", why: "Sixteen cards change range first, such as 'Close in. Deal 3 to Hull.' If closing in always has to happen, Thorgrim cannot play Ramming Stroke when he is already at Close.", rec: "Yes. After a full stop, each part happens if it can. 'And' is for cards with a price, such as Melt It Down.", see: ["range", "roster"] },
+        { s: "decided", t: "After a full stop, each part of a card happens if it can. When nothing on it can happen, you cannot play it.", why: "Ramming Stroke still hits when you are already at Close.", see: ["range", "roster"] },
+        { s: "decided", t: "'And' is for cards with a price, and for effects that need each other.", why: "Melt It Down has to destroy a dead weight card before it can do anything.", see: ["crewcards"] },
         { s: "risk", t: "The same words must always mean the same thing. One loose sentence on a card becomes a bug or an argument.", see: ["pool"] },
         { s: "open", t: "Can a deck hold the same card twice?", why: "With four copies of Quick Hands, a turn may never end.", rec: "No, except the two copies of Mend and Splice. A reward never offers a card you already have.", see: ["pool"] },
         { s: "open", t: "What does the word attack mean on a card?", why: "Ten cards use it. It is not clear whether the harpoon counts, or a card that hits three areas.", rec: "Any card or ability that is sure to do damage. The extra damage lands once, on one area you choose.", see: ["crewcards"] }
