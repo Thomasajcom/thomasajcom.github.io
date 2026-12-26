@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T21:42:25+00:00",
+ "generatedAt": "2026-12-26T21:48:16+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4086,6 +4086,14 @@
     "merged": [],
     "open": [
      {
+      "number": 3,
+      "title": "Films: no freeze, smoother and a third of the size, and shared as Wolf and Wool",
+      "draft": false,
+      "createdAt": "2026-12-26T21:47:50+00:00",
+      "branch": "fix/film-and-sharing",
+      "base": "claude/focused-shannon-5pcdve"
+     },
+     {
       "number": 1,
       "title": "Ready for testing: store text, App Store pictures and test notes",
       "draft": false,
@@ -4299,7 +4307,7 @@
     },
     {
      "priority": 5,
-     "title": "Review “Ready for testing: store text, App Store pictures and test notes” in Viking Row",
+     "title": "Go through the 2 open pull requests in Viking Row",
      "why": "#1 has been open since 2026-12-26."
     },
     {
