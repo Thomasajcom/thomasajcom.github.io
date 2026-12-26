@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T21:49:53+00:00",
+ "generatedAt": "2026-12-26T21:56:45+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -821,7 +821,16 @@
       "base": "feat/3.1"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 99,
+      "title": "Saved to History is a small box, a typed comma stays a decimal, and language rows react anywhere",
+      "draft": false,
+      "createdAt": "2026-12-26T21:56:10+00:00",
+      "branch": "fix/toast-comma-language-rows",
+      "base": "master"
+     }
+    ],
     "local": {
      "branch": "master",
      "uncommitted": 0,
@@ -1023,6 +1032,11 @@
      "priority": 2,
      "title": "Test build 6 of 100% 3.1.1, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
+    },
+    {
+     "priority": 5,
+     "title": "Review “Saved to History is a small box, a typed comma stays a decimal, and language rows react anywhere” in 100%",
+     "why": "#99 has been open since 2026-12-26."
     }
    ],
    "numbers": {
