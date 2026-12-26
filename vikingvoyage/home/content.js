@@ -1,6 +1,6 @@
 /* Made by home/build.mjs. Do not edit: change the design, or the script, and run it again. */
 window.HOME = {
- "revised": "2026-12-25",
+ "revised": "2026-12-26",
  "pitch": "Captain a longship. Steal a saga's prize. Carry it home. Then decide whether to set out again with everything you now carry.",
  "captains": [
   {
@@ -192,7 +192,7 @@ window.HOME = {
  "crew": [
   [
    "Scout",
-   "Sees more of the map, and which part of your ship the next blow is meant for.",
+   "Sees the whole map, and which part of your ship the next blow is meant for.",
    "watchtower"
   ],
   [
