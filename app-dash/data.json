@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T21:48:16+00:00",
+ "generatedAt": "2026-12-26T21:49:38+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2863,6 +2863,14 @@
     ],
     "open": [
      {
+      "number": 62,
+      "title": "Tapping a notification opens Little Knots instead of crashing it",
+      "draft": false,
+      "createdAt": "2026-12-26T21:49:08+00:00",
+      "branch": "notification-tap-crash",
+      "base": "main"
+     },
+     {
       "number": 61,
       "title": "Little Knots Pro is one purchase, with no subscription",
       "draft": false,
@@ -3075,7 +3083,7 @@
     },
     {
      "priority": 5,
-     "title": "Review “Little Knots Pro is one purchase, with no subscription” in Little Knots",
+     "title": "Go through the 2 open pull requests in Little Knots",
      "why": "#61 has been open since 2026-12-24."
     }
    ],
