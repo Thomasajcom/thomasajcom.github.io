@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T21:49:38+00:00",
+ "generatedAt": "2026-12-26T21:49:53+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4113,7 +4113,7 @@
     "local": {
      "branch": "claude/focused-shannon-5pcdve",
      "uncommitted": 2,
-     "uncommittedHours": 21,
+     "uncommittedHours": 22,
      "behind": 0,
      "ahead": 0,
      "unpushed": 0,
