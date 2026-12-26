@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T22:22:47+00:00",
+ "generatedAt": "2026-12-26T22:23:23+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -776,7 +776,7 @@
      "branch": "master",
      "uncommitted": 0,
      "uncommittedHours": null,
-     "behind": 6,
+     "behind": 0,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -784,7 +784,7 @@
      "aheadOfBase": 0,
      "comparedTo": "master",
      "commits": [],
-     "worktrees": 2
+     "worktrees": 1
     }
    },
    "readiness": {
@@ -819,11 +819,6 @@
      "level": "warn",
      "kind": "release",
      "text": "3.1.1 cannot be submitted yet: 1 thing to set up on App Store Connect."
-    },
-    {
-     "level": "warn",
-     "kind": "repo",
-     "text": "Local master is 6 commits behind GitHub."
     }
    ],
    "errors": [],
@@ -936,8 +931,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's master matches GitHub",
-     "state": "fail",
-     "detail": "6 behind, 0 ahead."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "pushed",
@@ -999,11 +994,6 @@
      "priority": 2,
      "title": "Upload a new build of 100% 3.1.1",
      "why": "Build 6 lacks “Saved to History is a small box, a typed comma stays a decimal, and language rows react anywhere” (#99), merged after it was uploaded. Submitting waits for the setup too. Build 6 is still the one selected for the version, so select the new build before you submit."
-    },
-    {
-     "priority": 4,
-     "title": "Sync 100%'s local master",
-     "why": "It is 6 commits behind GitHub."
     }
    ],
    "numbers": {
@@ -2651,6 +2641,10 @@
      "testflight": "IN_BETA_TESTING",
      "lacks": [
       {
+       "number": 62,
+       "title": "Tapping a notification opens Little Knots instead of crashing it"
+      },
+      {
        "number": 61,
        "title": "Little Knots Pro is one purchase, with no subscription"
       }
@@ -2685,8 +2679,14 @@
     "url": "https://github.com/Thomasajcom/milestones-app",
     "base": "main",
     "version": "1.1.0",
-    "lastCommitAt": "2026-12-26T22:19:56+00:00",
+    "lastCommitAt": "2026-12-26T22:22:35+00:00",
     "merged": [
+     {
+      "number": 62,
+      "title": "Tapping a notification opens Little Knots instead of crashing it",
+      "mergedAt": "2026-12-26T22:22:36+00:00",
+      "base": "main"
+     },
      {
       "number": 61,
       "title": "Little Knots Pro is one purchase, with no subscription",
@@ -2772,21 +2772,12 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 62,
-      "title": "Tapping a notification opens Little Knots instead of crashing it",
-      "draft": false,
-      "createdAt": "2026-12-26T21:49:08+00:00",
-      "branch": "notification-tap-crash",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
      "uncommittedHours": null,
-     "behind": 2,
+     "behind": 0,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -2794,7 +2785,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 2
+     "worktrees": 0
     }
    },
    "readiness": {
@@ -2808,7 +2799,7 @@
      {
       "key": "build",
       "title": "Upload a new build",
-      "detail": "Build 29 lacks “Little Knots Pro is one purchase, with no subscription” (#61)."
+      "detail": "Build 29 lacks “Tapping a notification opens Little Knots instead of crashing it” (#62) and “Little Knots Pro is one purchase, with no subscription” (#61)."
      }
     ],
     "attached": true
@@ -2816,24 +2807,19 @@
    "status": {
     "level": "move",
     "label": "Not ready to submit",
-    "step": "1.1.0 cannot be submitted yet: 1 thing to set up on App Store Connect, and a new build to upload. Build 29 lacks “Little Knots Pro is one purchase, with no subscription” (#61).",
+    "step": "1.1.0 cannot be submitted yet: 1 thing to set up on App Store Connect, and a new build to upload. Build 29 lacks “Tapping a notification opens Little Knots instead of crashing it” (#62) and “Little Knots Pro is one purchase, with no subscription” (#61).",
     "onStore": true
    },
    "attention": [
     {
      "level": "warn",
      "kind": "release",
-     "text": "1.1.0 needs a new build. Build 29 lacks “Little Knots Pro is one purchase, with no subscription” (#61)."
+     "text": "1.1.0 needs a new build. Build 29 lacks “Tapping a notification opens Little Knots instead of crashing it” (#62) and “Little Knots Pro is one purchase, with no subscription” (#61)."
     },
     {
      "level": "warn",
      "kind": "release",
      "text": "1.1.0 cannot be submitted yet: 1 thing to set up on App Store Connect."
-    },
-    {
-     "level": "warn",
-     "kind": "repo",
-     "text": "Local main is 2 commits behind GitHub."
     }
    ],
    "errors": [],
@@ -2946,8 +2932,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's main matches GitHub",
-     "state": "fail",
-     "detail": "2 behind, 0 ahead."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "pushed",
@@ -3008,17 +2994,7 @@
     {
      "priority": 2,
      "title": "Upload a new build of Little Knots 1.1.0",
-     "why": "Build 29 lacks “Little Knots Pro is one purchase, with no subscription” (#61), merged after it was uploaded. Submitting waits for the setup too. Build 29 is still the one selected for the version, so select the new build before you submit."
-    },
-    {
-     "priority": 4,
-     "title": "Sync Little Knots's local main",
-     "why": "It is 2 commits behind GitHub."
-    },
-    {
-     "priority": 5,
-     "title": "Review “Tapping a notification opens Little Knots instead of crashing it” in Little Knots",
-     "why": "#62 has been open since 2026-12-26."
+     "why": "Build 29 lacks “Tapping a notification opens Little Knots instead of crashing it” (#62) and “Little Knots Pro is one purchase, with no subscription” (#61), merged after it was uploaded. Submitting waits for the setup too. Build 29 is still the one selected for the version, so select the new build before you submit."
     }
    ],
    "numbers": {
