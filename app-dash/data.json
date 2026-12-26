@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T23:46:46+00:00",
+ "generatedAt": "2026-12-26T06:30:59+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -386,25 +386,25 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-23",
+    "asOf": "2026-12-24",
     "week": {
-     "downloads": 4,
-     "redownloads": 3,
-     "updates": 1,
+     "downloads": 3,
+     "redownloads": 1,
+     "updates": 3,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 15,
-     "redownloads": 8,
-     "updates": 14,
+     "redownloads": 7,
+     "updates": 16,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
-     "downloads": 507,
+     "downloads": 508,
      "redownloads": 114,
-     "updates": 122,
+     "updates": 124,
      "purchases": 1,
      "proceeds": 0.0
     },
@@ -413,11 +413,7 @@
      "month": [
       [
        "JP",
-       7
-      ],
-      [
-       "IT",
-       2
+       8
       ],
       [
        "AU",
@@ -437,6 +433,10 @@
       ],
       [
        "GB",
+       1
+      ],
+      [
+       "IT",
        1
       ],
       [
@@ -462,11 +462,11 @@
        16
       ],
       [
-       "CN",
-       9
+       "JP",
+       10
       ],
       [
-       "JP",
+       "CN",
        9
       ],
       [
@@ -499,68 +499,68 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-24T07:15:40Z",
+    "asOf": "2026-12-25T08:00:30Z",
     "onStore": true,
     "tracked": true,
     "keywords": 379,
-    "searched": 214,
+    "searched": 215,
     "stores": 20,
     "ranked": 27,
     "top10": 1,
     "top3": 1,
-    "visibility": 14.35,
-    "change7": 23,
+    "visibility": 12.65,
+    "change7": 29,
     "change30": null,
     "best": [
      {
       "keyword": "プレゼント記録",
       "store": "jp",
       "rank": 3,
-      "popularity": 24
+      "popularity": 23
      },
      {
       "keyword": "gaveliste",
       "store": "no",
-      "rank": 21,
+      "rank": 23,
       "popularity": 32
      },
      {
       "keyword": "gift list",
-      "store": "au",
-      "rank": 71,
-      "popularity": 45
+      "store": "gb",
+      "rank": 45,
+      "popularity": 49
      }
     ],
     "up": [
      {
-      "keyword": "gift list",
-      "store": "au",
-      "rank": 71,
-      "was": 0,
-      "popularity": 45
+      "keyword": "プレゼント記録",
+      "store": "jp",
+      "rank": 3,
+      "was": 4,
+      "popularity": 23
      },
      {
       "keyword": "gift list",
       "store": "gb",
-      "rank": 81,
-      "was": 178,
-      "popularity": 51
+      "rank": 45,
+      "was": 116,
+      "popularity": 49
      }
     ],
     "down": [
      {
-      "keyword": "kringle",
-      "store": "au",
-      "rank": 80,
-      "was": 61,
-      "popularity": 24
+      "keyword": "gaveliste",
+      "store": "no",
+      "rank": 23,
+      "was": 19,
+      "popularity": 32
      },
      {
-      "keyword": "lista regali",
-      "store": "it",
-      "rank": 70,
-      "was": 63,
-      "popularity": 30
+      "keyword": "往来",
+      "store": "cn",
+      "rank": 109,
+      "was": 99,
+      "popularity": 23
      }
     ],
     "top10List": [
@@ -601,7 +601,7 @@
     "next": {
      "priority": 3,
      "title": "Push “gaveliste” into the top 10 in Norway",
-     "why": "Presang is #21 for it (popularity 32), in the title. More ratings in that store is the next lever.",
+     "why": "Presang is #23 for it (popularity 32), in the title. More ratings in that store is the next lever.",
      "store": "no"
     }
    }
@@ -751,9 +751,9 @@
     ]
    },
    "ratings": {
-    "average": 4.59,
-    "count": 17,
-    "countries": 7
+    "average": 4.5,
+    "count": 14,
+    "countries": 6
    },
    "reviews": {
     "latest": [
@@ -1027,25 +1027,25 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-23",
+    "asOf": "2026-12-24",
     "week": {
      "downloads": 1,
-     "redownloads": 15,
-     "updates": 3,
+     "redownloads": 18,
+     "updates": 4,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 24,
-     "redownloads": 98,
-     "updates": 22,
+     "downloads": 25,
+     "redownloads": 99,
+     "updates": 23,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
-     "downloads": 11585,
-     "redownloads": 12129,
-     "updates": 11574,
+     "downloads": 11586,
+     "redownloads": 12133,
+     "updates": 11575,
      "purchases": 75,
      "proceeds": 2448.78
     },
@@ -1054,7 +1054,7 @@
      "month": [
       [
        "US",
-       6
+       7
       ],
       [
        "SE",
@@ -1116,7 +1116,7 @@
       ],
       [
        "US",
-       847
+       848
       ],
       [
        "BE",
@@ -1152,17 +1152,17 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-24T07:25:47Z",
+    "asOf": "2026-12-25T10:57:34Z",
     "onStore": true,
     "tracked": true,
     "keywords": 823,
-    "searched": 342,
+    "searched": 343,
     "stores": 20,
     "ranked": 57,
     "top10": 1,
     "top3": 0,
-    "visibility": 28.26,
-    "change7": 4,
+    "visibility": 25.71,
+    "change7": 3,
     "change30": null,
     "best": [
      {
@@ -1174,46 +1174,46 @@
      {
       "keyword": "percentage calculator",
       "store": "us",
-      "rank": 12,
+      "rank": 14,
       "popularity": 40
      },
      {
       "keyword": "porcentagem",
       "store": "br",
-      "rank": 11,
-      "popularity": 32
+      "rank": 14,
+      "popularity": 31
      }
     ],
     "up": [
      {
-      "keyword": "免税",
-      "store": "cn",
-      "rank": 52,
-      "was": 111,
-      "popularity": 51
+      "keyword": "percentage calculator",
+      "store": "gb",
+      "rank": 25,
+      "was": 206,
+      "popularity": 31
      },
      {
-      "keyword": "pourcentage",
-      "store": "fr",
-      "rank": 70,
-      "was": 206,
-      "popularity": 36
+      "keyword": "percentage calculator",
+      "store": "us",
+      "rank": 14,
+      "was": 18,
+      "popularity": 40
      }
     ],
     "down": [
      {
-      "keyword": "prozentrechner",
-      "store": "de",
-      "rank": 21,
-      "was": 13,
-      "popularity": 35
+      "keyword": "kalkulator",
+      "store": "no",
+      "rank": 158,
+      "was": 96,
+      "popularity": 66
      },
      {
-      "keyword": "calcul tva",
-      "store": "fr",
-      "rank": 137,
-      "was": 75,
-      "popularity": 39
+      "keyword": "打折",
+      "store": "cn",
+      "rank": 0,
+      "was": 31,
+      "popularity": 21
      }
     ],
     "top10List": [
@@ -1253,6 +1253,7 @@
      "verhouding @nl",
      "winstmarge @nl",
      "利润率 @cn",
+     "利益率の電卓 @jp",
      "小费与利润率 @cn",
      "掛け率 @jp"
     ],
@@ -1890,7 +1891,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-23",
+    "asOf": "2026-12-24",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -1899,9 +1900,9 @@
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 2,
-     "redownloads": 1,
-     "updates": 3,
+     "downloads": 0,
+     "redownloads": 0,
+     "updates": 2,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -1914,16 +1915,7 @@
     },
     "since": 2016,
     "countries": {
-     "month": [
-      [
-       "NO",
-       1
-      ],
-      [
-       "US",
-       1
-      ]
-     ],
+     "month": [],
      "allTime": [
       [
        "NO",
@@ -1939,7 +1931,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-24T07:29:11Z",
+    "asOf": "2026-12-25T11:01:11Z",
     "onStore": true,
     "tracked": true,
     "keywords": 572,
@@ -3090,7 +3082,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-23",
+    "asOf": "2026-12-24",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -3139,23 +3131,23 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-24T07:27:44Z",
+    "asOf": "2026-12-25T10:59:34Z",
     "onStore": true,
     "tracked": true,
     "keywords": 745,
-    "searched": 326,
+    "searched": 331,
     "stores": 11,
     "ranked": 4,
     "top10": 0,
     "top3": 0,
-    "visibility": 0.7,
+    "visibility": 0.73,
     "change7": null,
     "change30": null,
     "best": [
      {
       "keyword": "memory book",
       "store": "us",
-      "rank": 27,
+      "rank": 26,
       "popularity": 19
      }
     ],
@@ -3163,7 +3155,7 @@
      {
       "keyword": "memory book",
       "store": "us",
-      "rank": 27,
+      "rank": 26,
       "was": 0,
       "popularity": 19
      }
@@ -3940,7 +3932,7 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-23",
+    "asOf": "2026-12-24",
     "week": {
      "downloads": 0,
      "redownloads": 2,
@@ -4025,13 +4017,13 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-24T07:31:57Z",
+    "asOf": "2026-12-25T11:04:06Z",
     "onStore": true,
     "tracked": true,
     "keywords": 246,
     "searched": 154,
     "stores": 16,
-    "ranked": 1,
+    "ranked": 2,
     "top10": 0,
     "top3": 0,
     "visibility": 0,
@@ -4045,7 +4037,6 @@
      "abbina i numeri @it",
      "combina números @es",
      "matcha siffror @se",
-     "tal-match puslespil @dk",
      "tallmatch-puslespill @no",
      "tenfall @au",
      "tenfall @br",
