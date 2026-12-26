@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T22:57:52+00:00",
+ "generatedAt": "2026-12-26T23:05:47+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -388,14 +388,14 @@
     "currency": "NOK",
     "asOf": "2026-12-25",
     "week": {
-     "downloads": 3,
+     "downloads": 2,
      "redownloads": 1,
      "updates": 3,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 15,
+     "downloads": 14,
      "redownloads": 7,
      "updates": 16,
      "purchases": 0,
@@ -417,10 +417,6 @@
       ],
       [
        "AU",
-       1
-      ],
-      [
-       "CA",
        1
       ],
       [
@@ -1068,15 +1064,15 @@
     "asOf": "2026-12-25",
     "week": {
      "downloads": 1,
-     "redownloads": 20,
+     "redownloads": 19,
      "updates": 4,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 25,
-     "redownloads": 101,
-     "updates": 23,
+     "downloads": 22,
+     "redownloads": 98,
+     "updates": 22,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -1092,14 +1088,14 @@
      "month": [
       [
        "US",
-       7
-      ],
-      [
-       "SE",
-       4
+       6
       ],
       [
        "FR",
+       3
+      ],
+      [
+       "SE",
        3
       ],
       [
@@ -1120,10 +1116,6 @@
       ],
       [
        "IN",
-       1
-      ],
-      [
-       "IQ",
        1
       ],
       [
@@ -1939,7 +1931,7 @@
     "month": {
      "downloads": 0,
      "redownloads": 0,
-     "updates": 2,
+     "updates": 0,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -4139,7 +4131,7 @@
     "open": [
      {
       "number": 4,
-      "title": "A start on the hilltop, speed off the gold, and drops you can feel",
+      "title": "A start on the hilltop, speed off the gold, smooth take-offs and a calmer screen",
       "draft": false,
       "createdAt": "2026-12-26T22:20:47+00:00",
       "branch": "feel/speed-drop-start",
