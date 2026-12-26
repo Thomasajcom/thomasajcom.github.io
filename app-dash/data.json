@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T20:46:46+00:00",
+ "generatedAt": "2026-12-26T21:06:08+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4087,7 +4087,7 @@
     "open": [
      {
       "number": 1,
-      "title": "Ready for testing: store text, pictures and test notes, and blueberry soup in the horns",
+      "title": "Ready for testing: store text, App Store pictures and test notes",
       "draft": false,
       "createdAt": "2026-12-26T16:43:07+00:00",
       "branch": "setup/house-files",
@@ -4097,8 +4097,8 @@
     "local": {
      "branch": "claude/focused-shannon-5pcdve",
      "uncommitted": 2,
-     "uncommittedHours": 20,
-     "behind": 4,
+     "uncommittedHours": 21,
+     "behind": 0,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -4121,11 +4121,6 @@
      "level": "info",
      "kind": "release",
      "text": "1.0.0 is in progress on claude/focused-shannon-5pcdve, not yet on App Store Connect."
-    },
-    {
-     "level": "warn",
-     "kind": "repo",
-     "text": "Local claude/focused-shannon-5pcdve is 4 commits behind GitHub."
     },
     {
      "level": "info",
@@ -4243,8 +4238,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's claude/focused-shannon-5pcdve matches GitHub",
-     "state": "fail",
-     "detail": "4 behind, 0 ahead."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "pushed",
@@ -4298,18 +4293,13 @@
    ],
    "recommendations": [
     {
-     "priority": 4,
-     "title": "Sync Viking Row's local claude/focused-shannon-5pcdve",
-     "why": "It is 4 commits behind GitHub."
-    },
-    {
      "priority": 5,
      "title": "Commit or discard the 2 uncommitted files in Viking Row",
      "why": "They sit on claude/focused-shannon-5pcdve and are in no commit."
     },
     {
      "priority": 5,
-     "title": "Review “Ready for testing: store text, pictures and test notes, and blueberry soup in the horns” in Viking Row",
+     "title": "Review “Ready for testing: store text, App Store pictures and test notes” in Viking Row",
      "why": "#1 has been open since 2026-12-26."
     },
     {
