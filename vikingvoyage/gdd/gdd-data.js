@@ -681,7 +681,9 @@ window.GDD = {
         { s: "decided", t: "The map never forces an elite on you. There is always another route.", why: "You cannot flee a fight, so an elite must be a gamble you chose.", see: ["enemies"] },
         { s: "decided", t: "The map shows when somebody you know is waiting.", why: "You cannot flee, so you should know that a rival is there.", see: ["events", "elites"] },
         { s: "decided", t: "On the voyage out, elites only appear after the middle port.", why: "By then you have a few new cards and a chance to repair, so the gamble is a fair one.", see: ["enemies"] },
-        { s: "decided", t: "A scout aboard shows the whole map. They also add an elite's special trick, a hint of what they carry, and where wanted things and taken people are.", why: "Knowing the whole way lets you plan it.", see: ["ship", "village", "enemies"] },
+        { s: "decided", t: "A scout aboard sees one or two stops further, never the whole map.", why: "You can plan a little, and the sea still surprises you.", see: ["ship", "village", "enemies"] },
+        { s: "decided", t: "A scout also adds an elite's special trick, a hint of what they carry, and where wanted things and taken people are. Nothing more.", why: "The scout already helps in every fight. More would make them impossible to leave at home.", see: ["ship", "village", "enemies"] },
+        { s: "decided", t: "What you have seen stays on the map, even if you lose the scout." },
         { s: "decided", t: "The voyage out never has more than one mythic encounter, and many voyages have none.", why: "There are only a few, and they should stay special.", see: ["events"] },
         { s: "decided", t: "Act III: 4–5 nodes, more mythic, shaped by the saga's prize. Slightly harder, while good preparation feels powerful." },
         { s: "decided", t: "Act III has exactly one haven. It repairs and refits, but cannot lift curses." },
@@ -689,13 +691,13 @@ window.GDD = {
         { s: "risk", t: "Eight node types is a lot for one person. Four need depth early; the rare four can each start as one strong example." },
         { s: "risk", t: "Every Act III node must land. It must not feel like recycled Act I fights." },
         { s: "risk", t: "About half the stops are fights and most choices offer two routes. The map must not end up offering only fights." },
-        { s: "risk", t: "The scout shows the whole map and helps in every fight. If nobody dares to leave them at home, let them see only part of the way.", see: ["ship"] },
         { s: "risk", t: "Without a scout, choosing a route can feel like guessing. What the next stops show has to be enough for a real choice." },
         { s: "risk", t: "Careful players may never fight an elite and so miss the rarest artifacts. The reward is hidden, so players must learn early what elites carry." },
         { s: "decided", t: "The first version has no small coastal raids.", why: "It has plenty of other stops, and a mini raid could make the real raid feel less special.", see: ["production"] },
         { s: "open", t: "How rare are small coastal raids?", tag: "Later" },
         { s: "open", t: "What happens in a small coastal raid?", tag: "Later" }
-      ]
+      ],
+      numbers: ["How many stops further a scout sees: one or two"]
     },
 
     {

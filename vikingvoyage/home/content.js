@@ -192,7 +192,7 @@ window.HOME = {
  "crew": [
   [
    "Scout",
-   "Sees the whole map, and which part of your ship the next blow is meant for.",
+   "Sees further on the map, and which part of your ship the next blow is meant for.",
    "watchtower"
   ],
   [
