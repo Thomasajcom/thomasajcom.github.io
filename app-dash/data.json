@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T16:43:30+00:00",
+ "generatedAt": "2026-12-26T20:46:46+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -499,17 +499,17 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-25T08:00:30Z",
+    "asOf": "2026-12-26T07:15:15Z",
     "onStore": true,
     "tracked": true,
     "keywords": 379,
     "searched": 215,
     "stores": 20,
-    "ranked": 27,
+    "ranked": 23,
     "top10": 1,
     "top3": 1,
-    "visibility": 12.65,
-    "change7": 29,
+    "visibility": 13.21,
+    "change7": 35,
     "change30": null,
     "best": [
      {
@@ -527,7 +527,7 @@
      {
       "keyword": "gift list",
       "store": "gb",
-      "rank": 45,
+      "rank": 36,
       "popularity": 49
      }
     ],
@@ -542,7 +542,7 @@
      {
       "keyword": "gift list",
       "store": "gb",
-      "rank": 45,
+      "rank": 36,
       "was": 116,
       "popularity": 49
      }
@@ -556,11 +556,11 @@
       "popularity": 32
      },
      {
-      "keyword": "往来",
-      "store": "cn",
-      "rank": 109,
-      "was": 99,
-      "popularity": 23
+      "keyword": "kringle",
+      "store": "au",
+      "rank": 86,
+      "was": 58,
+      "popularity": 24
      }
     ],
     "top10List": [
@@ -1152,17 +1152,17 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-25T10:57:34Z",
+    "asOf": "2026-12-26T07:26:15Z",
     "onStore": true,
     "tracked": true,
     "keywords": 823,
     "searched": 343,
     "stores": 20,
-    "ranked": 57,
+    "ranked": 59,
     "top10": 1,
     "top3": 0,
-    "visibility": 25.71,
-    "change7": 3,
+    "visibility": 26.43,
+    "change7": 5,
     "change30": null,
     "best": [
      {
@@ -1174,39 +1174,39 @@
      {
       "keyword": "percentage calculator",
       "store": "us",
-      "rank": 14,
+      "rank": 19,
       "popularity": 40
      },
      {
-      "keyword": "porcentagem",
-      "store": "br",
-      "rank": 14,
-      "popularity": 31
+      "keyword": "mehrwertsteuer rechner",
+      "store": "de",
+      "rank": 15,
+      "popularity": 27
      }
     ],
     "up": [
      {
-      "keyword": "percentage calculator",
-      "store": "gb",
-      "rank": 25,
-      "was": 206,
-      "popularity": 31
+      "keyword": "kalkulator",
+      "store": "no",
+      "rank": 41,
+      "was": 96,
+      "popularity": 66
      },
      {
-      "keyword": "percentage calculator",
-      "store": "us",
-      "rank": 14,
-      "was": 18,
-      "popularity": 40
+      "keyword": "calculadora porcentagem",
+      "store": "br",
+      "rank": 21,
+      "was": 55,
+      "popularity": 31
      }
     ],
     "down": [
      {
-      "keyword": "kalkulator",
-      "store": "no",
-      "rank": 158,
-      "was": 96,
-      "popularity": 66
+      "keyword": "porcentagem",
+      "store": "br",
+      "rank": 19,
+      "was": 12,
+      "popularity": 31
      },
      {
       "keyword": "打折",
@@ -1229,7 +1229,7 @@
      "juomaraha @fi",
      "kateprosentti @fi",
      "mva kalkulator @no",
-     "percent calculator @cn",
+     "percent calculator @us",
      "procent calculator @nl",
      "procent räknare @se",
      "procent van @nl",
@@ -1243,7 +1243,6 @@
      "prosentkalkulator @no",
      "prosentvis @no",
      "prozent taschenrechner @de",
-     "prozente @de",
      "przecena @pl",
      "pålägg @se",
      "påslag @no",
@@ -1931,7 +1930,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-25T11:01:11Z",
+    "asOf": "2026-12-26T07:29:49Z",
     "onStore": true,
     "tracked": true,
     "keywords": 572,
@@ -3131,35 +3130,20 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-25T10:59:34Z",
+    "asOf": "2026-12-26T07:28:16Z",
     "onStore": true,
     "tracked": true,
     "keywords": 745,
     "searched": 331,
     "stores": 11,
-    "ranked": 4,
+    "ranked": 2,
     "top10": 0,
     "top3": 0,
-    "visibility": 0.73,
+    "visibility": 0,
     "change7": null,
     "change30": null,
-    "best": [
-     {
-      "keyword": "memory book",
-      "store": "us",
-      "rank": 26,
-      "popularity": 19
-     }
-    ],
-    "up": [
-     {
-      "keyword": "memory book",
-      "store": "us",
-      "rank": 26,
-      "was": 0,
-      "popularity": 19
-     }
-    ],
+    "best": [],
+    "up": [],
     "down": [],
     "top10List": [],
     "top10Rare": [
@@ -4017,13 +4001,13 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-25T11:04:06Z",
+    "asOf": "2026-12-26T07:32:35Z",
     "onStore": true,
     "tracked": true,
     "keywords": 246,
     "searched": 154,
     "stores": 16,
-    "ranked": 2,
+    "ranked": 1,
     "top10": 0,
     "top3": 0,
     "visibility": 0,
@@ -4037,6 +4021,7 @@
      "abbina i numeri @it",
      "combina números @es",
      "matcha siffror @se",
+     "tal-match puslespil @dk",
      "tallmatch-puslespill @no",
      "tenfall @au",
      "tenfall @br",
@@ -4097,12 +4082,12 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "claude/focused-shannon-5pcdve",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-26T15:00:48+00:00",
+    "lastCommitAt": "2026-12-26T18:51:22+00:00",
     "merged": [],
     "open": [
      {
       "number": 1,
-      "title": "Ready for testing: store text, App Store pictures and test notes",
+      "title": "Ready for testing: store text, pictures and test notes, and blueberry soup in the horns",
       "draft": false,
       "createdAt": "2026-12-26T16:43:07+00:00",
       "branch": "setup/house-files",
@@ -4112,8 +4097,8 @@
     "local": {
      "branch": "claude/focused-shannon-5pcdve",
      "uncommitted": 2,
-     "uncommittedHours": 16,
-     "behind": 0,
+     "uncommittedHours": 20,
+     "behind": 4,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -4136,6 +4121,11 @@
      "level": "info",
      "kind": "release",
      "text": "1.0.0 is in progress on claude/focused-shannon-5pcdve, not yet on App Store Connect."
+    },
+    {
+     "level": "warn",
+     "kind": "repo",
+     "text": "Local claude/focused-shannon-5pcdve is 4 commits behind GitHub."
     },
     {
      "level": "info",
@@ -4253,8 +4243,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's claude/focused-shannon-5pcdve matches GitHub",
-     "state": "pass",
-     "detail": ""
+     "state": "fail",
+     "detail": "4 behind, 0 ahead."
     },
     {
      "key": "pushed",
@@ -4308,13 +4298,18 @@
    ],
    "recommendations": [
     {
+     "priority": 4,
+     "title": "Sync Viking Row's local claude/focused-shannon-5pcdve",
+     "why": "It is 4 commits behind GitHub."
+    },
+    {
      "priority": 5,
      "title": "Commit or discard the 2 uncommitted files in Viking Row",
      "why": "They sit on claude/focused-shannon-5pcdve and are in no commit."
     },
     {
      "priority": 5,
-     "title": "Review “Ready for testing: store text, App Store pictures and test notes” in Viking Row",
+     "title": "Review “Ready for testing: store text, pictures and test notes, and blueberry soup in the horns” in Viking Row",
      "why": "#1 has been open since 2026-12-26."
     },
     {
