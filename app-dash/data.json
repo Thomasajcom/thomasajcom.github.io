@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T21:06:08+00:00",
+ "generatedAt": "2026-12-26T21:42:25+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -834,7 +834,7 @@
      "aheadOfBase": 0,
      "comparedTo": "master",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 2
     }
    },
    "readiness": {
@@ -2883,7 +2883,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 2
     }
    },
    "readiness": {
@@ -4106,7 +4106,7 @@
      "aheadOfBase": 0,
      "comparedTo": "claude/focused-shannon-5pcdve",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 2
     }
    },
    "readiness": null,
