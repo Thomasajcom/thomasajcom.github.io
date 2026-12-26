@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T22:41:21+00:00",
+ "generatedAt": "2026-12-26T22:57:52+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -11,16 +11,8 @@
   },
   {
    "priority": 2,
-   "title": "Finish setting up 100% 3.1.1 on App Store Connect",
-   "why": "It cannot be submitted until this is done: bring the listing on App Store Connect in line with the repository. Build 6 is still the one selected for the version, so select build 7 before you submit.",
-   "apps": [
-    "percent"
-   ]
-  },
-  {
-   "priority": 2,
-   "title": "Test build 7 of 100% 3.1.1",
-   "why": "The build is on TestFlight. Submitting waits for the setup.",
+   "title": "Test build 7 of 100% 3.1.1, then submit it for review",
+   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
    "apps": [
     "percent"
    ]
@@ -37,6 +29,14 @@
    "priority": 2,
    "title": "Finish setting up Regrocer 1.0 on App Store Connect",
    "why": "It cannot be submitted until this is done: add screenshots, answer the age rating questions, add contact details for App Review, create the purchases the app sells.",
+   "apps": [
+    "regrocer"
+   ]
+  },
+  {
+   "priority": 2,
+   "title": "Test build 2 of Regrocer 1.0",
+   "why": "The build is on TestFlight. Submitting waits for the setup.",
    "apps": [
     "regrocer"
    ]
@@ -653,8 +653,10 @@
      "• ASSISTANT. Long chats keep working without having to clear them. The = key no longer crashes, and sums you type get a result card.",
      "• FAVORITES AND DEFAULTS. Favorited converters open properly from the Favorites tab. Saved defaults land in the right field.",
      "• HISTORY. Save on a calculation now puts it under Saved, where it is kept.",
+     "• SAVED TO HISTORY. The message is now a small box around its words, with a strip in the accent color you picked.",
      "• CATEGORY ORDER. The order you give your categories survives a relaunch and a language change.",
      "• YOUR LANGUAGE. If you picked an app language in Settings, every screen follows it.",
+     "• SETTINGS. Tap anywhere on a row to pick a language, not only on the words. The same goes for System default under Currency.",
      "• PURCHASES. The Pro screen tells you when a purchase or restore fails, is waiting for approval, or finds nothing to restore.",
      "• MY OTHER APPS. A new card in Settings shows the other apps I have made. Needs iOS 26 or later.",
      "• RATINGS. After you have copied a few results, the app may ask for a rating with Apple's own prompt. It asks at most once per version."
@@ -668,7 +670,7 @@
      "testflight": "READY_FOR_BETA_TESTING",
      "lacks": []
     },
-    "selected": "6",
+    "selected": "7",
     "nextAction": "Prepare metadata and submit for review.",
     "blockers": []
    },
@@ -870,19 +872,13 @@
    },
    "readiness": {
     "version": "3.1.1",
-    "todo": [
-     {
-      "key": "listing",
-      "title": "Bring the listing on App Store Connect in line with the repository",
-      "detail": "They differ: What's New in 20 languages."
-     }
-    ],
-    "attached": false
+    "todo": [],
+    "attached": true
    },
    "status": {
     "level": "move",
-    "label": "Not ready to submit",
-    "step": "3.1.1 cannot be submitted yet: 1 thing to set up on App Store Connect. Build 7 is in TestFlight, but build 6 is the one selected.",
+    "label": "Ready to test",
+    "step": "Test build 7 in TestFlight, then submit 3.1.1 for review.",
     "onStore": true
    },
    "attention": [
@@ -890,11 +886,6 @@
      "level": "warn",
      "kind": "release",
      "text": "3.1.1 has build 7 uploaded but is not submitted for review."
-    },
-    {
-     "level": "warn",
-     "kind": "release",
-     "text": "3.1.1 cannot be submitted yet: 1 thing to set up on App Store Connect."
     }
    ],
    "errors": [],
@@ -1063,13 +1054,8 @@
    "recommendations": [
     {
      "priority": 2,
-     "title": "Finish setting up 100% 3.1.1 on App Store Connect",
-     "why": "It cannot be submitted until this is done: bring the listing on App Store Connect in line with the repository. Build 6 is still the one selected for the version, so select build 7 before you submit."
-    },
-    {
-     "priority": 2,
-     "title": "Test build 7 of 100% 3.1.1",
-     "why": "The build is on TestFlight. Submitting waits for the setup."
+     "title": "Test build 7 of 100% 3.1.1, then submit it for review",
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     },
     {
      "priority": 5,
@@ -2710,7 +2696,9 @@
      "• THE SCRAPBOOK. Quotes and the fridge door share the third tab now. Tap a tag on the thread, or pull it down, to switch.",
      "• QUOTES WITH GROWN-UPS IN THEM. Add the question that made the answer funny. Any line of a quote can be spoken by someone who isn't one of the kids.",
      "• PHOTOS, FULL SCREEN. Tap a photo on any keepsake to see it large. Pinch to zoom, double-tap to zoom in.",
+     "• ONE PRICE, ONCE. Little Knots Pro is a single purchase now, yours forever. The weekly, monthly and yearly plans are gone. What's free stays free.",
      "• LOOSE ENDS TIED. Editing a memory no longer shifts an approximate date, and screens catch up straight after a save. Changing the theme or appearance no longer closes the app.",
+     "• NOTIFICATIONS OPEN THE APP. Tapping a notification takes you to the thread or the fridge door, and no longer closes the app.",
      "• RATE LITTLE KNOTS. A new row in the app's settings takes you to the App Store to rate it or write a review."
     ],
     "notesSource": "App Store Connect",
@@ -2722,7 +2710,7 @@
      "testflight": "IN_BETA_TESTING",
      "lacks": []
     },
-    "selected": "29",
+    "selected": "30",
     "nextAction": "Prepare metadata and submit for review.",
     "blockers": []
    },
@@ -2952,19 +2940,13 @@
    },
    "readiness": {
     "version": "1.1.0",
-    "todo": [
-     {
-      "key": "listing",
-      "title": "Bring the listing on App Store Connect in line with the repository",
-      "detail": "They differ: description in 11 languages, What's New in 11 languages."
-     }
-    ],
-    "attached": false
+    "todo": [],
+    "attached": true
    },
    "status": {
     "level": "move",
-    "label": "Not ready to submit",
-    "step": "1.1.0 cannot be submitted yet: 1 thing to set up on App Store Connect. Build 30 is in TestFlight, but build 29 is the one selected.",
+    "label": "Ready to test",
+    "step": "Test build 30 in TestFlight, then submit 1.1.0 for review.",
     "onStore": true
    },
    "attention": [
@@ -2972,11 +2954,6 @@
      "level": "warn",
      "kind": "release",
      "text": "1.1.0 has build 30 uploaded but is not submitted for review."
-    },
-    {
-     "level": "warn",
-     "kind": "release",
-     "text": "1.1.0 cannot be submitted yet: 1 thing to set up on App Store Connect."
     }
    ],
    "errors": [],
@@ -3145,13 +3122,8 @@
    "recommendations": [
     {
      "priority": 2,
-     "title": "Finish setting up Little Knots 1.1.0 on App Store Connect",
-     "why": "It cannot be submitted until this is done: bring the listing on App Store Connect in line with the repository. Build 29 is still the one selected for the version, so select build 30 before you submit."
-    },
-    {
-     "priority": 2,
-     "title": "Test build 30 of Little Knots 1.1.0",
-     "why": "The build is on TestFlight. Submitting waits for the setup."
+     "title": "Test build 30 of Little Knots 1.1.0, then submit it for review",
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     },
     {
      "priority": 5,
@@ -4193,7 +4165,7 @@
     "local": {
      "branch": "claude/focused-shannon-5pcdve",
      "uncommitted": 2,
-     "uncommittedHours": 22,
+     "uncommittedHours": 23,
      "behind": 0,
      "ahead": 0,
      "unpushed": 0,
