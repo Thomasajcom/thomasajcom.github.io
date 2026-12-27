@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T22:10:14+00:00",
+ "generatedAt": "2026-12-27T22:14:21+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -2638,45 +2638,120 @@
      "• THE SCRAPBOOK. Quotes and the fridge door share the third tab now. Tap a tag on the thread, or pull it down, to switch.",
      "• QUOTES WITH GROWN-UPS IN THEM. Add the question that made the answer funny. Any line of a quote can be spoken by someone who isn't one of the kids.",
      "• PHOTOS, FULL SCREEN. Tap a photo on any keepsake to see it large. Pinch to zoom, double-tap to zoom in.",
-     "• ONE PRICE, ONCE. Little Knots Pro is a single purchase now, yours forever. The weekly, monthly and yearly plans are gone. What's free stays free.",
      "• LOOSE ENDS TIED. Editing a memory no longer shifts an approximate date, and screens catch up straight after a save. Changing the theme or appearance no longer closes the app.",
      "• NOTIFICATIONS OPEN THE APP. Tapping a notification takes you to the thread or the fridge door, and no longer closes the app.",
      "• RATE LITTLE KNOTS. A new row in the app's settings takes you to the App Store to rate it or write a review."
     ],
     "notesSource": "App Store Connect",
     "build": {
-     "id": "712452d4-a20b-4a78-822f-2d7ef130fb23",
-     "number": "30",
-     "uploadedAt": "2026-12-26T22:34:53+00:00",
+     "id": "c1beeb50-8a5f-4ade-83ae-421f495cb4e8",
+     "number": "31",
+     "uploadedAt": "2026-12-27T22:12:41+00:00",
      "processing": "VALID",
      "testflight": "IN_BETA_TESTING",
-     "lacks": [
-      {
-       "number": 64,
-       "title": "Little Knots Pro keeps its weekly, monthly and yearly plans"
-      }
-     ]
+     "lacks": []
     },
-    "selected": "30",
+    "selected": "31",
     "nextAction": "Prepare metadata and submit for review.",
     "blockers": []
    },
    "inDevelopment": null,
    "latestBuild": {
     "version": "1.1.0",
-    "number": "30",
-    "uploadedAt": "2026-12-26T22:34:53+00:00",
+    "number": "31",
+    "uploadedAt": "2026-12-27T22:12:41+00:00",
     "testflight": "IN_BETA_TESTING"
    },
    "test": {
     "version": "1.1.0",
-    "build": "30",
-    "uploadedAt": "2026-12-26T22:34:53+00:00",
+    "build": "31",
+    "uploadedAt": "2026-12-27T22:12:41+00:00",
     "inTestFlight": true,
     "link": "https://beta.itunes.apple.com/v1/app/6779225089",
     "source": "the TestFlight notes",
     "onTestFlight": true,
-    "items": []
+    "items": [
+     {
+      "title": "UPDATING FROM 1.0.0",
+      "detail": "Install this build over 1.0.0 without deleting it. Every child, memory, quote, photo and video should still be there, with nothing to set up."
+     },
+     {
+      "title": "THE GEAR'S BADGE",
+      "detail": "The Timeline's gear should wear a red badge, and Settings should list \"What's new\" first, with Version 1.1.0 and a NEW mark. Close it. The badge should be gone for good."
+     },
+     {
+      "title": "A FRESH INSTALL",
+      "detail": "Delete the app, install this build and add a child. The gear should have no badge."
+     },
+     {
+      "title": "THE SCRAPBOOK SWITCH",
+      "detail": "On the Scrapbook tab, tap the tag that hangs short, then pull the other down. Each should switch between Quotes and Fridge door, the chosen tag low and straight."
+     },
+     {
+      "title": "HANG ONE DRAWING",
+      "detail": "On the door, tap \"Scan it\" (the first scan asks for the camera) or \"Choose photos\". A tap just above or below the words should work. Add a title and their words, and tap \"Hang it up\". It should hang under a magnet in that child's color."
+     },
+     {
+      "title": "CAMERA OFF",
+      "detail": "With Little Knots' camera off in iOS Settings, \"Scan it\" should offer \"Open Settings\" and \"Choose photos\", both working."
+     },
+     {
+      "title": "HANG SEVERAL AT ONCE",
+      "detail": "Choose several photos and tap \"Hang them up\" twice, fast. Each should become one piece, dated the day it was taken, whatever the time zone. With \"These are all one piece\" on, one piece should hold them all."
+     },
+     {
+      "title": "ON THE THREAD TOO",
+      "detail": "A piece hung with \"Hang on the thread too\" off should stay off the Timeline. Its options button on the door should put it on the thread and take it off. The door should keep it."
+     },
+     {
+      "title": "LOOK AT A PIECE",
+      "detail": "A piece tapped on the door should open full screen. Pinch, double-tap to zoom in and out, and swipe to the next, also after zooming one photo and tapping another thumbnail. Share, Edit and Delete should work."
+     },
+     {
+      "title": "DOORS AND SECTIONS",
+      "detail": "Pick a child above the door. Pieces should be grouped by age, one dated on a birthday under the new age. Pick Everyone. By year. The top right button should switch to a compact grid and back. The quote wall should have the same dividers."
+     },
+     {
+      "title": "FROM THE PASSPORT",
+      "detail": "\"Fridge door\" on a child on the Family tab should open that child's door in the Scrapbook."
+     },
+     {
+      "title": "THE FREE DOOR",
+      "detail": "Without Pro, hang twelve pieces, then try a thirteenth. Little Knots Pro should be offered instead of the form. The twelve should still open, edit and delete."
+     },
+     {
+      "title": "A QUOTE WITH A GROWN-UP",
+      "detail": "Pin a quote and tap \"Add another voice\". With only one child the line starts as \"Who?\". Type: a hint should say to tap it, with saving shut until you do, in Edit too. Give it to \"Someone else…\", say Dad, and move it up. Both lines should save in that order, with Dad among the speakers next time."
+     },
+     {
+      "title": "PHOTOS ON A KEEPSAKE",
+      "detail": "A photo tapped on a memory should open full screen and zoom as on the door."
+     },
+     {
+      "title": "FUZZY DATES",
+      "detail": "Open Edit on a memory dated \"around\" a month and tap Cancel. It should close without asking, the date unchanged."
+     },
+     {
+      "title": "AFTER A SAVE",
+      "detail": "Change a memory's title from its keepsake: the header should follow at once. Log a milestone from Catch up: it should leave the checklist at once."
+     },
+     {
+      "title": "RATE LITTLE KNOTS",
+      "detail": "Tap \"Rate Little Knots\" under About in Settings. Its App Store page should open, ready to rate. Switch back. Settings should look the same."
+     },
+     {
+      "title": "THEMES",
+      "detail": "In Settings, tap Auto, Light and Dark, and with Pro each theme. Settings should follow at once."
+     },
+     {
+      "title": "TAPPING A NOTIFICATION",
+      "detail": "Add memories from a year ago tomorrow and the day after that. Turn on \"On this day\" in Settings and allow notifications. One should come at 9 each day. Tap the first with the app in the background, the second after swiping it away. The Timeline should open and stay open."
+     },
+     {
+      "title": "WITH A PARTNER",
+      "detail": "Share the family with a second phone on this build. A piece hung on one should appear on the other's fridge door. Off the thread, its notification should name the fridge door, not a memory, and open it. A phone on 1.0.0 shows it as a milestone until it updates."
+     }
+    ]
    },
    "ratings": null,
    "reviews": null,
@@ -2787,11 +2862,11 @@
     ],
     "open": [
      {
-      "number": 63,
-      "title": "Build number: 30 is recorded as the last upload",
+      "number": 65,
+      "title": "Build number: 31 is recorded as the last upload",
       "draft": false,
-      "createdAt": "2026-12-26T22:34:40+00:00",
-      "branch": "orchestrator/build-30",
+      "createdAt": "2026-12-27T22:10:53+00:00",
+      "branch": "orchestrator/build-31",
       "base": "main"
      }
     ],
@@ -2807,31 +2882,25 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "readiness": {
     "version": "1.1.0",
-    "todo": [
-     {
-      "key": "build",
-      "title": "Upload a new build",
-      "detail": "Build 30 lacks “Little Knots Pro keeps its weekly, monthly and yearly plans” (#64)."
-     }
-    ],
+    "todo": [],
     "attached": true
    },
    "status": {
     "level": "move",
-    "label": "New build needed",
-    "step": "Upload a new build, then test it and submit 1.1.0. Build 30 lacks “Little Knots Pro keeps its weekly, monthly and yearly plans” (#64).",
+    "label": "Ready to test",
+    "step": "Test build 31 in TestFlight, then submit 1.1.0 for review.",
     "onStore": true
    },
    "attention": [
     {
      "level": "warn",
      "kind": "release",
-     "text": "1.1.0 needs a new build. Build 30 lacks “Little Knots Pro keeps its weekly, monthly and yearly plans” (#64)."
+     "text": "1.1.0 has build 31 uploaded but is not submitted for review."
     }
    ],
    "errors": [],
@@ -3000,13 +3069,13 @@
    "recommendations": [
     {
      "priority": 2,
-     "title": "Upload a new build of Little Knots 1.1.0",
-     "why": "Build 30 lacks “Little Knots Pro keeps its weekly, monthly and yearly plans” (#64), merged after it was uploaded. Test and submit the new build instead. Build 30 is still the one selected for the version, so select the new build before you submit."
+     "title": "Test build 31 of Little Knots 1.1.0, then submit it for review",
+     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
     },
     {
      "priority": 5,
-     "title": "Review “Build number: 30 is recorded as the last upload” in Little Knots",
-     "why": "#63 has been open since 2026-12-26."
+     "title": "Review “Build number: 31 is recorded as the last upload” in Little Knots",
+     "why": "#65 has been open since 2026-12-27."
     }
    ],
    "numbers": {
