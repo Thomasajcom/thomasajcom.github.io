@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T23:05:47+00:00",
+ "generatedAt": "2026-12-27T06:30:55+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4157,7 +4157,7 @@
     "local": {
      "branch": "claude/focused-shannon-5pcdve",
      "uncommitted": 2,
-     "uncommittedHours": 23,
+     "uncommittedHours": 24,
      "behind": 0,
      "ahead": 0,
      "unpushed": 0,
@@ -4312,8 +4312,8 @@
      "key": "committed",
      "group": "Git",
      "title": "Nothing sits uncommitted for more than a day",
-     "state": "pass",
-     "detail": ""
+     "state": "fail",
+     "detail": "2 files uncommitted on claude/focused-shannon-5pcdve, the oldest for 1 days."
     },
     {
      "key": "pr-base",
