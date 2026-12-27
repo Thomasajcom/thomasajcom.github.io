@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T13:34:27+00:00",
+ "generatedAt": "2026-12-27T21:49:58+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -166,16 +166,7 @@
       "base": "master"
      }
     ],
-    "open": [
-     {
-      "number": 184,
-      "title": "Presang Plus is one purchase, with no subscription",
-      "draft": false,
-      "createdAt": "2026-12-24T23:44:46+00:00",
-      "branch": "plus-once",
-      "base": "master"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "master",
      "uncommitted": 0,
@@ -377,34 +368,29 @@
      "priority": 2,
      "title": "Test build 5302 of Presang 1.1.1, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
-    },
-    {
-     "priority": 5,
-     "title": "Review “Presang Plus is one purchase, with no subscription” in Presang",
-     "why": "#184 has been open since 2026-12-24."
     }
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-25",
+    "asOf": "2026-12-26",
     "week": {
-     "downloads": 2,
+     "downloads": 3,
      "redownloads": 1,
-     "updates": 3,
+     "updates": 4,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 14,
+     "downloads": 15,
      "redownloads": 7,
-     "updates": 16,
+     "updates": 17,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
-     "downloads": 508,
+     "downloads": 509,
      "redownloads": 114,
-     "updates": 124,
+     "updates": 125,
      "purchases": 1,
      "proceeds": 0.0
     },
@@ -413,7 +399,7 @@
      "month": [
       [
        "JP",
-       8
+       9
       ],
       [
        "AU",
@@ -459,7 +445,7 @@
       ],
       [
        "JP",
-       10
+       11
       ],
       [
        "CN",
@@ -1054,24 +1040,24 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-25",
+    "asOf": "2026-12-26",
     "week": {
      "downloads": 1,
-     "redownloads": 19,
+     "redownloads": 22,
      "updates": 4,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 22,
-     "redownloads": 98,
+     "redownloads": 101,
      "updates": 22,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
      "downloads": 11586,
-     "redownloads": 12135,
+     "redownloads": 12138,
      "updates": 11575,
      "purchases": 75,
      "proceeds": 2448.78
@@ -1692,16 +1678,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 119,
-      "title": "One purchase, paid once: no more yearly and monthly plans",
-      "draft": false,
-      "createdAt": "2026-12-24T23:18:25+00:00",
-      "branch": "forever-only",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -1903,16 +1880,11 @@
      "priority": 2,
      "title": "Test build 14 of Flat Is Fine 1.1.0, then submit it for review",
      "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
-    },
-    {
-     "priority": 5,
-     "title": "Review “One purchase, paid once: no more yearly and monthly plans” in Flat Is Fine",
-     "why": "#119 has been open since 2026-12-24."
     }
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-25",
+    "asOf": "2026-12-26",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -2367,16 +2339,7 @@
       "base": "main"
      }
     ],
-    "open": [
-     {
-      "number": 143,
-      "title": "Regrocer Pro is one purchase, with no subscription",
-      "draft": false,
-      "createdAt": "2026-12-24T22:37:06+00:00",
-      "branch": "pro-once",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -2609,11 +2572,6 @@
      "priority": 2,
      "title": "Test build 2 of Regrocer 1.0",
      "why": "The build is on TestFlight. Submitting waits for the setup."
-    },
-    {
-     "priority": 5,
-     "title": "Review “Regrocer Pro is one purchase, with no subscription” in Regrocer",
-     "why": "#143 has been open since 2026-12-24."
     }
    ],
    "numbers": null,
@@ -2899,6 +2857,14 @@
     ],
     "open": [
      {
+      "number": 64,
+      "title": "Little Knots Pro keeps its weekly, monthly and yearly plans",
+      "draft": false,
+      "createdAt": "2026-12-27T21:48:02+00:00",
+      "branch": "keep-the-plans",
+      "base": "main"
+     },
+     {
       "number": 63,
       "title": "Build number: 30 is recorded as the last upload",
       "draft": false,
@@ -2919,7 +2885,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 1
     }
    },
    "readiness": {
@@ -3111,13 +3077,13 @@
     },
     {
      "priority": 5,
-     "title": "Review “Build number: 30 is recorded as the last upload” in Little Knots",
+     "title": "Go through the 2 open pull requests in Little Knots",
      "why": "#63 has been open since 2026-12-26."
     }
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-25",
+    "asOf": "2026-12-26",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -3967,7 +3933,7 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-25",
+    "asOf": "2026-12-26",
     "week": {
      "downloads": 0,
      "redownloads": 2,
@@ -4120,7 +4086,17 @@
    "inDevelopment": {
     "version": "1.0.0",
     "where": "claude/focused-shannon-5pcdve",
-    "notes": []
+    "notes": [
+     "The first voyage. Mind the wolf.",
+     "• ONE THUMB. Tap when the gold lights up and the whole crew shouts RO!",
+     "• RO! RO! RO! Row on the gold to knit the word ROW, pick a road into the sky and tap like mad. How long can you hold her up?",
+     "• CALL THE BIFROST. Ride the rainbow through nine realms of wool, when you are ready. Or stay for the secrets: every realm hides three.",
+     "• A COLD WOLF. Finish sagas, build the mead hall, and Granny knits Skoll one more thing to wear.",
+     "• PAID IN HERRING. One of them is red. The crew does not trust it.",
+     "• TEN SHIPS. One is a bathtub. One is a duck. All of them can be dyed.",
+     "• REAL KNITTING. Print Granny's Selbu star and make the pot holder.",
+     "• NO ADS. Not one."
+    ]
    },
    "latestBuild": null,
    "test": null,
@@ -4132,8 +4108,14 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "claude/focused-shannon-5pcdve",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-27T12:09:01+00:00",
+    "lastCommitAt": "2026-12-27T21:02:41+00:00",
     "merged": [
+     {
+      "number": 1,
+      "title": "Ready for testing: store text, App Store pictures and test notes",
+      "mergedAt": "2026-12-27T19:06:42+00:00",
+      "base": "claude/focused-shannon-5pcdve"
+     },
      {
       "number": 3,
       "title": "Films: no freeze, smoother and a third of the size, and shared as Wolf and Wool",
@@ -4147,21 +4129,12 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 1,
-      "title": "Ready for testing: store text, App Store pictures and test notes",
-      "draft": false,
-      "createdAt": "2026-12-26T16:43:07+00:00",
-      "branch": "setup/house-files",
-      "base": "claude/focused-shannon-5pcdve"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "claude/focused-shannon-5pcdve",
-     "uncommitted": 2,
+     "uncommitted": 1,
      "uncommittedHours": 24,
-     "behind": 1,
+     "behind": 0,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -4186,14 +4159,9 @@
      "text": "1.0.0 is in progress on claude/focused-shannon-5pcdve, not yet on App Store Connect."
     },
     {
-     "level": "warn",
-     "kind": "repo",
-     "text": "Local claude/focused-shannon-5pcdve is 1 commits behind GitHub."
-    },
-    {
      "level": "info",
      "kind": "repo",
-     "text": "2 uncommitted files on claude/focused-shannon-5pcdve."
+     "text": "1 uncommitted files on claude/focused-shannon-5pcdve."
     }
    ],
    "errors": [],
@@ -4306,8 +4274,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's claude/focused-shannon-5pcdve matches GitHub",
-     "state": "fail",
-     "detail": "1 behind, 0 ahead."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "pushed",
@@ -4321,7 +4289,7 @@
      "group": "Git",
      "title": "Nothing sits uncommitted for more than a day",
      "state": "fail",
-     "detail": "2 files uncommitted on claude/focused-shannon-5pcdve, the oldest for 1 days."
+     "detail": "1 file uncommitted on claude/focused-shannon-5pcdve, the oldest for 1 days."
     },
     {
      "key": "pr-base",
@@ -4348,8 +4316,8 @@
      "key": "test-notes",
      "group": "Release",
      "title": "The next version has test notes in the repo",
-     "state": "fail",
-     "detail": "No metadata/version/1.0.0/test-notes.txt on claude/focused-shannon-5pcdve."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "testflight-notes",
@@ -4361,24 +4329,9 @@
    ],
    "recommendations": [
     {
-     "priority": 4,
-     "title": "Sync Viking Row's local claude/focused-shannon-5pcdve",
-     "why": "It is 1 commit behind GitHub."
-    },
-    {
      "priority": 5,
-     "title": "Commit or discard the 2 uncommitted files in Viking Row",
+     "title": "Commit or discard the 1 uncommitted file in Viking Row",
      "why": "They sit on claude/focused-shannon-5pcdve and are in no commit."
-    },
-    {
-     "priority": 5,
-     "title": "Review “Ready for testing: store text, App Store pictures and test notes” in Viking Row",
-     "why": "#1 has been open since 2026-12-26."
-    },
-    {
-     "priority": 5,
-     "title": "Write the test notes for Viking Row 1.0.0",
-     "why": "No metadata/version/1.0.0/test-notes.txt on claude/focused-shannon-5pcdve."
     }
    ],
    "numbers": null,
