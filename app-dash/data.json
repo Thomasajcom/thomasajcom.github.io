@@ -1,30 +1,6 @@
 {
- "generatedAt": "2026-12-27T22:14:21+00:00",
+ "generatedAt": "2026-12-27T23:10:22+00:00",
  "recommendations": [
-  {
-   "priority": 2,
-   "title": "Test build 5302 of Presang 1.1.1, then submit it for review",
-   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
-   "apps": [
-    "presang"
-   ]
-  },
-  {
-   "priority": 2,
-   "title": "Test build 7 of 100% 3.1.1, then submit it for review",
-   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
-   "apps": [
-    "percent"
-   ]
-  },
-  {
-   "priority": 2,
-   "title": "Test build 14 of Flat Is Fine 1.1.0, then submit it for review",
-   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
-   "apps": [
-    "flatisfine"
-   ]
-  },
   {
    "priority": 2,
    "title": "Finish setting up Regrocer 1.0 on App Store Connect",
@@ -39,6 +15,30 @@
    "why": "The build is on TestFlight. Submitting waits for the setup.",
    "apps": [
     "regrocer"
+   ]
+  },
+  {
+   "priority": 2,
+   "title": "Test build 31 of Little Knots 1.1.0, then submit it for review",
+   "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written.",
+   "apps": [
+    "knots"
+   ]
+  },
+  {
+   "priority": 5,
+   "title": "Review “Build number: 7 is recorded as the last upload” in 100%",
+   "why": "#100 has been open since 2026-12-26.",
+   "apps": [
+    "percent"
+   ]
+  },
+  {
+   "priority": 5,
+   "title": "Review “Build number: 31 is recorded as the last upload” in Little Knots",
+   "why": "#65 has been open since 2026-12-27.",
+   "apps": [
+    "knots"
    ]
   }
  ],
@@ -74,9 +74,9 @@
    },
    "pipeline": {
     "version": "1.1.1",
-    "state": "PREPARE_FOR_SUBMISSION",
-    "stateLabel": "Preparing for submission",
-    "stage": 3,
+    "state": "WAITING_FOR_REVIEW",
+    "stateLabel": "Waiting for review",
+    "stage": 4,
     "rejected": false,
     "createdAt": "2026-12-13T22:22:39+00:00",
     "notes": [
@@ -92,7 +92,7 @@
      "lacks": []
     },
     "selected": "5302",
-    "nextAction": "Prepare metadata and submit for review.",
+    "nextAction": "Wait for App Store review outcome.",
     "blockers": []
    },
    "inDevelopment": null,
@@ -182,24 +182,14 @@
      "worktrees": 1
     }
    },
-   "readiness": {
-    "version": "1.1.1",
-    "todo": [],
-    "attached": true
-   },
+   "readiness": null,
    "status": {
-    "level": "move",
-    "label": "Ready to test",
-    "step": "Test build 5302 in TestFlight, then submit 1.1.1 for review.",
+    "level": "progress",
+    "label": "Waiting for review",
+    "step": "1.1.1 is with Apple. Nothing to do.",
     "onStore": true
    },
-   "attention": [
-    {
-     "level": "warn",
-     "kind": "release",
-     "text": "1.1.1 has build 5302 uploaded but is not submitted for review."
-    }
-   ],
+   "attention": [],
    "errors": [],
    "staples": [
     {
@@ -363,18 +353,12 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 2,
-     "title": "Test build 5302 of Presang 1.1.1, then submit it for review",
-     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
-    }
-   ],
+   "recommendations": [],
    "numbers": {
     "currency": "NOK",
     "asOf": "2026-12-26",
     "week": {
-     "downloads": 3,
+     "downloads": 2,
      "redownloads": 1,
      "updates": 4,
      "purchases": 0,
@@ -382,7 +366,7 @@
     },
     "month": {
      "downloads": 15,
-     "redownloads": 7,
+     "redownloads": 6,
      "updates": 17,
      "purchases": 0,
      "proceeds": 0.0
@@ -614,9 +598,9 @@
    },
    "pipeline": {
     "version": "3.1.1",
-    "state": "PREPARE_FOR_SUBMISSION",
-    "stateLabel": "Preparing for submission",
-    "stage": 3,
+    "state": "WAITING_FOR_REVIEW",
+    "stateLabel": "Waiting for review",
+    "stage": 4,
     "rejected": false,
     "createdAt": "2026-11-30T12:46:17+00:00",
     "notes": [
@@ -646,7 +630,7 @@
      "lacks": []
     },
     "selected": "7",
-    "nextAction": "Prepare metadata and submit for review.",
+    "nextAction": "Wait for App Store review outcome.",
     "blockers": []
    },
    "inDevelopment": null,
@@ -845,24 +829,14 @@
      "worktrees": 1
     }
    },
-   "readiness": {
-    "version": "3.1.1",
-    "todo": [],
-    "attached": true
-   },
+   "readiness": null,
    "status": {
-    "level": "move",
-    "label": "Ready to test",
-    "step": "Test build 7 in TestFlight, then submit 3.1.1 for review.",
+    "level": "progress",
+    "label": "Waiting for review",
+    "step": "3.1.1 is with Apple. Nothing to do.",
     "onStore": true
    },
-   "attention": [
-    {
-     "level": "warn",
-     "kind": "release",
-     "text": "3.1.1 has build 7 uploaded but is not submitted for review."
-    }
-   ],
+   "attention": [],
    "errors": [],
    "staples": [
     {
@@ -1028,11 +1002,6 @@
    ],
    "recommendations": [
     {
-     "priority": 2,
-     "title": "Test build 7 of 100% 3.1.1, then submit it for review",
-     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
-    },
-    {
      "priority": 5,
      "title": "Review “Build number: 7 is recorded as the last upload” in 100%",
      "why": "#100 has been open since 2026-12-26."
@@ -1043,15 +1012,15 @@
     "asOf": "2026-12-26",
     "week": {
      "downloads": 1,
-     "redownloads": 22,
+     "redownloads": 19,
      "updates": 4,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 22,
-     "redownloads": 101,
-     "updates": 22,
+     "downloads": 20,
+     "redownloads": 93,
+     "updates": 21,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -1067,7 +1036,7 @@
      "month": [
       [
        "US",
-       6
+       5
       ],
       [
        "FR",
@@ -1078,16 +1047,16 @@
        3
       ],
       [
-       "BR",
-       2
-      ],
-      [
        "DE",
        2
       ],
       [
        "NO",
        2
+      ],
+      [
+       "BR",
+       1
       ],
       [
        "ES",
@@ -1303,9 +1272,9 @@
    },
    "pipeline": {
     "version": "1.1.0",
-    "state": "PREPARE_FOR_SUBMISSION",
-    "stateLabel": "Preparing for submission",
-    "stage": 3,
+    "state": "WAITING_FOR_REVIEW",
+    "stateLabel": "Waiting for review",
+    "stage": 4,
     "rejected": false,
     "createdAt": "2026-11-29T18:43:37+00:00",
     "notes": [
@@ -1325,7 +1294,7 @@
      "lacks": []
     },
     "selected": "14",
-    "nextAction": "Prepare metadata and submit for review.",
+    "nextAction": "Wait for App Store review outcome.",
     "blockers": []
    },
    "inDevelopment": null,
@@ -1694,24 +1663,14 @@
      "worktrees": 7
     }
    },
-   "readiness": {
-    "version": "1.1.0",
-    "todo": [],
-    "attached": true
-   },
+   "readiness": null,
    "status": {
-    "level": "move",
-    "label": "Ready to test",
-    "step": "Test build 14 in TestFlight, then submit 1.1.0 for review.",
+    "level": "progress",
+    "label": "Waiting for review",
+    "step": "1.1.0 is with Apple. Nothing to do.",
     "onStore": true
    },
-   "attention": [
-    {
-     "level": "warn",
-     "kind": "release",
-     "text": "1.1.0 has build 14 uploaded but is not submitted for review."
-    }
-   ],
+   "attention": [],
    "errors": [],
    "staples": [
     {
@@ -1875,13 +1834,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 2,
-     "title": "Test build 14 of Flat Is Fine 1.1.0, then submit it for review",
-     "why": "It is the closest thing to shipping: the build is on TestFlight and the release notes are written."
-    }
-   ],
+   "recommendations": [],
    "numbers": {
     "currency": "NOK",
     "asOf": "2026-12-26",
