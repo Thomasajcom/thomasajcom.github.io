@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T10:53:39+00:00",
+ "generatedAt": "2026-12-27T13:34:27+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4132,7 +4132,7 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "claude/focused-shannon-5pcdve",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-27T10:52:23+00:00",
+    "lastCommitAt": "2026-12-27T12:09:01+00:00",
     "merged": [
      {
       "number": 3,
@@ -4161,7 +4161,7 @@
      "branch": "claude/focused-shannon-5pcdve",
      "uncommitted": 2,
      "uncommittedHours": 24,
-     "behind": 0,
+     "behind": 1,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -4184,6 +4184,11 @@
      "level": "info",
      "kind": "release",
      "text": "1.0.0 is in progress on claude/focused-shannon-5pcdve, not yet on App Store Connect."
+    },
+    {
+     "level": "warn",
+     "kind": "repo",
+     "text": "Local claude/focused-shannon-5pcdve is 1 commits behind GitHub."
     },
     {
      "level": "info",
@@ -4301,8 +4306,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's claude/focused-shannon-5pcdve matches GitHub",
-     "state": "pass",
-     "detail": ""
+     "state": "fail",
+     "detail": "1 behind, 0 ahead."
     },
     {
      "key": "pushed",
@@ -4355,6 +4360,11 @@
     }
    ],
    "recommendations": [
+    {
+     "priority": 4,
+     "title": "Sync Viking Row's local claude/focused-shannon-5pcdve",
+     "why": "It is 1 commit behind GitHub."
+    },
     {
      "priority": 5,
      "title": "Commit or discard the 2 uncommitted files in Viking Row",
