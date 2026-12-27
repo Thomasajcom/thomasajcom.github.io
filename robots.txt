@@ -1,5 +1,6 @@
 # thomasaj.com — everything is crawlable except internal tooling
 User-agent: *
 Disallow: /vikingvoyage/
+Disallow: /vikingrow/
 Disallow: /app-dash/
 Disallow: /workout/
