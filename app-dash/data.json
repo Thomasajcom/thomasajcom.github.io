@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T09:50:55+00:00",
+ "generatedAt": "2026-12-27T10:53:18+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4132,25 +4132,22 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "claude/focused-shannon-5pcdve",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-27T09:13:46+00:00",
-    "merged": [],
-    "open": [
-     {
-      "number": 4,
-      "title": "A start on the hilltop, speed off the gold, smooth take-offs and a calmer screen",
-      "draft": false,
-      "createdAt": "2026-12-26T22:20:47+00:00",
-      "branch": "feel/speed-drop-start",
-      "base": "claude/focused-shannon-5pcdve"
-     },
+    "lastCommitAt": "2026-12-27T10:52:23+00:00",
+    "merged": [
      {
       "number": 3,
       "title": "Films: no freeze, smoother and a third of the size, and shared as Wolf and Wool",
-      "draft": false,
-      "createdAt": "2026-12-26T21:47:50+00:00",
-      "branch": "fix/film-and-sharing",
+      "mergedAt": "2026-12-27T10:52:25+00:00",
       "base": "claude/focused-shannon-5pcdve"
      },
+     {
+      "number": 4,
+      "title": "A start on the hilltop, speed off the gold, smooth take-offs and a calmer screen",
+      "mergedAt": "2026-12-27T10:52:23+00:00",
+      "base": "claude/focused-shannon-5pcdve"
+     }
+    ],
+    "open": [
      {
       "number": 1,
       "title": "Ready for testing: store text, App Store pictures and test notes",
@@ -4164,7 +4161,7 @@
      "branch": "claude/focused-shannon-5pcdve",
      "uncommitted": 2,
      "uncommittedHours": 24,
-     "behind": 0,
+     "behind": 7,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -4187,6 +4184,11 @@
      "level": "info",
      "kind": "release",
      "text": "1.0.0 is in progress on claude/focused-shannon-5pcdve, not yet on App Store Connect."
+    },
+    {
+     "level": "warn",
+     "kind": "repo",
+     "text": "Local claude/focused-shannon-5pcdve is 7 commits behind GitHub."
     },
     {
      "level": "info",
@@ -4304,8 +4306,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's claude/focused-shannon-5pcdve matches GitHub",
-     "state": "pass",
-     "detail": ""
+     "state": "fail",
+     "detail": "7 behind, 0 ahead."
     },
     {
      "key": "pushed",
@@ -4359,13 +4361,18 @@
    ],
    "recommendations": [
     {
+     "priority": 4,
+     "title": "Sync Viking Row's local claude/focused-shannon-5pcdve",
+     "why": "It is 7 commits behind GitHub."
+    },
+    {
      "priority": 5,
      "title": "Commit or discard the 2 uncommitted files in Viking Row",
      "why": "They sit on claude/focused-shannon-5pcdve and are in no commit."
     },
     {
      "priority": 5,
-     "title": "Go through the 3 open pull requests in Viking Row",
+     "title": "Review “Ready for testing: store text, App Store pictures and test notes” in Viking Row",
      "why": "#1 has been open since 2026-12-26."
     },
     {
