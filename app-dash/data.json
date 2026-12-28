@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T23:10:22+00:00",
+ "generatedAt": "2026-12-28T06:42:08+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -26,19 +26,19 @@
    ]
   },
   {
+   "priority": 4,
+   "title": "Sync Viking Row's local claude/focused-shannon-5pcdve",
+   "why": "It is 2 commits behind GitHub.",
+   "apps": [
+    "vikingrow"
+   ]
+  },
+  {
    "priority": 5,
    "title": "Review “Build number: 7 is recorded as the last upload” in 100%",
    "why": "#100 has been open since 2026-12-26.",
    "apps": [
     "percent"
-   ]
-  },
-  {
-   "priority": 5,
-   "title": "Review “Build number: 31 is recorded as the last upload” in Little Knots",
-   "why": "#65 has been open since 2026-12-27.",
-   "apps": [
-    "knots"
    ]
   }
  ],
@@ -4039,8 +4039,8 @@
     "notes": [
      "The first voyage. Mind the wolf.",
      "• ONE THUMB. Tap when the gold lights up and the whole crew shouts RO!",
-     "• RO! RO! RO! Row on the gold to knit the word ROW, pick a road into the sky and tap like mad. How long can you hold her up?",
-     "• CALL THE BIFROST. Ride the rainbow through nine realms of wool, when you are ready. Or stay for the secrets: every realm hides three.",
+     "• RO! RO! RO! Row on the gold to knit the word ROW, take aim at the sky and tap like mad. How long can you hold her up?",
+     "• THE BIFROST. Ride the rainbow through nine realms of wool. Every one of them hides three secrets.",
      "• A COLD WOLF. Finish sagas, build the mead hall, and Granny knits Skoll one more thing to wear.",
      "• PAID IN HERRING. One of them is red. The crew does not trust it.",
      "• TEN SHIPS. One is a bathtub. One is a duck. All of them can be dyed.",
@@ -4058,7 +4058,7 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "claude/focused-shannon-5pcdve",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-27T21:02:41+00:00",
+    "lastCommitAt": "2026-12-28T00:23:43+00:00",
     "merged": [
      {
       "number": 1,
@@ -4083,8 +4083,8 @@
     "local": {
      "branch": "claude/focused-shannon-5pcdve",
      "uncommitted": 1,
-     "uncommittedHours": 24,
-     "behind": 0,
+     "uncommittedHours": 48,
+     "behind": 2,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -4107,6 +4107,11 @@
      "level": "info",
      "kind": "release",
      "text": "1.0.0 is in progress on claude/focused-shannon-5pcdve, not yet on App Store Connect."
+    },
+    {
+     "level": "warn",
+     "kind": "repo",
+     "text": "Local claude/focused-shannon-5pcdve is 2 commits behind GitHub."
     },
     {
      "level": "info",
@@ -4224,8 +4229,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's claude/focused-shannon-5pcdve matches GitHub",
-     "state": "pass",
-     "detail": ""
+     "state": "fail",
+     "detail": "2 behind, 0 ahead."
     },
     {
      "key": "pushed",
@@ -4239,7 +4244,7 @@
      "group": "Git",
      "title": "Nothing sits uncommitted for more than a day",
      "state": "fail",
-     "detail": "1 file uncommitted on claude/focused-shannon-5pcdve, the oldest for 1 days."
+     "detail": "1 file uncommitted on claude/focused-shannon-5pcdve, the oldest for 2 days."
     },
     {
      "key": "pr-base",
@@ -4278,6 +4283,11 @@
     }
    ],
    "recommendations": [
+    {
+     "priority": 4,
+     "title": "Sync Viking Row's local claude/focused-shannon-5pcdve",
+     "why": "It is 2 commits behind GitHub."
+    },
     {
      "priority": 5,
      "title": "Commit or discard the 1 uncommitted file in Viking Row",
