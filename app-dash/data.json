@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T14:18:45+00:00",
+ "generatedAt": "2026-12-28T21:23:10+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -34,11 +34,11 @@
    ]
   },
   {
-   "priority": 4,
-   "title": "Point Viking Row's open pull requests at claude/focused-shannon-5pcdve",
-   "why": "#11 goes to main.",
+   "priority": 5,
+   "title": "Review “1.1.2: What's New in all 20 store languages” in Presang",
+   "why": "#185 has been open since 2026-12-28.",
    "apps": [
-    "vikingrow"
+    "presang"
    ]
   }
  ],
@@ -403,25 +403,25 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-26",
+    "asOf": "2026-12-27",
     "week": {
-     "downloads": 2,
+     "downloads": 3,
      "redownloads": 1,
-     "updates": 4,
+     "updates": 5,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 15,
+     "downloads": 16,
      "redownloads": 6,
-     "updates": 17,
+     "updates": 18,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
-     "downloads": 509,
+     "downloads": 510,
      "redownloads": 114,
-     "updates": 125,
+     "updates": 126,
      "purchases": 1,
      "proceeds": 0.0
     },
@@ -430,7 +430,7 @@
      "month": [
       [
        "JP",
-       9
+       10
       ],
       [
        "AU",
@@ -476,7 +476,7 @@
       ],
       [
        "JP",
-       11
+       12
       ],
       [
        "CN",
@@ -1062,25 +1062,25 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-26",
+    "asOf": "2026-12-27",
     "week": {
-     "downloads": 1,
-     "redownloads": 19,
-     "updates": 4,
+     "downloads": 2,
+     "redownloads": 21,
+     "updates": 5,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 20,
-     "redownloads": 93,
-     "updates": 21,
+     "downloads": 21,
+     "redownloads": 95,
+     "updates": 22,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
-     "downloads": 11586,
-     "redownloads": 12138,
-     "updates": 11575,
+     "downloads": 11587,
+     "redownloads": 12140,
+     "updates": 11576,
      "purchases": 75,
      "proceeds": 2448.78
     },
@@ -1124,6 +1124,10 @@
        1
       ],
       [
+       "NL",
+       1
+      ],
+      [
        "TR",
        1
       ]
@@ -1135,7 +1139,7 @@
       ],
       [
        "NL",
-       2679
+       2680
       ],
       [
        "CN",
@@ -1889,7 +1893,7 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-26",
+    "asOf": "2026-12-27",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -3085,7 +3089,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-26",
+    "asOf": "2026-12-27",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -3935,7 +3939,7 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-26",
+    "asOf": "2026-12-27",
     "week": {
      "downloads": 0,
      "redownloads": 2,
@@ -4088,7 +4092,7 @@
    "pipeline": null,
    "inDevelopment": {
     "version": "1.0.0",
-    "where": "claude/focused-shannon-5pcdve",
+    "where": "main",
     "notes": [
      "The first voyage. Mind the wolf.",
      "• ONE THUMB. Tap when the gold thread lights up and the whole crew shouts RO!",
@@ -4107,12 +4111,18 @@
    "reviews": null,
    "repo": {
     "folder": "vikingrow",
-    "workRef": "origin/claude/focused-shannon-5pcdve",
+    "workRef": "origin/main",
     "url": "https://github.com/Thomasajcom/VikingRow",
-    "base": "claude/focused-shannon-5pcdve",
+    "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-28T13:37:52+00:00",
+    "lastCommitAt": "2026-12-28T21:21:59+00:00",
     "merged": [
+     {
+      "number": 11,
+      "title": "Changes reach main only through pull requests",
+      "mergedAt": "2026-12-28T21:21:59+00:00",
+      "base": "main"
+     },
      {
       "number": 1,
       "title": "Ready for testing: store text, App Store pictures and test notes",
@@ -4132,16 +4142,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 11,
-      "title": "Changes reach main only through pull requests",
-      "draft": false,
-      "createdAt": "2026-12-28T14:18:24+00:00",
-      "branch": "setup/main-through-pull-requests",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 1,
@@ -4152,23 +4153,23 @@
      "onGitHub": true,
      "version": "1.0.0",
      "aheadOfBase": 0,
-     "comparedTo": "claude/focused-shannon-5pcdve",
+     "comparedTo": "main",
      "commits": [],
-     "worktrees": 3
+     "worktrees": 2
     }
    },
    "readiness": null,
    "status": {
     "level": "progress",
     "label": "In development",
-    "step": "1.0.0 is being built on claude/focused-shannon-5pcdve.",
+    "step": "1.0.0 is being built on main.",
     "onStore": false
    },
    "attention": [
     {
      "level": "info",
      "kind": "release",
-     "text": "1.0.0 is in progress on claude/focused-shannon-5pcdve, not yet on App Store Connect."
+     "text": "1.0.0 is in progress on main, not yet on App Store Connect."
     },
     {
      "level": "info",
@@ -4278,14 +4279,14 @@
     {
      "key": "release-branch",
      "group": "Git",
-     "title": "Releases come from claude/focused-shannon-5pcdve",
+     "title": "Releases come from main",
      "state": "pass",
      "detail": ""
     },
     {
      "key": "local-current",
      "group": "Git",
-     "title": "The Mac's claude/focused-shannon-5pcdve matches GitHub",
+     "title": "The Mac's main matches GitHub",
      "state": "pass",
      "detail": ""
     },
@@ -4306,9 +4307,9 @@
     {
      "key": "pr-base",
      "group": "Git",
-     "title": "Pull requests go to claude/focused-shannon-5pcdve",
-     "state": "fail",
-     "detail": "#11 goes to main."
+     "title": "Pull requests go to main",
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "version-set",
@@ -4341,19 +4342,9 @@
    ],
    "recommendations": [
     {
-     "priority": 4,
-     "title": "Point Viking Row's open pull requests at claude/focused-shannon-5pcdve",
-     "why": "#11 goes to main."
-    },
-    {
      "priority": 5,
      "title": "Commit or discard the 1 uncommitted file in Viking Row",
      "why": "They sit on main and are in no commit."
-    },
-    {
-     "priority": 5,
-     "title": "Review “Changes reach main only through pull requests” in Viking Row",
-     "why": "#11 has been open since 2026-12-28."
     }
    ],
    "numbers": null,
