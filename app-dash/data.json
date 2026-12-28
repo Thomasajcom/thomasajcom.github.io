@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T08:03:25+00:00",
+ "generatedAt": "2026-12-28T14:09:28+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -512,17 +512,17 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-27T07:15:37Z",
+    "asOf": "2026-12-28T07:48:19Z",
     "onStore": true,
     "tracked": true,
     "keywords": 379,
     "searched": 215,
     "stores": 20,
-    "ranked": 23,
+    "ranked": 34,
     "top10": 1,
     "top3": 1,
-    "visibility": 11.77,
-    "change7": -34,
+    "visibility": 13.17,
+    "change7": -6,
     "change30": null,
     "best": [
      {
@@ -534,38 +534,45 @@
      {
       "keyword": "gaveliste",
       "store": "no",
-      "rank": 20,
+      "rank": 23,
       "popularity": 32
      },
      {
-      "keyword": "gift list",
-      "store": "gb",
-      "rank": 73,
-      "popularity": 49
+      "keyword": "기프트",
+      "store": "kr",
+      "rank": 31,
+      "popularity": 36
      }
     ],
     "up": [
      {
-      "keyword": "gift list",
-      "store": "gb",
-      "rank": 73,
-      "was": 76,
-      "popularity": 49
+      "keyword": "기프트",
+      "store": "kr",
+      "rank": 31,
+      "was": 0,
+      "popularity": 36
+     },
+     {
+      "keyword": "备忘",
+      "store": "cn",
+      "rank": 77,
+      "was": 0,
+      "popularity": 42
      }
     ],
     "down": [
      {
-      "keyword": "プレゼント記録",
-      "store": "jp",
-      "rank": 3,
-      "was": 2,
-      "popularity": 23
+      "keyword": "gaveliste",
+      "store": "no",
+      "rank": 23,
+      "was": 15,
+      "popularity": 32
      },
      {
       "keyword": "ギフト",
       "store": "jp",
-      "rank": 151,
-      "was": 61,
+      "rank": 142,
+      "was": 79,
       "popularity": 46
      }
     ],
@@ -580,7 +587,6 @@
      "presang @ca",
      "presang @cn",
      "presang @de",
-     "presang @dk",
      "presang @es",
      "presang @fr",
      "presang @it",
@@ -602,12 +608,12 @@
     ],
     "listingLanguages": 20,
     "comingLanguages": 0,
-    "nextVersion": "1.1.1",
+    "nextVersion": null,
     "appLanguages": 18,
     "next": {
      "priority": 3,
      "title": "Push “gaveliste” into the top 10 in Norway",
-     "why": "Presang is #20 for it (popularity 32), in the title. More ratings in that store is the next lever.",
+     "why": "Presang is #23 for it (popularity 32), in the title. More ratings in that store is the next lever.",
      "store": "no"
     }
    }
@@ -1177,17 +1183,17 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-27T07:26:30Z",
+    "asOf": "2026-12-28T08:00:49Z",
     "onStore": true,
     "tracked": true,
     "keywords": 823,
     "searched": 343,
     "stores": 20,
-    "ranked": 56,
+    "ranked": 61,
     "top10": 1,
     "top3": 0,
-    "visibility": 24.77,
-    "change7": 1,
+    "visibility": 23.83,
+    "change7": -3,
     "change30": null,
     "best": [
      {
@@ -1199,29 +1205,29 @@
      {
       "keyword": "porcentagem",
       "store": "br",
-      "rank": 11,
+      "rank": 12,
       "popularity": 31
      },
      {
       "keyword": "mehrwertsteuer rechner",
       "store": "de",
-      "rank": 14,
+      "rank": 15,
       "popularity": 27
      }
     ],
     "up": [
      {
-      "keyword": "calculadora porcentagem",
-      "store": "br",
-      "rank": 17,
-      "was": 130,
-      "popularity": 31
+      "keyword": "kalkulator",
+      "store": "no",
+      "rank": 48,
+      "was": 218,
+      "popularity": 66
      },
      {
-      "keyword": "porcentagem",
+      "keyword": "calculadora porcentagem",
       "store": "br",
-      "rank": 11,
-      "was": 23,
+      "rank": 48,
+      "was": 112,
       "popularity": 31
      }
     ],
@@ -1234,11 +1240,11 @@
       "popularity": 28
      },
      {
-      "keyword": "percentage calculator",
-      "store": "us",
-      "rank": 42,
-      "was": 16,
-      "popularity": 40
+      "keyword": "calcolo percentuale",
+      "store": "it",
+      "rank": 129,
+      "was": 24,
+      "popularity": 29
      }
     ],
     "top10List": [
@@ -1248,13 +1254,12 @@
      "alennus ja kate @fi",
      "calcolatrice percentuale @it",
      "dekningsbidrag @no",
-     "dækningsbidrag @dk",
      "fortjeneste @no",
      "gratuidad @es",
      "juomaraha @fi",
      "kateprosentti @fi",
-     "margenrechner @de",
      "mva kalkulator @no",
+     "percent calculator @cn",
      "procent calculator @nl",
      "procent räknare @se",
      "procent van @nl",
@@ -1924,7 +1929,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-27T07:30:04Z",
+    "asOf": "2026-12-28T08:04:48Z",
     "onStore": true,
     "tracked": true,
     "keywords": 572,
@@ -3129,7 +3134,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-27T07:28:27Z",
+    "asOf": "2026-12-28T08:03:05Z",
     "onStore": true,
     "tracked": true,
     "keywords": 745,
@@ -3139,7 +3144,7 @@
     "top10": 0,
     "top3": 0,
     "visibility": 0.68,
-    "change7": 33,
+    "change7": -3,
     "change30": null,
     "best": [
      {
@@ -3149,16 +3154,16 @@
       "popularity": 19
      }
     ],
-    "up": [
+    "up": [],
+    "down": [
      {
       "keyword": "memory book",
       "store": "us",
       "rank": 28,
-      "was": 37,
+      "was": 27,
       "popularity": 19
      }
     ],
-    "down": [],
     "top10List": [],
     "top10Rare": [
      "eerste keer @nl",
@@ -4015,7 +4020,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-27T07:32:52Z",
+    "asOf": "2026-12-28T08:07:52Z",
     "onStore": true,
     "tracked": true,
     "keywords": 246,
@@ -4035,6 +4040,7 @@
      "abbina i numeri @it",
      "combina números @es",
      "matcha siffror @se",
+     "tal-match puslespil @dk",
      "tallmatch-puslespill @no",
      "tenfall @au",
      "tenfall @br",
@@ -4085,8 +4091,8 @@
     "where": "claude/focused-shannon-5pcdve",
     "notes": [
      "The first voyage. Mind the wolf.",
-     "• ONE THUMB. Tap when the gold lights up and the whole crew shouts RO!",
-     "• RO! RO! RO! Row on the gold to knit the word ROW, take aim at the sky and tap like mad. How long can you hold her up?",
+     "• ONE THUMB. Tap when the gold thread lights up and the whole crew shouts RO!",
+     "• THE FEAST. Row on gold thread to knit the word ROW. When the ship shines, tap and hold her, take aim at the sky and tap like mad. How long can you hold her up?",
      "• THE BIFROST. Ride the rainbow through nine realms of wool. Every one of them hides three secrets.",
      "• A COLD WOLF. Finish sagas, build the mead hall, and Granny knits Skoll one more thing to wear.",
      "• PAID IN HERRING. One of them is red. The crew does not trust it.",
@@ -4105,7 +4111,7 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "claude/focused-shannon-5pcdve",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-28T07:37:04+00:00",
+    "lastCommitAt": "2026-12-28T13:37:52+00:00",
     "merged": [
      {
       "number": 1,
