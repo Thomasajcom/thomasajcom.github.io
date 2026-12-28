@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T21:23:10+00:00",
+ "generatedAt": "2026-12-28T21:41:04+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4098,7 +4098,7 @@
      "• ONE THUMB. Tap when the gold thread lights up and the whole crew shouts RO!",
      "• THE FEAST. Row on gold thread to knit the word ROW. When the ship shines, tap and hold her, take aim at the sky and tap like mad. How long can you hold her up?",
      "• THE BIFROST. Ride the rainbow through nine realms of wool. Every one of them hides three secrets.",
-     "• A COLD WOLF. Finish sagas, build the mead hall, and Granny knits Skoll one more thing to wear.",
+     "• A COLD WOLF. Finish three small tasks, find the blueprint in Granny's new home, and she knits Skoll one more thing to wear.",
      "• PAID IN HERRING. One of them is red. The crew does not trust it.",
      "• TEN SHIPS. One is a bathtub. One is a duck. All of them can be dyed.",
      "• REAL KNITTING. Print Granny's Selbu star and make the pot holder.",
@@ -4115,8 +4115,14 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-28T21:21:59+00:00",
+    "lastCommitAt": "2026-12-28T21:40:53+00:00",
     "merged": [
+     {
+      "number": 12,
+      "title": "Granny finds blueprints, and a run may take as many feathers as you like",
+      "mergedAt": "2026-12-28T21:40:54+00:00",
+      "base": "main"
+     },
      {
       "number": 11,
       "title": "Changes reach main only through pull requests",
