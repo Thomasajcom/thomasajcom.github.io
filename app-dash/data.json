@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T21:41:04+00:00",
+ "generatedAt": "2026-12-28T23:46:31+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -412,9 +412,9 @@
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 16,
-     "redownloads": 6,
-     "updates": 18,
+     "downloads": 15,
+     "redownloads": 5,
+     "updates": 14,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -446,10 +446,6 @@
       ],
       [
        "GB",
-       1
-      ],
-      [
-       "IT",
        1
       ],
       [
@@ -1065,15 +1061,15 @@
     "asOf": "2026-12-27",
     "week": {
      "downloads": 2,
-     "redownloads": 21,
-     "updates": 5,
+     "redownloads": 19,
+     "updates": 4,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 21,
-     "redownloads": 95,
-     "updates": 22,
+     "redownloads": 91,
+     "updates": 21,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -1082,7 +1078,7 @@
      "redownloads": 12140,
      "updates": 11576,
      "purchases": 75,
-     "proceeds": 2448.78
+     "proceeds": 2445.52
     },
     "since": 2016,
     "countries": {
@@ -4148,7 +4144,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 13,
+      "title": "A smoother sea, and Heimdall waits at the top of the rainbow",
+      "draft": false,
+      "createdAt": "2026-12-28T23:46:04+00:00",
+      "branch": "fix/smoother",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 1,
@@ -4161,7 +4166,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 2
+     "worktrees": 3
     }
    },
    "readiness": null,
@@ -4351,6 +4356,11 @@
      "priority": 5,
      "title": "Commit or discard the 1 uncommitted file in Viking Row",
      "why": "They sit on main and are in no commit."
+    },
+    {
+     "priority": 5,
+     "title": "Review “A smoother sea, and Heimdall waits at the top of the rainbow” in Viking Row",
+     "why": "#13 has been open since 2026-12-28."
     }
    ],
    "numbers": null,
