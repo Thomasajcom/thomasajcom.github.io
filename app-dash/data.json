@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T06:42:08+00:00",
+ "generatedAt": "2026-12-28T07:41:20+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -28,17 +28,17 @@
   {
    "priority": 4,
    "title": "Sync Viking Row's local claude/focused-shannon-5pcdve",
-   "why": "It is 2 commits behind GitHub.",
+   "why": "It is 4 commits behind GitHub.",
    "apps": [
     "vikingrow"
    ]
   },
   {
    "priority": 5,
-   "title": "Review “Build number: 7 is recorded as the last upload” in 100%",
-   "why": "#100 has been open since 2026-12-26.",
+   "title": "Review “1.1.2: What's New in all 20 store languages” in Presang",
+   "why": "#185 has been open since 2026-12-28.",
    "apps": [
-    "percent"
+    "presang"
    ]
   }
  ],
@@ -59,68 +59,31 @@
     "site": "/presang/"
    },
    "live": {
-    "version": "1.1",
-    "notes": [
-     "Giftory is now called Presang. Same app, same gifts, new name.",
-     "Presang now reminds you before each occasion.",
-     "— Reminders: a week before an occasion and again the day before, at 9 in the morning. Change both, or turn them off, in Settings.",
-     "— Notes on a person: sizes, favorites, and things they already have, kept on their page.",
-     "— What a day cost: the occasion sheet adds up what was given, what was received, and what others gave each other. Only gifts with a price count.",
-     "— Gifts between others: keep a gift between two other people too, like your daughter's to Grandma. It shows on both their lists.",
-     "— What's new: a short sheet after each update, and at the top of Settings any time.",
-     "Every gift you've logged since 2020 comes along, untouched. Everything new is in all 17 of Presang's languages."
-    ],
-    "releasedAt": "2026-11-11T19:24:28+00:00"
-   },
-   "pipeline": {
     "version": "1.1.1",
-    "state": "WAITING_FOR_REVIEW",
-    "stateLabel": "Waiting for review",
-    "stage": 4,
-    "rejected": false,
-    "createdAt": "2026-12-13T22:22:39+00:00",
     "notes": [
      "• SMALL FIXES. A person without a name now shows as “Someone” in every language, not only in English. Small corrections to the app's wording."
     ],
-    "notesSource": "App Store Connect",
-    "build": {
-     "id": "dffed6f3-fc27-422b-8308-2a4042a3ab3f",
-     "number": "5302",
-     "uploadedAt": "2026-12-13T21:41:50+00:00",
-     "processing": "VALID",
-     "testflight": "IN_BETA_TESTING",
-     "lacks": []
-    },
-    "selected": "5302",
-    "nextAction": "Wait for App Store review outcome.",
-    "blockers": []
+    "releasedAt": null
    },
-   "inDevelopment": null,
+   "pipeline": null,
+   "inDevelopment": {
+    "version": "1.1.2",
+    "where": "master",
+    "notes": [
+     "• LARGER TEXT. The tag labels, the guide to the timeline and the short cards now follow your text size, and scroll when they need to.",
+     "• VOICEOVER AND VOICE CONTROL. Headings where you expect them, and rows you can open by saying a name. Photos keep their colors with Smart Invert, and small motions stop with Reduce Motion.",
+     "• SAFER FORMS. Presang asks before it throws away a new occasion, or a gift or idea you have changed. You can remove a photo, and it tells you when one can't be loaded.",
+     "• NOTES. Hold a note to copy it, and tap a link to open it.",
+     "• SETTINGS. A switch for Haptics. The terms and the privacy policy open inside the app. A feedback mail already says which version and phone you have."
+    ]
+   },
    "latestBuild": {
     "version": "1.1.1",
     "number": "5302",
     "uploadedAt": "2026-12-13T21:41:50+00:00",
     "testflight": "IN_BETA_TESTING"
    },
-   "test": {
-    "version": "1.1.1",
-    "build": "5302",
-    "uploadedAt": "2026-12-13T21:41:50+00:00",
-    "inTestFlight": true,
-    "link": "https://beta.itunes.apple.com/v1/app/1524157033",
-    "source": "the TestFlight notes",
-    "onTestFlight": true,
-    "items": [
-     {
-      "title": "SOMEONE",
-      "detail": "Set the phone to a language other than English and open People. A person saved without a name (only lists from 2020 have them) should read “Someone” in that language, such as “Noen” in Norwegian."
-     },
-     {
-      "title": "WHAT'S NEW",
-      "detail": "Open Settings and tap What's new. The line about reminders should end “at 9 in the morning.” with no “by default”."
-     }
-    ]
-   },
+   "test": null,
    "ratings": {
     "average": 5.0,
     "count": 1,
@@ -134,39 +97,17 @@
     "base": "master",
     "version": "1.1.2",
     "lastCommitAt": "2026-12-24T22:22:14+00:00",
-    "merged": [
+    "merged": [],
+    "open": [
      {
-      "number": 183,
-      "title": "Larger text, Voice Control, safer forms and a Haptics switch",
-      "mergedAt": "2026-12-24T22:22:15+00:00",
-      "base": "master"
-     },
-     {
-      "number": 162,
-      "title": "App Store screenshots: a colour behind every device, and two new frames for reminders and a person's page",
-      "mergedAt": "2026-12-14T06:58:54+00:00",
-      "base": "master"
-     },
-     {
-      "number": 160,
-      "title": "CI: lint, build and unit tests on pull requests (#154)",
-      "mergedAt": "2026-12-13T21:31:41+00:00",
-      "base": "master"
-     },
-     {
-      "number": 161,
-      "title": "1.1.1: a person with no name reads “Someone” in your language, and What's new is plainer about reminders",
-      "mergedAt": "2026-12-13T21:26:12+00:00",
-      "base": "master"
-     },
-     {
-      "number": 40,
-      "title": "Records: the Plus product names on App Store Connect, and the script that set them",
-      "mergedAt": "2026-11-13T10:13:44+00:00",
+      "number": 185,
+      "title": "1.1.2: What's New in all 20 store languages",
+      "draft": false,
+      "createdAt": "2026-12-28T07:39:47+00:00",
+      "branch": "release/1.1.2-texts",
       "base": "master"
      }
     ],
-    "open": [],
     "local": {
      "branch": "master",
      "uncommitted": 0,
@@ -179,17 +120,23 @@
      "aheadOfBase": 0,
      "comparedTo": "master",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 2
     }
    },
    "readiness": null,
    "status": {
     "level": "progress",
-    "label": "Waiting for review",
-    "step": "1.1.1 is with Apple. Nothing to do.",
+    "label": "In development",
+    "step": "1.1.2 is being built on master.",
     "onStore": true
    },
-   "attention": [],
+   "attention": [
+    {
+     "level": "info",
+     "kind": "release",
+     "text": "1.1.2 is in progress on master, not yet on App Store Connect."
+    }
+   ],
    "errors": [],
    "staples": [
     {
@@ -328,7 +275,7 @@
      "key": "version-set",
      "group": "Release",
      "title": "The next version number is set once work has merged",
-     "state": "pass",
+     "state": "na",
      "detail": ""
     },
     {
@@ -349,11 +296,17 @@
      "key": "testflight-notes",
      "group": "Release",
      "title": "The build on TestFlight says what to test",
-     "state": "pass",
+     "state": "na",
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “1.1.2: What's New in all 20 store languages” in Presang",
+     "why": "#185 has been open since 2026-12-28."
+    }
+   ],
    "numbers": {
     "currency": "NOK",
     "asOf": "2026-12-26",
@@ -4058,7 +4011,7 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "claude/focused-shannon-5pcdve",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-28T00:23:43+00:00",
+    "lastCommitAt": "2026-12-28T07:37:04+00:00",
     "merged": [
      {
       "number": 1,
@@ -4084,7 +4037,7 @@
      "branch": "claude/focused-shannon-5pcdve",
      "uncommitted": 1,
      "uncommittedHours": 48,
-     "behind": 2,
+     "behind": 4,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -4111,7 +4064,7 @@
     {
      "level": "warn",
      "kind": "repo",
-     "text": "Local claude/focused-shannon-5pcdve is 2 commits behind GitHub."
+     "text": "Local claude/focused-shannon-5pcdve is 4 commits behind GitHub."
     },
     {
      "level": "info",
@@ -4230,7 +4183,7 @@
      "group": "Git",
      "title": "The Mac's claude/focused-shannon-5pcdve matches GitHub",
      "state": "fail",
-     "detail": "2 behind, 0 ahead."
+     "detail": "4 behind, 0 ahead."
     },
     {
      "key": "pushed",
@@ -4286,7 +4239,7 @@
     {
      "priority": 4,
      "title": "Sync Viking Row's local claude/focused-shannon-5pcdve",
-     "why": "It is 2 commits behind GitHub."
+     "why": "It is 4 commits behind GitHub."
     },
     {
      "priority": 5,
