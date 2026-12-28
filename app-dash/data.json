@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T07:41:20+00:00",
+ "generatedAt": "2026-12-28T07:47:05+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -26,19 +26,19 @@
    ]
   },
   {
-   "priority": 4,
-   "title": "Sync Viking Row's local claude/focused-shannon-5pcdve",
-   "why": "It is 4 commits behind GitHub.",
-   "apps": [
-    "vikingrow"
-   ]
-  },
-  {
    "priority": 5,
    "title": "Review “1.1.2: What's New in all 20 store languages” in Presang",
    "why": "#185 has been open since 2026-12-28.",
    "apps": [
     "presang"
+   ]
+  },
+  {
+   "priority": 5,
+   "title": "Review “Build number: 7 is recorded as the last upload” in 100%",
+   "why": "#100 has been open since 2026-12-26.",
+   "apps": [
+    "percent"
    ]
   }
  ],
@@ -4037,7 +4037,7 @@
      "branch": "claude/focused-shannon-5pcdve",
      "uncommitted": 1,
      "uncommittedHours": 48,
-     "behind": 4,
+     "behind": 0,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -4060,11 +4060,6 @@
      "level": "info",
      "kind": "release",
      "text": "1.0.0 is in progress on claude/focused-shannon-5pcdve, not yet on App Store Connect."
-    },
-    {
-     "level": "warn",
-     "kind": "repo",
-     "text": "Local claude/focused-shannon-5pcdve is 4 commits behind GitHub."
     },
     {
      "level": "info",
@@ -4182,8 +4177,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's claude/focused-shannon-5pcdve matches GitHub",
-     "state": "fail",
-     "detail": "4 behind, 0 ahead."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "pushed",
@@ -4236,11 +4231,6 @@
     }
    ],
    "recommendations": [
-    {
-     "priority": 4,
-     "title": "Sync Viking Row's local claude/focused-shannon-5pcdve",
-     "why": "It is 4 commits behind GitHub."
-    },
     {
      "priority": 5,
      "title": "Commit or discard the 1 uncommitted file in Viking Row",
