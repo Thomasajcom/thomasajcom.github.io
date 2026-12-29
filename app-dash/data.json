@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T12:47:01+00:00",
+ "generatedAt": "2026-12-29T12:48:23+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4078,8 +4078,14 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-29T12:31:07+00:00",
+    "lastCommitAt": "2026-12-29T12:47:44+00:00",
     "merged": [
+     {
+      "number": 19,
+      "title": "The GitHub build job builds Woolfarer",
+      "mergedAt": "2026-12-29T12:47:45+00:00",
+      "base": "main"
+     },
      {
       "number": 16,
       "title": "iOS only from here: the web version is archived",
@@ -4141,16 +4147,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 19,
-      "title": "The GitHub build job builds Woolfarer",
-      "draft": false,
-      "createdAt": "2026-12-29T12:46:41+00:00",
-      "branch": "fix/build-job",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4163,7 +4160,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 2
+     "worktrees": 1
     }
    },
    "readiness": null,
@@ -4343,13 +4340,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “The GitHub build job builds Woolfarer” in Woolfarer",
-     "why": "#19 has been open since 2026-12-29."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
