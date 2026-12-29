@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T00:19:50+00:00",
+ "generatedAt": "2026-12-29T00:43:13+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4150,7 +4150,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 14,
+      "title": "A bigger boat, less sea, and a pause that shows the crew",
+      "draft": false,
+      "createdAt": "2026-12-29T00:42:59+00:00",
+      "branch": "look/bigger-boat",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 1,
@@ -4163,7 +4172,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 2
     }
    },
    "readiness": null,
@@ -4353,6 +4362,11 @@
      "priority": 5,
      "title": "Commit or discard the 1 uncommitted file in Viking Row",
      "why": "They sit on main and are in no commit."
+    },
+    {
+     "priority": 5,
+     "title": "Review “A bigger boat, less sea, and a pause that shows the crew” in Viking Row",
+     "why": "#14 has been open since 2026-12-29."
     }
    ],
    "numbers": null,
