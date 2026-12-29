@@ -27,6 +27,7 @@ img{display:block;max-width:100%;height:auto}
 .hero p{font-size:21px;max-width:30em;margin-top:20px}
 .soon{display:inline-block;margin-top:28px;padding:12px 22px;border-radius:14px;background:var(--gold);color:#4a3210;font-weight:800;box-shadow:0 5px 0 #c08a2b}
 .phone{width:min(300px,76vw);margin-inline:auto;border-radius:42px;overflow:hidden;border:8px solid var(--ink);box-shadow:0 26px 50px -18px rgba(36,54,75,.55)}
+.badge{width:min(360px,70vw);margin-inline:auto;border-radius:23%;box-shadow:0 26px 50px -18px rgba(36,54,75,.55)}
 
 .wolf{background:#5d4f86;color:#fffaf0}
 .wolf .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;padding:72px 0}
