@@ -1,14 +1,6 @@
 {
- "generatedAt": "2026-12-29T08:47:44+00:00",
+ "generatedAt": "2026-12-29T11:47:14+00:00",
  "recommendations": [
-  {
-   "priority": 2,
-   "title": "Test build 5303 of Presang 1.1.2",
-   "why": "The build is on TestFlight. 1.1.2 is not on App Store Connect yet, so the version has to be created there before it can be submitted.",
-   "apps": [
-    "presang"
-   ]
-  },
   {
    "priority": 2,
    "title": "Finish setting up Regrocer 1.0 on App Store Connect",
@@ -40,6 +32,14 @@
    "apps": [
     "presang"
    ]
+  },
+  {
+   "priority": 5,
+   "title": "Review “Build number: 7 is recorded as the last upload” in 100%",
+   "why": "#100 has been open since 2026-12-26.",
+   "apps": [
+    "percent"
+   ]
   }
  ],
  "apps": [
@@ -67,11 +67,11 @@
    },
    "pipeline": {
     "version": "1.1.2",
-    "state": "NO_VERSION_YET",
-    "stateLabel": "Not on App Store Connect yet",
-    "stage": 3,
+    "state": "WAITING_FOR_REVIEW",
+    "stateLabel": "Waiting for review",
+    "stage": 4,
     "rejected": false,
-    "createdAt": null,
+    "createdAt": "2026-12-29T11:45:06+00:00",
     "notes": [
      "• LARGER TEXT. The tag labels, the guide to the timeline and the short cards now follow your text size, and scroll when they need to.",
      "• VOICEOVER AND VOICE CONTROL. Headings where you expect them, and rows you can open by saying a name. Photos keep their colors with Smart Invert, and small motions stop with Reduce Motion.",
@@ -79,7 +79,7 @@
      "• NOTES. Hold a note to copy it, and tap a link to open it.",
      "• SETTINGS. A switch for Haptics. The terms and the privacy policy open inside the app. A feedback mail already says which version and phone you have."
     ],
-    "notesSource": "the repository",
+    "notesSource": "App Store Connect",
     "build": {
      "id": "018c0ae3-55b2-4e98-bf5a-3464670d4351",
      "number": "5303",
@@ -88,8 +88,8 @@
      "testflight": "IN_BETA_TESTING",
      "lacks": []
     },
-    "selected": null,
-    "nextAction": "No action needed.",
+    "selected": "5303",
+    "nextAction": "Wait for App Store review outcome.",
     "blockers": []
    },
    "inDevelopment": null,
@@ -197,35 +197,14 @@
      "worktrees": 2
     }
    },
-   "readiness": {
-    "version": "1.1.2",
-    "todo": [
-     {
-      "key": "version",
-      "title": "Create version 1.1.2 on App Store Connect",
-      "detail": "Build 5303 is on TestFlight, but there is no version to submit it under."
-     }
-    ],
-    "attached": false
-   },
+   "readiness": null,
    "status": {
-    "level": "move",
-    "label": "Ready to test",
-    "step": "Test build 5303 in TestFlight. 1.1.2 is not on App Store Connect yet, so create the version there before you submit.",
+    "level": "progress",
+    "label": "Waiting for review",
+    "step": "1.1.2 is with Apple. Nothing to do.",
     "onStore": true
    },
-   "attention": [
-    {
-     "level": "warn",
-     "kind": "release",
-     "text": "1.1.2 has build 5303 on TestFlight, waiting to be tested."
-    },
-    {
-     "level": "info",
-     "kind": "release",
-     "text": "1.1.2 is not on App Store Connect yet: the version has to be created before it can be submitted."
-    }
-   ],
+   "attention": [],
    "errors": [],
    "staples": [
     {
@@ -390,11 +369,6 @@
     }
    ],
    "recommendations": [
-    {
-     "priority": 2,
-     "title": "Test build 5303 of Presang 1.1.2",
-     "why": "The build is on TestFlight. 1.1.2 is not on App Store Connect yet, so the version has to be created there before it can be submitted."
-    },
     {
      "priority": 5,
      "title": "Review “1.1.2: What's New in all 20 store languages” in Presang",
