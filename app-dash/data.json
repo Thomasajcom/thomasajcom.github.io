@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T15:37:29+00:00",
+ "generatedAt": "2026-12-29T16:46:12+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4163,7 +4163,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 25,
+      "title": "Hills of all sizes, and one Feast in a realm at most",
+      "draft": false,
+      "createdAt": "2026-12-29T16:45:47+00:00",
+      "branch": "feel/hills",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4176,7 +4185,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 1
     }
    },
    "readiness": null,
@@ -4356,7 +4365,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “Hills of all sizes, and one Feast in a realm at most” in Woolfarer",
+     "why": "#25 has been open since 2026-12-29."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
