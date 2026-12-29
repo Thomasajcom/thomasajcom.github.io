@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T00:50:13+00:00",
+ "generatedAt": "2026-12-29T00:54:28+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4158,6 +4158,14 @@
     ],
     "open": [
      {
+      "number": 16,
+      "title": "iOS only from here: the web version is archived",
+      "draft": false,
+      "createdAt": "2026-12-29T00:54:08+00:00",
+      "branch": "setup/ios-only",
+      "base": "main"
+     },
+     {
       "number": 15,
       "title": "The boat is in plain sight on the title, and no more knots",
       "draft": false,
@@ -4178,7 +4186,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 2
+     "worktrees": 3
     }
    },
    "readiness": null,
@@ -4371,7 +4379,7 @@
     },
     {
      "priority": 5,
-     "title": "Review “The boat is in plain sight on the title, and no more knots” in Viking Row",
+     "title": "Go through the 2 open pull requests in Viking Row",
      "why": "#15 has been open since 2026-12-29."
     }
    ],
