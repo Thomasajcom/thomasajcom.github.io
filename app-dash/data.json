@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T12:43:53+00:00",
+ "generatedAt": "2026-12-29T12:47:01+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4141,7 +4141,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 19,
+      "title": "The GitHub build job builds Woolfarer",
+      "draft": false,
+      "createdAt": "2026-12-29T12:46:41+00:00",
+      "branch": "fix/build-job",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4154,7 +4163,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 2
     }
    },
    "readiness": null,
@@ -4334,7 +4343,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “The GitHub build job builds Woolfarer” in Woolfarer",
+     "why": "#19 has been open since 2026-12-29."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
