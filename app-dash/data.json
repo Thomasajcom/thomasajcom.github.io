@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T03:05:27+00:00",
+ "generatedAt": "2026-12-29T06:51:00+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -47,7 +47,7 @@
    "key": "presang",
    "name": "Presang",
    "accent": "#C9A07A",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6a/f7/5c/6af75c68-d6ed-2895-eb21-bc9599df6c8f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cc/d2/f3/ccd2f3cc-9447-5715-b1a6-44d15c0ce8d8/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
    "price": "Free",
    "firstReleasedAt": "2020-09-08T07:00:00+00:00",
    "languages": 18,
@@ -63,7 +63,7 @@
     "notes": [
      "• SMALL FIXES. A person without a name now shows as “Someone” in every language, not only in English. Small corrections to the app's wording."
     ],
-    "releasedAt": null
+    "releasedAt": "2026-12-28T07:14:05+00:00"
    },
    "pipeline": {
     "version": "1.1.2",
@@ -777,9 +777,9 @@
     ]
    },
    "ratings": {
-    "average": 4.59,
-    "count": 17,
-    "countries": 7
+    "average": 4.5,
+    "count": 14,
+    "countries": 6
    },
    "reviews": {
     "latest": [
