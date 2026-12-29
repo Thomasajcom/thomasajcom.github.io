@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T18:55:57+00:00",
+ "generatedAt": "2026-12-29T19:13:19+00:00",
  "recommendations": [
   {
    "priority": 1,
@@ -4195,7 +4195,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 28,
+      "title": "After a row: a second page at Granny's, and finds no longer stop the ship",
+      "draft": false,
+      "createdAt": "2026-12-29T19:13:09+00:00",
+      "branch": "look/results-pages",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4388,7 +4397,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “After a row: a second page at Granny's, and finds no longer stop the ship” in Woolfarer",
+     "why": "#28 has been open since 2026-12-29."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
