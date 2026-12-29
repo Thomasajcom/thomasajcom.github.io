@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T14:22:58+00:00",
+ "generatedAt": "2026-12-29T14:26:14+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -474,17 +474,17 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-28T07:48:19Z",
+    "asOf": "2026-12-29T08:26:57Z",
     "onStore": true,
     "tracked": true,
     "keywords": 379,
     "searched": 215,
     "stores": 20,
-    "ranked": 34,
+    "ranked": 26,
     "top10": 1,
     "top3": 1,
-    "visibility": 13.17,
-    "change7": -9,
+    "visibility": 13.32,
+    "change7": -8,
     "change30": null,
     "best": [
      {
@@ -500,33 +500,33 @@
       "popularity": 32
      },
      {
-      "keyword": "기프트",
-      "store": "kr",
-      "rank": 31,
-      "popularity": 36
+      "keyword": "gift list",
+      "store": "gb",
+      "rank": 60,
+      "popularity": 49
      }
     ],
     "up": [
      {
       "keyword": "기프트",
       "store": "kr",
-      "rank": 31,
+      "rank": 65,
       "was": 136,
       "popularity": 36
      },
      {
-      "keyword": "备忘",
-      "store": "cn",
-      "rank": 77,
+      "keyword": "gift list",
+      "store": "ca",
+      "rank": 88,
       "was": 0,
-      "popularity": 42
+      "popularity": 45
      }
     ],
     "down": [
      {
       "keyword": "ギフト",
       "store": "jp",
-      "rank": 142,
+      "rank": 78,
       "was": 37,
       "popularity": 46
      },
@@ -570,7 +570,7 @@
     ],
     "listingLanguages": 20,
     "comingLanguages": 0,
-    "nextVersion": null,
+    "nextVersion": "1.1.2",
     "appLanguages": 18,
     "next": {
      "priority": 3,
@@ -1149,17 +1149,17 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-28T08:00:49Z",
+    "asOf": "2026-12-29T08:38:50Z",
     "onStore": true,
     "tracked": true,
     "keywords": 823,
     "searched": 343,
     "stores": 20,
-    "ranked": 61,
+    "ranked": 57,
     "top10": 1,
     "top3": 0,
-    "visibility": 23.83,
-    "change7": -15,
+    "visibility": 26.63,
+    "change7": -6,
     "change30": null,
     "best": [
      {
@@ -1175,42 +1175,42 @@
       "popularity": 31
      },
      {
-      "keyword": "mehrwertsteuer rechner",
-      "store": "de",
-      "rank": 15,
-      "popularity": 27
+      "keyword": "calculadora porcentagem",
+      "store": "br",
+      "rank": 17,
+      "popularity": 31
      }
     ],
     "up": [
      {
-      "keyword": "kalkulator",
-      "store": "no",
-      "rank": 48,
-      "was": 80,
-      "popularity": 66
+      "keyword": "calculadora porcentagem",
+      "store": "br",
+      "rank": 17,
+      "was": 43,
+      "popularity": 31
      },
      {
-      "keyword": "calcul tva",
-      "store": "fr",
-      "rank": 89,
-      "was": 135,
-      "popularity": 39
+      "keyword": "kalkulator",
+      "store": "no",
+      "rank": 42,
+      "was": 80,
+      "popularity": 66
      }
     ],
     "down": [
      {
-      "keyword": "calcolo percentuale",
-      "store": "it",
-      "rank": 129,
-      "was": 27,
-      "popularity": 29
-     },
-     {
       "keyword": "percentage calculator",
       "store": "us",
-      "rank": 32,
+      "rank": 38,
       "was": 18,
       "popularity": 40
+     },
+     {
+      "keyword": "skatt",
+      "store": "no",
+      "rank": 7,
+      "was": 6,
+      "popularity": 28
      }
     ],
     "top10List": [
@@ -1220,12 +1220,13 @@
      "alennus ja kate @fi",
      "calcolatrice percentuale @it",
      "dekningsbidrag @no",
+     "dækningsbidrag @dk",
      "fortjeneste @no",
      "gratuidad @es",
      "juomaraha @fi",
      "kateprosentti @fi",
      "mva kalkulator @no",
-     "percent calculator @cn",
+     "percentuale sconto @it",
      "procent calculator @nl",
      "procent räknare @se",
      "procent van @nl",
@@ -1895,7 +1896,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-28T08:04:48Z",
+    "asOf": "2026-12-29T08:42:35Z",
     "onStore": true,
     "tracked": true,
     "keywords": 572,
@@ -3100,35 +3101,20 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-28T08:03:05Z",
+    "asOf": "2026-12-29T08:40:53Z",
     "onStore": true,
     "tracked": true,
     "keywords": 745,
     "searched": 331,
     "stores": 11,
-    "ranked": 4,
+    "ranked": 3,
     "top10": 0,
     "top3": 0,
-    "visibility": 0.68,
+    "visibility": 0,
     "change7": null,
-    "change30": -55,
-    "best": [
-     {
-      "keyword": "memory book",
-      "store": "us",
-      "rank": 28,
-      "popularity": 19
-     }
-    ],
-    "up": [
-     {
-      "keyword": "memory book",
-      "store": "us",
-      "rank": 28,
-      "was": 0,
-      "popularity": 19
-     }
-    ],
+    "change30": -100,
+    "best": [],
+    "up": [],
     "down": [],
     "top10List": [],
     "top10Rare": [
@@ -3986,13 +3972,13 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-28T08:07:52Z",
+    "asOf": "2026-12-29T08:45:31Z",
     "onStore": true,
     "tracked": true,
     "keywords": 246,
     "searched": 154,
     "stores": 16,
-    "ranked": 1,
+    "ranked": 3,
     "top10": 0,
     "top3": 0,
     "visibility": 0,
@@ -4073,13 +4059,19 @@
    "ratings": null,
    "reviews": null,
    "repo": {
-    "folder": "vikingrow",
+    "folder": "woolfarer",
     "workRef": "origin/main",
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-29T13:44:23+00:00",
+    "lastCommitAt": "2026-12-29T14:25:21+00:00",
     "merged": [
+     {
+      "number": 22,
+      "title": "Woolfarer lives in one folder, called woolfarer",
+      "mergedAt": "2026-12-29T14:25:22+00:00",
+      "base": "main"
+     },
      {
       "number": 21,
       "title": "Loose strands of wool until the fifth golden hill, then the flag",
@@ -4159,16 +4151,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 22,
-      "title": "Woolfarer lives in one folder, called woolfarer",
-      "draft": false,
-      "createdAt": "2026-12-29T13:52:41+00:00",
-      "branch": "docs/one-folder",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4181,7 +4164,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "readiness": null,
@@ -4361,13 +4344,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “Woolfarer lives in one folder, called woolfarer” in Woolfarer",
-     "why": "#22 has been open since 2026-12-29."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
