@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T12:57:49+00:00",
+ "generatedAt": "2026-12-29T13:44:41+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -26,19 +26,19 @@
    ]
   },
   {
+   "priority": 4,
+   "title": "Sync Woolfarer's local main",
+   "why": "It is 2 commits behind GitHub.",
+   "apps": [
+    "vikingrow"
+   ]
+  },
+  {
    "priority": 5,
    "title": "Review “Build number: 7 is recorded as the last upload” in 100%",
    "why": "#100 has been open since 2026-12-26.",
    "apps": [
     "percent"
-   ]
-  },
-  {
-   "priority": 5,
-   "title": "Review “Build number: 31 is recorded as the last upload” in Little Knots",
-   "why": "#65 has been open since 2026-12-27.",
-   "apps": [
-    "knots"
    ]
   }
  ],
@@ -4078,8 +4078,20 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-29T12:47:44+00:00",
+    "lastCommitAt": "2026-12-29T13:44:23+00:00",
     "merged": [
+     {
+      "number": 21,
+      "title": "Loose strands of wool until the fifth golden hill, then the flag",
+      "mergedAt": "2026-12-29T13:44:23+00:00",
+      "base": "main"
+     },
+     {
+      "number": 20,
+      "title": "Woolfarer all the way through: the app's ID, its purchases and its leaderboards",
+      "mergedAt": "2026-12-29T13:43:51+00:00",
+      "base": "main"
+     },
      {
       "number": 19,
       "title": "The GitHub build job builds Woolfarer",
@@ -4147,29 +4159,12 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 21,
-      "title": "Loose strands of wool until the fifth golden hill, then the flag",
-      "draft": false,
-      "createdAt": "2026-12-29T12:57:34+00:00",
-      "branch": "look/strands-then-flag",
-      "base": "main"
-     },
-     {
-      "number": 20,
-      "title": "Woolfarer all the way through: the app's ID, its purchases and its leaderboards",
-      "draft": false,
-      "createdAt": "2026-12-29T12:51:39+00:00",
-      "branch": "rename/woolfarer-ids",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
      "uncommittedHours": null,
-     "behind": 0,
+     "behind": 2,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -4177,7 +4172,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 2
+     "worktrees": 1
     }
    },
    "readiness": null,
@@ -4192,6 +4187,11 @@
      "level": "info",
      "kind": "release",
      "text": "1.0.0 is in progress on main, not yet on App Store Connect."
+    },
+    {
+     "level": "warn",
+     "kind": "repo",
+     "text": "Local main is 2 commits behind GitHub."
     }
    ],
    "errors": [],
@@ -4304,8 +4304,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's main matches GitHub",
-     "state": "pass",
-     "detail": ""
+     "state": "fail",
+     "detail": "2 behind, 0 ahead."
     },
     {
      "key": "pushed",
@@ -4359,9 +4359,9 @@
    ],
    "recommendations": [
     {
-     "priority": 5,
-     "title": "Go through the 2 open pull requests in Woolfarer",
-     "why": "#20 has been open since 2026-12-29."
+     "priority": 4,
+     "title": "Sync Woolfarer's local main",
+     "why": "It is 2 commits behind GitHub."
     }
    ],
    "numbers": null,
