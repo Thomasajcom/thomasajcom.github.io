@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T11:53:48+00:00",
+ "generatedAt": "2026-12-29T12:24:01+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4124,6 +4124,14 @@
     ],
     "open": [
      {
+      "number": 18,
+      "title": "Woolfarer: a new name, and the game is a real app now",
+      "draft": false,
+      "createdAt": "2026-12-29T12:23:35+00:00",
+      "branch": "try/native-swift",
+      "base": "main"
+     },
+     {
       "number": 16,
       "title": "iOS only from here: the web version is archived",
       "draft": false,
@@ -4345,7 +4353,7 @@
     },
     {
      "priority": 5,
-     "title": "Go through the 2 open pull requests in Viking Row",
+     "title": "Go through the 3 open pull requests in Viking Row",
      "why": "#15 has been open since 2026-12-29."
     }
    ],
