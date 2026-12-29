@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T13:44:41+00:00",
+ "generatedAt": "2026-12-29T13:45:26+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -26,19 +26,19 @@
    ]
   },
   {
-   "priority": 4,
-   "title": "Sync Woolfarer's local main",
-   "why": "It is 2 commits behind GitHub.",
-   "apps": [
-    "vikingrow"
-   ]
-  },
-  {
    "priority": 5,
    "title": "Review “Build number: 7 is recorded as the last upload” in 100%",
    "why": "#100 has been open since 2026-12-26.",
    "apps": [
     "percent"
+   ]
+  },
+  {
+   "priority": 5,
+   "title": "Review “Build number: 31 is recorded as the last upload” in Little Knots",
+   "why": "#65 has been open since 2026-12-27.",
+   "apps": [
+    "knots"
    ]
   }
  ],
@@ -4164,7 +4164,7 @@
      "branch": "main",
      "uncommitted": 0,
      "uncommittedHours": null,
-     "behind": 2,
+     "behind": 0,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -4187,11 +4187,6 @@
      "level": "info",
      "kind": "release",
      "text": "1.0.0 is in progress on main, not yet on App Store Connect."
-    },
-    {
-     "level": "warn",
-     "kind": "repo",
-     "text": "Local main is 2 commits behind GitHub."
     }
    ],
    "errors": [],
@@ -4304,8 +4299,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's main matches GitHub",
-     "state": "fail",
-     "detail": "2 behind, 0 ahead."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "pushed",
@@ -4357,13 +4352,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 4,
-     "title": "Sync Woolfarer's local main",
-     "why": "It is 2 commits behind GitHub."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
