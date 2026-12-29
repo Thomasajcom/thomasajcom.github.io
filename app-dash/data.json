@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T22:31:33+00:00",
+ "generatedAt": "2026-12-29T22:35:24+00:00",
  "recommendations": [
   {
    "priority": 1,
@@ -4079,8 +4079,14 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-29T22:23:28+00:00",
+    "lastCommitAt": "2026-12-29T22:34:12+00:00",
     "merged": [
+     {
+      "number": 30,
+      "title": "Debug builds: a button in Settings that resets progress",
+      "mergedAt": "2026-12-29T22:34:12+00:00",
+      "base": "main"
+     },
      {
       "number": 29,
       "title": "Granny's book has torn pages: find them at sea, and the game opens one new thing a row",
@@ -4208,16 +4214,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 30,
-      "title": "Debug builds: a button in Settings that resets progress",
-      "draft": false,
-      "createdAt": "2026-12-29T22:30:47+00:00",
-      "branch": "debug/reset-progress",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4410,13 +4407,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “Debug builds: a button in Settings that resets progress” in Woolfarer",
-     "why": "#30 has been open since 2026-12-29."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
