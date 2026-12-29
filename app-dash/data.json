@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T18:20:45+00:00",
+ "generatedAt": "2026-12-29T18:37:56+00:00",
  "recommendations": [
   {
    "priority": 1,
@@ -4182,7 +4182,24 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 27,
+      "title": "Settings: a button that erases your iCloud copy",
+      "draft": false,
+      "createdAt": "2026-12-29T18:35:38+00:00",
+      "branch": "save/erase-icloud",
+      "base": "main"
+     },
+     {
+      "number": 26,
+      "title": "Odin and Heimdall are gone: a horn for the Bifrost, and the crew's own oars in Valhalla",
+      "draft": false,
+      "createdAt": "2026-12-29T18:34:16+00:00",
+      "branch": "look/no-gods",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4195,7 +4212,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 2
     }
    },
    "readiness": null,
@@ -4375,7 +4392,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Go through the 2 open pull requests in Woolfarer",
+     "why": "#26 has been open since 2026-12-29."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
