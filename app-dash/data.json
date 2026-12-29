@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T00:44:39+00:00",
+ "generatedAt": "2026-12-29T00:50:13+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4156,7 +4156,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 15,
+      "title": "The boat is in plain sight on the title, and no more knots",
+      "draft": false,
+      "createdAt": "2026-12-29T00:49:50+00:00",
+      "branch": "fix/title-sail",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 1,
@@ -4359,6 +4368,11 @@
      "priority": 5,
      "title": "Commit or discard the 1 uncommitted file in Viking Row",
      "why": "They sit on main and are in no commit."
+    },
+    {
+     "priority": 5,
+     "title": "Review “The boat is in plain sight on the title, and no more knots” in Viking Row",
+     "why": "#15 has been open since 2026-12-29."
     }
    ],
    "numbers": null,
