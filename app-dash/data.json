@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T13:47:16+00:00",
+ "generatedAt": "2026-12-29T14:22:58+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4159,7 +4159,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 22,
+      "title": "Woolfarer lives in one folder, called woolfarer",
+      "draft": false,
+      "createdAt": "2026-12-29T13:52:41+00:00",
+      "branch": "docs/one-folder",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4172,7 +4181,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 0
+     "worktrees": 1
     }
    },
    "readiness": null,
@@ -4352,7 +4361,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “Woolfarer lives in one folder, called woolfarer” in Woolfarer",
+     "why": "#22 has been open since 2026-12-29."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
