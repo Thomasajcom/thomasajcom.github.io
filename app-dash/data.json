@@ -1,6 +1,14 @@
 {
- "generatedAt": "2026-12-29T16:46:12+00:00",
+ "generatedAt": "2026-12-29T18:20:45+00:00",
  "recommendations": [
+  {
+   "priority": 1,
+   "title": "Release Presang 1.1.2",
+   "why": "It is approved. Pressing release is all that is left.",
+   "apps": [
+    "presang"
+   ]
+  },
   {
    "priority": 2,
    "title": "Finish setting up Regrocer 1.0 on App Store Connect",
@@ -32,14 +40,6 @@
    "apps": [
     "percent"
    ]
-  },
-  {
-   "priority": 5,
-   "title": "Review “Build number: 31 is recorded as the last upload” in Little Knots",
-   "why": "#65 has been open since 2026-12-27.",
-   "apps": [
-    "knots"
-   ]
   }
  ],
  "apps": [
@@ -67,9 +67,9 @@
    },
    "pipeline": {
     "version": "1.1.2",
-    "state": "WAITING_FOR_REVIEW",
-    "stateLabel": "Waiting for review",
-    "stage": 4,
+    "state": "PENDING_DEVELOPER_RELEASE",
+    "stateLabel": "Approved, waiting for you to release",
+    "stage": 5,
     "rejected": false,
     "createdAt": "2026-12-29T11:45:06+00:00",
     "notes": [
@@ -89,7 +89,7 @@
      "lacks": []
     },
     "selected": "5303",
-    "nextAction": "Wait for App Store review outcome.",
+    "nextAction": "Review release status.",
     "blockers": []
    },
    "inDevelopment": null,
@@ -197,12 +197,18 @@
    },
    "readiness": null,
    "status": {
-    "level": "progress",
-    "label": "Waiting for review",
-    "step": "1.1.2 is with Apple. Nothing to do.",
+    "level": "move",
+    "label": "Approved",
+    "step": "1.1.2 is approved. Release it.",
     "onStore": true
    },
-   "attention": [],
+   "attention": [
+    {
+     "level": "warn",
+     "kind": "release",
+     "text": "1.1.2 is approved and waiting for you to release it."
+    }
+   ],
    "errors": [],
    "staples": [
     {
@@ -366,7 +372,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 1,
+     "title": "Release Presang 1.1.2",
+     "why": "It is approved. Pressing release is all that is left."
+    }
+   ],
    "numbers": {
     "currency": "NOK",
     "asOf": "2026-12-27",
@@ -4044,6 +4056,7 @@
     "notes": [
      "The first voyage. Mind the wolf.",
      "• ONE THUMB. Hold it down when the gold thread lights up: the crew rows until you let go, and they all shout RO!",
+     "• HILLS OF ALL SIZES. Long ones to race down, small ones to skip along, and some to jump right over.",
      "• THE FEAST. Row on gold thread to knit the word ROW. When the ship shines, tap and hold her, take aim at the sky and tap like mad. How long can you hold her up?",
      "• A FLAG. Row five golden hills in a row, and the yarn behind the boat is knitted into one. Granny knows seven more.",
      "• THE BIFROST. Ride the rainbow through nine realms of wool. Heimdall waves you across. Every one of them hides three secrets.",
@@ -4064,8 +4077,14 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-29T15:35:43+00:00",
+    "lastCommitAt": "2026-12-29T18:19:01+00:00",
     "merged": [
+     {
+      "number": 25,
+      "title": "Hills of all sizes, and one Feast in a realm at most",
+      "mergedAt": "2026-12-29T18:19:01+00:00",
+      "base": "main"
+     },
      {
       "number": 24,
       "title": "The boat has weight, the gaps are fewer and wider, and the circle is gone",
@@ -4163,16 +4182,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 25,
-      "title": "Hills of all sizes, and one Feast in a realm at most",
-      "draft": false,
-      "createdAt": "2026-12-29T16:45:47+00:00",
-      "branch": "feel/hills",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4185,7 +4195,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 0
     }
    },
    "readiness": null,
@@ -4365,13 +4375,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “Hills of all sizes, and one Feast in a realm at most” in Woolfarer",
-     "why": "#25 has been open since 2026-12-29."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
