@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T23:07:37+00:00",
+ "generatedAt": "2026-12-29T23:10:01+00:00",
  "recommendations": [
   {
    "priority": 1,
@@ -4060,7 +4060,7 @@
      "• THE FEAST. Row on gold thread to knit the word ROW. When the ship shines, tap and hold her, take aim at the sky and tap like mad. How long can you hold her up?",
      "• A FLAG. Row five golden hills in a row, and the yarn behind the boat is knitted into one. Granny knows seven more.",
      "• THE BIFROST. Ride the rainbow through nine realms of wool. A horn tells you when it is there. Every one of them hides three secrets.",
-     "• A LOST BOOK. Granny's knitting book has blown out to sea. Find it, and then the pages, one by one. Each of them opens something new.",
+     "• A LOST BOOK. Granny's knitting book has blown out to sea. Find it, and take it home. Or row on, with Skoll right behind you. Then find the pages, one by one. Each of them opens something new.",
      "• A COLD WOLF. Finish three small tasks, find the blueprint in Granny's new home, and she knits Skoll one more thing to wear.",
      "• PAID IN HERRING. One of them is red. The crew does not trust it.",
      "• TEN SHIPS. One is a bathtub. One is a duck. All of them can be dyed. Pause for a closer look.",
@@ -4079,8 +4079,14 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-29T22:34:12+00:00",
+    "lastCommitAt": "2026-12-29T23:08:30+00:00",
     "merged": [
+     {
+      "number": 31,
+      "title": "Granny's book: take it home at once, or row on with Skoll after it",
+      "mergedAt": "2026-12-29T23:08:31+00:00",
+      "base": "main"
+     },
      {
       "number": 30,
       "title": "Debug builds: a button in Settings that resets progress",
@@ -4214,16 +4220,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 31,
-      "title": "Granny's book: take it home at once, or row on with Skoll after it",
-      "draft": false,
-      "createdAt": "2026-12-29T23:07:28+00:00",
-      "branch": "feature/home-with-the-book",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4416,13 +4413,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “Granny's book: take it home at once, or row on with Skoll after it” in Woolfarer",
-     "why": "#31 has been open since 2026-12-29."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
