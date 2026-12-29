@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T06:51:00+00:00",
+ "generatedAt": "2026-12-29T08:47:44+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -777,9 +777,9 @@
     ]
    },
    "ratings": {
-    "average": 4.5,
-    "count": 14,
-    "countries": 6
+    "average": 4.59,
+    "count": 17,
+    "countries": 7
    },
    "reviews": {
     "latest": [
@@ -4176,7 +4176,7 @@
     ],
     "local": {
      "branch": "main",
-     "uncommitted": 2,
+     "uncommitted": 1,
      "uncommittedHours": 72,
      "behind": 0,
      "ahead": 0,
@@ -4205,7 +4205,7 @@
     {
      "level": "info",
      "kind": "repo",
-     "text": "2 uncommitted files on main."
+     "text": "1 uncommitted files on main."
     }
    ],
    "errors": [],
@@ -4333,7 +4333,7 @@
      "group": "Git",
      "title": "Nothing sits uncommitted for more than a day",
      "state": "fail",
-     "detail": "2 files uncommitted on main, the oldest for 3 days."
+     "detail": "1 file uncommitted on main, the oldest for 3 days."
     },
     {
      "key": "pr-base",
@@ -4374,7 +4374,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Commit or discard the 2 uncommitted files in Viking Row",
+     "title": "Commit or discard the 1 uncommitted file in Viking Row",
      "why": "They sit on main and are in no commit."
     },
     {
