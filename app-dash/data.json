@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T21:15:57+00:00",
+ "generatedAt": "2026-12-29T22:19:28+00:00",
  "recommendations": [
   {
    "priority": 1,
@@ -4197,6 +4197,14 @@
     ],
     "open": [
      {
+      "number": 29,
+      "title": "Granny's book has torn pages: find them at sea, and the game opens one new thing a row",
+      "draft": false,
+      "createdAt": "2026-12-29T22:19:17+00:00",
+      "branch": "feature/missing-pages",
+      "base": "main"
+     },
+     {
       "number": 28,
       "title": "A calm first row for Granny's lost book, a scene where she gets it, a page at Granny's after every row, and rolling credits",
       "draft": false,
@@ -4400,7 +4408,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Review “A calm first row for Granny's lost book, a scene where she gets it, a page at Granny's after every row, and rolling credits” in Woolfarer",
+     "title": "Go through the 2 open pull requests in Woolfarer",
      "why": "#28 has been open since 2026-12-29."
     }
    ],
