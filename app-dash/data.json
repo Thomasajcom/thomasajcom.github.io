@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T12:48:23+00:00",
+ "generatedAt": "2026-12-29T12:52:24+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4147,7 +4147,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 20,
+      "title": "Woolfarer all the way through: the app's ID, its purchases and its leaderboards",
+      "draft": false,
+      "createdAt": "2026-12-29T12:51:39+00:00",
+      "branch": "rename/woolfarer-ids",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4160,7 +4169,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 2
     }
    },
    "readiness": null,
@@ -4340,7 +4349,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “Woolfarer all the way through: the app's ID, its purchases and its leaderboards” in Woolfarer",
+     "why": "#20 has been open since 2026-12-29."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
