@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T23:06:21+00:00",
+ "generatedAt": "2026-12-29T23:07:37+00:00",
  "recommendations": [
   {
    "priority": 1,
@@ -4214,7 +4214,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 31,
+      "title": "Granny's book: take it home at once, or row on with Skoll after it",
+      "draft": false,
+      "createdAt": "2026-12-29T23:07:28+00:00",
+      "branch": "feature/home-with-the-book",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4407,7 +4416,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “Granny's book: take it home at once, or row on with Skoll after it” in Woolfarer",
+     "why": "#31 has been open since 2026-12-29."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
