@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T11:53:18+00:00",
+ "generatedAt": "2026-12-29T11:53:48+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -26,19 +26,19 @@
    ]
   },
   {
-   "priority": 4,
-   "title": "Sync Presang's local master",
-   "why": "It is 2 commits behind GitHub.",
-   "apps": [
-    "presang"
-   ]
-  },
-  {
    "priority": 5,
    "title": "Review “Build number: 7 is recorded as the last upload” in 100%",
    "why": "#100 has been open since 2026-12-26.",
    "apps": [
     "percent"
+   ]
+  },
+  {
+   "priority": 5,
+   "title": "Review “Build number: 31 is recorded as the last upload” in Little Knots",
+   "why": "#65 has been open since 2026-12-27.",
+   "apps": [
+    "knots"
    ]
   }
  ],
@@ -184,7 +184,7 @@
      "branch": "master",
      "uncommitted": 0,
      "uncommittedHours": null,
-     "behind": 2,
+     "behind": 0,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -192,7 +192,7 @@
      "aheadOfBase": 0,
      "comparedTo": "master",
      "commits": [],
-     "worktrees": 2
+     "worktrees": 1
     }
    },
    "readiness": null,
@@ -202,13 +202,7 @@
     "step": "1.1.2 is with Apple. Nothing to do.",
     "onStore": true
    },
-   "attention": [
-    {
-     "level": "warn",
-     "kind": "repo",
-     "text": "Local master is 2 commits behind GitHub."
-    }
-   ],
+   "attention": [],
    "errors": [],
    "staples": [
     {
@@ -319,8 +313,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's master matches GitHub",
-     "state": "fail",
-     "detail": "2 behind, 0 ahead."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "pushed",
@@ -372,13 +366,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 4,
-     "title": "Sync Presang's local master",
-     "why": "It is 2 commits behind GitHub."
-    }
-   ],
+   "recommendations": [],
    "numbers": {
     "currency": "NOK",
     "asOf": "2026-12-27",
