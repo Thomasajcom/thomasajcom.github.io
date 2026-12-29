@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T22:35:24+00:00",
+ "generatedAt": "2026-12-29T23:06:21+00:00",
  "recommendations": [
   {
    "priority": 1,
@@ -384,7 +384,7 @@
     "asOf": "2026-12-27",
     "week": {
      "downloads": 3,
-     "redownloads": 1,
+     "redownloads": 0,
      "updates": 5,
      "purchases": 0,
      "proceeds": 0.0
@@ -392,7 +392,7 @@
     "month": {
      "downloads": 15,
      "redownloads": 5,
-     "updates": 14,
+     "updates": 13,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -1039,15 +1039,15 @@
     "asOf": "2026-12-27",
     "week": {
      "downloads": 2,
-     "redownloads": 19,
-     "updates": 4,
+     "redownloads": 14,
+     "updates": 2,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 21,
-     "redownloads": 91,
-     "updates": 21,
+     "redownloads": 87,
+     "updates": 19,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -1056,7 +1056,7 @@
      "redownloads": 12140,
      "updates": 11576,
      "purchases": 75,
-     "proceeds": 2445.52
+     "proceeds": 2447.69
     },
     "since": 2016,
     "countries": {
@@ -3902,7 +3902,7 @@
     "asOf": "2026-12-27",
     "week": {
      "downloads": 0,
-     "redownloads": 2,
+     "redownloads": 0,
      "updates": 0,
      "purchases": 0,
      "proceeds": 0.0
