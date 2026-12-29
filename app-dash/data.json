@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T23:46:31+00:00",
+ "generatedAt": "2026-12-29T00:19:50+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4093,7 +4093,7 @@
      "The first voyage. Mind the wolf.",
      "• ONE THUMB. Tap when the gold thread lights up and the whole crew shouts RO!",
      "• THE FEAST. Row on gold thread to knit the word ROW. When the ship shines, tap and hold her, take aim at the sky and tap like mad. How long can you hold her up?",
-     "• THE BIFROST. Ride the rainbow through nine realms of wool. Every one of them hides three secrets.",
+     "• THE BIFROST. Ride the rainbow through nine realms of wool. Heimdall waves you across. Every one of them hides three secrets.",
      "• A COLD WOLF. Finish three small tasks, find the blueprint in Granny's new home, and she knits Skoll one more thing to wear.",
      "• PAID IN HERRING. One of them is red. The crew does not trust it.",
      "• TEN SHIPS. One is a bathtub. One is a duck. All of them can be dyed.",
@@ -4111,8 +4111,14 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-28T21:40:53+00:00",
+    "lastCommitAt": "2026-12-29T00:16:24+00:00",
     "merged": [
+     {
+      "number": 13,
+      "title": "A smoother sea, and Heimdall waits at the top of the rainbow",
+      "mergedAt": "2026-12-29T00:16:25+00:00",
+      "base": "main"
+     },
      {
       "number": 12,
       "title": "Granny finds blueprints, and a run may take as many feathers as you like",
@@ -4144,20 +4150,11 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 13,
-      "title": "A smoother sea, and Heimdall waits at the top of the rainbow",
-      "draft": false,
-      "createdAt": "2026-12-28T23:46:04+00:00",
-      "branch": "fix/smoother",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 1,
-     "uncommittedHours": 48,
+     "uncommittedHours": 72,
      "behind": 0,
      "ahead": 0,
      "unpushed": 0,
@@ -4166,7 +4163,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 3
+     "worktrees": 1
     }
    },
    "readiness": null,
@@ -4313,7 +4310,7 @@
      "group": "Git",
      "title": "Nothing sits uncommitted for more than a day",
      "state": "fail",
-     "detail": "1 file uncommitted on main, the oldest for 2 days."
+     "detail": "1 file uncommitted on main, the oldest for 3 days."
     },
     {
      "key": "pr-base",
@@ -4356,11 +4353,6 @@
      "priority": 5,
      "title": "Commit or discard the 1 uncommitted file in Viking Row",
      "why": "They sit on main and are in no commit."
-    },
-    {
-     "priority": 5,
-     "title": "Review “A smoother sea, and Heimdall waits at the top of the rainbow” in Viking Row",
-     "why": "#13 has been open since 2026-12-28."
     }
    ],
    "numbers": null,
