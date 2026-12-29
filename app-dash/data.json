@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T11:47:14+00:00",
+ "generatedAt": "2026-12-29T11:53:18+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -26,9 +26,9 @@
    ]
   },
   {
-   "priority": 5,
-   "title": "Review “1.1.2: What's New in all 20 store languages” in Presang",
-   "why": "#185 has been open since 2026-12-28.",
+   "priority": 4,
+   "title": "Sync Presang's local master",
+   "why": "It is 2 commits behind GitHub.",
    "apps": [
     "presang"
    ]
@@ -170,23 +170,21 @@
     "url": "https://github.com/Thomasajcom/Giftory",
     "base": "master",
     "version": "1.1.2",
-    "lastCommitAt": "2026-12-24T22:22:14+00:00",
-    "merged": [],
-    "open": [
+    "lastCommitAt": "2026-12-29T11:53:10+00:00",
+    "merged": [
      {
       "number": 185,
       "title": "1.1.2: What's New in all 20 store languages",
-      "draft": false,
-      "createdAt": "2026-12-28T07:39:47+00:00",
-      "branch": "release/1.1.2-texts",
+      "mergedAt": "2026-12-29T11:53:10+00:00",
       "base": "master"
      }
     ],
+    "open": [],
     "local": {
      "branch": "master",
      "uncommitted": 0,
      "uncommittedHours": null,
-     "behind": 0,
+     "behind": 2,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -204,7 +202,13 @@
     "step": "1.1.2 is with Apple. Nothing to do.",
     "onStore": true
    },
-   "attention": [],
+   "attention": [
+    {
+     "level": "warn",
+     "kind": "repo",
+     "text": "Local master is 2 commits behind GitHub."
+    }
+   ],
    "errors": [],
    "staples": [
     {
@@ -315,8 +319,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's master matches GitHub",
-     "state": "pass",
-     "detail": ""
+     "state": "fail",
+     "detail": "2 behind, 0 ahead."
     },
     {
      "key": "pushed",
@@ -343,7 +347,7 @@
      "key": "version-set",
      "group": "Release",
      "title": "The next version number is set once work has merged",
-     "state": "na",
+     "state": "pass",
      "detail": ""
     },
     {
@@ -370,9 +374,9 @@
    ],
    "recommendations": [
     {
-     "priority": 5,
-     "title": "Review “1.1.2: What's New in all 20 store languages” in Presang",
-     "why": "#185 has been open since 2026-12-28."
+     "priority": 4,
+     "title": "Sync Presang's local master",
+     "why": "It is 2 commits behind GitHub."
     }
    ],
    "numbers": {
