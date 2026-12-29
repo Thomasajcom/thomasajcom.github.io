@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T12:35:28+00:00",
+ "generatedAt": "2026-12-29T12:43:53+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -26,19 +26,19 @@
    ]
   },
   {
-   "priority": 4,
-   "title": "Sync Woolfarer's local main",
-   "why": "It is 43 commits behind GitHub.",
-   "apps": [
-    "vikingrow"
-   ]
-  },
-  {
    "priority": 5,
    "title": "Review “Build number: 7 is recorded as the last upload” in 100%",
    "why": "#100 has been open since 2026-12-26.",
    "apps": [
     "percent"
+   ]
+  },
+  {
+   "priority": 5,
+   "title": "Review “Build number: 31 is recorded as the last upload” in Little Knots",
+   "why": "#65 has been open since 2026-12-27.",
+   "apps": [
+    "knots"
    ]
   }
  ],
@@ -4144,9 +4144,9 @@
     "open": [],
     "local": {
      "branch": "main",
-     "uncommitted": 1,
-     "uncommittedHours": 72,
-     "behind": 43,
+     "uncommitted": 0,
+     "uncommittedHours": null,
+     "behind": 0,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -4154,7 +4154,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 2
+     "worktrees": 0
     }
    },
    "readiness": null,
@@ -4169,16 +4169,6 @@
      "level": "info",
      "kind": "release",
      "text": "1.0.0 is in progress on main, not yet on App Store Connect."
-    },
-    {
-     "level": "warn",
-     "kind": "repo",
-     "text": "Local main is 43 commits behind GitHub."
-    },
-    {
-     "level": "info",
-     "kind": "repo",
-     "text": "1 uncommitted files on main."
     }
    ],
    "errors": [],
@@ -4291,8 +4281,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's main matches GitHub",
-     "state": "fail",
-     "detail": "43 behind, 0 ahead."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "pushed",
@@ -4305,8 +4295,8 @@
      "key": "committed",
      "group": "Git",
      "title": "Nothing sits uncommitted for more than a day",
-     "state": "fail",
-     "detail": "1 file uncommitted on main, the oldest for 3 days."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "pr-base",
@@ -4344,18 +4334,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 4,
-     "title": "Sync Woolfarer's local main",
-     "why": "It is 43 commits behind GitHub."
-    },
-    {
-     "priority": 5,
-     "title": "Commit or discard the 1 uncommitted file in Woolfarer",
-     "why": "They sit on main and are in no commit."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
