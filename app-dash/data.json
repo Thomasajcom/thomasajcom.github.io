@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T00:43:13+00:00",
+ "generatedAt": "2026-12-29T00:44:39+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4096,7 +4096,7 @@
      "• THE BIFROST. Ride the rainbow through nine realms of wool. Heimdall waves you across. Every one of them hides three secrets.",
      "• A COLD WOLF. Finish three small tasks, find the blueprint in Granny's new home, and she knits Skoll one more thing to wear.",
      "• PAID IN HERRING. One of them is red. The crew does not trust it.",
-     "• TEN SHIPS. One is a bathtub. One is a duck. All of them can be dyed.",
+     "• TEN SHIPS. One is a bathtub. One is a duck. All of them can be dyed. Pause for a closer look.",
      "• REAL KNITTING. Print Granny's Selbu star and make the pot holder.",
      "• NO ADS. Not one."
     ]
@@ -4111,8 +4111,14 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-29T00:16:24+00:00",
+    "lastCommitAt": "2026-12-29T00:43:50+00:00",
     "merged": [
+     {
+      "number": 14,
+      "title": "A bigger boat, less sea, and a pause that shows the crew",
+      "mergedAt": "2026-12-29T00:43:51+00:00",
+      "base": "main"
+     },
      {
       "number": 13,
       "title": "A smoother sea, and Heimdall waits at the top of the rainbow",
@@ -4150,16 +4156,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 14,
-      "title": "A bigger boat, less sea, and a pause that shows the crew",
-      "draft": false,
-      "createdAt": "2026-12-29T00:42:59+00:00",
-      "branch": "look/bigger-boat",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 1,
@@ -4362,11 +4359,6 @@
      "priority": 5,
      "title": "Commit or discard the 1 uncommitted file in Viking Row",
      "why": "They sit on main and are in no commit."
-    },
-    {
-     "priority": 5,
-     "title": "Review “A bigger boat, less sea, and a pause that shows the crew” in Viking Row",
-     "why": "#14 has been open since 2026-12-29."
     }
    ],
    "numbers": null,
