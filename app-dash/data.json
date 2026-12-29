@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T19:13:19+00:00",
+ "generatedAt": "2026-12-29T19:39:37+00:00",
  "recommendations": [
   {
    "priority": 1,
@@ -4198,7 +4198,7 @@
     "open": [
      {
       "number": 28,
-      "title": "After a row: a second page at Granny's, and finds no longer stop the ship",
+      "title": "Granny's book is lost at sea, a page at Granny's after every row, and rolling credits",
       "draft": false,
       "createdAt": "2026-12-29T19:13:09+00:00",
       "branch": "look/results-pages",
@@ -4400,7 +4400,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Review “After a row: a second page at Granny's, and finds no longer stop the ship” in Woolfarer",
+     "title": "Review “Granny's book is lost at sea, a page at Granny's after every row, and rolling credits” in Woolfarer",
      "why": "#28 has been open since 2026-12-29."
     }
    ],
