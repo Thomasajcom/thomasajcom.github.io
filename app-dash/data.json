@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T12:24:01+00:00",
+ "generatedAt": "2026-12-29T12:33:21+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -26,19 +26,19 @@
    ]
   },
   {
+   "priority": 4,
+   "title": "Sync Woolfarer's local main",
+   "why": "It is 43 commits behind GitHub.",
+   "apps": [
+    "vikingrow"
+   ]
+  },
+  {
    "priority": 5,
    "title": "Review “Build number: 7 is recorded as the last upload” in 100%",
    "why": "#100 has been open since 2026-12-26.",
    "apps": [
     "percent"
-   ]
-  },
-  {
-   "priority": 5,
-   "title": "Review “Build number: 31 is recorded as the last upload” in Little Knots",
-   "why": "#65 has been open since 2026-12-27.",
-   "apps": [
-    "knots"
    ]
   }
  ],
@@ -4037,7 +4037,7 @@
   },
   {
    "key": "vikingrow",
-   "name": "Viking Row",
+   "name": "Woolfarer",
    "accent": "#EDB84F",
    "icon": null,
    "price": null,
@@ -4057,8 +4057,9 @@
     "where": "main",
     "notes": [
      "The first voyage. Mind the wolf.",
-     "• ONE THUMB. Tap when the gold thread lights up and the whole crew shouts RO!",
+     "• ONE THUMB. Hold it down when the gold thread lights up: the crew rows until you let go, and they all shout RO!",
      "• THE FEAST. Row on gold thread to knit the word ROW. When the ship shines, tap and hold her, take aim at the sky and tap like mad. How long can you hold her up?",
+     "• A FLAG. Row five golden hills in a row, and the yarn behind the boat is knitted into one. Granny knows seven more.",
      "• THE BIFROST. Ride the rainbow through nine realms of wool. Heimdall waves you across. Every one of them hides three secrets.",
      "• A COLD WOLF. Finish three small tasks, find the blueprint in Granny's new home, and she knits Skoll one more thing to wear.",
      "• PAID IN HERRING. One of them is red. The crew does not trust it.",
@@ -4077,8 +4078,26 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-29T00:43:50+00:00",
+    "lastCommitAt": "2026-12-29T12:31:07+00:00",
     "merged": [
+     {
+      "number": 16,
+      "title": "iOS only from here: the web version is archived",
+      "mergedAt": "2026-12-29T12:31:10+00:00",
+      "base": "main"
+     },
+     {
+      "number": 15,
+      "title": "The boat is in plain sight on the title, and no more knots",
+      "mergedAt": "2026-12-29T12:31:10+00:00",
+      "base": "main"
+     },
+     {
+      "number": 18,
+      "title": "Woolfarer: a new name, and the game is a real app now",
+      "mergedAt": "2026-12-29T12:31:08+00:00",
+      "base": "main"
+     },
      {
       "number": 14,
       "title": "A bigger boat, less sea, and a pause that shows the crew",
@@ -4122,37 +4141,12 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 18,
-      "title": "Woolfarer: a new name, and the game is a real app now",
-      "draft": false,
-      "createdAt": "2026-12-29T12:23:35+00:00",
-      "branch": "try/native-swift",
-      "base": "main"
-     },
-     {
-      "number": 16,
-      "title": "iOS only from here: the web version is archived",
-      "draft": false,
-      "createdAt": "2026-12-29T00:54:08+00:00",
-      "branch": "setup/ios-only",
-      "base": "main"
-     },
-     {
-      "number": 15,
-      "title": "The boat is in plain sight on the title, and no more knots",
-      "draft": false,
-      "createdAt": "2026-12-29T00:49:50+00:00",
-      "branch": "fix/title-sail",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 1,
      "uncommittedHours": 72,
-     "behind": 0,
+     "behind": 43,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -4175,6 +4169,11 @@
      "level": "info",
      "kind": "release",
      "text": "1.0.0 is in progress on main, not yet on App Store Connect."
+    },
+    {
+     "level": "warn",
+     "kind": "repo",
+     "text": "Local main is 43 commits behind GitHub."
     },
     {
      "level": "info",
@@ -4292,8 +4291,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's main matches GitHub",
-     "state": "pass",
-     "detail": ""
+     "state": "fail",
+     "detail": "43 behind, 0 ahead."
     },
     {
      "key": "pushed",
@@ -4347,14 +4346,14 @@
    ],
    "recommendations": [
     {
-     "priority": 5,
-     "title": "Commit or discard the 1 uncommitted file in Viking Row",
-     "why": "They sit on main and are in no commit."
+     "priority": 4,
+     "title": "Sync Woolfarer's local main",
+     "why": "It is 43 commits behind GitHub."
     },
     {
      "priority": 5,
-     "title": "Go through the 3 open pull requests in Viking Row",
-     "why": "#15 has been open since 2026-12-29."
+     "title": "Commit or discard the 1 uncommitted file in Woolfarer",
+     "why": "They sit on main and are in no commit."
     }
    ],
    "numbers": null,
