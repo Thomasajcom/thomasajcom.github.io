@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T22:19:28+00:00",
+ "generatedAt": "2026-12-29T22:31:33+00:00",
  "recommendations": [
   {
    "priority": 1,
@@ -4060,6 +4060,7 @@
      "• THE FEAST. Row on gold thread to knit the word ROW. When the ship shines, tap and hold her, take aim at the sky and tap like mad. How long can you hold her up?",
      "• A FLAG. Row five golden hills in a row, and the yarn behind the boat is knitted into one. Granny knows seven more.",
      "• THE BIFROST. Ride the rainbow through nine realms of wool. A horn tells you when it is there. Every one of them hides three secrets.",
+     "• A LOST BOOK. Granny's knitting book has blown out to sea. Find it, and then the pages, one by one. Each of them opens something new.",
      "• A COLD WOLF. Finish three small tasks, find the blueprint in Granny's new home, and she knits Skoll one more thing to wear.",
      "• PAID IN HERRING. One of them is red. The crew does not trust it.",
      "• TEN SHIPS. One is a bathtub. One is a duck. All of them can be dyed. Pause for a closer look.",
@@ -4078,8 +4079,20 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-29T18:53:06+00:00",
+    "lastCommitAt": "2026-12-29T22:23:28+00:00",
     "merged": [
+     {
+      "number": 29,
+      "title": "Granny's book has torn pages: find them at sea, and the game opens one new thing a row",
+      "mergedAt": "2026-12-29T22:23:29+00:00",
+      "base": "main"
+     },
+     {
+      "number": 28,
+      "title": "A calm first row for Granny's lost book, a scene where she gets it, a page at Granny's after every row, and rolling credits",
+      "mergedAt": "2026-12-29T22:23:16+00:00",
+      "base": "main"
+     },
      {
       "number": 27,
       "title": "Settings: a button that erases your iCloud copy",
@@ -4197,19 +4210,11 @@
     ],
     "open": [
      {
-      "number": 29,
-      "title": "Granny's book has torn pages: find them at sea, and the game opens one new thing a row",
+      "number": 30,
+      "title": "Debug builds: a button in Settings that resets progress",
       "draft": false,
-      "createdAt": "2026-12-29T22:19:17+00:00",
-      "branch": "feature/missing-pages",
-      "base": "main"
-     },
-     {
-      "number": 28,
-      "title": "A calm first row for Granny's lost book, a scene where she gets it, a page at Granny's after every row, and rolling credits",
-      "draft": false,
-      "createdAt": "2026-12-29T19:13:09+00:00",
-      "branch": "look/results-pages",
+      "createdAt": "2026-12-29T22:30:47+00:00",
+      "branch": "debug/reset-progress",
       "base": "main"
      }
     ],
@@ -4408,8 +4413,8 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Go through the 2 open pull requests in Woolfarer",
-     "why": "#28 has been open since 2026-12-29."
+     "title": "Review “Debug builds: a button in Settings that resets progress” in Woolfarer",
+     "why": "#30 has been open since 2026-12-29."
     }
    ],
    "numbers": null,
