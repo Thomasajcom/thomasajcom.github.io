@@ -1,0 +1,67 @@
+@font-face{font-family:"Londrina Solid";font-weight:400;font-display:swap;src:url(assets/londrina-solid-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Londrina Solid";font-weight:900;font-display:swap;src:url(assets/londrina-solid-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:400;font-display:swap;src:url(assets/nunito-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:800;font-display:swap;src:url(assets/nunito-latin-800-normal.woff2) format("woff2")}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#24364b;--ink-2:#51627a;--cream:#f8eed9;--cream-2:#efe0c2;--red:#c9483b;--teal:#1f5c64;--gold:#edb84f;--sky:#bfe3e6;
+  /* one knitted stitch, used as a row between sections */
+  --stitch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M1 1l7 8 7-8v6l-7 8-7-8z' fill='%23f8eed9'/%3E%3C/svg%3E")}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.6 "Nunito",-apple-system,sans-serif;color:var(--ink);background:var(--cream)}
+h1,h2,h3{font-family:"Londrina Solid","Nunito",sans-serif;font-weight:900;line-height:1.08;text-wrap:balance}
+a{color:var(--teal)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+.bar{display:flex;align-items:center;gap:12px;padding:16px 0}
+.bar a{color:inherit;text-decoration:none;font-weight:800}
+.bar .home{display:flex;align-items:center;gap:10px;margin-right:auto;font:900 24px/1 "Londrina Solid",sans-serif}
+.bar .home img{width:36px;height:36px;border-radius:9px}
+.bar .more{padding:10px 4px}
+.knit{height:32px;background:var(--stitch) 0 0/16px 16px,var(--red)}
+
+.hero{background:linear-gradient(var(--sky),#eaf4e3)}
+.hero header{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:32px 0 72px}
+.hero h1{font-size:clamp(52px,8.5vw,96px);letter-spacing:-.01em}
+.hero h1 small{display:block;font-size:.42em;font-weight:400;margin-top:8px}
+.hero p{font-size:21px;max-width:30em;margin-top:20px}
+.soon{display:inline-block;margin-top:28px;padding:12px 22px;border-radius:14px;background:var(--gold);color:#4a3210;font-weight:800;box-shadow:0 5px 0 #c08a2b}
+.phone{width:min(300px,76vw);margin-inline:auto;border-radius:42px;overflow:hidden;border:8px solid var(--ink);box-shadow:0 26px 50px -18px rgba(36,54,75,.55)}
+.badge{width:min(360px,70vw);margin-inline:auto;border-radius:23%;box-shadow:0 26px 50px -18px rgba(36,54,75,.55)}
+
+.wolf{background:#5d4f86;color:#fffaf0}
+.wolf .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;padding:72px 0}
+.wolf h2,.realms h2,.fair h2{font-size:clamp(38px,5.6vw,62px)}
+.wolf p{font-size:21px;margin-top:18px;max-width:28em}
+.realms{padding:72px 0}
+.realms p{margin-top:12px;font-size:20px;max-width:32em}
+.strip{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
+.strip img{border-radius:20px;width:100%}
+.strip span{display:block;margin-top:10px;font:900 22px/1.1 "Londrina Solid",sans-serif}
+.fair{background:var(--teal);color:#fffaf0;padding:72px 0}
+.fair ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 40px;margin-top:28px;font-size:20px}
+.fair b{font-weight:800}
+
+.page{max-width:720px;padding:32px 0 72px}
+.page h1{font-size:clamp(42px,7vw,64px)}
+.page h2{font-size:30px;margin:40px 0 10px}
+.page p,.page ul,.page ol{margin-top:12px}
+.page ul,.page ol{padding-left:1.3em}
+.page li{margin-top:6px}
+.page .date{color:var(--ink-2)}
+.box{margin-top:24px;padding:20px 24px;border-radius:18px;background:#fffaf0;border:2px dashed #d7c39c}
+details{border-top:2px dashed #d7c39c;padding:4px 0}
+details:last-of-type{border-bottom:2px dashed #d7c39c}
+summary{cursor:pointer;font-weight:800;padding:12px 0}
+details p{margin:0 0 14px}
+footer{padding:32px 0;background:var(--ink);color:var(--cream)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px}
+footer a{color:inherit;padding:6px 0}
+footer span{margin-left:auto}
+@media (max-width:760px){
+  .hero header,.wolf .wrap{grid-template-columns:1fr;gap:36px;padding-bottom:56px}
+  .strip{grid-template-columns:repeat(2,1fr)}
+  .fair ul{grid-template-columns:1fr}
+  footer span{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
