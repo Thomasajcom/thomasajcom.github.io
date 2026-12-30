@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T06:31:17+00:00",
+ "generatedAt": "2026-12-30T06:56:40+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -47,7 +47,7 @@
    "key": "presang",
    "name": "Presang",
    "accent": "#C9A07A",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cc/d2/f3/ccd2f3cc-9447-5715-b1a6-44d15c0ce8d8/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/20/d5/42/20d542f2-1739-e9b7-24ac-eb25671c6874/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
    "price": "Free",
    "firstReleasedAt": "2020-09-08T07:00:00+00:00",
    "languages": 18,
@@ -67,7 +67,7 @@
      "• NOTES. Hold a note to copy it, and tap a link to open it.",
      "• SETTINGS. A switch for Haptics. The terms and the privacy policy open inside the app. A feedback mail already says which version and phone you have."
     ],
-    "releasedAt": null
+    "releasedAt": "2026-12-29T23:21:00+00:00"
    },
    "pipeline": null,
    "inDevelopment": null,
@@ -3965,10 +3965,11 @@
      "• THE FEAST. Row on gold thread to knit the word ROW. When the ship shines, tap and hold her, take aim at the sky and tap like mad. How long can you hold her up?",
      "• A FLAG. Row five golden hills in a row, and the yarn behind the boat is knitted into one. Granny knows seven more.",
      "• THE BIFROST. Ride the rainbow through nine realms of wool. A horn tells you when it is there. Every one of them hides three secrets.",
-     "• A LOST BOOK. Granny's knitting book has blown out to sea. Find it, and take it home. Or row on, with Skoll right behind you. Then find the pages, one by one. Each of them opens something new.",
-     "• A COLD WOLF. Finish three small tasks, find the blueprint in Granny's new home, and she knits Skoll one more thing to wear.",
+     "• A LOST BOOK. Granny's knitting book has blown out to sea. Find it, and take it home. Or row on, with Skoll the Wolf right behind you. Some pages are torn out. Find them, one by one: each of them opens something new.",
+     "• A COLD WOLF. Finish three small tasks, find the blueprint in Granny's new home, and she knits Skoll the Wolf one more thing to wear.",
      "• PAID IN HERRING. One of them is red. The crew does not trust it.",
      "• TEN SHIPS. One is a bathtub. One is a duck. All of them can be dyed. Pause for a closer look.",
+     "• ELEVEN ROWERS. One is a cow, and French. They all have something to say, mostly when it goes wrong.",
      "• REAL KNITTING. Print Granny's Selbu star and make the pot holder.",
      "• YOUR SAVE IS YOURS. It lives on your device, with a copy in your own iCloud. Settings can erase the copy.",
      "• NO ADS. Not one."
@@ -3984,8 +3985,20 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-29T23:08:30+00:00",
+    "lastCommitAt": "2026-12-30T06:53:35+00:00",
     "merged": [
+     {
+      "number": 33,
+      "title": "Ship and crew: a menu of their own, a French cow, and five lines for everybody",
+      "mergedAt": "2026-12-30T06:53:36+00:00",
+      "base": "main"
+     },
+     {
+      "number": 32,
+      "title": "The vikings love to row: a new tale, a book torn along the spine, and faces for Skoll the Wolf",
+      "mergedAt": "2026-12-30T06:53:24+00:00",
+      "base": "main"
+     },
      {
       "number": 31,
       "title": "Granny's book: take it home at once, or row on with Skoll after it",
@@ -4125,24 +4138,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 33,
-      "title": "Ship and crew: a menu of their own, a French cow, and five lines for everybody",
-      "draft": false,
-      "createdAt": "2026-12-30T00:07:44+00:00",
-      "branch": "feature/ship-and-crew",
-      "base": "main"
-     },
-     {
-      "number": 32,
-      "title": "The vikings love to row: a new tale, a book torn along the spine, and faces for Skoll the Wolf",
-      "draft": false,
-      "createdAt": "2026-12-29T23:41:50+00:00",
-      "branch": "feature/vikings-love-to-row",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4335,13 +4331,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Go through the 2 open pull requests in Woolfarer",
-     "why": "#32 has been open since 2026-12-29."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
