@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T17:08:35+00:00",
+ "generatedAt": "2026-12-30T17:26:10+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3962,7 +3962,7 @@
      "The first voyage. Mind the wolf.",
      "• ONE THUMB. Hold it down when the gold thread lights up: the crew rows until you let go, and they all shout RO!",
      "• HILLS OF ALL SIZES. Long ones to race down, small ones to skip along, and some to jump right over.",
-     "• THE FEAST. Row on gold thread to knit the word ROW. When the ship shines, tap and hold her, take aim at the sky and tap like mad. How long can you hold her up?",
+     "• THE FEAST. Hold on over gold thread, and it knits the word ROW. When the ship shines, tap and hold her, take aim at the sky and tap like mad. How long can you hold her up?",
      "• A FLAG. Row five golden hills in a row, and the yarn behind the boat is knitted into one. Granny knows seven more.",
      "• THE BIFROST. Ride the rainbow through nine realms of wool. A horn tells you when it is there. Every one of them hides three secrets.",
      "• A LOST BOOK. Granny's knitting book has blown out to sea. Find it, and take it home. Or row on, with Skoll the Wolf right behind you. A real book, with pages to turn. Some of them are torn out: find them, one by one, and each opens something new.",
@@ -3987,8 +3987,14 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-30T16:51:51+00:00",
+    "lastCommitAt": "2026-12-30T17:24:56+00:00",
     "merged": [
+     {
+      "number": 45,
+      "title": "Hold to row is enough: all gold thread under your thumb reaches the letters",
+      "mergedAt": "2026-12-30T17:24:57+00:00",
+      "base": "main"
+     },
      {
       "number": 44,
       "title": "Tap Skoll or Granny once too often, and off they go",
@@ -4206,16 +4212,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 45,
-      "title": "Hold to row is enough: all gold thread under your thumb reaches the letters",
-      "draft": false,
-      "createdAt": "2026-12-30T17:08:24+00:00",
-      "branch": "feature/holding-knits",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4408,13 +4405,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “Hold to row is enough: all gold thread under your thumb reaches the letters” in Woolfarer",
-     "why": "#45 has been open since 2026-12-30."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
