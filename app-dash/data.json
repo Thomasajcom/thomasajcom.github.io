@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T16:53:13+00:00",
+ "generatedAt": "2026-12-30T17:08:35+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4206,7 +4206,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 45,
+      "title": "Hold to row is enough: all gold thread under your thumb reaches the letters",
+      "draft": false,
+      "createdAt": "2026-12-30T17:08:24+00:00",
+      "branch": "feature/holding-knits",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4399,7 +4408,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “Hold to row is enough: all gold thread under your thumb reaches the letters” in Woolfarer",
+     "why": "#45 has been open since 2026-12-30."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
