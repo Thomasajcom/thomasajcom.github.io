@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T09:46:26+00:00",
+ "generatedAt": "2026-12-30T09:55:09+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4156,7 +4156,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 37,
+      "title": "The SKÅL! patch and its bar are gone, and so is the double score nobody could see",
+      "draft": false,
+      "createdAt": "2026-12-30T09:54:56+00:00",
+      "branch": "feature/no-skal-bar",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4349,7 +4358,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “The SKÅL! patch and its bar are gone, and so is the double score nobody could see” in Woolfarer",
+     "why": "#37 has been open since 2026-12-30."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
