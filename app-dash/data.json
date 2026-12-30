@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T06:56:40+00:00",
+ "generatedAt": "2026-12-30T07:16:33+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4138,7 +4138,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 34,
+      "title": "The Ship button is always on the title, and the map has no section of its own in Granny's book",
+      "draft": false,
+      "createdAt": "2026-12-30T07:16:24+00:00",
+      "branch": "feature/ship-button-always",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4331,7 +4340,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “The Ship button is always on the title, and the map has no section of its own in Granny's book” in Woolfarer",
+     "why": "#34 has been open since 2026-12-30."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
