@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T22:16:21+00:00",
+ "generatedAt": "2026-12-30T22:46:29+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4227,6 +4227,14 @@
     ],
     "open": [
      {
+      "number": 52,
+      "title": "Ship and crew: everything in one menu, question marks for what is still to come, and four packs",
+      "draft": false,
+      "createdAt": "2026-12-30T22:46:19+00:00",
+      "branch": "feature/ship-and-crew-in-one",
+      "base": "main"
+     },
+     {
       "number": 51,
       "title": "A slower climb: harder homes, dearer ships, one simple trait for every rower, and an Asgard without end",
       "draft": false,
@@ -4454,7 +4462,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Go through the 4 open pull requests in Woolfarer",
+     "title": "Go through the 5 open pull requests in Woolfarer",
      "why": "#46 has been open since 2026-12-30."
     }
    ],
