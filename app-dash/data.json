@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T08:12:45+00:00",
+ "generatedAt": "2026-12-30T09:46:26+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3965,8 +3965,8 @@
      "• THE FEAST. Row on gold thread to knit the word ROW. When the ship shines, tap and hold her, take aim at the sky and tap like mad. How long can you hold her up?",
      "• A FLAG. Row five golden hills in a row, and the yarn behind the boat is knitted into one. Granny knows seven more.",
      "• THE BIFROST. Ride the rainbow through nine realms of wool. A horn tells you when it is there. Every one of them hides three secrets.",
-     "• A LOST BOOK. Granny's knitting book has blown out to sea. Find it, and take it home. Or row on, with Skoll the Wolf right behind you. Some pages are torn out. Find them, one by one: each of them opens something new.",
-     "• A COLD WOLF. Finish three small tasks, find the blueprint in Granny's new home, and she knits Skoll the Wolf one more thing to wear.",
+     "• A LOST BOOK. Granny's knitting book has blown out to sea. Find it, and take it home. Or row on, with Skoll the Wolf right behind you. A real book, with pages to turn. Some of them are torn out: find them, one by one, and each opens something new.",
+     "• A COLD WOLF. Finish three challenges, find the blueprint in Granny's new home, and she knits Skoll the Wolf one more thing to wear.",
      "• PAID IN HERRING. One of them is red. The crew does not trust it.",
      "• TEN SHIPS. One is a bathtub. One is a duck. All of them can be dyed. Pause for a closer look.",
      "• ELEVEN ROWERS. One is a cow, and French. They all have something to say, mostly when it goes wrong.",
@@ -3985,8 +3985,26 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-30T06:53:35+00:00",
+    "lastCommitAt": "2026-12-30T09:45:40+00:00",
     "merged": [
+     {
+      "number": 36,
+      "title": "Granny's page tells itself, the story waits for \"Next\", and two new ravens in Valhalla",
+      "mergedAt": "2026-12-30T09:45:40+00:00",
+      "base": "main"
+     },
+     {
+      "number": 35,
+      "title": "Granny's book is a real book: it opens, and the pages turn under your thumb",
+      "mergedAt": "2026-12-30T09:45:32+00:00",
+      "base": "main"
+     },
+     {
+      "number": 34,
+      "title": "Mad Cow René is in the starting crew, the Ship button is always on the title, and the map has no section of its own",
+      "mergedAt": "2026-12-30T09:45:24+00:00",
+      "base": "main"
+     },
      {
       "number": 33,
       "title": "Ship and crew: a menu of their own, a French cow, and five lines for everybody",
@@ -4138,32 +4156,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 36,
-      "title": "Granny's page tells itself, the story waits for \"Next\", and two new ravens in Valhalla",
-      "draft": false,
-      "createdAt": "2026-12-30T08:12:35+00:00",
-      "branch": "feature/one-thing-at-a-time",
-      "base": "main"
-     },
-     {
-      "number": 35,
-      "title": "Granny's book is a real book: it opens, and the pages turn under your thumb",
-      "draft": false,
-      "createdAt": "2026-12-30T07:53:02+00:00",
-      "branch": "feature/a-real-book",
-      "base": "main"
-     },
-     {
-      "number": 34,
-      "title": "Mad Cow René is in the starting crew, the Ship button is always on the title, and the map has no section of its own",
-      "draft": false,
-      "createdAt": "2026-12-30T07:16:24+00:00",
-      "branch": "feature/ship-button-always",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4356,13 +4349,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Go through the 3 open pull requests in Woolfarer",
-     "why": "#34 has been open since 2026-12-30."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
