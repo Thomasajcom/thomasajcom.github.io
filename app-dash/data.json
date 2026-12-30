@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T10:12:47+00:00",
+ "generatedAt": "2026-12-30T10:24:32+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4158,6 +4158,14 @@
     ],
     "open": [
      {
+      "number": 39,
+      "title": "The warmer Skoll the Wolf is, the slower he runs: each thing Granny knits him makes the rowing a little easier",
+      "draft": false,
+      "createdAt": "2026-12-30T10:24:17+00:00",
+      "branch": "feature/a-warm-wolf-is-slower",
+      "base": "main"
+     },
+     {
       "number": 38,
       "title": "A full ROW is gold all the way out to the tips of R and W",
       "draft": false,
@@ -4369,7 +4377,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Go through the 2 open pull requests in Woolfarer",
+     "title": "Go through the 3 open pull requests in Woolfarer",
      "why": "#37 has been open since 2026-12-30."
     }
    ],
