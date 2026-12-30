@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T22:50:30+00:00",
+ "generatedAt": "2026-12-30T23:10:38+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -286,14 +286,14 @@
     "week": {
      "downloads": 4,
      "redownloads": 0,
-     "updates": 57,
+     "updates": 56,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 16,
      "redownloads": 5,
-     "updates": 65,
+     "updates": 64,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -938,14 +938,14 @@
     "asOf": "2026-12-29",
     "week": {
      "downloads": 3,
-     "redownloads": 17,
+     "redownloads": 14,
      "updates": 4,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 22,
-     "redownloads": 90,
+     "downloads": 20,
+     "redownloads": 83,
      "updates": 21,
      "purchases": 0,
      "proceeds": 0.0
@@ -955,14 +955,14 @@
      "redownloads": 12143,
      "updates": 11578,
      "purchases": 75,
-     "proceeds": 2447.69
+     "proceeds": 2448.12
     },
     "since": 2016,
     "countries": {
      "month": [
       [
        "US",
-       5
+       4
       ],
       [
        "FR",
@@ -982,10 +982,6 @@
       ],
       [
        "BR",
-       1
-      ],
-      [
-       "ES",
        1
       ],
       [
@@ -4256,7 +4252,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 53,
+      "title": "Memories: every scene can be seen again at the back of Granny's book",
+      "draft": false,
+      "createdAt": "2026-12-30T23:10:26+00:00",
+      "branch": "feature/memories",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4449,7 +4454,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “Memories: every scene can be seen again at the back of Granny's book” in Woolfarer",
+     "why": "#53 has been open since 2026-12-30."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
