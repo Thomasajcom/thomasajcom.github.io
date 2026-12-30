@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T23:10:38+00:00",
+ "generatedAt": "2026-12-30T23:14:30+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3974,6 +3974,7 @@
      "• THE FEAST. Hold on over gold thread, and it knits the word ROW. When the ship shines, tap and hold her, take aim at the sky and tap like mad. How long can you hold her up?",
      "• A FLAG. Every trip to the clouds is a strand of yarn behind the boat. Five are a flag. Granny knows seven more.",
      "• THE BIFROST. Ride the rainbow through nine realms of wool. A horn tells you when it is there. Every one of them hides three secrets, and the last one has no end.",
+     "• GRANNY'S BOOK. Twenty-eight things to knit. At the back, every scene so far, to be seen again.",
      "• A LOST BOOK. Granny's knitting book has blown out to sea. Find it, and take it home. Or row on, with Skoll the Wolf right behind you. A real book, with pages to turn. Some of them are torn out: find them, one by one, and each opens something new.",
      "• A COLD WOLF. Finish Granny's challenges, find the blueprint in her new home, and she knits Skoll the Wolf one more thing to wear. The warmer he is, the slower he runs.",
      "• TWO WHO ARE TICKLISH. A feather under the nose of Skoll the Wolf, and he gives the sun back. One under Granny's chin, and half her knitting is done at once. Tap either of them for too long, and there is a limit.",
@@ -3997,8 +3998,14 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-30T22:48:56+00:00",
+    "lastCommitAt": "2026-12-30T23:13:03+00:00",
     "merged": [
+     {
+      "number": 53,
+      "title": "Memories: every scene can be seen again at the back of Granny's book",
+      "mergedAt": "2026-12-30T23:13:04+00:00",
+      "base": "main"
+     },
      {
       "number": 52,
       "title": "Ship and crew: everything in one menu, question marks for what is still to come, and four packs",
@@ -4252,16 +4259,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 53,
-      "title": "Memories: every scene can be seen again at the back of Granny's book",
-      "draft": false,
-      "createdAt": "2026-12-30T23:10:26+00:00",
-      "branch": "feature/memories",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4454,13 +4452,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “Memories: every scene can be seen again at the back of Granny's book” in Woolfarer",
-     "why": "#53 has been open since 2026-12-30."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
