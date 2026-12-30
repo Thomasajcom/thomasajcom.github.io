@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T11:11:00+00:00",
+ "generatedAt": "2026-12-30T12:56:09+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4181,7 +4181,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 41,
+      "title": "The daily gift is at Granny's, and she says something sweet when there is a new one",
+      "draft": false,
+      "createdAt": "2026-12-30T12:55:45+00:00",
+      "branch": "feature/gifts-at-grannys",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4374,7 +4383,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “The daily gift is at Granny's, and she says something sweet when there is a new one” in Woolfarer",
+     "why": "#41 has been open since 2026-12-30."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
