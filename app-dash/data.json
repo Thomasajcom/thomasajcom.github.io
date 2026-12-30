@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T14:41:21+00:00",
+ "generatedAt": "2026-12-30T16:51:08+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4194,7 +4194,24 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 44,
+      "title": "Tap Skoll or Granny once too often, and off they go",
+      "draft": false,
+      "createdAt": "2026-12-30T16:50:44+00:00",
+      "branch": "feature/tapped-too-often",
+      "base": "main"
+     },
+     {
+      "number": 43,
+      "title": "Granny's book is wider, with the bookmarks on top, and what she says is above her",
+      "draft": false,
+      "createdAt": "2026-12-30T16:42:57+00:00",
+      "branch": "feature/bookmarks-on-top",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4387,7 +4404,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Go through the 2 open pull requests in Woolfarer",
+     "why": "#43 has been open since 2026-12-30."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
