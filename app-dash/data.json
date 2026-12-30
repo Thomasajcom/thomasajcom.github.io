@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T07:16:33+00:00",
+ "generatedAt": "2026-12-30T07:20:23+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4141,7 +4141,7 @@
     "open": [
      {
       "number": 34,
-      "title": "The Ship button is always on the title, and the map has no section of its own in Granny's book",
+      "title": "Mad Cow René is in the starting crew, the Ship button is always on the title, and the map has no section of its own",
       "draft": false,
       "createdAt": "2026-12-30T07:16:24+00:00",
       "branch": "feature/ship-button-always",
@@ -4343,7 +4343,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Review “The Ship button is always on the title, and the map has no section of its own in Granny's book” in Woolfarer",
+     "title": "Review “Mad Cow René is in the starting crew, the Ship button is always on the title, and the map has no section of its own” in Woolfarer",
      "why": "#34 has been open since 2026-12-30."
     }
    ],
