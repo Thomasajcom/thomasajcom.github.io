@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T07:20:23+00:00",
+ "generatedAt": "2026-12-30T07:53:28+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4140,6 +4140,14 @@
     ],
     "open": [
      {
+      "number": 35,
+      "title": "Granny's book is a real book: it opens, and the pages turn under your thumb",
+      "draft": false,
+      "createdAt": "2026-12-30T07:53:02+00:00",
+      "branch": "feature/a-real-book",
+      "base": "main"
+     },
+     {
       "number": 34,
       "title": "Mad Cow René is in the starting crew, the Ship button is always on the title, and the map has no section of its own",
       "draft": false,
@@ -4343,7 +4351,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Review “Mad Cow René is in the starting crew, the Ship button is always on the title, and the map has no section of its own” in Woolfarer",
+     "title": "Go through the 2 open pull requests in Woolfarer",
      "why": "#34 has been open since 2026-12-30."
     }
    ],
