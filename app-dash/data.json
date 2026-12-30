@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T22:46:29+00:00",
+ "generatedAt": "2026-12-30T22:50:30+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3976,15 +3976,16 @@
      "• ONE THUMB. Hold it down when the gold thread lights up: the crew rows until you let go, and they all shout RO!",
      "• HILLS OF ALL SIZES. Long ones to race down, small ones to skip along, and some to jump right over.",
      "• THE FEAST. Hold on over gold thread, and it knits the word ROW. When the ship shines, tap and hold her, take aim at the sky and tap like mad. How long can you hold her up?",
-     "• A FLAG. Row five golden hills in a row, and the yarn behind the boat is knitted into one. Granny knows seven more.",
-     "• THE BIFROST. Ride the rainbow through nine realms of wool. A horn tells you when it is there. Every one of them hides three secrets.",
+     "• A FLAG. Every trip to the clouds is a strand of yarn behind the boat. Five are a flag. Granny knows seven more.",
+     "• THE BIFROST. Ride the rainbow through nine realms of wool. A horn tells you when it is there. Every one of them hides three secrets, and the last one has no end.",
      "• A LOST BOOK. Granny's knitting book has blown out to sea. Find it, and take it home. Or row on, with Skoll the Wolf right behind you. A real book, with pages to turn. Some of them are torn out: find them, one by one, and each opens something new.",
-     "• A COLD WOLF. Finish three challenges, find the blueprint in Granny's new home, and she knits Skoll the Wolf one more thing to wear. The warmer he is, the slower he runs.",
-     "• TWO WHO ARE TICKLISH. A feather under the nose of Skoll the Wolf, and he gives the sun back. One under Granny's chin, and her knitting is done at once. Tap either of them for too long, and there is a limit.",
+     "• A COLD WOLF. Finish Granny's challenges, find the blueprint in her new home, and she knits Skoll the Wolf one more thing to wear. The warmer he is, the slower he runs.",
+     "• TWO WHO ARE TICKLISH. A feather under the nose of Skoll the Wolf, and he gives the sun back. One under Granny's chin, and half her knitting is done at once. Tap either of them for too long, and there is a limit.",
+     "• GRANNY MOVES. Finish her challenges, and she has a new home. Adorable Ada comes along to one of them. Very small. Already in charge.",
      "• A GIFT A DAY. Granny makes it, and calls you sweetie. Say thank you. Miss a day, and it waits.",
-     "• PAID IN HERRING. Some at sea, and more each time Granny moves. One of them is red. The crew does not trust it.",
+     "• PAID IN HERRING. Some at sea, and more each time Granny moves. Nobody has asked for anything else.",
      "• TEN SHIPS. One is a bathtub. One is a duck. All of them can be dyed. Pause for a closer look.",
-     "• ELEVEN ROWERS. One is a cow, and French. They all have something to say, mostly when it goes wrong.",
+     "• ELEVEN ROWERS. One is a cow, and French. Each is good at one thing, and has something to say, mostly when it goes wrong.",
      "• REAL KNITTING. Print Granny's Selbu star and make the pot holder.",
      "• YOUR SAVE IS YOURS. It lives on your device, with a copy in your own iCloud. Settings can erase the copy.",
      "• NO ADS. Not one."
@@ -4000,8 +4001,38 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-30T17:24:56+00:00",
+    "lastCommitAt": "2026-12-30T22:48:56+00:00",
     "merged": [
+     {
+      "number": 52,
+      "title": "Ship and crew: everything in one menu, question marks for what is still to come, and four packs",
+      "mergedAt": "2026-12-30T22:48:57+00:00",
+      "base": "main"
+     },
+     {
+      "number": 51,
+      "title": "A slower climb: harder homes, dearer ships, one simple trait for every rower, and an Asgard without end",
+      "mergedAt": "2026-12-30T22:48:49+00:00",
+      "base": "main"
+     },
+     {
+      "number": 50,
+      "title": "No more red herring: three challenges ask for something you can go after",
+      "mergedAt": "2026-12-30T22:48:40+00:00",
+      "base": "main"
+     },
+     {
+      "number": 47,
+      "title": "When Granny moves, story cards tell it, and new rowers move in with her",
+      "mergedAt": "2026-12-30T22:48:32+00:00",
+      "base": "main"
+     },
+     {
+      "number": 46,
+      "title": "Five trips to the clouds knit the flag, and no strand is ever lost",
+      "mergedAt": "2026-12-30T22:48:23+00:00",
+      "base": "main"
+     },
      {
       "number": 45,
       "title": "Hold to row is enough: all gold thread under your thumb reaches the letters",
@@ -4225,48 +4256,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 52,
-      "title": "Ship and crew: everything in one menu, question marks for what is still to come, and four packs",
-      "draft": false,
-      "createdAt": "2026-12-30T22:46:19+00:00",
-      "branch": "feature/ship-and-crew-in-one",
-      "base": "main"
-     },
-     {
-      "number": 51,
-      "title": "A slower climb: harder homes, dearer ships, one simple trait for every rower, and an Asgard without end",
-      "draft": false,
-      "createdAt": "2026-12-30T22:15:50+00:00",
-      "branch": "feature/paced-out",
-      "base": "main"
-     },
-     {
-      "number": 50,
-      "title": "No more red herring: three challenges ask for something you can go after",
-      "draft": false,
-      "createdAt": "2026-12-30T20:55:22+00:00",
-      "branch": "feature/no-red-herring",
-      "base": "main"
-     },
-     {
-      "number": 47,
-      "title": "When Granny moves, story cards tell it, and new rowers move in with her",
-      "draft": false,
-      "createdAt": "2026-12-30T18:00:55+00:00",
-      "branch": "feature/new-home-new-crew",
-      "base": "main"
-     },
-     {
-      "number": 46,
-      "title": "Five trips to the clouds knit the flag, and no strand is ever lost",
-      "draft": false,
-      "createdAt": "2026-12-30T17:45:32+00:00",
-      "branch": "feature/flag-from-the-clouds",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4459,13 +4449,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Go through the 5 open pull requests in Woolfarer",
-     "why": "#46 has been open since 2026-12-30."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
