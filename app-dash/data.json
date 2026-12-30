@@ -1,14 +1,6 @@
 {
- "generatedAt": "2026-12-29T23:10:01+00:00",
+ "generatedAt": "2026-12-30T00:08:18+00:00",
  "recommendations": [
-  {
-   "priority": 1,
-   "title": "Release Presang 1.1.2",
-   "why": "It is approved. Pressing release is all that is left.",
-   "apps": [
-    "presang"
-   ]
-  },
   {
    "priority": 2,
    "title": "Finish setting up Regrocer 1.0 on App Store Connect",
@@ -40,6 +32,14 @@
    "apps": [
     "percent"
    ]
+  },
+  {
+   "priority": 5,
+   "title": "Review “Build number: 31 is recorded as the last upload” in Little Knots",
+   "why": "#65 has been open since 2026-12-27.",
+   "apps": [
+    "knots"
+   ]
   }
  ],
  "apps": [
@@ -59,19 +59,7 @@
     "site": "/presang/"
    },
    "live": {
-    "version": "1.1.1",
-    "notes": [
-     "• SMALL FIXES. A person without a name now shows as “Someone” in every language, not only in English. Small corrections to the app's wording."
-    ],
-    "releasedAt": "2026-12-28T07:14:05+00:00"
-   },
-   "pipeline": {
     "version": "1.1.2",
-    "state": "PENDING_DEVELOPER_RELEASE",
-    "stateLabel": "Approved, waiting for you to release",
-    "stage": 5,
-    "rejected": false,
-    "createdAt": "2026-12-29T11:45:06+00:00",
     "notes": [
      "• LARGER TEXT. The tag labels, the guide to the timeline and the short cards now follow your text size, and scroll when they need to.",
      "• VOICEOVER AND VOICE CONTROL. Headings where you expect them, and rows you can open by saying a name. Photos keep their colors with Smart Invert, and small motions stop with Reduce Motion.",
@@ -79,19 +67,9 @@
      "• NOTES. Hold a note to copy it, and tap a link to open it.",
      "• SETTINGS. A switch for Haptics. The terms and the privacy policy open inside the app. A feedback mail already says which version and phone you have."
     ],
-    "notesSource": "App Store Connect",
-    "build": {
-     "id": "018c0ae3-55b2-4e98-bf5a-3464670d4351",
-     "number": "5303",
-     "uploadedAt": "2026-12-28T08:01:17+00:00",
-     "processing": "VALID",
-     "testflight": "IN_BETA_TESTING",
-     "lacks": []
-    },
-    "selected": "5303",
-    "nextAction": "Review release status.",
-    "blockers": []
+    "releasedAt": null
    },
+   "pipeline": null,
    "inDevelopment": null,
    "latestBuild": {
     "version": "1.1.2",
@@ -99,65 +77,7 @@
     "uploadedAt": "2026-12-28T08:01:17+00:00",
     "testflight": "IN_BETA_TESTING"
    },
-   "test": {
-    "version": "1.1.2",
-    "build": "5303",
-    "uploadedAt": "2026-12-28T08:01:17+00:00",
-    "inTestFlight": true,
-    "link": "https://beta.itunes.apple.com/v1/app/1524157033",
-    "source": "the TestFlight notes",
-    "onTestFlight": true,
-    "items": [
-     {
-      "title": "LARGER TEXT",
-      "detail": "In the phone's Settings, choose the largest text under Accessibility. Open a tag on the timeline, the guide to the timeline, and an occasion's guest list. Nothing should be cut off, and every button should be reachable."
-     },
-     {
-      "title": "VOICE CONTROL",
-      "detail": "Turn on Voice Control and say “Show names”. People, gifts and tags should carry a short name, and “Tap” and that name should open them."
-     },
-     {
-      "title": "HEADINGS",
-      "detail": "With VoiceOver on, set the rotor to Headings on the People tab and on a person's page. Each swipe up or down should jump to the next heading."
-     },
-     {
-      "title": "SMART INVERT",
-      "detail": "Turn on Smart Invert. Photos of people and gifts should keep their own colors."
-     },
-     {
-      "title": "REDUCE MOTION",
-      "detail": "Turn on Reduce Motion. Switches, segments and buttons should change at once, without a bounce."
-     },
-     {
-      "title": "DISCARD CHANGES",
-      "detail": "Open a gift, change only who it is for or its occasion, and tap Cancel. It should ask first, and swiping the form down should ask too. Do the same with an idea's price, and with a new occasion where you have typed a name. Forms you have not touched should close without asking."
-     },
-     {
-      "title": "REMOVE PHOTO",
-      "detail": "Edit a gift with a photo and tap Remove photo, then Save. The photo should be gone. Cancel instead, and choose Discard, and it should still be there."
-     },
-     {
-      "title": "NOTES",
-      "detail": "Write a web address in a person's notes. On their page, tapping it should open it, and holding the text should let you copy it."
-     },
-     {
-      "title": "HAPTICS",
-      "detail": "In Settings, turn Haptics off and scroll the timeline. The phone should be still. Turn it on and the taps should come back."
-     },
-     {
-      "title": "TERMS AND PRIVACY",
-      "detail": "Open the privacy policy from Settings, and Terms from the Presang Plus sheet. Both should open over the app, with a button back to where you were."
-     },
-     {
-      "title": "FEEDBACK",
-      "detail": "In Settings, start a feedback mail. Under the empty lines it should list the app version, the phone, the language, whether you have Plus, and how many people and gifts you have, with no names."
-     },
-     {
-      "title": "REMINDER LINK",
-      "detail": "With reminders on, open Presang once, then the phone's Settings, Notifications, Presang. There should be a link to the app's own settings, and it should open Settings in Presang at Reminders."
-     }
-    ]
-   },
+   "test": null,
    "ratings": {
     "average": 5.0,
     "count": 1,
@@ -171,14 +91,7 @@
     "base": "master",
     "version": "1.1.2",
     "lastCommitAt": "2026-12-29T11:53:10+00:00",
-    "merged": [
-     {
-      "number": 185,
-      "title": "1.1.2: What's New in all 20 store languages",
-      "mergedAt": "2026-12-29T11:53:10+00:00",
-      "base": "master"
-     }
-    ],
+    "merged": [],
     "open": [],
     "local": {
      "branch": "master",
@@ -197,18 +110,12 @@
    },
    "readiness": null,
    "status": {
-    "level": "move",
-    "label": "Approved",
-    "step": "1.1.2 is approved. Release it.",
+    "level": "settled",
+    "label": "Settled",
+    "step": "On the App Store. Nothing going on.",
     "onStore": true
    },
-   "attention": [
-    {
-     "level": "warn",
-     "kind": "release",
-     "text": "1.1.2 is approved and waiting for you to release it."
-    }
-   ],
+   "attention": [],
    "errors": [],
    "staples": [
     {
@@ -347,38 +254,32 @@
      "key": "version-set",
      "group": "Release",
      "title": "The next version number is set once work has merged",
-     "state": "pass",
+     "state": "na",
      "detail": ""
     },
     {
      "key": "release-notes",
      "group": "Release",
      "title": "The next version has release notes in the repo",
-     "state": "pass",
+     "state": "na",
      "detail": ""
     },
     {
      "key": "test-notes",
      "group": "Release",
      "title": "The next version has test notes in the repo",
-     "state": "pass",
+     "state": "na",
      "detail": ""
     },
     {
      "key": "testflight-notes",
      "group": "Release",
      "title": "The build on TestFlight says what to test",
-     "state": "pass",
+     "state": "na",
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 1,
-     "title": "Release Presang 1.1.2",
-     "why": "It is approved. Pressing release is all that is left."
-    }
-   ],
+   "recommendations": [],
    "numbers": {
     "currency": "NOK",
     "asOf": "2026-12-27",
@@ -4220,7 +4121,24 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 33,
+      "title": "Ship and crew: a menu of their own, a French cow, and five lines for everybody",
+      "draft": false,
+      "createdAt": "2026-12-30T00:07:44+00:00",
+      "branch": "feature/ship-and-crew",
+      "base": "main"
+     },
+     {
+      "number": 32,
+      "title": "The vikings love to row: a new tale, a book torn along the spine, and faces for Skoll the Wolf",
+      "draft": false,
+      "createdAt": "2026-12-29T23:41:50+00:00",
+      "branch": "feature/vikings-love-to-row",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4413,7 +4331,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Go through the 2 open pull requests in Woolfarer",
+     "why": "#32 has been open since 2026-12-29."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
