@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T13:47:06+00:00",
+ "generatedAt": "2026-12-30T14:41:21+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3968,7 +3968,8 @@
      "• A LOST BOOK. Granny's knitting book has blown out to sea. Find it, and take it home. Or row on, with Skoll the Wolf right behind you. A real book, with pages to turn. Some of them are torn out: find them, one by one, and each opens something new.",
      "• A COLD WOLF. Finish three challenges, find the blueprint in Granny's new home, and she knits Skoll the Wolf one more thing to wear. The warmer he is, the slower he runs.",
      "• TWO WHO ARE TICKLISH. A feather under the nose of Skoll the Wolf, and he gives the sun back. One under Granny's chin, and her knitting is done at once.",
-     "• PAID IN HERRING. One of them is red. The crew does not trust it.",
+     "• A GIFT A DAY. Granny makes it, and calls you sweetie. Miss a day, and it waits.",
+     "• PAID IN HERRING. Some at sea, and more each time Granny moves. One of them is red. The crew does not trust it.",
      "• TEN SHIPS. One is a bathtub. One is a duck. All of them can be dyed. Pause for a closer look.",
      "• ELEVEN ROWERS. One is a cow, and French. They all have something to say, mostly when it goes wrong.",
      "• REAL KNITTING. Print Granny's Selbu star and make the pot holder.",
@@ -3986,8 +3987,20 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-30T11:10:29+00:00",
+    "lastCommitAt": "2026-12-30T14:40:36+00:00",
     "merged": [
+     {
+      "number": 42,
+      "title": "A new home no longer multiplies the score: a point is a point",
+      "mergedAt": "2026-12-30T14:40:36+00:00",
+      "base": "main"
+     },
+     {
+      "number": 41,
+      "title": "The daily gift is at Granny's, with something sweet to go with it, and only \"Row!\" starts a row",
+      "mergedAt": "2026-12-30T14:40:29+00:00",
+      "base": "main"
+     },
      {
       "number": 40,
       "title": "Tickle Granny with a feather: her knitting is done at once, and she says how many rows it takes",
@@ -4181,24 +4194,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 42,
-      "title": "A new home no longer multiplies the score: a point is a point",
-      "draft": false,
-      "createdAt": "2026-12-30T13:46:24+00:00",
-      "branch": "feature/no-home-multiplier",
-      "base": "main"
-     },
-     {
-      "number": 41,
-      "title": "The daily gift is at Granny's, with something sweet to go with it, and only \"Row!\" starts a row",
-      "draft": false,
-      "createdAt": "2026-12-30T12:55:45+00:00",
-      "branch": "feature/gifts-at-grannys",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4391,13 +4387,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Go through the 2 open pull requests in Woolfarer",
-     "why": "#41 has been open since 2026-12-30."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
