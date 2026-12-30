@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T20:55:59+00:00",
+ "generatedAt": "2026-12-30T22:16:21+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4227,6 +4227,14 @@
     ],
     "open": [
      {
+      "number": 51,
+      "title": "A slower climb: harder homes, dearer ships, one simple trait for every rower, and an Asgard without end",
+      "draft": false,
+      "createdAt": "2026-12-30T22:15:50+00:00",
+      "branch": "feature/paced-out",
+      "base": "main"
+     },
+     {
       "number": 50,
       "title": "No more red herring: three challenges ask for something you can go after",
       "draft": false,
@@ -4446,7 +4454,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Go through the 3 open pull requests in Woolfarer",
+     "title": "Go through the 4 open pull requests in Woolfarer",
      "why": "#46 has been open since 2026-12-30."
     }
    ],
