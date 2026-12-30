@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T10:54:05+00:00",
+ "generatedAt": "2026-12-30T11:11:00+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3966,7 +3966,8 @@
      "• A FLAG. Row five golden hills in a row, and the yarn behind the boat is knitted into one. Granny knows seven more.",
      "• THE BIFROST. Ride the rainbow through nine realms of wool. A horn tells you when it is there. Every one of them hides three secrets.",
      "• A LOST BOOK. Granny's knitting book has blown out to sea. Find it, and take it home. Or row on, with Skoll the Wolf right behind you. A real book, with pages to turn. Some of them are torn out: find them, one by one, and each opens something new.",
-     "• A COLD WOLF. Finish three challenges, find the blueprint in Granny's new home, and she knits Skoll the Wolf one more thing to wear.",
+     "• A COLD WOLF. Finish three challenges, find the blueprint in Granny's new home, and she knits Skoll the Wolf one more thing to wear. The warmer he is, the slower he runs.",
+     "• TWO WHO ARE TICKLISH. A feather under the nose of Skoll the Wolf, and he gives the sun back. One under Granny's chin, and her knitting is done at once.",
      "• PAID IN HERRING. One of them is red. The crew does not trust it.",
      "• TEN SHIPS. One is a bathtub. One is a duck. All of them can be dyed. Pause for a closer look.",
      "• ELEVEN ROWERS. One is a cow, and French. They all have something to say, mostly when it goes wrong.",
@@ -3985,8 +3986,32 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-30T09:45:40+00:00",
+    "lastCommitAt": "2026-12-30T11:10:29+00:00",
     "merged": [
+     {
+      "number": 40,
+      "title": "Tickle Granny with a feather: her knitting is done at once, and she says how many rows it takes",
+      "mergedAt": "2026-12-30T11:10:30+00:00",
+      "base": "main"
+     },
+     {
+      "number": 39,
+      "title": "The warmer Skoll the Wolf is, the slower he runs: each thing Granny knits him makes the rowing a little easier",
+      "mergedAt": "2026-12-30T11:10:22+00:00",
+      "base": "main"
+     },
+     {
+      "number": 38,
+      "title": "A full ROW is gold all the way out to the tips of R and W",
+      "mergedAt": "2026-12-30T11:10:15+00:00",
+      "base": "main"
+     },
+     {
+      "number": 37,
+      "title": "The SKÅL! patch and its bar are gone, and so is the double score nobody could see",
+      "mergedAt": "2026-12-30T11:10:08+00:00",
+      "base": "main"
+     },
      {
       "number": 36,
       "title": "Granny's page tells itself, the story waits for \"Next\", and two new ravens in Valhalla",
@@ -4156,40 +4181,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 40,
-      "title": "Tickle Granny with a feather: her knitting is done at once, and she says how many rows it takes",
-      "draft": false,
-      "createdAt": "2026-12-30T10:53:39+00:00",
-      "branch": "feature/tickle-granny",
-      "base": "main"
-     },
-     {
-      "number": 39,
-      "title": "The warmer Skoll the Wolf is, the slower he runs: each thing Granny knits him makes the rowing a little easier",
-      "draft": false,
-      "createdAt": "2026-12-30T10:24:17+00:00",
-      "branch": "feature/a-warm-wolf-is-slower",
-      "base": "main"
-     },
-     {
-      "number": 38,
-      "title": "A full ROW is gold all the way out to the tips of R and W",
-      "draft": false,
-      "createdAt": "2026-12-30T10:12:33+00:00",
-      "branch": "feature/whole-letters",
-      "base": "main"
-     },
-     {
-      "number": 37,
-      "title": "The SKÅL! patch and its bar are gone, and so is the double score nobody could see",
-      "draft": false,
-      "createdAt": "2026-12-30T09:54:56+00:00",
-      "branch": "feature/no-skal-bar",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4382,13 +4374,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Go through the 4 open pull requests in Woolfarer",
-     "why": "#37 has been open since 2026-12-30."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
