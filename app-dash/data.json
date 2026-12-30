@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T09:55:09+00:00",
+ "generatedAt": "2026-12-30T10:12:47+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4158,6 +4158,14 @@
     ],
     "open": [
      {
+      "number": 38,
+      "title": "A full ROW is gold all the way out to the tips of R and W",
+      "draft": false,
+      "createdAt": "2026-12-30T10:12:33+00:00",
+      "branch": "feature/whole-letters",
+      "base": "main"
+     },
+     {
       "number": 37,
       "title": "The SKÅL! patch and its bar are gone, and so is the double score nobody could see",
       "draft": false,
@@ -4361,7 +4369,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Review “The SKÅL! patch and its bar are gone, and so is the double score nobody could see” in Woolfarer",
+     "title": "Go through the 2 open pull requests in Woolfarer",
      "why": "#37 has been open since 2026-12-30."
     }
    ],
