@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T18:01:47+00:00",
+ "generatedAt": "2026-12-30T20:55:59+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -282,25 +282,25 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-28",
+    "asOf": "2026-12-29",
     "week": {
      "downloads": 4,
      "redownloads": 0,
-     "updates": 41,
+     "updates": 57,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 16,
      "redownloads": 5,
-     "updates": 49,
+     "updates": 65,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
      "downloads": 511,
      "redownloads": 114,
-     "updates": 162,
+     "updates": 178,
      "purchases": 1,
      "proceeds": 0.0
     },
@@ -387,17 +387,17 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-29T08:26:57Z",
+    "asOf": "2026-12-30T07:17:09Z",
     "onStore": true,
     "tracked": true,
     "keywords": 379,
     "searched": 215,
     "stores": 20,
-    "ranked": 26,
+    "ranked": 24,
     "top10": 1,
     "top3": 1,
-    "visibility": 13.32,
-    "change7": -5,
+    "visibility": 12.03,
+    "change7": -14,
     "change30": null,
     "best": [
      {
@@ -409,46 +409,46 @@
      {
       "keyword": "gaveliste",
       "store": "no",
-      "rank": 23,
+      "rank": 22,
       "popularity": 32
      },
      {
-      "keyword": "gift list",
-      "store": "gb",
-      "rank": 60,
-      "popularity": 49
+      "keyword": "verjaardagskalender",
+      "store": "nl",
+      "rank": 55,
+      "popularity": 32
      }
     ],
     "up": [
      {
-      "keyword": "기프트",
-      "store": "kr",
-      "rank": 65,
-      "was": 207,
-      "popularity": 36
-     },
-     {
       "keyword": "gift list",
       "store": "ca",
-      "rank": 88,
+      "rank": 92,
       "was": 213,
       "popularity": 45
+     },
+     {
+      "keyword": "生日礼物",
+      "store": "cn",
+      "rank": 57,
+      "was": 0,
+      "popularity": 23
      }
     ],
     "down": [
      {
-      "keyword": "gaveliste",
-      "store": "no",
-      "rank": 23,
-      "was": 17,
-      "popularity": 32
+      "keyword": "gift list",
+      "store": "gb",
+      "rank": 147,
+      "was": 59,
+      "popularity": 49
      },
      {
-      "keyword": "lista de regalos",
-      "store": "es",
-      "rank": 153,
-      "was": 87,
-      "popularity": 28
+      "keyword": "ギフト",
+      "store": "jp",
+      "rank": 0,
+      "was": 63,
+      "popularity": 46
      }
     ],
     "top10List": [
@@ -470,10 +470,8 @@
      "presang @mx",
      "presang @nl",
      "presang @no",
-     "presang @se",
      "presang @tw",
      "presang @vn",
-     "presentlista @se",
      "礼物清单与记录 @cn",
      "禮物清單與送禮紀錄 @tw",
      "纪念日送礼规划 @cn",
@@ -488,7 +486,7 @@
     "next": {
      "priority": 3,
      "title": "Push “gaveliste” into the top 10 in Norway",
-     "why": "Presang is #23 for it (popularity 32), in the title. More ratings in that store is the next lever.",
+     "why": "Presang is #22 for it (popularity 32), in the title. More ratings in that store is the next lever.",
      "store": "no"
     }
    }
@@ -937,7 +935,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-28",
+    "asOf": "2026-12-29",
     "week": {
      "downloads": 3,
      "redownloads": 17,
@@ -1066,17 +1064,17 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-29T08:38:50Z",
+    "asOf": "2026-12-30T07:28:39Z",
     "onStore": true,
     "tracked": true,
     "keywords": 823,
     "searched": 343,
     "stores": 20,
-    "ranked": 57,
+    "ranked": 58,
     "top10": 1,
     "top3": 0,
-    "visibility": 26.63,
-    "change7": 9,
+    "visibility": 24.2,
+    "change7": -1,
     "change30": null,
     "best": [
      {
@@ -1088,45 +1086,45 @@
      {
       "keyword": "porcentagem",
       "store": "br",
-      "rank": 12,
+      "rank": 14,
       "popularity": 31
      },
      {
-      "keyword": "calculadora porcentagem",
-      "store": "br",
-      "rank": 17,
-      "popularity": 31
+      "keyword": "mehrwertsteuer rechner",
+      "store": "de",
+      "rank": 16,
+      "popularity": 27
      }
     ],
     "up": [
      {
-      "keyword": "kalkulator",
-      "store": "no",
-      "rank": 42,
-      "was": 131,
-      "popularity": 66
+      "keyword": "汇率计算器",
+      "store": "cn",
+      "rank": 32,
+      "was": 0,
+      "popularity": 29
      },
      {
-      "keyword": "calculadora porcentagem",
-      "store": "br",
-      "rank": 17,
-      "was": 66,
-      "popularity": 31
+      "keyword": "calcolo iva",
+      "store": "it",
+      "rank": 22,
+      "was": 51,
+      "popularity": 26
      }
     ],
     "down": [
      {
       "keyword": "免税",
       "store": "cn",
-      "rank": 119,
+      "rank": 115,
       "was": 50,
       "popularity": 51
      },
      {
-      "keyword": "calc",
-      "store": "us",
-      "rank": 0,
-      "was": 94,
+      "keyword": "退稅",
+      "store": "tw",
+      "rank": 101,
+      "was": 90,
       "popularity": 39
      }
     ],
@@ -1136,14 +1134,15 @@
     "top10Rare": [
      "alennus ja kate @fi",
      "calcolatrice percentuale @it",
+     "calcolo mancia @it",
      "dekningsbidrag @no",
      "dækningsbidrag @dk",
      "fortjeneste @no",
      "gratuidad @es",
      "juomaraha @fi",
      "kateprosentti @fi",
+     "momsräknare @se",
      "mva kalkulator @no",
-     "percentuale sconto @it",
      "procent calculator @nl",
      "procent räknare @se",
      "procent van @nl",
@@ -1773,7 +1772,7 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-28",
+    "asOf": "2026-12-29",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -1813,7 +1812,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-29T08:42:35Z",
+    "asOf": "2026-12-30T07:32:18Z",
     "onStore": true,
     "tracked": true,
     "keywords": 572,
@@ -2969,7 +2968,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-28",
+    "asOf": "2026-12-29",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -3018,20 +3017,35 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-29T08:40:53Z",
+    "asOf": "2026-12-30T07:30:42Z",
     "onStore": true,
     "tracked": true,
     "keywords": 745,
     "searched": 331,
     "stores": 11,
-    "ranked": 3,
+    "ranked": 4,
     "top10": 0,
     "top3": 0,
-    "visibility": 0,
+    "visibility": 0.61,
     "change7": null,
     "change30": null,
-    "best": [],
-    "up": [],
+    "best": [
+     {
+      "keyword": "memory book",
+      "store": "us",
+      "rank": 31,
+      "popularity": 19
+     }
+    ],
+    "up": [
+     {
+      "keyword": "memory book",
+      "store": "us",
+      "rank": 31,
+      "was": 0,
+      "popularity": 19
+     }
+    ],
     "down": [],
     "top10List": [],
     "top10Rare": [
@@ -3804,7 +3818,7 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-28",
+    "asOf": "2026-12-29",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -3889,13 +3903,13 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-29T08:45:31Z",
+    "asOf": "2026-12-30T07:35:13Z",
     "onStore": true,
     "tracked": true,
     "keywords": 246,
     "searched": 154,
     "stores": 16,
-    "ranked": 3,
+    "ranked": 2,
     "top10": 0,
     "top3": 0,
     "visibility": 0,
@@ -3916,7 +3930,6 @@
      "tenfall @ca",
      "tenfall @de",
      "tenfall @dk",
-     "tenfall @es",
      "tenfall @fr",
      "tenfall @gb",
      "tenfall @it",
@@ -4214,6 +4227,14 @@
     ],
     "open": [
      {
+      "number": 50,
+      "title": "No more red herring: three challenges ask for something you can go after",
+      "draft": false,
+      "createdAt": "2026-12-30T20:55:22+00:00",
+      "branch": "feature/no-red-herring",
+      "base": "main"
+     },
+     {
       "number": 47,
       "title": "When Granny moves, story cards tell it, and new rowers move in with her",
       "draft": false,
@@ -4425,7 +4446,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Go through the 2 open pull requests in Woolfarer",
+     "title": "Go through the 3 open pull requests in Woolfarer",
      "why": "#46 has been open since 2026-12-30."
     }
    ],
