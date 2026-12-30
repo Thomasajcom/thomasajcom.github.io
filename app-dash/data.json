@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T10:24:32+00:00",
+ "generatedAt": "2026-12-30T10:54:05+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4158,6 +4158,14 @@
     ],
     "open": [
      {
+      "number": 40,
+      "title": "Tickle Granny with a feather: her knitting is done at once, and she says how many rows it takes",
+      "draft": false,
+      "createdAt": "2026-12-30T10:53:39+00:00",
+      "branch": "feature/tickle-granny",
+      "base": "main"
+     },
+     {
       "number": 39,
       "title": "The warmer Skoll the Wolf is, the slower he runs: each thing Granny knits him makes the rowing a little easier",
       "draft": false,
@@ -4377,7 +4385,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Go through the 3 open pull requests in Woolfarer",
+     "title": "Go through the 4 open pull requests in Woolfarer",
      "why": "#37 has been open since 2026-12-30."
     }
    ],
