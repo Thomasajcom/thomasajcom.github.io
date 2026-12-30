@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T13:37:31+00:00",
+ "generatedAt": "2026-12-30T13:47:06+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4183,6 +4183,14 @@
     ],
     "open": [
      {
+      "number": 42,
+      "title": "A new home no longer multiplies the score: a point is a point",
+      "draft": false,
+      "createdAt": "2026-12-30T13:46:24+00:00",
+      "branch": "feature/no-home-multiplier",
+      "base": "main"
+     },
+     {
       "number": 41,
       "title": "The daily gift is at Granny's, with something sweet to go with it, and only \"Row!\" starts a row",
       "draft": false,
@@ -4386,7 +4394,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Review “The daily gift is at Granny's, with something sweet to go with it, and only \"Row!\" starts a row” in Woolfarer",
+     "title": "Go through the 2 open pull requests in Woolfarer",
      "why": "#41 has been open since 2026-12-30."
     }
    ],
