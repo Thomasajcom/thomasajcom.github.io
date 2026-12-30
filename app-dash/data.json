@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T12:56:09+00:00",
+ "generatedAt": "2026-12-30T13:37:31+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4184,7 +4184,7 @@
     "open": [
      {
       "number": 41,
-      "title": "The daily gift is at Granny's, and she says something sweet when there is a new one",
+      "title": "The daily gift is at Granny's, with something sweet to go with it, and only \"Row!\" starts a row",
       "draft": false,
       "createdAt": "2026-12-30T12:55:45+00:00",
       "branch": "feature/gifts-at-grannys",
@@ -4386,7 +4386,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Review “The daily gift is at Granny's, and she says something sweet when there is a new one” in Woolfarer",
+     "title": "Review “The daily gift is at Granny's, with something sweet to go with it, and only \"Row!\" starts a row” in Woolfarer",
      "why": "#41 has been open since 2026-12-30."
     }
    ],
