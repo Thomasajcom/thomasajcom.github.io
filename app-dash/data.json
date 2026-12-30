@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T16:51:08+00:00",
+ "generatedAt": "2026-12-30T16:52:25+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -26,19 +26,19 @@
    ]
   },
   {
+   "priority": 4,
+   "title": "Sync Woolfarer's local main",
+   "why": "It is 4 commits behind GitHub.",
+   "apps": [
+    "vikingrow"
+   ]
+  },
+  {
    "priority": 5,
    "title": "Review “Build number: 7 is recorded as the last upload” in 100%",
    "why": "#100 has been open since 2026-12-26.",
    "apps": [
     "percent"
-   ]
-  },
-  {
-   "priority": 5,
-   "title": "Review “Build number: 31 is recorded as the last upload” in Little Knots",
-   "why": "#65 has been open since 2026-12-27.",
-   "apps": [
-    "knots"
    ]
   }
  ],
@@ -3967,8 +3967,8 @@
      "• THE BIFROST. Ride the rainbow through nine realms of wool. A horn tells you when it is there. Every one of them hides three secrets.",
      "• A LOST BOOK. Granny's knitting book has blown out to sea. Find it, and take it home. Or row on, with Skoll the Wolf right behind you. A real book, with pages to turn. Some of them are torn out: find them, one by one, and each opens something new.",
      "• A COLD WOLF. Finish three challenges, find the blueprint in Granny's new home, and she knits Skoll the Wolf one more thing to wear. The warmer he is, the slower he runs.",
-     "• TWO WHO ARE TICKLISH. A feather under the nose of Skoll the Wolf, and he gives the sun back. One under Granny's chin, and her knitting is done at once.",
-     "• A GIFT A DAY. Granny makes it, and calls you sweetie. Miss a day, and it waits.",
+     "• TWO WHO ARE TICKLISH. A feather under the nose of Skoll the Wolf, and he gives the sun back. One under Granny's chin, and her knitting is done at once. Tap either of them for too long, and there is a limit.",
+     "• A GIFT A DAY. Granny makes it, and calls you sweetie. Say thank you. Miss a day, and it waits.",
      "• PAID IN HERRING. Some at sea, and more each time Granny moves. One of them is red. The crew does not trust it.",
      "• TEN SHIPS. One is a bathtub. One is a duck. All of them can be dyed. Pause for a closer look.",
      "• ELEVEN ROWERS. One is a cow, and French. They all have something to say, mostly when it goes wrong.",
@@ -3987,8 +3987,20 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-30T14:40:36+00:00",
+    "lastCommitAt": "2026-12-30T16:51:51+00:00",
     "merged": [
+     {
+      "number": 44,
+      "title": "Tap Skoll or Granny once too often, and off they go",
+      "mergedAt": "2026-12-30T16:51:51+00:00",
+      "base": "main"
+     },
+     {
+      "number": 43,
+      "title": "Granny's book is wider, with the bookmarks on top, and what she says is above her",
+      "mergedAt": "2026-12-30T16:51:47+00:00",
+      "base": "main"
+     },
      {
       "number": 42,
       "title": "A new home no longer multiplies the score: a point is a point",
@@ -4194,29 +4206,12 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 44,
-      "title": "Tap Skoll or Granny once too often, and off they go",
-      "draft": false,
-      "createdAt": "2026-12-30T16:50:44+00:00",
-      "branch": "feature/tapped-too-often",
-      "base": "main"
-     },
-     {
-      "number": 43,
-      "title": "Granny's book is wider, with the bookmarks on top, and what she says is above her",
-      "draft": false,
-      "createdAt": "2026-12-30T16:42:57+00:00",
-      "branch": "feature/bookmarks-on-top",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
      "uncommittedHours": null,
-     "behind": 0,
+     "behind": 4,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -4239,6 +4234,11 @@
      "level": "info",
      "kind": "release",
      "text": "1.0.0 is in progress on main, not yet on App Store Connect."
+    },
+    {
+     "level": "warn",
+     "kind": "repo",
+     "text": "Local main is 4 commits behind GitHub."
     }
    ],
    "errors": [],
@@ -4351,8 +4351,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's main matches GitHub",
-     "state": "pass",
-     "detail": ""
+     "state": "fail",
+     "detail": "4 behind, 0 ahead."
     },
     {
      "key": "pushed",
@@ -4406,9 +4406,9 @@
    ],
    "recommendations": [
     {
-     "priority": 5,
-     "title": "Go through the 2 open pull requests in Woolfarer",
-     "why": "#43 has been open since 2026-12-30."
+     "priority": 4,
+     "title": "Sync Woolfarer's local main",
+     "why": "It is 4 commits behind GitHub."
     }
    ],
    "numbers": null,
