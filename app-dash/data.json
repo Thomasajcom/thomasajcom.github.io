@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T00:08:18+00:00",
+ "generatedAt": "2026-12-30T06:31:17+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -282,25 +282,25 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-27",
+    "asOf": "2026-12-28",
     "week": {
-     "downloads": 3,
+     "downloads": 4,
      "redownloads": 0,
-     "updates": 5,
+     "updates": 41,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 15,
+     "downloads": 16,
      "redownloads": 5,
-     "updates": 13,
+     "updates": 49,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
-     "downloads": 510,
+     "downloads": 511,
      "redownloads": 114,
-     "updates": 126,
+     "updates": 162,
      "purchases": 1,
      "proceeds": 0.0
     },
@@ -309,7 +309,7 @@
      "month": [
       [
        "JP",
-       10
+       11
       ],
       [
        "AU",
@@ -351,7 +351,7 @@
       ],
       [
        "JP",
-       12
+       13
       ],
       [
        "CN",
@@ -397,7 +397,7 @@
     "top10": 1,
     "top3": 1,
     "visibility": 13.32,
-    "change7": -8,
+    "change7": -5,
     "change30": null,
     "best": [
      {
@@ -424,31 +424,31 @@
       "keyword": "기프트",
       "store": "kr",
       "rank": 65,
-      "was": 136,
+      "was": 207,
       "popularity": 36
      },
      {
       "keyword": "gift list",
       "store": "ca",
       "rank": 88,
-      "was": 0,
+      "was": 213,
       "popularity": 45
      }
     ],
     "down": [
      {
-      "keyword": "ギフト",
-      "store": "jp",
-      "rank": 78,
-      "was": 37,
-      "popularity": 46
-     },
-     {
       "keyword": "gaveliste",
       "store": "no",
       "rank": 23,
-      "was": 16,
+      "was": 17,
       "popularity": 32
+     },
+     {
+      "keyword": "lista de regalos",
+      "store": "es",
+      "rank": 153,
+      "was": 87,
+      "popularity": 28
      }
     ],
     "top10List": [
@@ -483,7 +483,7 @@
     ],
     "listingLanguages": 20,
     "comingLanguages": 0,
-    "nextVersion": "1.1.2",
+    "nextVersion": null,
     "appLanguages": 18,
     "next": {
      "priority": 3,
@@ -937,25 +937,25 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-27",
+    "asOf": "2026-12-28",
     "week": {
-     "downloads": 2,
-     "redownloads": 14,
-     "updates": 2,
+     "downloads": 3,
+     "redownloads": 17,
+     "updates": 4,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 21,
-     "redownloads": 87,
-     "updates": 19,
+     "downloads": 22,
+     "redownloads": 90,
+     "updates": 21,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
-     "downloads": 11587,
-     "redownloads": 12140,
-     "updates": 11576,
+     "downloads": 11588,
+     "redownloads": 12143,
+     "updates": 11578,
      "purchases": 75,
      "proceeds": 2447.69
     },
@@ -992,6 +992,10 @@
       ],
       [
        "IN",
+       1
+      ],
+      [
+       "IT",
        1
       ],
       [
@@ -1072,7 +1076,7 @@
     "top10": 1,
     "top3": 0,
     "visibility": 26.63,
-    "change7": -6,
+    "change7": 9,
     "change30": null,
     "best": [
      {
@@ -1096,34 +1100,34 @@
     ],
     "up": [
      {
-      "keyword": "calculadora porcentagem",
-      "store": "br",
-      "rank": 17,
-      "was": 43,
-      "popularity": 31
-     },
-     {
       "keyword": "kalkulator",
       "store": "no",
       "rank": 42,
-      "was": 80,
+      "was": 131,
       "popularity": 66
+     },
+     {
+      "keyword": "calculadora porcentagem",
+      "store": "br",
+      "rank": 17,
+      "was": 66,
+      "popularity": 31
      }
     ],
     "down": [
      {
-      "keyword": "percentage calculator",
-      "store": "us",
-      "rank": 38,
-      "was": 18,
-      "popularity": 40
+      "keyword": "免税",
+      "store": "cn",
+      "rank": 119,
+      "was": 50,
+      "popularity": 51
      },
      {
-      "keyword": "skatt",
-      "store": "no",
-      "rank": 7,
-      "was": 6,
-      "popularity": 28
+      "keyword": "calc",
+      "store": "us",
+      "rank": 0,
+      "was": 94,
+      "popularity": 39
      }
     ],
     "top10List": [
@@ -1769,7 +1773,7 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-27",
+    "asOf": "2026-12-28",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -2965,7 +2969,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-27",
+    "asOf": "2026-12-28",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -3025,7 +3029,7 @@
     "top3": 0,
     "visibility": 0,
     "change7": null,
-    "change30": -100,
+    "change30": null,
     "best": [],
     "up": [],
     "down": [],
@@ -3800,7 +3804,7 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-27",
+    "asOf": "2026-12-28",
     "week": {
      "downloads": 0,
      "redownloads": 0,
