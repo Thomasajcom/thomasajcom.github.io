@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T17:26:10+00:00",
+ "generatedAt": "2026-12-30T18:01:47+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4212,7 +4212,24 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 47,
+      "title": "When Granny moves, story cards tell it, and new rowers move in with her",
+      "draft": false,
+      "createdAt": "2026-12-30T18:00:55+00:00",
+      "branch": "feature/new-home-new-crew",
+      "base": "main"
+     },
+     {
+      "number": 46,
+      "title": "Five trips to the clouds knit the flag, and no strand is ever lost",
+      "draft": false,
+      "createdAt": "2026-12-30T17:45:32+00:00",
+      "branch": "feature/flag-from-the-clouds",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4405,7 +4422,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Go through the 2 open pull requests in Woolfarer",
+     "why": "#46 has been open since 2026-12-30."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
