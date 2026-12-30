@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T07:53:28+00:00",
+ "generatedAt": "2026-12-30T08:12:45+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -4140,6 +4140,14 @@
     ],
     "open": [
      {
+      "number": 36,
+      "title": "Granny's page tells itself, the story waits for \"Next\", and two new ravens in Valhalla",
+      "draft": false,
+      "createdAt": "2026-12-30T08:12:35+00:00",
+      "branch": "feature/one-thing-at-a-time",
+      "base": "main"
+     },
+     {
       "number": 35,
       "title": "Granny's book is a real book: it opens, and the pages turn under your thumb",
       "draft": false,
@@ -4351,7 +4359,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Go through the 2 open pull requests in Woolfarer",
+     "title": "Go through the 3 open pull requests in Woolfarer",
      "why": "#34 has been open since 2026-12-30."
     }
    ],
