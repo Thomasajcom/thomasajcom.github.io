@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T20:41:57+00:00",
+ "generatedAt": "2026-12-31T21:16:06+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1014,7 +1014,7 @@
     ],
     "listingLanguages": 20,
     "comingLanguages": 0,
-    "nextVersion": "3.1.1",
+    "nextVersion": null,
     "appLanguages": 18,
     "next": {
      "priority": 3,
@@ -3876,7 +3876,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 69,
+      "title": "Every row of the day pays the same, and a feather keeps its price",
+      "draft": false,
+      "createdAt": "2026-12-31T21:03:13+00:00",
+      "branch": "feature/no-double-first-row",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4069,7 +4078,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “Every row of the day pays the same, and a feather keeps its price” in Woolfarer",
+     "why": "#69 has been open since 2026-12-31."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
