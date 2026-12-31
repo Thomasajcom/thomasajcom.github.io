@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T09:10:25+00:00",
+ "generatedAt": "2026-12-31T09:38:36+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3974,7 +3974,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 61,
+      "title": "Title: the ship is clear of \"Row!\" again, and \"Got a code from a friend?\" sits under the logo",
+      "draft": false,
+      "createdAt": "2026-12-31T09:38:22+00:00",
+      "branch": "feature/row-stays-put",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4167,7 +4176,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “Title: the ship is clear of \"Row!\" again, and \"Got a code from a friend?\" sits under the logo” in Woolfarer",
+     "why": "#61 has been open since 2026-12-31."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
