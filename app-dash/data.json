@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T09:08:17+00:00",
+ "generatedAt": "2026-12-31T09:10:25+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -26,19 +26,19 @@
    ]
   },
   {
-   "priority": 4,
-   "title": "Sync Woolfarer's local main",
-   "why": "It is 2 commits behind GitHub.",
-   "apps": [
-    "vikingrow"
-   ]
-  },
-  {
    "priority": 5,
    "title": "Review “Build number: 7 is recorded as the last upload” in 100%",
    "why": "#100 has been open since 2026-12-26.",
    "apps": [
     "percent"
+   ]
+  },
+  {
+   "priority": 5,
+   "title": "Review “Build number: 31 is recorded as the last upload” in Little Knots",
+   "why": "#65 has been open since 2026-12-27.",
+   "apps": [
+    "knots"
    ]
   }
  ],
@@ -3642,7 +3642,7 @@
     "notes": [
      "The first voyage. Mind the wolf.",
      "• ONE THUMB. Hold it down when the gold thread lights up: the crew rows until you let go, and they all shout RO!",
-     "• HILLS OF ALL SIZES. Long ones to race down, small ones to skip along, and some to jump right over.",
+     "• HILLS OF ALL SIZES. Row all you can down the long ones, and hold on to your hat. Skip along the small ones, and jump right over some.",
      "• THE FEAST. Hold on over gold thread, and it knits the word ROW. When the ship shines, tap and hold her, take aim at the sky and tap like mad. How long can you hold her up?",
      "• A FLAG. Every trip to the clouds is a strand of yarn behind the boat. Five are a flag. Granny knows seven more.",
      "• THE BIFROST. Ride the rainbow through nine realms of wool. A horn tells you when it is there. Every one of them hides three secrets, and the last one has no end.",
@@ -3671,8 +3671,20 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-31T09:08:02+00:00",
+    "lastCommitAt": "2026-12-31T09:08:38+00:00",
     "merged": [
+     {
+      "number": 60,
+      "title": "One set of rules: the old web version is out of the game's code (nothing changes in play)",
+      "mergedAt": "2026-12-31T09:08:39+00:00",
+      "base": "main"
+     },
+     {
+      "number": 59,
+      "title": "Rowing down a hill gives real speed, and the view opens more up high",
+      "mergedAt": "2026-12-31T09:08:27+00:00",
+      "base": "main"
+     },
      {
       "number": 58,
       "title": "See how far behind Skoll the Wolf is, all the way, in metres or yards",
@@ -3962,29 +3974,12 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 60,
-      "title": "One set of rules: the old web version is out of the game's code (nothing changes in play)",
-      "draft": false,
-      "createdAt": "2026-12-31T09:06:16+00:00",
-      "branch": "feature/only-swift",
-      "base": "main"
-     },
-     {
-      "number": 59,
-      "title": "Rowing down a hill gives real speed, and the view opens more up high",
-      "draft": false,
-      "createdAt": "2026-12-31T08:38:49+00:00",
-      "branch": "feature/feel-the-hill",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
      "uncommittedHours": null,
-     "behind": 2,
+     "behind": 0,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -4007,11 +4002,6 @@
      "level": "info",
      "kind": "release",
      "text": "1.0.0 is in progress on main, not yet on App Store Connect."
-    },
-    {
-     "level": "warn",
-     "kind": "repo",
-     "text": "Local main is 2 commits behind GitHub."
     }
    ],
    "errors": [],
@@ -4124,8 +4114,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's main matches GitHub",
-     "state": "fail",
-     "detail": "2 behind, 0 ahead."
+     "state": "pass",
+     "detail": ""
     },
     {
      "key": "pushed",
@@ -4177,18 +4167,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 4,
-     "title": "Sync Woolfarer's local main",
-     "why": "It is 2 commits behind GitHub."
-    },
-    {
-     "priority": 5,
-     "title": "Go through the 2 open pull requests in Woolfarer",
-     "why": "#59 has been open since 2026-12-31."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
