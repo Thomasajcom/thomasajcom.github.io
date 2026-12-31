@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T11:40:55+00:00",
+ "generatedAt": "2026-12-31T12:08:01+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3844,7 +3844,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 65,
+      "title": "The first flag goes up at the crooked longhouse, in a story of its own",
+      "draft": false,
+      "createdAt": "2026-12-31T12:07:34+00:00",
+      "branch": "feature/flagpole-at-the-longhouse",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4037,7 +4046,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “The first flag goes up at the crooked longhouse, in a story of its own” in Woolfarer",
+     "why": "#65 has been open since 2026-12-31."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
