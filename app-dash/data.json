@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T08:01:05+00:00",
+ "generatedAt": "2026-12-31T08:16:56+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3930,7 +3930,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 58,
+      "title": "See how far behind Skoll the Wolf is, all the way, in metres or yards",
+      "draft": false,
+      "createdAt": "2026-12-31T08:16:34+00:00",
+      "branch": "feature/how-far-is-skoll",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4123,7 +4132,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “See how far behind Skoll the Wolf is, all the way, in metres or yards” in Woolfarer",
+     "why": "#58 has been open since 2026-12-31."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
