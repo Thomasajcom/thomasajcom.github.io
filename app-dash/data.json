@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T00:00:33+00:00",
+ "generatedAt": "2026-12-31T06:31:00+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -1180,7 +1180,7 @@
    "key": "flatisfine",
    "name": "Flat Is Fine",
    "accent": "#F26B4E",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/aa/9b/9b/aa9b9b07-a02a-fa70-8cfb-32ff0e6fc8c3/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ad/39/7a/ad397ac4-72b8-094c-f455-8a33aa200312/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg",
    "price": "Free",
    "firstReleasedAt": "2026-11-19T08:00:00+00:00",
    "languages": 12,
@@ -1192,22 +1192,7 @@
     "site": "/flatisfine/"
    },
    "live": {
-    "version": "1.0.3",
-    "notes": [
-     "A bench, and an owl.",
-     "• THE BENCH. There is a bench on the plain now. Sit on it and it shows you one sentence an earlier you left there, then takes one from you in return. No list, no streak, no reading back. Find it at the back of the plain (bottom of Tools), or tap \"Take a breather on the bench first\" when Today asks how your day is going.",
-     "• THE OWL. Between one and five in the morning the app is shut. Open it then and there is an owl, a lantern and one question: what is it? Hand over the thing keeping you up. It comes back in daylight, and you say whether it was nothing or a mountain.",
-     "To be candid: the owl takes over the whole app at night, on purpose, and it will not fix your sleep. It is somewhere to put one thought down. If you are only up late, shoo it. If you never want to meet it, set both hours the same in Settings. You find it by being awake when you shouldn't be."
-    ],
-    "releasedAt": "2026-11-25T22:15:39+00:00"
-   },
-   "pipeline": {
     "version": "1.1.0",
-    "state": "WAITING_FOR_REVIEW",
-    "stateLabel": "Waiting for review",
-    "stage": 4,
-    "rejected": false,
-    "createdAt": "2026-11-29T18:43:37+00:00",
     "notes": [
      "Eleven more languages, and Today got out of the way.",
      "• ELEVEN LANGUAGES. Flat Is Fine now also comes in Norwegian, Swedish, Danish, Finnish, German, Dutch, French, Spanish, Italian, Portuguese and Polish. It follows your iPhone. The jokes were rewritten for each language, not translated. If one fell flat where you live, and not in the good way, say so: Settings, then Send feedback.",
@@ -1215,19 +1200,9 @@
      "• YOUR ORDER. The cards on Today can go in whatever order you like. Put the thought first, the week last, the level where you will actually see it. Scroll to the bottom of Today, tap \"Change the order of this page\" and drag. News, like a page that just opened in the library, still turns up on top. It doesn't stay long.",
      "• FOUR REPAIRS. Ask the owl for one more night and it now keeps what you handed it. It used to let it go the day after. And Restore purchases in Settings now answers. It used to do nothing, which for once was wrong. And the thought on the widget is now the one on Today. It could be a day behind, which was relaxed of it. Going from one widget to the other no longer closes the app. A saying the app crosses out now has its red line on the widget too. Without it, the widget seemed to agree. And the owl's button no longer hides behind the keyboard."
     ],
-    "notesSource": "App Store Connect",
-    "build": {
-     "id": "7f2a3e9d-9059-401b-999b-c74515242a47",
-     "number": "14",
-     "uploadedAt": "2026-12-11T08:24:15+00:00",
-     "processing": "VALID",
-     "testflight": "IN_BETA_TESTING",
-     "lacks": []
-    },
-    "selected": "14",
-    "nextAction": "Wait for App Store review outcome.",
-    "blockers": []
+    "releasedAt": "2026-12-31T06:25:39+00:00"
    },
+   "pipeline": null,
    "inDevelopment": null,
    "latestBuild": {
     "version": "1.1.0",
@@ -1235,178 +1210,7 @@
     "uploadedAt": "2026-12-11T08:24:15+00:00",
     "testflight": "IN_BETA_TESTING"
    },
-   "test": {
-    "version": "1.1.0",
-    "build": "14",
-    "uploadedAt": "2026-12-11T08:24:15+00:00",
-    "inTestFlight": true,
-    "link": "https://beta.itunes.apple.com/v1/app/6836066264",
-    "source": "the TestFlight notes",
-    "onTestFlight": true,
-    "items": [
-     {
-      "title": "UPDATE OVER 1.0.3",
-      "detail": "Install this over the App Store version, not on a clean phone. Your mountains, the ledger, the plain and your theme should still be there, and Today should show the What's New card once.",
-      "agent": {
-       "ok": true,
-       "failed": false,
-       "on": "2026-12-11",
-       "note": "In 1.0.3, made on screen: two mountains and a flattened one, a cow called Hamish, a ledger entry and the Meadow theme. Build 14 installed over it kept all of it. The What's New card came, was read and closed, and was gone after the app was opened again."
-      }
-     },
-     {
-      "title": "ENGLISH IS UNCHANGED",
-      "detail": "With the phone in English, walk the four tabs, each tool and Settings. Nothing should read differently from 1.0.3, and no placeholder like %@ or a key should show instead of a sentence.",
-      "agent": {
-       "ok": false,
-       "failed": false,
-       "on": "2026-12-11",
-       "note": "Walked every tab, tool and Settings to the bottom in 1.0.3 and build 14, by tapping. No placeholders, and no wording changed. What differs is new in 1.1.0 (the one-row header, the Language card, the order link) or a repair: lengths of time and flattened mountains' heights now wrap whole instead of breaking or ending in \"…\", and a count of one reads as one. Left for you: that those repairs are fine."
-      }
-     },
-     {
-      "title": "SWITCH LANGUAGE",
-      "detail": "Settings has a Language card. It should name the language the app is in and open the app's page in the iPhone's Settings. Choose Norwegian there and come back: the whole app should be in Norwegian.",
-      "agent": {
-       "ok": false,
-       "failed": false,
-       "on": "2026-12-11",
-       "note": "The card names the language (English, then Norsk bokmål). Its button opened the top of the iPhone's Settings, not the app's page; through Apps › Flat Is Fine › Language, Norwegian was chosen, and the whole app came back in Norwegian. Left for the phone: that the button opens the app's own page."
-      }
-     },
-     {
-      "title": "NOTHING LEFT IN ENGLISH",
-      "detail": "In Norwegian, open every tool, the Library, the tour, the plans and Settings. Note any word still in English, and any sentence that reads as translated instead of written.",
-      "agent": {
-       "ok": false,
-       "failed": false,
-       "on": "2026-12-11",
-       "note": "Every tool, the plain, the Range, the whole Library, all nine tour stops, the plans and Settings in Norwegian, by tapping: no English words. Build 14's changes read right: the Sea Level hint is whole, Today says \"Fjell står\", \"2 t 55 min\" stays on one line, and \"(5 engelske mil)\" stays together in Norwegian, Danish and Swedish. Left for you: whether it reads as written. One tour line reads translated: \"Slettede oppgaver står oppført her…\". The plan names come from the App Store, so see them on the phone."
-      }
-     },
-     {
-      "title": "LONG WORDS FIT",
-      "detail": "Switch to German or Finnish. Look for text that is cut off or squeezed on the tour's buttons, the tab bar, the level slopes, the Flat Week's headings, the plans and the hints in empty fields. No button should split a word.",
-      "agent": {
-       "ok": false,
-       "failed": false,
-       "on": "2026-12-11",
-       "note": "German and Finnish: the tour's buttons, the tab bar, the slopes, the Flat Week's headings, the plans and every empty field's hint are whole, and no button splits a word. Sea Level's \"Let it lie\" hint is whole in all twelve languages. Left for the phone: the plans with their real German and Finnish names, which the simulator shows in English."
-      }
-     },
-     {
-      "title": "COUNTS, DATES AND PRICES",
-      "detail": "Counts should read right in each language, also under the numbers on Today, the plain and the Terrain (Polish: 0 stojących gór, 3 mieszkańcy). At a ledger multiplier of ×24, “one hour” should be 1 day, not 1 days. Dates, heights and prices follow the phone's region.",
-      "agent": {
-       "ok": false,
-       "failed": false,
-       "on": "2026-12-11",
-       "note": "Polish Today with mountains added on screen: 0 stojących gór, 1 stojąca góra, 3 stojące góry, 5 stojących gór. Finnish Terrain: 2 ylitettyä. The ledger at ×24, logged on screen: 1 day, 1 Tag. Polish plain and Terrain words agree with their numbers; dates and heights follow the region. Left for the phone: prices, which the simulator shows in dollars."
-      }
-     },
-     {
-      "title": "THE SHORTER HEADER",
-      "detail": "The top of Today is one row: the date, the greeting, Settings. The greeting stays on one line at the normal text size, and wraps to two at the largest sizes without running into anything.",
-      "agent": {
-       "ok": true,
-       "failed": false,
-       "on": "2026-12-11",
-       "note": "All three greetings in all twelve languages at the normal size: one row, each on one line. At the largest sizes in English, German, Finnish and Polish the long ones wrap to two lines without touching Settings or the card below; the rest stay on one line in slightly smaller type."
-      }
-     },
-     {
-      "title": "YOUR ORDER",
-      "detail": "At the bottom of Today, tap \"Change the order of this page\" and drag the thought to the top. Today should follow at once and keep the order after the app is closed and opened again. Dragging everything back gives the original order.",
-      "agent": {
-       "ok": true,
-       "failed": false,
-       "on": "2026-12-11",
-       "note": "Dragged the thought to the top: Today followed at once, and kept the order after the app was closed and opened. Dragged back, the original order returned."
-      }
-     },
-     {
-      "title": "WIDGETS",
-      "detail": "Add the thought widget and the plain widget. Both should be in the app's language, and the thought should be the one on Today. Tap one, go Home, tap the other, a few times over: each tap should open the page or the plain, also with a page already open. A struck-out thought keeps its red line.",
-      "agent": {
-       "ok": true,
-       "failed": false,
-       "on": "2026-12-11",
-       "note": "With one struck-out page pinned (Norwegian), both widgets were in Norwegian and showed Today's thought, with the red line through it on the Home Screen. Tapped one, then the other, eight times, also with a page or the plain already open: each opened the right screen."
-      }
-     },
-     {
-      "title": "SMALLEST IPHONE",
-      "detail": "On the smallest iPhone to hand, delete the app, set the phone to French or Finnish and install this build. On all three opening pages the Flat Is Fine row at the top and the whole button at the bottom should be on screen. On the third page, with the keyboard up, the button should sit just above it.",
-      "agent": {
-       "ok": true,
-       "failed": false,
-       "on": "2026-12-11",
-       "note": "On the SE, clean installs in French and Finnish, tapped through: on all three pages the top row and the whole button are on screen, and on the third, with the keyboard up, the button sits just above it."
-      }
-     },
-     {
-      "title": "THE OWL KEEPS ITS WORD",
-      "detail": "Hand the owl something at night (Settings can move the night watch to the hour it is now). Leave it for two days, then answer \"One more night\". The day after, it should be back again, not let go. Leave it alone from there and the owl lets it go three days after that answer, and Today says so once.",
-      "agent": {
-       "ok": true,
-       "failed": false,
-       "on": "2026-12-11",
-       "note": "Handed over at night by tapping (the night watch moved in Settings); the days were passed by moving the saved dates back. After two days, \"One more night\"; the day after it was back, not let go; three days after the answer it was let go and Today said so; after Fine the note stayed gone. The sheet said \"three nights ago\" after two days and later \"4 nights ago\": a morning hand-over counts from the night before."
-      }
-     },
-     {
-      "title": "THE OWL'S BUTTON",
-      "detail": "During the night watch, tap the field. With the keyboard up, the whole \"Hand it over\" button should be on screen above it, the cursor easy to see and the owl below the clock.",
-      "agent": {
-       "ok": true,
-       "failed": false,
-       "on": "2026-12-11",
-       "note": "On the SE in English, German, Finnish and French, the night watch moved in Settings: with the keyboard up the whole button is above it, the cursor is easy to see, the owl is below the clock, and typing past the field's width then tapping the button hands it over. The field is one line, so there is no second line."
-      }
-     },
-     {
-      "title": "RESTORE ANSWERS",
-      "detail": "Without a plan, or in airplane mode, tap Restore purchases in Settings. A message should come up there. Then open the plans: the same message should not come up again.",
-      "agent": {
-       "ok": true,
-       "failed": false,
-       "on": "2026-12-11",
-       "note": "Without a plan, Restore purchases (sign-in cancelled) said \"Couldn't reach the App Store\" in Settings. The plans then opened with no message."
-      }
-     },
-     {
-      "title": "HEADLINES IN ONE PIECE",
-      "detail": "In Polish, take a mountain through the Method to rule three. In Finnish, open the Terrain and finish a Lie Flat rest. In German, open Settings, tap \"I'm really confused about this app\" and go to the second question. No word in the large type should break in the middle.",
-      "agent": {
-       "ok": true,
-       "failed": false,
-       "on": "2026-12-11",
-       "note": "By tapping: the Polish Method to rule three, a finished Lie Flat rest in Finnish (the wait shortened), the German second question. No word in the large type breaks in the middle."
-      }
-     },
-     {
-      "title": "LAST WEEK'S CARD",
-      "detail": "In German, open the Flat Week after a week where something waited. The two buttons sit one above the other, and neither label should split a word. With one thing waiting, the card says it, not them.",
-      "agent": {
-       "ok": true,
-       "failed": false,
-       "on": "2026-12-11",
-       "note": "Two things waiting, all twelve languages: the buttons sit one above the other and no label splits a word. One thing waiting, the week written on screen and moved back seven days: in English, German, Polish and French the text and both buttons speak of one thing."
-      }
-     },
-     {
-      "title": "CLOSE, READ ALOUD",
-      "detail": "With VoiceOver on and the phone in any language but English, open a tool. The round button with the cross should be read as Close in that language.",
-      "agent": {
-       "ok": false,
-       "failed": false,
-       "on": "2026-12-11",
-       "note": "The round button's label, read on screen in all twelve languages: Close, Lukk, Stäng, Luk, Sulje, Schließen, Sluit, Fermer, Cerrar, Chiudi, Fechar, Zamknij. Left for the phone: hearing VoiceOver say it."
-      }
-     }
-    ],
-    "agentHow": "Run in the iOS Simulator (iPhone SE, 17e and Air, iOS 27.2) on a debug build of the code build 14 was made from, not on the TestFlight build or a real phone."
-   },
+   "test": null,
    "ratings": {
     "average": 5.0,
     "count": 1,
@@ -1420,164 +1224,7 @@
     "base": "main",
     "version": "1.1.0",
     "lastCommitAt": "2026-12-11T11:57:51+00:00",
-    "merged": [
-     {
-      "number": 95,
-      "title": "Listing notes: What's New with the widget's red line is on App Store Connect",
-      "mergedAt": "2026-12-11T11:57:52+00:00",
-      "base": "main"
-     },
-     {
-      "number": 94,
-      "title": "What's New: a crossed-out saying keeps its red line on the widget",
-      "mergedAt": "2026-12-11T10:19:26+00:00",
-      "base": "main"
-     },
-     {
-      "number": 93,
-      "title": "Build 14 is the one to test and submit",
-      "mergedAt": "2026-12-11T10:19:22+00:00",
-      "base": "main"
-     },
-     {
-      "number": 92,
-      "title": "Hints fit in every language, Polish Today counts right, and the widget keeps its red line",
-      "mergedAt": "2026-12-10T22:26:07+00:00",
-      "base": "main"
-     },
-     {
-      "number": 91,
-      "title": "Counts read right in Polish and the ledger, and hints fit on small iPhones",
-      "mergedAt": "2026-12-09T12:56:23+00:00",
-      "base": "main"
-     },
-     {
-      "number": 90,
-      "title": "Build 12 is the one to test and submit, and its test notes fit in TestFlight",
-      "mergedAt": "2026-12-09T12:56:18+00:00",
-      "base": "main"
-     },
-     {
-      "number": 89,
-      "title": "Wording fixed in ten languages, and the owl's button stays above the keyboard",
-      "mergedAt": "2026-12-08T20:04:29+00:00",
-      "base": "main"
-     },
-     {
-      "number": 88,
-      "title": "Build number: 11 is recorded as the last upload",
-      "mergedAt": "2026-12-08T18:24:51+00:00",
-      "base": "main"
-     },
-     {
-      "number": 87,
-      "title": "Widgets keep up with Today and no longer crash, and words fit in every language",
-      "mergedAt": "2026-12-08T14:24:55+00:00",
-      "base": "main"
-     },
-     {
-      "number": 86,
-      "title": "Build number: 10 is recorded as the last upload",
-      "mergedAt": "2026-12-08T09:38:04+00:00",
-      "base": "main"
-     },
-     {
-      "number": 85,
-      "title": "Onboarding fits the smallest iPhone, the owl keeps its word, Restore answers, and three more fixes",
-      "mergedAt": "2026-12-08T09:15:21+00:00",
-      "base": "main"
-     },
-     {
-      "number": 84,
-      "title": "Listing notes: the old Norwegian search video is deleted",
-      "mergedAt": "2026-12-06T23:02:37+00:00",
-      "base": "main"
-     },
-     {
-      "number": 83,
-      "title": "App Store: the Norwegian search video says \"Flat ut lista di\"",
-      "mergedAt": "2026-12-06T22:31:17+00:00",
-      "base": "main"
-     },
-     {
-      "number": 82,
-      "title": "App Store: the header and search videos in all twelve languages",
-      "mergedAt": "2026-12-06T21:54:41+00:00",
-      "base": "main"
-     },
-     {
-      "number": 81,
-      "title": "Listing notes: the new names and the UK page are on App Store Connect",
-      "mergedAt": "2026-12-06T20:36:59+00:00",
-      "base": "main"
-     },
-     {
-      "number": 80,
-      "title": "App Store: \"Flat Is Fine: Not a Life Coach\", its own line in each language, and a UK page",
-      "mergedAt": "2026-12-06T20:20:09+00:00",
-      "base": "main"
-     },
-     {
-      "number": 79,
-      "title": "Listing notes: the new keywords and subtitles are on App Store Connect",
-      "mergedAt": "2026-12-04T12:17:13+00:00",
-      "base": "main"
-     },
-     {
-      "number": 78,
-      "title": "App Store listing: better search keywords",
-      "mergedAt": "2026-12-04T10:37:49+00:00",
-      "base": "main"
-     },
-     {
-      "number": 77,
-      "title": "1.1.0: what to test, as a file beside the release notes",
-      "mergedAt": "2026-12-04T10:37:22+00:00",
-      "base": "main"
-     },
-     {
-      "number": 76,
-      "title": "Listing: 1.1.0 is on App Store Connect in twelve locales, not submitted",
-      "mergedAt": "2026-11-30T07:49:07+00:00",
-      "base": "main"
-     },
-     {
-      "number": 72,
-      "title": "1.1.0: Flat Is Fine in eleven more languages",
-      "mergedAt": "2026-11-30T07:26:52+00:00",
-      "base": "main"
-     },
-     {
-      "number": 75,
-      "title": "Listing: 1.0.4 is set up on App Store Connect, not yet submitted",
-      "mergedAt": "2026-11-29T23:17:53+00:00",
-      "base": "main"
-     },
-     {
-      "number": 74,
-      "title": "1.0.4: What's New for Today's shorter header and the cards' order",
-      "mergedAt": "2026-11-29T18:40:44+00:00",
-      "base": "main"
-     },
-     {
-      "number": 73,
-      "title": "Listing: 1.0.3 is on the App Store",
-      "mergedAt": "2026-11-29T18:10:51+00:00",
-      "base": "main"
-     },
-     {
-      "number": 68,
-      "title": "Today: a one-row header, and the cards in your own order",
-      "mergedAt": "2026-11-27T21:32:25+00:00",
-      "base": "main"
-     },
-     {
-      "number": 67,
-      "title": "Listing: 1.0.3 withdrawn for the owl's colour, resubmitted with build 7",
-      "mergedAt": "2026-11-27T07:52:11+00:00",
-      "base": "main"
-     }
-    ],
+    "merged": [],
     "open": [],
     "local": {
      "branch": "main",
@@ -1596,9 +1243,9 @@
    },
    "readiness": null,
    "status": {
-    "level": "progress",
-    "label": "Waiting for review",
-    "step": "1.1.0 is with Apple. Nothing to do.",
+    "level": "settled",
+    "label": "Settled",
+    "step": "On the App Store. Nothing going on.",
     "onStore": true
    },
    "attention": [],
@@ -1740,28 +1387,28 @@
      "key": "version-set",
      "group": "Release",
      "title": "The next version number is set once work has merged",
-     "state": "pass",
+     "state": "na",
      "detail": ""
     },
     {
      "key": "release-notes",
      "group": "Release",
      "title": "The next version has release notes in the repo",
-     "state": "pass",
+     "state": "na",
      "detail": ""
     },
     {
      "key": "test-notes",
      "group": "Release",
      "title": "The next version has test notes in the repo",
-     "state": "pass",
+     "state": "na",
      "detail": ""
     },
     {
      "key": "testflight-notes",
      "group": "Release",
      "title": "The build on TestFlight says what to test",
-     "state": "pass",
+     "state": "na",
      "detail": ""
     }
    ],
