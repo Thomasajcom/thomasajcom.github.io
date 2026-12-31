@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T09:38:36+00:00",
+ "generatedAt": "2026-12-31T09:56:37+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3976,6 +3976,22 @@
     ],
     "open": [
      {
+      "number": 63,
+      "title": "The Feast: as long as you tap, Skoll the Wolf falls behind",
+      "draft": false,
+      "createdAt": "2026-12-31T09:56:23+00:00",
+      "branch": "feature/feast-outruns-skoll",
+      "base": "main"
+     },
+     {
+      "number": 62,
+      "title": "Granny gets her book when you come home: that row has no \"Row again\", only \"Home to Granny\"",
+      "draft": false,
+      "createdAt": "2026-12-31T09:49:15+00:00",
+      "branch": "feature/book-comes-home",
+      "base": "main"
+     },
+     {
       "number": 61,
       "title": "Title: the ship is clear of \"Row!\" again, and \"Got a code from a friend?\" sits under the logo",
       "draft": false,
@@ -4179,7 +4195,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Review “Title: the ship is clear of \"Row!\" again, and \"Got a code from a friend?\" sits under the logo” in Woolfarer",
+     "title": "Go through the 3 open pull requests in Woolfarer",
      "why": "#61 has been open since 2026-12-31."
     }
    ],
