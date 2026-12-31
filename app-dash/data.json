@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T09:06:56+00:00",
+ "generatedAt": "2026-12-31T09:08:17+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -26,19 +26,19 @@
    ]
   },
   {
+   "priority": 4,
+   "title": "Sync Woolfarer's local main",
+   "why": "It is 2 commits behind GitHub.",
+   "apps": [
+    "vikingrow"
+   ]
+  },
+  {
    "priority": 5,
    "title": "Review “Build number: 7 is recorded as the last upload” in 100%",
    "why": "#100 has been open since 2026-12-26.",
    "apps": [
     "percent"
-   ]
-  },
-  {
-   "priority": 5,
-   "title": "Review “Build number: 31 is recorded as the last upload” in Little Knots",
-   "why": "#65 has been open since 2026-12-27.",
-   "apps": [
-    "knots"
    ]
   }
  ],
@@ -3649,6 +3649,7 @@
      "• GRANNY'S BOOK. Twenty-eight things to knit. At the back, every scene so far, to be seen again.",
      "• A LOST BOOK. Granny's knitting book has blown out to sea. Find it, and take it home. Or row on, with Skoll the Wolf right behind you. A real book, with pages to turn. Some of them are torn out: find them, one by one, and each opens something new.",
      "• A COLD WOLF. Finish Granny's challenges, find the blueprint in her new home, and she knits Skoll the Wolf one more thing to wear. The warmer he is, the slower he runs.",
+     "• HOW FAR BEHIND? The face of Skoll the Wolf, up in the corner, tells you all the way. In metres, or in yards.",
      "• TWO WHO ARE TICKLISH. A feather under the nose of Skoll the Wolf, and he gives the sun back. One under Granny's chin, and half her knitting is done at once. Tap either of them for too long, and there is a limit.",
      "• GRANNY MOVES. Finish her challenges, and she has a new home. Adorable Ada comes along to one of them. Very small. Already in charge.",
      "• A GIFT A DAY. Granny makes it, and calls you sweetie. Say thank you. Miss a day, and it waits.",
@@ -3670,8 +3671,14 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-31T07:59:15+00:00",
+    "lastCommitAt": "2026-12-31T09:08:02+00:00",
     "merged": [
+     {
+      "number": 58,
+      "title": "See how far behind Skoll the Wolf is, all the way, in metres or yards",
+      "mergedAt": "2026-12-31T09:08:02+00:00",
+      "base": "main"
+     },
      {
       "number": 57,
       "title": "Testers can copy a report of how they played, from Settings",
@@ -3971,21 +3978,13 @@
       "createdAt": "2026-12-31T08:38:49+00:00",
       "branch": "feature/feel-the-hill",
       "base": "main"
-     },
-     {
-      "number": 58,
-      "title": "See how far behind Skoll the Wolf is, all the way, in metres or yards",
-      "draft": false,
-      "createdAt": "2026-12-31T08:16:34+00:00",
-      "branch": "feature/how-far-is-skoll",
-      "base": "main"
      }
     ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
      "uncommittedHours": null,
-     "behind": 0,
+     "behind": 2,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -4008,6 +4007,11 @@
      "level": "info",
      "kind": "release",
      "text": "1.0.0 is in progress on main, not yet on App Store Connect."
+    },
+    {
+     "level": "warn",
+     "kind": "repo",
+     "text": "Local main is 2 commits behind GitHub."
     }
    ],
    "errors": [],
@@ -4120,8 +4124,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's main matches GitHub",
-     "state": "pass",
-     "detail": ""
+     "state": "fail",
+     "detail": "2 behind, 0 ahead."
     },
     {
      "key": "pushed",
@@ -4175,9 +4179,14 @@
    ],
    "recommendations": [
     {
+     "priority": 4,
+     "title": "Sync Woolfarer's local main",
+     "why": "It is 2 commits behind GitHub."
+    },
+    {
      "priority": 5,
-     "title": "Go through the 3 open pull requests in Woolfarer",
-     "why": "#58 has been open since 2026-12-31."
+     "title": "Go through the 2 open pull requests in Woolfarer",
+     "why": "#59 has been open since 2026-12-31."
     }
    ],
    "numbers": null,
