@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T18:41:07+00:00",
+ "generatedAt": "2026-12-31T19:24:28+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3858,6 +3858,14 @@
     ],
     "open": [
      {
+      "number": 68,
+      "title": "Her map in blueprints: row to a sea, and Granny knits what hides there",
+      "draft": false,
+      "createdAt": "2026-12-31T19:24:10+00:00",
+      "branch": "feature/the-map-in-blueprints",
+      "base": "main"
+     },
+     {
       "number": 67,
       "title": "Granny knits a blanket that makes Skoll the Wolf spit the sun out, and ten more things to wear and sail under",
       "draft": false,
@@ -4061,7 +4069,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Review “Granny knits a blanket that makes Skoll the Wolf spit the sun out, and ten more things to wear and sail under” in Woolfarer",
+     "title": "Go through the 2 open pull requests in Woolfarer",
      "why": "#67 has been open since 2026-12-31."
     }
    ],
