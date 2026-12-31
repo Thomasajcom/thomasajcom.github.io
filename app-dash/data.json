@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T21:16:06+00:00",
+ "generatedAt": "2026-12-31T21:22:33+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3525,8 +3525,14 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-31T20:39:09+00:00",
+    "lastCommitAt": "2026-12-31T21:20:06+00:00",
     "merged": [
+     {
+      "number": 69,
+      "title": "Every row of the day pays the same, and a feather keeps its price",
+      "mergedAt": "2026-12-31T21:20:06+00:00",
+      "base": "main"
+     },
      {
       "number": 68,
       "title": "Her map in blueprints: row to a sea, and Granny knits what hides there",
@@ -3876,16 +3882,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 69,
-      "title": "Every row of the day pays the same, and a feather keeps its price",
-      "draft": false,
-      "createdAt": "2026-12-31T21:03:13+00:00",
-      "branch": "feature/no-double-first-row",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4078,13 +4075,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “Every row of the day pays the same, and a feather keeps its price” in Woolfarer",
-     "why": "#69 has been open since 2026-12-31."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
