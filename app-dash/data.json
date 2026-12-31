@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T15:47:47+00:00",
+ "generatedAt": "2026-12-31T18:41:07+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3856,7 +3856,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 67,
+      "title": "Granny knits a blanket that makes Skoll the Wolf spit the sun out, and ten more things to wear and sail under",
+      "draft": false,
+      "createdAt": "2026-12-31T18:40:57+00:00",
+      "branch": "feature/late-knitting-and-the-blanket",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4049,7 +4058,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “Granny knits a blanket that makes Skoll the Wolf spit the sun out, and ten more things to wear and sail under” in Woolfarer",
+     "why": "#67 has been open since 2026-12-31."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
