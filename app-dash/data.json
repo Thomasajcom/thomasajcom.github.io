@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T15:46:34+00:00",
+ "generatedAt": "2026-12-31T15:47:47+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3517,8 +3517,14 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-31T12:14:07+00:00",
+    "lastCommitAt": "2026-12-31T15:47:19+00:00",
     "merged": [
+     {
+      "number": 66,
+      "title": "The crew visits Granny's second home, mittens come with the socks, and the map teaches how to change her knitting and use a feather",
+      "mergedAt": "2026-12-31T15:47:20+00:00",
+      "base": "main"
+     },
      {
       "number": 65,
       "title": "The first flag goes up at the crooked longhouse, in a story of its own",
@@ -3850,16 +3856,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 66,
-      "title": "The crew visits Granny's second home, mittens come with the socks, and the map teaches how to change her knitting and use a feather",
-      "draft": false,
-      "createdAt": "2026-12-31T14:39:47+00:00",
-      "branch": "feature/crew-page-in-the-second-home",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4052,13 +4049,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “The crew visits Granny's second home, mittens come with the socks, and the map teaches how to change her knitting and use a feather” in Woolfarer",
-     "why": "#66 has been open since 2026-12-31."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
