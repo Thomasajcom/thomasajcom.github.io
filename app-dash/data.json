@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T10:57:42+00:00",
+ "generatedAt": "2026-12-31T11:11:43+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3838,7 +3838,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 64,
+      "title": "No limit to how far behind Skoll the Wolf can be: a good Feast takes you past 200 m",
+      "draft": false,
+      "createdAt": "2026-12-31T11:11:33+00:00",
+      "branch": "feature/skoll-without-a-limit",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4031,7 +4040,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “No limit to how far behind Skoll the Wolf can be: a good Feast takes you past 200 m” in Woolfarer",
+     "why": "#64 has been open since 2026-12-31."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
