@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T14:41:48+00:00",
+ "generatedAt": "2026-12-31T15:46:34+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3853,7 +3853,7 @@
     "open": [
      {
       "number": 66,
-      "title": "The crew visits Granny's second home, mittens come with the socks, and Ada moves into the fourth",
+      "title": "The crew visits Granny's second home, mittens come with the socks, and the map teaches how to change her knitting and use a feather",
       "draft": false,
       "createdAt": "2026-12-31T14:39:47+00:00",
       "branch": "feature/crew-page-in-the-second-home",
@@ -4055,7 +4055,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Review “The crew visits Granny's second home, mittens come with the socks, and Ada moves into the fourth” in Woolfarer",
+     "title": "Review “The crew visits Granny's second home, mittens come with the socks, and the map teaches how to change her knitting and use a feather” in Woolfarer",
      "why": "#66 has been open since 2026-12-31."
     }
    ],
