@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T06:31:00+00:00",
+ "generatedAt": "2026-12-31T08:01:05+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3645,8 +3645,32 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-30T23:13:03+00:00",
+    "lastCommitAt": "2026-12-31T07:59:15+00:00",
     "merged": [
+     {
+      "number": 57,
+      "title": "Testers can copy a report of how they played, from Settings",
+      "mergedAt": "2026-12-31T07:59:15+00:00",
+      "base": "main"
+     },
+     {
+      "number": 56,
+      "title": "Granny holds the daily gift out herself: a button in her speech bubble",
+      "mergedAt": "2026-12-31T07:58:30+00:00",
+      "base": "main"
+     },
+     {
+      "number": 55,
+      "title": "The Golden Oar has endless feathers, and costs 14.99",
+      "mergedAt": "2026-12-31T07:58:23+00:00",
+      "base": "main"
+     },
+     {
+      "number": 54,
+      "title": "Down the Bifrost she gains speed all the way, and the view steps back the higher she flies",
+      "mergedAt": "2026-12-31T07:58:16+00:00",
+      "base": "main"
+     },
      {
       "number": 53,
       "title": "Memories: every scene can be seen again at the back of Granny's book",
@@ -3906,40 +3930,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 57,
-      "title": "Testers can copy a report of how they played, from Settings",
-      "draft": false,
-      "createdAt": "2026-12-31T00:00:17+00:00",
-      "branch": "feature/tester-report",
-      "base": "main"
-     },
-     {
-      "number": 56,
-      "title": "Granny holds the daily gift out herself: a button in her speech bubble",
-      "draft": false,
-      "createdAt": "2026-12-30T23:47:10+00:00",
-      "branch": "feature/gift-in-her-bubble",
-      "base": "main"
-     },
-     {
-      "number": 55,
-      "title": "The Golden Oar has endless feathers, and costs 14.99",
-      "draft": false,
-      "createdAt": "2026-12-30T23:42:45+00:00",
-      "branch": "feature/endless-feathers",
-      "base": "main"
-     },
-     {
-      "number": 54,
-      "title": "Down the Bifrost she gains speed all the way, and the view steps back the higher she flies",
-      "draft": false,
-      "createdAt": "2026-12-30T23:34:00+00:00",
-      "branch": "feature/faster-down",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4132,13 +4123,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Go through the 4 open pull requests in Woolfarer",
-     "why": "#54 has been open since 2026-12-30."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
