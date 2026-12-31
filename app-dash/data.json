@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T12:08:01+00:00",
+ "generatedAt": "2026-12-31T12:14:38+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -26,19 +26,19 @@
    ]
   },
   {
+   "priority": 4,
+   "title": "Sync Woolfarer's local main",
+   "why": "It is 2 commits behind GitHub.",
+   "apps": [
+    "vikingrow"
+   ]
+  },
+  {
    "priority": 5,
    "title": "Review “Build number: 7 is recorded as the last upload” in 100%",
    "why": "#100 has been open since 2026-12-26.",
    "apps": [
     "percent"
-   ]
-  },
-  {
-   "priority": 5,
-   "title": "Review “Build number: 31 is recorded as the last upload” in Little Knots",
-   "why": "#65 has been open since 2026-12-27.",
-   "apps": [
-    "knots"
    ]
   }
  ],
@@ -3517,8 +3517,14 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-31T11:38:47+00:00",
+    "lastCommitAt": "2026-12-31T12:14:07+00:00",
     "merged": [
+     {
+      "number": 65,
+      "title": "The first flag goes up at the crooked longhouse, in a story of its own",
+      "mergedAt": "2026-12-31T12:14:09+00:00",
+      "base": "main"
+     },
      {
       "number": 64,
       "title": "No limit to how far behind Skoll the Wolf can be: a good Feast takes you past 200 m",
@@ -3844,21 +3850,12 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 65,
-      "title": "The first flag goes up at the crooked longhouse, in a story of its own",
-      "draft": false,
-      "createdAt": "2026-12-31T12:07:34+00:00",
-      "branch": "feature/flagpole-at-the-longhouse",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
      "uncommittedHours": null,
-     "behind": 0,
+     "behind": 2,
      "ahead": 0,
      "unpushed": 0,
      "onGitHub": true,
@@ -3881,6 +3878,11 @@
      "level": "info",
      "kind": "release",
      "text": "1.0.0 is in progress on main, not yet on App Store Connect."
+    },
+    {
+     "level": "warn",
+     "kind": "repo",
+     "text": "Local main is 2 commits behind GitHub."
     }
    ],
    "errors": [],
@@ -3993,8 +3995,8 @@
      "key": "local-current",
      "group": "Git",
      "title": "The Mac's main matches GitHub",
-     "state": "pass",
-     "detail": ""
+     "state": "fail",
+     "detail": "2 behind, 0 ahead."
     },
     {
      "key": "pushed",
@@ -4048,9 +4050,9 @@
    ],
    "recommendations": [
     {
-     "priority": 5,
-     "title": "Review “The first flag goes up at the crooked longhouse, in a story of its own” in Woolfarer",
-     "why": "#65 has been open since 2026-12-31."
+     "priority": 4,
+     "title": "Sync Woolfarer's local main",
+     "why": "It is 2 commits behind GitHub."
     }
    ],
    "numbers": null,
