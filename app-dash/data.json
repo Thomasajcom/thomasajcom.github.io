@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T08:16:56+00:00",
+ "generatedAt": "2026-12-31T09:06:56+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -387,7 +387,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-30T07:17:09Z",
+    "asOf": "2026-12-31T07:16:50Z",
     "onStore": true,
     "tracked": true,
     "keywords": 379,
@@ -396,8 +396,8 @@
     "ranked": 24,
     "top10": 1,
     "top3": 1,
-    "visibility": 12.03,
-    "change7": -14,
+    "visibility": 11.75,
+    "change7": -15,
     "change30": null,
     "best": [
      {
@@ -409,13 +409,13 @@
      {
       "keyword": "gaveliste",
       "store": "no",
-      "rank": 22,
+      "rank": 56,
       "popularity": 32
      },
      {
       "keyword": "verjaardagskalender",
       "store": "nl",
-      "rank": 55,
+      "rank": 61,
       "popularity": 32
      }
     ],
@@ -423,32 +423,32 @@
      {
       "keyword": "gift list",
       "store": "ca",
-      "rank": 92,
-      "was": 213,
+      "rank": 96,
+      "was": 204,
       "popularity": 45
      },
      {
       "keyword": "生日礼物",
       "store": "cn",
-      "rank": 57,
+      "rank": 53,
       "was": 0,
       "popularity": 23
      }
     ],
     "down": [
      {
-      "keyword": "gift list",
-      "store": "gb",
-      "rank": 147,
-      "was": 59,
-      "popularity": 49
+      "keyword": "gaveliste",
+      "store": "no",
+      "rank": 56,
+      "was": 21,
+      "popularity": 32
      },
      {
-      "keyword": "ギフト",
-      "store": "jp",
-      "rank": 0,
-      "was": 63,
-      "popularity": 46
+      "keyword": "gift list",
+      "store": "gb",
+      "rank": 142,
+      "was": 81,
+      "popularity": 49
      }
     ],
     "top10List": [
@@ -484,10 +484,10 @@
     "nextVersion": null,
     "appLanguages": 18,
     "next": {
-     "priority": 3,
-     "title": "Push “gaveliste” into the top 10 in Norway",
-     "why": "Presang is #22 for it (popularity 32), in the title. More ratings in that store is the next lever.",
-     "store": "no"
+     "priority": 5,
+     "title": "Free 8 characters in Presang's Norwegian keywords",
+     "why": "presang is already in the title or subtitle, and search counts a word once.",
+     "store": null
     }
    }
   },
@@ -1060,17 +1060,17 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-30T07:28:39Z",
+    "asOf": "2026-12-31T07:27:29Z",
     "onStore": true,
     "tracked": true,
     "keywords": 823,
     "searched": 343,
     "stores": 20,
-    "ranked": 58,
+    "ranked": 62,
     "top10": 1,
     "top3": 0,
-    "visibility": 24.2,
-    "change7": -1,
+    "visibility": 24.01,
+    "change7": -10,
     "change30": null,
     "best": [
      {
@@ -1082,7 +1082,7 @@
      {
       "keyword": "porcentagem",
       "store": "br",
-      "rank": 14,
+      "rank": 18,
       "popularity": 31
      },
      {
@@ -1101,27 +1101,27 @@
       "popularity": 29
      },
      {
-      "keyword": "calcolo iva",
-      "store": "it",
-      "rank": 22,
-      "was": 51,
-      "popularity": 26
+      "keyword": "calcul tva",
+      "store": "fr",
+      "rank": 85,
+      "was": 137,
+      "popularity": 39
      }
     ],
     "down": [
      {
-      "keyword": "免税",
-      "store": "cn",
-      "rank": 115,
-      "was": 50,
-      "popularity": 51
+      "keyword": "percentage calculator",
+      "store": "us",
+      "rank": 33,
+      "was": 12,
+      "popularity": 40
      },
      {
-      "keyword": "退稅",
-      "store": "tw",
-      "rank": 101,
-      "was": 90,
-      "popularity": 39
+      "keyword": "porcentagem",
+      "store": "br",
+      "rank": 18,
+      "was": 11,
+      "popularity": 31
      }
     ],
     "top10List": [
@@ -1139,6 +1139,8 @@
      "kateprosentti @fi",
      "momsräknare @se",
      "mva kalkulator @no",
+     "percentuale sconto @it",
+     "procent @dk",
      "procent calculator @nl",
      "procent räknare @se",
      "procent van @nl",
@@ -1455,34 +1457,64 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-30T07:32:18Z",
+    "asOf": "2026-12-31T07:30:59Z",
     "onStore": true,
     "tracked": true,
     "keywords": 572,
     "searched": 263,
     "stores": 12,
-    "ranked": 0,
+    "ranked": 7,
     "top10": 0,
     "top3": 0,
-    "visibility": 0,
+    "visibility": 1.35,
     "change7": null,
     "change30": null,
-    "best": [],
-    "up": [],
+    "best": [
+     {
+      "keyword": "selvhjelp",
+      "store": "no",
+      "rank": 43,
+      "popularity": 34
+     },
+     {
+      "keyword": "estoico",
+      "store": "es",
+      "rank": 41,
+      "popularity": 23
+     }
+    ],
+    "up": [
+     {
+      "keyword": "selvhjelp",
+      "store": "no",
+      "rank": 43,
+      "was": 0,
+      "popularity": 34
+     },
+     {
+      "keyword": "estoico",
+      "store": "es",
+      "rank": 41,
+      "was": 0,
+      "popularity": 23
+     }
+    ],
     "down": [],
     "top10List": [],
     "top10Rare": [
-     "flat is fine @us"
+     "flat is fine @us",
+     "lykkääminen @fi",
+     "vitkastelu @fi"
     ],
-    "listingLanguages": 1,
-    "comingLanguages": 12,
-    "nextVersion": "1.1.0",
+    "listingLanguages": 13,
+    "comingLanguages": 0,
+    "nextVersion": null,
     "appLanguages": 12,
     "next": {
-     "priority": 2,
-     "title": "Release Flat Is Fine 1.1.0 to list it in 12 more languages",
-     "why": "1.1.0 has its listing in 13 languages on App Store Connect (Danish, German, English (UK) and 9 more are new). Until it is out, those stores show the English (US) listing, so the app can only rank for those words there.",
-     "store": null
+     "priority": 3,
+     "title": "Put “focus” in Flat Is Fine's English (US) listing",
+     "why": "“focus” has popularity 61 in the US and “focus” is in no listing search reads there, so the app cannot rank well for it.",
+     "store": "us"
     }
    }
   },
@@ -2660,7 +2692,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-30T07:30:42Z",
+    "asOf": "2026-12-31T07:29:24Z",
     "onStore": true,
     "tracked": true,
     "keywords": 745,
@@ -2669,26 +2701,18 @@
     "ranked": 4,
     "top10": 0,
     "top3": 0,
-    "visibility": 0.61,
-    "change7": null,
+    "visibility": 0.7,
+    "change7": 0,
     "change30": null,
     "best": [
      {
       "keyword": "memory book",
       "store": "us",
-      "rank": 31,
+      "rank": 27,
       "popularity": 19
      }
     ],
-    "up": [
-     {
-      "keyword": "memory book",
-      "store": "us",
-      "rank": 31,
-      "was": 0,
-      "popularity": 19
-     }
-    ],
+    "up": [],
     "down": [],
     "top10List": [],
     "top10Rare": [
@@ -3546,7 +3570,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-30T07:35:13Z",
+    "asOf": "2026-12-31T07:33:36Z",
     "onStore": true,
     "tracked": true,
     "keywords": 246,
@@ -3573,6 +3597,7 @@
      "tenfall @ca",
      "tenfall @de",
      "tenfall @dk",
+     "tenfall @es",
      "tenfall @fr",
      "tenfall @gb",
      "tenfall @it",
@@ -3932,6 +3957,22 @@
     ],
     "open": [
      {
+      "number": 60,
+      "title": "One set of rules: the old web version is out of the game's code (nothing changes in play)",
+      "draft": false,
+      "createdAt": "2026-12-31T09:06:16+00:00",
+      "branch": "feature/only-swift",
+      "base": "main"
+     },
+     {
+      "number": 59,
+      "title": "Rowing down a hill gives real speed, and the view opens more up high",
+      "draft": false,
+      "createdAt": "2026-12-31T08:38:49+00:00",
+      "branch": "feature/feel-the-hill",
+      "base": "main"
+     },
+     {
       "number": 58,
       "title": "See how far behind Skoll the Wolf is, all the way, in metres or yards",
       "draft": false,
@@ -4135,7 +4176,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Review “See how far behind Skoll the Wolf is, all the way, in metres or yards” in Woolfarer",
+     "title": "Go through the 3 open pull requests in Woolfarer",
      "why": "#58 has been open since 2026-12-31."
     }
    ],
