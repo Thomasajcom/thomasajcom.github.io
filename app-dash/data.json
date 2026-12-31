@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T19:24:28+00:00",
+ "generatedAt": "2026-12-31T20:41:57+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -282,25 +282,25 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-29",
+    "asOf": "2026-12-30",
     "week": {
      "downloads": 4,
      "redownloads": 0,
-     "updates": 56,
+     "updates": 87,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 16,
      "redownloads": 5,
-     "updates": 64,
+     "updates": 95,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
      "downloads": 511,
      "redownloads": 114,
-     "updates": 178,
+     "updates": 209,
      "purchases": 1,
      "proceeds": 0.0
     },
@@ -781,24 +781,24 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-29",
+    "asOf": "2026-12-30",
     "week": {
-     "downloads": 3,
-     "redownloads": 14,
+     "downloads": 4,
+     "redownloads": 20,
      "updates": 4,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 20,
-     "redownloads": 83,
+     "downloads": 21,
+     "redownloads": 89,
      "updates": 21,
      "purchases": 0,
      "proceeds": 0.0
     },
     "allTime": {
-     "downloads": 11588,
-     "redownloads": 12143,
+     "downloads": 11589,
+     "redownloads": 12149,
      "updates": 11578,
      "purchases": 75,
      "proceeds": 2448.12
@@ -811,16 +811,16 @@
        4
       ],
       [
+       "DE",
+       3
+      ],
+      [
        "FR",
        3
       ],
       [
        "SE",
        3
-      ],
-      [
-       "DE",
-       2
       ],
       [
        "NO",
@@ -866,7 +866,7 @@
       ],
       [
        "DE",
-       917
+       918
       ],
       [
        "US",
@@ -1263,7 +1263,7 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-29",
+    "asOf": "2026-12-30",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -2489,23 +2489,23 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-29",
+    "asOf": "2026-12-30",
     "week": {
-     "downloads": 0,
-     "redownloads": 0,
-     "updates": 0,
-     "purchases": 0,
-     "proceeds": 0.0
-    },
-    "month": {
      "downloads": 1,
      "redownloads": 0,
      "updates": 0,
      "purchases": 0,
      "proceeds": 0.0
     },
+    "month": {
+     "downloads": 2,
+     "redownloads": 0,
+     "updates": 0,
+     "purchases": 0,
+     "proceeds": 0.0
+    },
     "allTime": {
-     "downloads": 8,
+     "downloads": 9,
      "redownloads": 2,
      "updates": 0,
      "purchases": 0,
@@ -2514,6 +2514,10 @@
     "since": 2016,
     "countries": {
      "month": [
+      [
+       "CN",
+       1
+      ],
       [
        "NO",
        1
@@ -2527,6 +2531,10 @@
       [
        "US",
        2
+      ],
+      [
+       "CN",
+       1
       ],
       [
        "TR",
@@ -3331,7 +3339,7 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-29",
+    "asOf": "2026-12-30",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -3492,9 +3500,9 @@
      "• THE FEAST. Hold on over gold thread, and it knits the word ROW. When the ship shines, tap and hold her, take aim at the sky and tap like mad. How long can you hold her up?",
      "• A FLAG. Every trip to the clouds is a strand of yarn behind the boat. Five are a flag. Granny knows seven more.",
      "• THE BIFROST. Ride the rainbow through nine realms of wool. A horn tells you when it is there. Every one of them hides three secrets, and the last one has no end.",
-     "• GRANNY'S BOOK. Twenty-eight things to knit. At the back, every scene so far, to be seen again.",
+     "• GRANNY'S BOOK. Forty-seven things to knit. At the back, every scene so far, to be seen again.",
      "• A LOST BOOK. Granny's knitting book has blown out to sea. Find it, and take it home. Or row on, with Skoll the Wolf right behind you. A real book, with pages to turn. Some of them are torn out: find them, one by one, and each opens something new.",
-     "• A COLD WOLF. Finish Granny's challenges, find the blueprint in her new home, and she knits Skoll the Wolf one more thing to wear. The warmer he is, the slower he runs.",
+     "• A COLD WOLF. Finish Granny's challenges, find the blueprint in her new home, and she knits Skoll the Wolf one more thing to wear. The warmer he is, the slower he runs. Last of all, a blanket: pack him in it, and he gets so hot that he spits the sun back out.",
      "• HOW FAR BEHIND? The face of Skoll the Wolf, up in the corner, tells you all the way. In metres, or in yards.",
      "• TWO WHO ARE TICKLISH. A feather under the nose of Skoll the Wolf, and he gives the sun back. One under Granny's chin, and half her knitting is done at once. Tap either of them for too long, and there is a limit.",
      "• GRANNY MOVES. Finish her challenges, and she has a new home. Adorable Ada comes along to one of them. Very small. Already in charge.",
@@ -3517,8 +3525,20 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-31T15:47:19+00:00",
+    "lastCommitAt": "2026-12-31T20:39:09+00:00",
     "merged": [
+     {
+      "number": 68,
+      "title": "Her map in blueprints: row to a sea, and Granny knits what hides there",
+      "mergedAt": "2026-12-31T20:39:10+00:00",
+      "base": "main"
+     },
+     {
+      "number": 67,
+      "title": "Granny knits a blanket that makes Skoll the Wolf spit the sun out, and ten more things to wear and sail under",
+      "mergedAt": "2026-12-31T20:39:01+00:00",
+      "base": "main"
+     },
      {
       "number": 66,
       "title": "The crew visits Granny's second home, mittens come with the socks, and the map teaches how to change her knitting and use a feather",
@@ -3856,24 +3876,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 68,
-      "title": "Her map in blueprints: row to a sea, and Granny knits what hides there",
-      "draft": false,
-      "createdAt": "2026-12-31T19:24:10+00:00",
-      "branch": "feature/the-map-in-blueprints",
-      "base": "main"
-     },
-     {
-      "number": 67,
-      "title": "Granny knits a blanket that makes Skoll the Wolf spit the sun out, and ten more things to wear and sail under",
-      "draft": false,
-      "createdAt": "2026-12-31T18:40:57+00:00",
-      "branch": "feature/late-knitting-and-the-blanket",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4066,13 +4069,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Go through the 2 open pull requests in Woolfarer",
-     "why": "#67 has been open since 2026-12-31."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
