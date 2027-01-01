@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T18:25:48+00:00",
+ "generatedAt": "2027-01-01T20:41:06+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -282,18 +282,18 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-30",
+    "asOf": "2026-12-31",
     "week": {
-     "downloads": 3,
-     "redownloads": 0,
-     "updates": 85,
+     "downloads": 4,
+     "redownloads": 1,
+     "updates": 92,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 16,
-     "redownloads": 5,
-     "updates": 95,
+     "downloads": 17,
+     "redownloads": 6,
+     "updates": 102,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -309,7 +309,7 @@
      "month": [
       [
        "JP",
-       11
+       12
       ],
       [
        "AU",
@@ -784,18 +784,18 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-30",
+    "asOf": "2026-12-31",
     "week": {
      "downloads": 3,
-     "redownloads": 16,
-     "updates": 3,
+     "redownloads": 20,
+     "updates": 671,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 21,
-     "redownloads": 84,
-     "updates": 20,
+     "redownloads": 88,
+     "updates": 688,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -1270,18 +1270,18 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-30",
+    "asOf": "2026-12-31",
     "week": {
      "downloads": 0,
      "redownloads": 0,
-     "updates": 0,
+     "updates": 1,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
      "downloads": 0,
      "redownloads": 0,
-     "updates": 0,
+     "updates": 1,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -2493,7 +2493,7 @@
    ],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-30",
+    "asOf": "2026-12-31",
     "week": {
      "downloads": 1,
      "redownloads": 0,
@@ -3334,7 +3334,7 @@
    "recommendations": [],
    "numbers": {
     "currency": "NOK",
-    "asOf": "2026-12-30",
+    "asOf": "2026-12-31",
     "week": {
      "downloads": 0,
      "redownloads": 0,
@@ -3475,8 +3475,14 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2027-01-01T17:01:26+00:00",
+    "lastCommitAt": "2027-01-01T20:38:20+00:00",
     "merged": [
+     {
+      "number": 74,
+      "title": "The mugs hold cocoa: no mead left in the game, and it runs on iOS 18 and up",
+      "mergedAt": "2027-01-01T20:38:21+00:00",
+      "base": "main"
+     },
      {
       "number": 73,
       "title": "Captain Astrid's line leads to the start of the gold thread, and turns golden when it is time to hold",
@@ -3856,16 +3862,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 74,
-      "title": "The mugs hold cocoa: no mead left in the game, and it runs on iOS 18 and up",
-      "draft": false,
-      "createdAt": "2027-01-01T18:25:27+00:00",
-      "branch": "feature/ios18-no-mead",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4058,13 +4055,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “The mugs hold cocoa: no mead left in the game, and it runs on iOS 18 and up” in Woolfarer",
-     "why": "#74 has been open since 2027-01-01."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
