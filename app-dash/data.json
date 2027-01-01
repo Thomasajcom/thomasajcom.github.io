@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T16:34:52+00:00",
+ "generatedAt": "2027-01-01T17:02:50+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3475,8 +3475,14 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2027-01-01T16:15:01+00:00",
+    "lastCommitAt": "2027-01-01T17:01:26+00:00",
     "merged": [
+     {
+      "number": 73,
+      "title": "Captain Astrid's line leads to the start of the gold thread, and turns golden when it is time to hold",
+      "mergedAt": "2027-01-01T17:01:26+00:00",
+      "base": "main"
+     },
      {
       "number": 72,
       "title": "The title: tap your best score for the captain's log, with every sea, the gold thread and the belly flops",
@@ -3850,16 +3856,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 73,
-      "title": "Captain Astrid's line leads to the start of the gold thread, and turns golden when it is time to hold",
-      "draft": false,
-      "createdAt": "2027-01-01T16:34:42+00:00",
-      "branch": "feature/astrids-line",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4052,13 +4049,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “Captain Astrid's line leads to the start of the gold thread, and turns golden when it is time to hold” in Woolfarer",
-     "why": "#73 has been open since 2027-01-01."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
