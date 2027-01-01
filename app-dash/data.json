@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T07:08:51+00:00",
+ "generatedAt": "2027-01-01T13:00:44+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -387,35 +387,35 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-31T07:16:50Z",
+    "asOf": "2027-01-01T08:57:23Z",
     "onStore": true,
     "tracked": true,
     "keywords": 379,
-    "searched": 215,
+    "searched": 217,
     "stores": 20,
-    "ranked": 24,
+    "ranked": 25,
     "top10": 1,
     "top3": 1,
-    "visibility": 11.75,
-    "change7": -15,
+    "visibility": 12.91,
+    "change7": -7,
     "change30": null,
     "best": [
      {
       "keyword": "プレゼント記録",
       "store": "jp",
       "rank": 3,
-      "popularity": 23
-     },
-     {
-      "keyword": "gaveliste",
-      "store": "no",
-      "rank": 56,
-      "popularity": 32
+      "popularity": 27
      },
      {
       "keyword": "verjaardagskalender",
       "store": "nl",
-      "rank": 61,
+      "rank": 54,
+      "popularity": 34
+     },
+     {
+      "keyword": "gaveliste",
+      "store": "no",
+      "rank": 57,
       "popularity": 32
      }
     ],
@@ -423,32 +423,32 @@
      {
       "keyword": "gift list",
       "store": "ca",
-      "rank": 96,
-      "was": 204,
-      "popularity": 45
+      "rank": 85,
+      "was": 208,
+      "popularity": 42
      },
      {
-      "keyword": "生日礼物",
+      "keyword": "往来",
       "store": "cn",
-      "rank": 53,
-      "was": 0,
-      "popularity": 23
+      "rank": 95,
+      "was": 109,
+      "popularity": 26
      }
     ],
     "down": [
      {
-      "keyword": "gaveliste",
-      "store": "no",
-      "rank": 56,
-      "was": 21,
-      "popularity": 32
-     },
-     {
       "keyword": "gift list",
       "store": "gb",
-      "rank": 142,
-      "was": 81,
-      "popularity": 49
+      "rank": 143,
+      "was": 45,
+      "popularity": 45
+     },
+     {
+      "keyword": "gaveliste",
+      "store": "no",
+      "rank": 57,
+      "was": 23,
+      "popularity": 32
      }
     ],
     "top10List": [
@@ -462,6 +462,7 @@
      "presang @ca",
      "presang @cn",
      "presang @de",
+     "presang @dk",
      "presang @es",
      "presang @fr",
      "presang @it",
@@ -470,8 +471,10 @@
      "presang @mx",
      "presang @nl",
      "presang @no",
+     "presang @se",
      "presang @tw",
      "presang @vn",
+     "presentlista @se",
      "礼物清单与记录 @cn",
      "禮物清單與送禮紀錄 @tw",
      "纪念日送礼规划 @cn",
@@ -537,9 +540,9 @@
    },
    "test": null,
    "ratings": {
-    "average": 4.62,
-    "count": 16,
-    "countries": 6
+    "average": 4.59,
+    "count": 17,
+    "countries": 7
    },
    "reviews": {
     "latest": [
@@ -906,17 +909,17 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-31T07:27:29Z",
+    "asOf": "2027-01-01T09:24:46Z",
     "onStore": true,
     "tracked": true,
     "keywords": 823,
-    "searched": 343,
+    "searched": 344,
     "stores": 20,
-    "ranked": 62,
-    "top10": 1,
+    "ranked": 72,
+    "top10": 2,
     "top3": 0,
-    "visibility": 24.01,
-    "change7": -10,
+    "visibility": 31.35,
+    "change7": 16,
     "change30": null,
     "best": [
      {
@@ -926,68 +929,69 @@
       "popularity": 28
      },
      {
-      "keyword": "porcentagem",
-      "store": "br",
-      "rank": 18,
-      "popularity": 31
+      "keyword": "utregning",
+      "store": "no",
+      "rank": 10,
+      "popularity": 29
      },
      {
-      "keyword": "mehrwertsteuer rechner",
+      "keyword": "prozentrechner",
       "store": "de",
-      "rank": 16,
-      "popularity": 27
+      "rank": 18,
+      "popularity": 34
      }
     ],
     "up": [
      {
-      "keyword": "汇率计算器",
-      "store": "cn",
-      "rank": 32,
+      "keyword": "utregning",
+      "store": "no",
+      "rank": 10,
       "was": 0,
       "popularity": 29
      },
      {
-      "keyword": "calcul tva",
-      "store": "fr",
-      "rank": 85,
-      "was": 137,
-      "popularity": 39
+      "keyword": "汇率计算器",
+      "store": "cn",
+      "rank": 24,
+      "was": 0,
+      "popularity": 26
      }
     ],
     "down": [
      {
       "keyword": "percentage calculator",
       "store": "us",
-      "rank": 33,
-      "was": 12,
-      "popularity": 40
+      "rank": 35,
+      "was": 14,
+      "popularity": 38
      },
      {
-      "keyword": "porcentagem",
-      "store": "br",
-      "rank": 18,
-      "was": 11,
-      "popularity": 31
+      "keyword": "免税",
+      "store": "cn",
+      "rank": 108,
+      "was": 52,
+      "popularity": 51
      }
     ],
     "top10List": [
-     "skatt @no"
+     "skatt @no",
+     "utregning @no"
     ],
     "top10Rare": [
      "alennus ja kate @fi",
      "calcolatrice percentuale @it",
-     "calcolo mancia @it",
      "dekningsbidrag @no",
      "dækningsbidrag @dk",
      "fortjeneste @no",
      "gratuidad @es",
      "juomaraha @fi",
      "kateprosentti @fi",
-     "momsräknare @se",
+     "korting berekenen @nl",
      "mva kalkulator @no",
-     "percentuale sconto @it",
-     "procent @dk",
+     "percent calculator @cn",
+     "procent berekenen @nl",
      "procent calculator @nl",
+     "procent lommeregner @dk",
      "procent räknare @se",
      "procent van @nl",
      "procenten @nl",
@@ -1000,15 +1004,18 @@
      "prosentkalkulator @no",
      "prosentvis @no",
      "prozent taschenrechner @de",
+     "prozente @de",
      "przecena @pl",
      "pålägg @se",
      "påslag @no",
      "rabat i marża @pl",
      "rabatt kalkulator @no",
      "rabatträknare @se",
+     "räkna procent @se",
      "verhouding @nl",
      "winstmarge @nl",
      "利润率 @cn",
+     "利益率の電卓 @jp",
      "小费与利润率 @cn",
      "掛け率 @jp"
     ],
@@ -1294,16 +1301,16 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-31T07:30:59Z",
+    "asOf": "2027-01-01T09:38:08Z",
     "onStore": true,
     "tracked": true,
     "keywords": 572,
-    "searched": 263,
+    "searched": 264,
     "stores": 12,
     "ranked": 7,
     "top10": 0,
     "top3": 0,
-    "visibility": 1.35,
+    "visibility": 1.86,
     "change7": null,
     "change30": null,
     "best": [
@@ -1316,8 +1323,14 @@
      {
       "keyword": "estoico",
       "store": "es",
-      "rank": 41,
+      "rank": 39,
       "popularity": 23
+     },
+     {
+      "keyword": "motywacja",
+      "store": "pl",
+      "rank": 58,
+      "popularity": 24
      }
     ],
     "up": [
@@ -1331,7 +1344,7 @@
      {
       "keyword": "estoico",
       "store": "es",
-      "rank": 41,
+      "rank": 39,
       "was": 0,
       "popularity": 23
      }
@@ -2520,28 +2533,36 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-31T07:29:24Z",
+    "asOf": "2027-01-01T09:36:28Z",
     "onStore": true,
     "tracked": true,
     "keywords": 745,
-    "searched": 331,
+    "searched": 333,
     "stores": 11,
     "ranked": 4,
     "top10": 0,
     "top3": 0,
-    "visibility": 0.7,
-    "change7": 0,
+    "visibility": 0.86,
+    "change7": -7,
     "change30": null,
     "best": [
      {
       "keyword": "memory book",
       "store": "us",
-      "rank": 27,
-      "popularity": 19
+      "rank": 28,
+      "popularity": 24
      }
     ],
     "up": [],
-    "down": [],
+    "down": [
+     {
+      "keyword": "memory book",
+      "store": "us",
+      "rank": 28,
+      "was": 26,
+      "popularity": 24
+     }
+    ],
     "top10List": [],
     "top10Rare": [
      "eerste keer @nl",
@@ -3353,11 +3374,11 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2026-12-31T07:33:36Z",
+    "asOf": "2027-01-01T10:08:49Z",
     "onStore": true,
     "tracked": true,
     "keywords": 246,
-    "searched": 154,
+    "searched": 156,
     "stores": 16,
     "ranked": 2,
     "top10": 0,
@@ -3811,7 +3832,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 70,
+      "title": "Granny's move waits at home, the crew talks in Valhalla, and Astrid sees the way down",
+      "draft": false,
+      "createdAt": "2027-01-01T12:59:27+00:00",
+      "branch": "feature/crew-with-better-jobs",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4004,7 +4034,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “Granny's move waits at home, the crew talks in Valhalla, and Astrid sees the way down” in Woolfarer",
+     "why": "#70 has been open since 2027-01-01."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
