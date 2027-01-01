@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T13:00:44+00:00",
+ "generatedAt": "2027-01-01T14:21:32+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3834,6 +3834,14 @@
     ],
     "open": [
      {
+      "number": 71,
+      "title": "Settings: a tutorial with everything in the game, and the first lesson again",
+      "draft": false,
+      "createdAt": "2027-01-01T14:21:09+00:00",
+      "branch": "feature/tutorial",
+      "base": "main"
+     },
+     {
       "number": 70,
       "title": "Granny's move waits at home, the crew talks in Valhalla, and Astrid sees the way down",
       "draft": false,
@@ -4037,7 +4045,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Review “Granny's move waits at home, the crew talks in Valhalla, and Astrid sees the way down” in Woolfarer",
+     "title": "Go through the 2 open pull requests in Woolfarer",
      "why": "#70 has been open since 2027-01-01."
     }
    ],
