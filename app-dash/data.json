@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T20:41:06+00:00",
+ "generatedAt": "2027-01-01T21:23:32+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3862,7 +3862,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 75,
+      "title": "Clearer words: a writer's notes, and a shop that only says what it knows",
+      "draft": false,
+      "createdAt": "2027-01-01T21:22:43+00:00",
+      "branch": "feature/clearer-words",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4055,7 +4064,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “Clearer words: a writer's notes, and a shop that only says what it knows” in Woolfarer",
+     "why": "#75 has been open since 2027-01-01."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
