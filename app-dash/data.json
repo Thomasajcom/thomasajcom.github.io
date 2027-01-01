@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T16:16:03+00:00",
+ "generatedAt": "2027-01-01T16:34:52+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3850,7 +3850,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 73,
+      "title": "Captain Astrid's line leads to the start of the gold thread, and turns golden when it is time to hold",
+      "draft": false,
+      "createdAt": "2027-01-01T16:34:42+00:00",
+      "branch": "feature/astrids-line",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4043,7 +4052,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “Captain Astrid's line leads to the start of the gold thread, and turns golden when it is time to hold” in Woolfarer",
+     "why": "#73 has been open since 2027-01-01."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
