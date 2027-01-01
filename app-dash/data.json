@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T14:21:32+00:00",
+ "generatedAt": "2027-01-01T15:49:18+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3475,8 +3475,20 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2026-12-31T21:20:06+00:00",
+    "lastCommitAt": "2027-01-01T15:43:16+00:00",
     "merged": [
+     {
+      "number": 71,
+      "title": "Settings: a tutorial with everything in the game, and the first lesson again",
+      "mergedAt": "2027-01-01T15:43:17+00:00",
+      "base": "main"
+     },
+     {
+      "number": 70,
+      "title": "Granny's move waits at home, the crew talks in Valhalla, and Astrid sees the way down",
+      "mergedAt": "2027-01-01T15:43:09+00:00",
+      "base": "main"
+     },
      {
       "number": 69,
       "title": "Every row of the day pays the same, and a feather keeps its price",
@@ -3832,24 +3844,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 71,
-      "title": "Settings: a tutorial with everything in the game, and the first lesson again",
-      "draft": false,
-      "createdAt": "2027-01-01T14:21:09+00:00",
-      "branch": "feature/tutorial",
-      "base": "main"
-     },
-     {
-      "number": 70,
-      "title": "Granny's move waits at home, the crew talks in Valhalla, and Astrid sees the way down",
-      "draft": false,
-      "createdAt": "2027-01-01T12:59:27+00:00",
-      "branch": "feature/crew-with-better-jobs",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4042,13 +4037,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Go through the 2 open pull requests in Woolfarer",
-     "why": "#70 has been open since 2027-01-01."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
