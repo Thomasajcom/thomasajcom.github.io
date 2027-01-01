@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T21:23:32+00:00",
+ "generatedAt": "2027-01-01T23:55:25+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -787,15 +787,15 @@
     "asOf": "2026-12-31",
     "week": {
      "downloads": 3,
-     "redownloads": 20,
+     "redownloads": 18,
      "updates": 671,
      "purchases": 0,
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 21,
-     "redownloads": 88,
-     "updates": 688,
+     "downloads": 20,
+     "redownloads": 86,
+     "updates": 687,
      "purchases": 0,
      "proceeds": 0.0
     },
@@ -818,12 +818,12 @@
        3
       ],
       [
-       "FR",
+       "SE",
        3
       ],
       [
-       "SE",
-       3
+       "FR",
+       2
       ],
       [
        "NO",
@@ -2502,7 +2502,7 @@
      "proceeds": 0.0
     },
     "month": {
-     "downloads": 2,
+     "downloads": 1,
      "redownloads": 0,
      "updates": 0,
      "purchases": 0,
@@ -2520,10 +2520,6 @@
      "month": [
       [
        "CN",
-       1
-      ],
-      [
-       "NO",
        1
       ]
      ],
@@ -3475,8 +3471,14 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2027-01-01T20:38:20+00:00",
+    "lastCommitAt": "2027-01-01T23:53:41+00:00",
     "merged": [
+     {
+      "number": 75,
+      "title": "Clearer words: a writer's notes, and a shop that only says what it knows",
+      "mergedAt": "2027-01-01T23:53:42+00:00",
+      "base": "main"
+     },
      {
       "number": 74,
       "title": "The mugs hold cocoa: no mead left in the game, and it runs on iOS 18 and up",
@@ -3862,16 +3864,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 75,
-      "title": "Clearer words: a writer's notes, and a shop that only says what it knows",
-      "draft": false,
-      "createdAt": "2027-01-01T21:22:43+00:00",
-      "branch": "feature/clearer-words",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4064,13 +4057,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Review “Clearer words: a writer's notes, and a shop that only says what it knows” in Woolfarer",
-     "why": "#75 has been open since 2027-01-01."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
