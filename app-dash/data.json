@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T15:49:18+00:00",
+ "generatedAt": "2027-01-01T16:07:29+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3844,7 +3844,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 72,
+      "title": "The title: tap your best score for the captain's log, with every sea, the gold thread and the belly flops",
+      "draft": false,
+      "createdAt": "2027-01-01T16:07:14+00:00",
+      "branch": "feature/stats",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -4037,7 +4046,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “The title: tap your best score for the captain's log, with every sea, the gold thread and the belly flops” in Woolfarer",
+     "why": "#72 has been open since 2027-01-01."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
