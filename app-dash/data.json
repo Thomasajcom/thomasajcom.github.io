@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T01:10:45+00:00",
+ "generatedAt": "2027-01-02T02:21:48+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3866,6 +3866,14 @@
     ],
     "open": [
      {
+      "number": 77,
+      "title": "Six languages, and a Viking toggle",
+      "draft": false,
+      "createdAt": "2027-01-02T02:16:41+00:00",
+      "branch": "feature/six-languages",
+      "base": "main"
+     },
+     {
       "number": 76,
       "title": "Feathers: a card that is filled, and money buys them wherever one is asked for",
       "draft": false,
@@ -4069,7 +4077,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Review “Feathers: a card that is filled, and money buys them wherever one is asked for” in Woolfarer",
+     "title": "Go through the 2 open pull requests in Woolfarer",
      "why": "#76 has been open since 2027-01-02."
     }
    ],
