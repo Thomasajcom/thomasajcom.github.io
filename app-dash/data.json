@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T02:21:48+00:00",
+ "generatedAt": "2027-01-02T07:54:21+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3458,6 +3458,7 @@
      "• ELEVEN ROWERS. One is a cow, and French. Each is good at one thing, and has something to say, mostly when it goes wrong.",
      "• REAL KNITTING. Print Granny's Selbu star and make the pot holder.",
      "• YOUR SAVE IS YOURS. It lives on your device, with a copy in your own iCloud. Settings can erase the copy.",
+     "• SIX LANGUAGES. English, Norwegian, German, French, Spanish and Italian. The crew shouts in Norwegian in all of them. If you would rather understand them, there is a switch in Settings.",
      "• NO ADS. Not one."
     ]
    },
@@ -3471,8 +3472,20 @@
     "url": "https://github.com/Thomasajcom/VikingRow",
     "base": "main",
     "version": "1.0.0",
-    "lastCommitAt": "2027-01-01T23:53:41+00:00",
+    "lastCommitAt": "2027-01-02T07:25:02+00:00",
     "merged": [
+     {
+      "number": 76,
+      "title": "Feathers: a card that is filled, and money buys them wherever one is asked for",
+      "mergedAt": "2027-01-02T07:25:04+00:00",
+      "base": "main"
+     },
+     {
+      "number": 77,
+      "title": "Six languages, and a Viking toggle",
+      "mergedAt": "2027-01-02T07:25:03+00:00",
+      "base": "main"
+     },
      {
       "number": 75,
       "title": "Clearer words: a writer's notes, and a shop that only says what it knows",
@@ -3864,24 +3877,7 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [
-     {
-      "number": 77,
-      "title": "Six languages, and a Viking toggle",
-      "draft": false,
-      "createdAt": "2027-01-02T02:16:41+00:00",
-      "branch": "feature/six-languages",
-      "base": "main"
-     },
-     {
-      "number": 76,
-      "title": "Feathers: a card that is filled, and money buys them wherever one is asked for",
-      "draft": false,
-      "createdAt": "2027-01-02T00:02:15+00:00",
-      "branch": "feature/feather-card",
-      "base": "main"
-     }
-    ],
+    "open": [],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -3894,7 +3890,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 8
+     "worktrees": 1
     }
    },
    "readiness": null,
@@ -4074,13 +4070,7 @@
      "detail": ""
     }
    ],
-   "recommendations": [
-    {
-     "priority": 5,
-     "title": "Go through the 2 open pull requests in Woolfarer",
-     "why": "#76 has been open since 2027-01-02."
-    }
-   ],
+   "recommendations": [],
    "numbers": null,
    "aso": null
   }
