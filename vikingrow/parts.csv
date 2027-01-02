@@ -1,0 +1,617 @@
+﻿group,belongs to,picture,width in the game,height in the game,deliver at width,deliver at height,turning point across,turning point down,needs a dye mask,note
+Crew,Bjørn (bjorn),body,46,38,184,152,23,31,yes,
+Crew,Bjørn (bjorn),head,66,54,264,216,31,51,,
+Crew,Bjørn (bjorn),beard,78,74,312,296,39,11,,
+Crew,Bjørn (bjorn),helmet,46,30,184,120,23,19,,
+Crew,Bjørn (bjorn),armL,22,38,88,152,11,7,yes,
+Crew,Bjørn (bjorn),armR,22,38,88,152,11,7,yes,
+Crew,Bjørn (bjorn),f_idle,34,26,136,104,15,39,,
+Crew,Bjørn (bjorn),f_blink,38,26,152,104,15,39,,
+Crew,Bjørn (bjorn),f_effort,30,38,120,152,11,43,,
+Crew,Bjørn (bjorn),f_fear,38,38,152,152,15,43,,
+Crew,Bjørn (bjorn),f_joy,42,38,168,152,19,39,,
+Crew,Bjørn (bjorn),f_sleep,38,34,152,136,15,39,,
+Crew,Bjørn (bjorn),f_dizzy,38,26,152,104,15,39,,
+Crew,Captain Astrid (astrid),body,46,38,184,152,23,31,yes,
+Crew,Captain Astrid (astrid),braid,38,82,152,328,27,15,,
+Crew,Captain Astrid (astrid),head,62,58,248,232,31,55,,
+Crew,Captain Astrid (astrid),helmet,62,34,248,136,31,27,,
+Crew,Captain Astrid (astrid),armL,22,38,88,152,11,7,yes,
+Crew,Captain Astrid (astrid),armR,22,38,88,152,11,7,yes,
+Crew,Captain Astrid (astrid),f_idle,42,26,168,104,15,31,,
+Crew,Captain Astrid (astrid),f_blink,42,26,168,104,15,31,,
+Crew,Captain Astrid (astrid),f_effort,42,34,168,136,15,35,,
+Crew,Captain Astrid (astrid),f_fear,42,30,168,120,15,35,,
+Crew,Captain Astrid (astrid),f_joy,46,34,184,136,19,35,,
+Crew,Captain Astrid (astrid),f_sleep,42,30,168,120,15,35,,
+Crew,Captain Astrid (astrid),f_dizzy,42,34,168,136,15,35,,
+Crew,Granny Gunnhild (gran),body,46,38,184,152,23,31,yes,
+Crew,Granny Gunnhild (gran),wool,82,18,328,72,75,11,,
+Crew,Granny Gunnhild (gran),bun,34,26,136,104,19,19,,
+Crew,Granny Gunnhild (gran),head,62,58,248,232,31,55,,
+Crew,Granny Gunnhild (gran),specs,46,30,184,120,23,15,,
+Crew,Granny Gunnhild (gran),armL,22,34,88,136,11,7,yes,
+Crew,Granny Gunnhild (gran),armR,22,34,88,136,11,7,yes,
+Crew,Granny Gunnhild (gran),needleL,14,42,56,168,7,15,,
+Crew,Granny Gunnhild (gran),needleR,34,46,136,184,15,15,,
+Crew,Granny Gunnhild (gran),f_idle,42,30,168,120,15,31,,
+Crew,Granny Gunnhild (gran),f_blink,42,30,168,120,15,31,,
+Crew,Granny Gunnhild (gran),f_effort,42,34,168,136,15,35,,
+Crew,Granny Gunnhild (gran),f_fear,42,30,168,120,15,35,,
+Crew,Granny Gunnhild (gran),f_joy,42,34,168,136,15,35,,
+Crew,Granny Gunnhild (gran),f_sleep,42,26,168,104,15,31,,
+Crew,Granny Gunnhild (gran),f_dizzy,42,30,168,120,15,35,,
+Crew,Sven (sven),body,46,38,184,152,23,31,yes,
+Crew,Sven (sven),head,58,54,232,216,27,51,,
+Crew,Sven (sven),helmet,62,30,248,120,31,19,,
+Crew,Sven (sven),armL,22,38,88,152,11,7,yes,
+Crew,Sven (sven),armR,22,38,88,152,11,7,yes,
+Crew,Sven (sven),f_idle,42,30,168,120,15,31,,
+Crew,Sven (sven),f_blink,42,30,168,120,15,31,,
+Crew,Sven (sven),f_effort,42,34,168,136,15,35,,
+Crew,Sven (sven),f_fear,42,34,168,136,15,35,,
+Crew,Sven (sven),f_joy,42,34,168,136,15,35,,
+Crew,Sven (sven),f_sleep,42,26,168,104,15,31,,
+Crew,Sven (sven),f_dizzy,42,30,168,120,15,31,,
+Crew,Ulf the dog (ulf),body,46,38,184,152,23,31,yes,
+Crew,Ulf the dog (ulf),earL,30,42,120,168,19,11,,
+Crew,Ulf the dog (ulf),earR,30,38,120,152,11,7,,
+Crew,Ulf the dog (ulf),head,66,50,264,200,31,51,,
+Crew,Ulf the dog (ulf),muzzle,46,30,184,120,23,11,,
+Crew,Ulf the dog (ulf),helmet,38,30,152,120,19,19,,
+Crew,Ulf the dog (ulf),armL,22,34,88,136,11,7,yes,
+Crew,Ulf the dog (ulf),armR,22,34,88,136,11,7,yes,
+Crew,Ulf the dog (ulf),f_idle,34,42,136,168,11,35,,
+Crew,Ulf the dog (ulf),f_blink,38,42,152,168,15,35,,
+Crew,Ulf the dog (ulf),f_effort,34,38,136,152,11,39,,
+Crew,Ulf the dog (ulf),f_fear,42,38,168,152,15,39,,
+Crew,Ulf the dog (ulf),f_joy,42,46,168,184,15,39,,
+Crew,Ulf the dog (ulf),f_sleep,38,30,152,120,15,35,,
+Crew,Ulf the dog (ulf),f_dizzy,42,34,168,136,15,39,,
+Crew,Heidrun the goat (goat),body,46,38,184,152,23,31,yes,
+Crew,Heidrun the goat (goat),horns,50,46,200,184,23,35,,
+Crew,Heidrun the goat (goat),earL,34,22,136,88,27,11,,
+Crew,Heidrun the goat (goat),earR,34,22,136,88,7,11,,
+Crew,Heidrun the goat (goat),head,50,58,200,232,23,55,,
+Crew,Heidrun the goat (goat),beard,22,30,88,120,11,7,,
+Crew,Heidrun the goat (goat),armL,22,34,88,136,11,7,yes,
+Crew,Heidrun the goat (goat),armR,22,34,88,136,11,7,yes,
+Crew,Heidrun the goat (goat),f_idle,38,38,152,152,15,35,,
+Crew,Heidrun the goat (goat),f_blink,38,38,152,152,15,35,,
+Crew,Heidrun the goat (goat),f_effort,38,42,152,168,15,39,,
+Crew,Heidrun the goat (goat),f_fear,46,42,184,168,19,39,,
+Crew,Heidrun the goat (goat),f_joy,38,38,152,152,15,35,,
+Crew,Heidrun the goat (goat),f_sleep,38,38,152,152,15,35,,
+Crew,Heidrun the goat (goat),f_dizzy,42,38,168,152,15,35,,
+Crew,Tiny Tove (tiny),body,38,34,152,136,19,27,yes,
+Crew,Tiny Tove (tiny),head,58,46,232,184,27,43,,
+Crew,Tiny Tove (tiny),helmet,94,50,376,200,47,39,,
+Crew,Tiny Tove (tiny),armL,22,30,88,120,11,7,yes,
+Crew,Tiny Tove (tiny),armR,22,30,88,120,11,7,yes,
+Crew,Tiny Tove (tiny),f_idle,38,30,152,120,15,31,,
+Crew,Tiny Tove (tiny),f_blink,38,30,152,120,15,31,,
+Crew,Tiny Tove (tiny),f_effort,38,30,152,120,15,31,,
+Crew,Tiny Tove (tiny),f_fear,38,34,152,136,15,35,,
+Crew,Tiny Tove (tiny),f_joy,38,34,152,136,15,31,,
+Crew,Tiny Tove (tiny),f_sleep,38,30,152,120,15,31,,
+Crew,Tiny Tove (tiny),f_dizzy,38,30,152,120,15,31,,
+Crew,Snorre the skald (skald),body,46,38,184,152,23,31,yes,
+Crew,Snorre the skald (skald),lyre,50,58,200,232,27,47,,
+Crew,Snorre the skald (skald),head,58,54,232,216,27,51,,
+Crew,Snorre the skald (skald),hat,70,38,280,152,35,27,,
+Crew,Snorre the skald (skald),feather,38,42,152,168,7,35,,
+Crew,Snorre the skald (skald),note,26,30,104,120,11,15,,
+Crew,Snorre the skald (skald),armL,22,38,88,152,11,7,yes,
+Crew,Snorre the skald (skald),armR,22,38,88,152,11,7,yes,
+Crew,Snorre the skald (skald),f_idle,42,30,168,120,15,31,,
+Crew,Snorre the skald (skald),f_blink,42,34,168,136,15,35,,
+Crew,Snorre the skald (skald),f_effort,42,34,168,136,15,35,,
+Crew,Snorre the skald (skald),f_fear,42,34,168,136,15,35,,
+Crew,Snorre the skald (skald),f_joy,46,34,184,136,19,35,,
+Crew,Snorre the skald (skald),f_sleep,42,30,168,120,15,35,,
+Crew,Snorre the skald (skald),f_dizzy,42,34,168,136,15,35,,
+Crew,Mossy the troll (troll),body,54,38,216,152,27,31,yes,
+Crew,Mossy the troll (troll),earL,38,30,152,120,31,19,,
+Crew,Mossy the troll (troll),earR,38,34,152,136,7,23,,
+Crew,Mossy the troll (troll),head,66,58,264,232,31,55,,
+Crew,Mossy the troll (troll),shroom,30,38,120,152,15,31,,
+Crew,Mossy the troll (troll),armL,22,38,88,152,11,11,,
+Crew,Mossy the troll (troll),armR,22,38,88,152,11,11,,
+Crew,Mossy the troll (troll),f_idle,46,34,184,136,19,31,,
+Crew,Mossy the troll (troll),f_blink,46,34,184,136,19,31,,
+Crew,Mossy the troll (troll),f_effort,46,38,184,152,19,35,,
+Crew,Mossy the troll (troll),f_fear,46,38,184,152,19,35,,
+Crew,Mossy the troll (troll),f_joy,50,42,200,168,19,35,,
+Crew,Mossy the troll (troll),f_sleep,46,30,184,120,19,31,,
+Crew,Mossy the troll (troll),f_dizzy,46,34,184,136,19,35,,
+Crew,Old Olaf (ghost),body,46,38,184,152,23,31,yes,
+Crew,Old Olaf (ghost),head,58,54,232,216,27,51,,
+Crew,Old Olaf (ghost),helmet,54,30,216,120,27,23,,
+Crew,Old Olaf (ghost),armL,22,38,88,152,11,11,yes,
+Crew,Old Olaf (ghost),armR,22,38,88,152,11,11,yes,
+Crew,Old Olaf (ghost),f_idle,46,34,184,136,19,35,,
+Crew,Old Olaf (ghost),f_blink,46,30,184,120,19,31,,
+Crew,Old Olaf (ghost),f_effort,46,34,184,136,19,35,,
+Crew,Old Olaf (ghost),f_fear,46,34,184,136,19,35,,
+Crew,Old Olaf (ghost),f_joy,46,34,184,136,19,35,,
+Crew,Old Olaf (ghost),f_sleep,46,30,184,120,19,35,,
+Crew,Old Olaf (ghost),f_dizzy,46,30,184,120,19,35,,
+Ships,Skuta (skuta),hullBack,274,50,1096,200,147,59,yes,
+Ships,Skuta (skuta),hull,258,86,1032,344,135,55,yes,
+Ships,Skuta (skuta),tail,54,98,216,392,35,75,,
+Ships,Skuta (skuta),head,122,150,488,600,31,123,,
+Ships,Skuta (skuta),jaw,74,54,296,216,11,31,,
+Ships,Skuta (skuta),tongue,26,38,104,152,11,7,,
+Ships,Skuta (skuta),ear,42,38,168,152,31,27,,
+Ships,Skuta (skuta),pupilL,22,22,88,88,11,11,,
+Ships,Skuta (skuta),pupilR,22,22,88,88,11,11,,
+Ships,Skuta (skuta),lidL,46,42,184,168,23,3,,
+Ships,Skuta (skuta),lidR,38,38,152,152,19,3,,
+Ships,Skuta (skuta),mast,22,246,88,984,11,243,yes,
+Ships,Skuta (skuta),oar,30,110,120,440,15,27,yes,
+Ships,Dreki (dreki),hullBack,274,50,1096,200,147,59,yes,
+Ships,Dreki (dreki),hull,274,98,1096,392,143,67,yes,
+Ships,Dreki (dreki),tail,62,118,248,472,35,95,yes,
+Ships,Dreki (dreki),head,126,182,504,728,27,139,yes,
+Ships,Dreki (dreki),jaw,86,46,344,184,11,27,yes,
+Ships,Dreki (dreki),beard,26,34,104,136,11,7,,
+Ships,Dreki (dreki),frill,42,34,168,136,31,23,,
+Ships,Dreki (dreki),pupil0,22,22,88,88,11,11,,
+Ships,Dreki (dreki),lid0,38,34,152,136,19,3,yes,
+Ships,Dreki (dreki),mast,22,250,88,1000,11,247,,
+Ships,Dreki (dreki),oar,30,110,120,440,15,27,yes,
+Ships,the bathtub (badekar),hullBack,274,54,1096,216,147,63,yes,
+Ships,the bathtub (badekar),feet,202,38,808,152,103,-5,,
+Ships,the bathtub (badekar),hull,266,94,1064,376,135,63,yes,
+Ships,the bathtub (badekar),duck,50,38,200,152,19,31,,
+Ships,the bathtub (badekar),head,110,162,440,648,15,135,yes,
+Ships,the bathtub (badekar),drip,46,26,184,104,23,7,,
+Ships,the bathtub (badekar),bubble1,30,30,120,120,15,15,,
+Ships,the bathtub (badekar),pupil0,22,22,88,88,11,11,,
+Ships,the bathtub (badekar),lid0,38,38,152,152,19,3,yes,
+Ships,the bathtub (badekar),pupil1,22,14,88,56,11,7,,
+Ships,the bathtub (badekar),lid1,38,34,152,136,19,3,yes,
+Ships,the bathtub (badekar),mast,30,250,120,1000,15,247,,
+Ships,the bathtub (badekar),oar,30,110,120,440,15,27,yes,
+Ships,the duck (and),hullBack,274,50,1096,200,147,59,yes,
+Ships,the duck (and),feet,102,46,408,184,51,11,,
+Ships,the duck (and),hull,270,118,1080,472,147,87,yes,
+Ships,the duck (and),wing,114,50,456,200,103,11,yes,
+Ships,the duck (and),head,126,142,504,568,27,103,yes,
+Ships,the duck (and),jaw,54,34,216,136,7,19,,
+Ships,the duck (and),tuft,38,26,152,104,19,19,yes,
+Ships,the duck (and),pupil0,22,22,88,88,11,11,,
+Ships,the duck (and),lid0,38,34,152,136,19,3,yes,
+Ships,the duck (and),mast,22,246,88,984,11,243,,
+Ships,the duck (and),oar,30,110,120,440,15,27,,
+Ships,Brunost (brunost),hullBack,234,46,936,184,127,59,yes,
+Ships,Brunost (brunost),hull,246,78,984,312,131,51,yes,
+Ships,Brunost (brunost),curl,50,70,200,280,35,59,yes,
+Ships,Brunost (brunost),head,90,94,360,376,31,87,,
+Ships,Brunost (brunost),mtail,30,46,120,184,23,39,,
+Ships,Brunost (brunost),pupil0,22,14,88,56,11,7,,
+Ships,Brunost (brunost),lid0,30,30,120,120,15,3,,
+Ships,Brunost (brunost),pupil1,14,14,56,56,7,7,,
+Ships,Brunost (brunost),lid1,30,26,120,104,15,3,,
+Ships,Brunost (brunost),mast,62,254,248,1016,31,247,,
+Ships,Brunost (brunost),oar,30,110,120,440,15,27,yes,
+Ships,the left shoe (sko),hullBack,218,66,872,264,147,71,yes,
+Ships,the left shoe (sko),sockTop,38,38,152,152,131,71,,
+Ships,the left shoe (sko),hull,318,114,1272,456,155,75,yes,
+Ships,the left shoe (sko),tongue,34,46,136,184,19,39,yes,
+Ships,the left shoe (sko),bow,54,30,216,120,27,19,,
+Ships,the left shoe (sko),loop,34,42,136,168,23,35,yes,
+Ships,the left shoe (sko),head,82,78,328,312,15,63,yes,
+Ships,the left shoe (sko),jaw,78,50,312,200,11,27,,
+Ships,the left shoe (sko),pupil0,22,22,88,88,11,11,,
+Ships,the left shoe (sko),lid0,38,38,152,152,19,3,yes,
+Ships,the left shoe (sko),pupil1,22,14,88,56,11,7,,
+Ships,the left shoe (sko),lid1,38,34,152,136,19,3,yes,
+Ships,the left shoe (sko),mast,22,238,88,952,11,235,,
+Ships,the left shoe (sko),oar,30,110,120,440,15,27,,
+Ships,Isbjørn (isbjorn),hullBack,266,54,1064,216,143,63,,
+Ships,Isbjørn (isbjorn),hull,254,86,1016,344,131,55,yes,
+Ships,Isbjørn (isbjorn),feet,62,46,248,184,27,43,yes,
+Ships,Isbjørn (isbjorn),head,98,102,392,408,11,107,yes,
+Ships,Isbjørn (isbjorn),jaw,46,34,184,136,3,19,yes,
+Ships,Isbjørn (isbjorn),pupil0,14,14,56,56,7,7,yes,
+Ships,Isbjørn (isbjorn),lid0,30,26,120,104,15,3,yes,
+Ships,Isbjørn (isbjorn),pupil1,14,14,56,56,7,7,yes,
+Ships,Isbjørn (isbjorn),lid1,30,26,120,104,15,3,yes,
+Ships,Isbjørn (isbjorn),mast,22,246,88,984,11,243,,
+Ships,Isbjørn (isbjorn),oar,30,110,120,440,15,27,,
+Ships,Naglfar (naglfar),hullBack,274,50,1096,200,147,59,yes,
+Ships,Naglfar (naglfar),hull,262,90,1048,360,135,63,yes,
+Ships,Naglfar (naglfar),wisp,46,90,184,360,31,71,yes,
+Ships,Naglfar (naglfar),head,98,126,392,504,27,103,yes,
+Ships,Naglfar (naglfar),hand,38,26,152,104,35,15,yes,
+Ships,Naglfar (naglfar),pupil0,22,22,88,88,11,11,,
+Ships,Naglfar (naglfar),lid0,30,30,120,120,15,3,yes,
+Ships,Naglfar (naglfar),pupil1,22,22,88,88,11,11,,
+Ships,Naglfar (naglfar),lid1,30,30,120,120,15,3,yes,
+Ships,Naglfar (naglfar),mast,22,246,88,984,11,243,yes,
+Ships,Naglfar (naglfar),oar,22,106,88,424,11,23,yes,
+Ships,Sleipnir (sleipnir),hullBack,266,54,1064,216,143,63,,
+Ships,Sleipnir (sleipnir),hull,254,82,1016,328,131,59,yes,
+Ships,Sleipnir (sleipnir),tail,58,70,232,280,47,15,,
+Ships,Sleipnir (sleipnir),legNear,22,62,88,248,11,15,yes,
+Ships,Sleipnir (sleipnir),legFar,22,62,88,248,11,15,yes,
+Ships,Sleipnir (sleipnir),head,122,170,488,680,23,127,yes,
+Ships,Sleipnir (sleipnir),jaw,46,34,184,136,7,15,yes,
+Ships,Sleipnir (sleipnir),mane,50,90,200,360,35,43,,
+Ships,Sleipnir (sleipnir),pupil0,22,22,88,88,11,11,,
+Ships,Sleipnir (sleipnir),lid0,30,34,120,136,15,3,yes,
+Ships,Sleipnir (sleipnir),mast,22,250,88,1000,11,247,,
+Ships,Sleipnir (sleipnir),oar,30,110,120,440,15,27,,
+Ships,Gyllen (gyllen),hullBack,274,50,1096,200,147,59,yes,
+Ships,Gyllen (gyllen),hull,274,94,1096,376,143,67,yes,
+Ships,Gyllen (gyllen),tail,58,118,232,472,35,95,yes,
+Ships,Gyllen (gyllen),head,122,182,488,728,27,139,yes,
+Ships,Gyllen (gyllen),jaw,62,34,248,136,7,19,yes,
+Ships,Gyllen (gyllen),plume,42,38,168,152,27,27,,
+Ships,Gyllen (gyllen),pupil0,22,22,88,88,11,11,,
+Ships,Gyllen (gyllen),lid0,38,34,152,136,19,3,yes,
+Ships,Gyllen (gyllen),mast,22,254,88,1016,11,251,yes,
+Ships,Gyllen (gyllen),oar,30,110,120,440,15,27,yes,
+Ships,shared by all,horn,34,62,136,248,19,23,,
+Ships,shared by all,zed,30,30,120,120,15,15,,
+Ships,shared by all,lantern,22,38,88,152,11,7,,
+Ships,shared by all,flame,102,102,408,408,51,51,,
+Ships,shared by all,blur,118,78,472,312,59,-1,,
+Ships,shared by all,bubble,30,30,120,120,15,23,,
+Ships,shared by all,spark,30,30,120,120,15,15,,
+Sails,plain cloth (plain),sail,182,146,728,584,91,11,,
+Sails,plain cloth (plain),yard,174,26,696,104,87,15,,
+Sails,stripes,sail,182,146,728,584,91,11,yes,
+Sails,stripes,yard,174,26,696,104,87,15,,
+Sails,raven,sail,182,146,728,584,91,11,yes,
+Sails,raven,yard,174,26,696,104,87,15,,
+Sails,heart,sail,182,146,728,584,91,11,yes,
+Sails,heart,yard,174,26,696,104,87,15,,
+Sails,fish,sail,182,146,728,584,91,11,yes,
+Sails,fish,yard,174,26,696,104,87,15,,
+Sails,waffle,sail,182,146,728,584,91,11,yes,
+Sails,waffle,yard,174,26,696,104,87,15,,
+Sails,aurora,sail,182,146,728,584,91,11,yes,
+Sails,aurora,yard,174,26,696,104,87,15,,
+Sails,sock,sail,142,146,568,584,59,15,yes,
+Sails,sock,yard,174,18,696,72,87,11,,
+Sails,gold,sail,182,146,728,584,91,11,yes,
+Sails,gold,yard,174,26,696,104,87,15,,
+Knitwear,bobble,hat,62,50,248,200,31,43,,
+Knitwear,earflap,hat,62,94,248,376,31,51,,
+Knitwear,cosy,hat,90,46,360,184,43,43,,
+Knitwear,stripy,wrap,62,42,248,168,31,19,,
+Knitwear,stripy,knot,30,30,120,120,15,15,,
+Knitwear,stripy,tail,74,30,296,120,63,15,,
+Knitwear,rainbow,wrap,62,42,248,168,31,19,,
+Knitwear,rainbow,knot,30,30,120,120,15,15,,
+Knitwear,rainbow,tail,74,30,296,120,63,15,,
+Knitwear,moose sweater,swatch,128,128,512,512,,,,one knitted square; the game cuts it to each body and arm
+Knitwear,rose sweater,swatch,128,128,512,512,,,,one knitted square; the game cuts it to each body and arm
+Knitwear,friend's flag,mast,,,,,,,,size comes with the template
+Knitwear,friend's flag,pennant,,,,,,,,size comes with the template
+Knitwear,friend's flag,rope,,,,,,,,size comes with the template
+Creatures and treasure,herring,body,176,123,704,492,,,,
+Creatures and treasure,herring,redBody,176,123,704,492,,,,
+Creatures and treasure,herring,tail,87,107,348,428,,,,
+Creatures and treasure,herring,redTail,87,107,348,428,,,,
+Creatures and treasure,herring,glint,60,60,240,240,,,,
+Creatures and treasure,herring,lid,40,24,160,96,,,,
+Creatures and treasure,herring,pupil,20,20,80,80,,,,
+Creatures and treasure,puffin,flapUp,151,147,604,588,,,,
+Creatures and treasure,puffin,flapDown,151,147,604,588,,,,
+Creatures and treasure,puffin,sit,108,100,432,400,,,,
+Creatures and treasure,puffin,squawk,108,100,432,400,,,,
+Creatures and treasure,whale,body,472,340,1888,1360,,,,
+Creatures and treasure,whale,spout,92,164,368,656,,,,
+Creatures and treasure,whale,fluke,148,163,592,652,,,,
+Creatures and treasure,whale,eye,36,39,144,156,,,,
+Creatures and treasure,whale,eyeHappy,36,39,144,156,,,,
+Creatures and treasure,whale,pupil,23,23,92,92,,,,
+Creatures and treasure,serpent,arch,512,616,2048,2464,,,,
+Creatures and treasure,serpent,head,196,175,784,700,,,,
+Creatures and treasure,serpent,eye,48,51,192,204,,,,
+Creatures and treasure,serpent,lid,48,51,192,204,,,,
+Creatures and treasure,serpent,pupil,27,27,108,108,,,,
+Creatures and treasure,serpent,tongue,63,24,252,96,,,,
+Creatures and treasure,valkyrie,pony,303,188,1212,752,,,,
+Creatures and treasure,valkyrie,rider,127,171,508,684,,,,
+Creatures and treasure,valkyrie,wing,127,136,508,544,,,,
+Creatures and treasure,valkyrie,clap,128,128,512,512,,,,
+Creatures and treasure,valkyrie,arm,103,48,412,192,,,,
+Creatures and treasure,valkyrie,braid,87,32,348,128,,,,
+Creatures and treasure,goat,body,196,159,784,636,,,,
+Creatures and treasure,goat,head,163,155,652,620,,,,
+Creatures and treasure,goat,cloud,336,124,1344,496,,,,
+Creatures and treasure,goat,jaw,72,107,288,428,,,,
+Creatures and treasure,horn,horn,196,144,784,576,,,,
+Creatures and treasure,horn,foam,107,100,428,400,,,,
+Creatures and treasure,horn,drip,16,23,64,92,,,,
+Creatures and treasure,barrel,burst,180,180,720,720,,,,
+Creatures and treasure,barrel,body,160,147,640,588,,,,
+Creatures and treasure,barrel,loot,144,115,576,460,,,,
+Creatures and treasure,barrel,lid,136,51,544,204,,,,
+Creatures and treasure,pattern page,glow,220,220,880,880,,,,
+Creatures and treasure,pattern page,sheet,144,171,576,684,,,,
+Creatures and treasure,pattern page,ball,68,68,272,272,,,,
+Jets of air,midgard,jet,256,295,1024,1180,,,,
+Jets of air,midgard,base,280,212,1120,848,,,,
+Jets of air,midgard,bit,44,44,176,176,,,,
+Jets of air,alfheim,jet,256,295,1024,1180,,,,
+Jets of air,alfheim,base,280,212,1120,848,,,,
+Jets of air,alfheim,bit,44,44,176,176,,,,
+Jets of air,vanaheim,jet,256,295,1024,1180,,,,
+Jets of air,vanaheim,base,280,212,1120,848,,,,
+Jets of air,vanaheim,bit,44,44,176,176,,,,
+Jets of air,jotunheim,jet,256,295,1024,1180,,,,
+Jets of air,jotunheim,base,280,212,1120,848,,,,
+Jets of air,jotunheim,bit,44,44,176,176,,,,
+Jets of air,svartalfheim,jet,256,295,1024,1180,,,,
+Jets of air,svartalfheim,base,280,212,1120,848,,,,
+Jets of air,svartalfheim,bit,44,44,176,176,,,,
+Jets of air,muspelheim,jet,256,295,1024,1180,,,,
+Jets of air,muspelheim,base,280,212,1120,848,,,,
+Jets of air,muspelheim,bit,44,44,176,176,,,,
+Jets of air,niflheim,jet,256,295,1024,1180,,,,
+Jets of air,niflheim,base,280,212,1120,848,,,,
+Jets of air,niflheim,bit,44,44,176,176,,,,
+Jets of air,helheim,jet,256,295,1024,1180,,,,
+Jets of air,helheim,base,280,212,1120,848,,,,
+Jets of air,helheim,bit,44,44,176,176,,,,
+Jets of air,asgard,jet,256,295,1024,1180,,,,
+Jets of air,asgard,base,280,212,1120,848,,,,
+Jets of air,asgard,bit,44,44,176,176,,,,
+Wolf and sun,wolf,sweater,248,220,992,880,,,,
+Wolf and sun,wolf,body,262,198,1048,792,,,,
+Wolf and sun,wolf,ruff,140,186,560,744,,,,
+Wolf and sun,wolf,skull,206,180,824,720,,,,
+Wolf and sun,wolf,glow,160,160,640,640,,,,
+Wolf and sun,wolf,tail,218,134,872,536,,,,
+Wolf and sun,wolf,legHind,110,128,440,512,,,,
+Wolf and sun,wolf,scarf,104,128,416,512,,,,
+Wolf and sun,wolf,legFront,94,108,376,432,,,,
+Wolf and sun,wolf,earUp,64,90,256,360,,,,
+Wolf and sun,wolf,earFlop,84,86,336,344,,,,
+Wolf and sun,wolf,hat,102,84,408,336,,,,
+Wolf and sun,wolf,mouth,94,78,376,312,,,,
+Wolf and sun,wolf,sock,102,70,408,280,,,,
+Wolf and sun,wolf,mitten,102,70,408,280,,,,
+Wolf and sun,wolf,tongue,40,68,160,272,,,,
+Wolf and sun,wolf,scarfTail,132,66,528,264,,,,
+Wolf and sun,wolf,sleeve,64,58,256,232,,,,
+Wolf and sun,wolf,feather,30,56,120,224,,,,
+Wolf and sun,wolf,eye,52,55,208,220,,,,
+Wolf and sun,wolf,eyeHappy,52,55,208,220,,,,
+Wolf and sun,wolf,eyeSleep,52,55,208,220,,,,
+Wolf and sun,wolf,eyeSqueeze,52,55,208,220,,,,
+Wolf and sun,wolf,jaw,122,54,488,216,,,,
+Wolf and sun,wolf,lid,52,50,208,200,,,,
+Wolf and sun,wolf,pom,48,48,192,192,,,,
+Wolf and sun,wolf,wisp,124,44,496,176,,,,
+Wolf and sun,wolf,nose,44,40,176,160,,,,
+Wolf and sun,wolf,puff,48,36,192,144,,,,
+Wolf and sun,wolf,tongueIn,84,30,336,120,,,,
+Wolf and sun,wolf,pupil,30,30,120,120,,,,
+Wolf and sun,wolf,smile,34,30,136,120,,,,
+Wolf and sun,wolf,zed,26,30,104,120,,,,
+Wolf and sun,wolf,blush,40,28,160,112,,,,
+Wolf and sun,wolf,spark,28,28,112,112,,,,
+Wolf and sun,wolf,brow,48,24,192,96,,,,
+Wolf and sun,sun,halo,256,256,1024,1024,,,,
+Wolf and sun,sun,raysBack,256,256,1024,1024,,,,
+Wolf and sun,sun,raysFront,224,224,896,896,,,,
+Wolf and sun,sun,disc,184,184,736,736,,,,
+Wolf and sun,sun,eye,34,37,136,148,,,,
+Wolf and sun,sun,grin,52,36,208,144,,,,
+Wolf and sun,sun,eyeHappy,34,34,136,136,,,,
+Wolf and sun,sun,eyeDizzy,34,34,136,136,,,,
+Wolf and sun,sun,gasp,30,34,120,136,,,,
+Wolf and sun,sun,drop,18,27,72,108,,,,
+Wolf and sun,sun,smile,48,26,192,104,,,,
+Wolf and sun,sun,cheek,34,24,136,96,,,,
+Wolf and sun,sun,worry,44,24,176,96,,,,
+Wolf and sun,sun,pupil,20,20,80,80,,,,
+Wolf and sun,sun,brow,30,16,120,64,,,,
+Backdrops,midgard,far ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,midgard,middle ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,midgard,near ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,midgard,shore,1024,176,4096,704,,,,tiles left to right; the waterline is 132 down
+Backdrops,alfheim,far ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,alfheim,middle ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,alfheim,near ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,alfheim,shore,1024,176,4096,704,,,,tiles left to right; the waterline is 132 down
+Backdrops,vanaheim,far ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,vanaheim,middle ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,vanaheim,near ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,vanaheim,shore,1024,176,4096,704,,,,tiles left to right; the waterline is 132 down
+Backdrops,jotunheim,far ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,jotunheim,middle ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,jotunheim,near ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,jotunheim,shore,1024,176,4096,704,,,,tiles left to right; the waterline is 132 down
+Backdrops,svartalfheim,far ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,svartalfheim,middle ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,svartalfheim,near ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,svartalfheim,shore,1024,176,4096,704,,,,tiles left to right; the waterline is 132 down
+Backdrops,muspelheim,far ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,muspelheim,middle ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,muspelheim,near ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,muspelheim,shore,1024,176,4096,704,,,,tiles left to right; the waterline is 132 down
+Backdrops,niflheim,far ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,niflheim,middle ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,niflheim,near ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,niflheim,shore,1024,176,4096,704,,,,tiles left to right; the waterline is 132 down
+Backdrops,helheim,far ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,helheim,middle ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,helheim,near ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,helheim,shore,1024,176,4096,704,,,,tiles left to right; the waterline is 132 down
+Backdrops,asgard,far ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,asgard,middle ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,asgard,near ridge,1024,320,4096,1280,,,,tiles left to right
+Backdrops,asgard,shore,1024,176,4096,704,,,,tiles left to right; the waterline is 132 down
+Sky and effects,cloud,1,256,128,1024,512,,,,white; the game tints it
+Sky and effects,cloud,2,256,128,1024,512,,,,white; the game tints it
+Sky and effects,cloud,3,256,128,1024,512,,,,white; the game tints it
+Sky and effects,constellation,1,220,180,880,720,,,,
+Sky and effects,constellation,2,220,180,880,720,,,,
+Sky and effects,constellation,3,220,180,880,720,,,,
+Sky and effects,star,star,32,32,128,128,,,,white; the game tints it
+Sky and effects,small shape,fluff,64,64,256,256,,,,white; the game tints it
+Sky and effects,small shape,drop,64,64,256,256,,,,white; the game tints it
+Sky and effects,small shape,spark,64,64,256,256,,,,white; the game tints it
+Sky and effects,small shape,square,64,64,256,256,,,,white; the game tints it
+Sky and effects,small shape,triangle,64,64,256,256,,,,white; the game tints it
+Sky and effects,small shape,heart,64,64,256,256,,,,white; the game tints it
+Sky and effects,small shape,streak,64,64,256,256,,,,white; the game tints it
+Sky and effects,small shape,ring,64,64,256,256,,,,white; the game tints it
+Sky and effects,small shape,leaf,64,64,256,256,,,,white; the game tints it
+Sky and effects,small shape,glow,64,64,256,256,,,,white; the game tints it
+Sky and effects,small shape,flake,64,64,256,256,,,,white; the game tints it
+Sky and effects,small shape,wisp,64,64,256,256,,,,white; the game tints it
+Sky and effects,road sign,1,128,128,512,512,,,,
+Sky and effects,road sign,2,128,128,512,512,,,,
+Sky and effects,road sign,3,128,128,512,512,,,,
+Sky and effects,stitch mark,1,40,14,160,56,,,,
+Sky and effects,stitch mark,2,40,14,160,56,,,,
+Sky and effects,yarn,strand,64,32,256,128,,,,"repeats along its length; white, the game tints it"
+Sky and effects,flame,felt flame,96,128,384,512,,,,
+Sky and effects,speech scrap,scrap,,,,,,,,stretches with the words
+Hall and Granny,stage 1,picture,360,220,1440,880,,,,
+Hall and Granny,stage 2,picture,360,220,1440,880,,,,
+Hall and Granny,stage 3,picture,360,220,1440,880,,,,
+Hall and Granny,stage 4,picture,360,220,1440,880,,,,
+Hall and Granny,stage 5,picture,360,220,1440,880,,,,
+Hall and Granny,stage 6,picture,360,220,1440,880,,,,
+Hall and Granny,stage 7,picture,360,220,1440,880,,,,
+Hall and Granny,stage 8,picture,360,220,1440,880,,,,
+Hall and Granny,stage 9,picture,360,220,1440,880,,,,
+Hall and Granny,stage 10,picture,360,220,1440,880,,,,
+Hall and Granny,stage 11,picture,360,220,1440,880,,,,
+Hall and Granny,stage 12,picture,360,220,1440,880,,,,
+Hall and Granny,stage 2,chalk drawing,360,220,1440,880,,,,white line on nothing
+Hall and Granny,stage 3,chalk drawing,360,220,1440,880,,,,white line on nothing
+Hall and Granny,stage 4,chalk drawing,360,220,1440,880,,,,white line on nothing
+Hall and Granny,stage 5,chalk drawing,360,220,1440,880,,,,white line on nothing
+Hall and Granny,stage 6,chalk drawing,360,220,1440,880,,,,white line on nothing
+Hall and Granny,stage 7,chalk drawing,360,220,1440,880,,,,white line on nothing
+Hall and Granny,stage 8,chalk drawing,360,220,1440,880,,,,white line on nothing
+Hall and Granny,stage 9,chalk drawing,360,220,1440,880,,,,white line on nothing
+Hall and Granny,stage 10,chalk drawing,360,220,1440,880,,,,white line on nothing
+Hall and Granny,stage 11,chalk drawing,360,220,1440,880,,,,white line on nothing
+Hall and Granny,stage 12,chalk drawing,360,220,1440,880,,,,white line on nothing
+Hall and Granny,moving pieces,rain cloud,66,46,264,184,,,,
+Hall and Granny,moving pieces,raindrop,8,14,32,56,,,,
+Hall and Granny,moving pieces,fire,28,38,112,152,,,,
+Hall and Granny,moving pieces,smoke puff,28,26,112,104,,,,
+Hall and Granny,moving pieces,"flag, red",32,23,128,92,,,,
+Hall and Granny,moving pieces,"flag, teal",32,23,128,92,,,,
+Hall and Granny,moving pieces,"flag, gold",32,23,128,92,,,,
+Hall and Granny,moving pieces,note,30,34,120,136,,,,
+Hall and Granny,moving pieces,double note,30,34,120,136,,,,
+Hall and Granny,moving pieces,snore,15,15,60,60,,,,
+Hall and Granny,moving pieces,twinkle,18,18,72,72,,,,
+Hall and Granny,Granny at home,chair and skirt,,,,,,,,size comes with the template
+Hall and Granny,Granny at home,armrests,,,,,,,,size comes with the template
+Hall and Granny,Granny at home,left arm and needle,,,,,,,,size comes with the template
+Hall and Granny,Granny at home,right arm and needle,,,,,,,,size comes with the template
+Hall and Granny,Granny at home,ball of yarn,,,,,,,,size comes with the template
+Hall and Granny,Granny at home,sock,,,,,,,,size comes with the template
+Hall and Granny,Granny at home,mitten,,,,,,,,size comes with the template
+Hall and Granny,Granny at home,scarf,,,,,,,,size comes with the template
+Hall and Granny,Granny at home,hat,,,,,,,,size comes with the template
+Hall and Granny,Granny at home,sweater,,,,,,,,size comes with the template
+Hall and Granny,Granny at home,something else,,,,,,,,size comes with the template
+Knitted pictures,sea,midgard,,,,,,,,"48 stitches wide, one pixel is one stitch"
+Knitted pictures,sea,alfheim,,,,,,,,"48 stitches wide, one pixel is one stitch"
+Knitted pictures,sea,vanaheim,,,,,,,,"48 stitches wide, one pixel is one stitch"
+Knitted pictures,sea,jotunheim,,,,,,,,"48 stitches wide, one pixel is one stitch"
+Knitted pictures,sea,svartalfheim,,,,,,,,"48 stitches wide, one pixel is one stitch"
+Knitted pictures,sea,muspelheim,,,,,,,,"48 stitches wide, one pixel is one stitch"
+Knitted pictures,sea,niflheim,,,,,,,,"48 stitches wide, one pixel is one stitch"
+Knitted pictures,sea,helheim,,,,,,,,"48 stitches wide, one pixel is one stitch"
+Knitted pictures,sea,asgard,,,,,,,,"48 stitches wide, one pixel is one stitch"
+Knitted pictures,map patch,midgard,34,36,,,,,,one pixel is one stitch
+Knitted pictures,map patch,alfheim,34,36,,,,,,one pixel is one stitch
+Knitted pictures,map patch,vanaheim,34,36,,,,,,one pixel is one stitch
+Knitted pictures,map patch,jotunheim,34,36,,,,,,one pixel is one stitch
+Knitted pictures,map patch,svartalfheim,34,36,,,,,,one pixel is one stitch
+Knitted pictures,map patch,muspelheim,34,36,,,,,,one pixel is one stitch
+Knitted pictures,map patch,niflheim,34,36,,,,,,one pixel is one stitch
+Knitted pictures,map patch,helheim,34,36,,,,,,one pixel is one stitch
+Knitted pictures,map patch,asgard,34,36,,,,,,one pixel is one stitch
+Knitted pictures,pattern page,bobble,34,36,,,,,,one pixel is one stitch
+Knitted pictures,pattern page,cosy,34,36,,,,,,one pixel is one stitch
+Knitted pictures,pattern page,earflap,34,36,,,,,,one pixel is one stitch
+Knitted pictures,pattern page,fish,34,36,,,,,,one pixel is one stitch
+Knitted pictures,pattern page,heart,34,36,,,,,,one pixel is one stitch
+Knitted pictures,pattern page,map,34,36,,,,,,one pixel is one stitch
+Knitted pictures,pattern page,moose,34,36,,,,,,one pixel is one stitch
+Knitted pictures,pattern page,rainbow,34,36,,,,,,one pixel is one stitch
+Knitted pictures,pattern page,raven,34,36,,,,,,one pixel is one stitch
+Knitted pictures,pattern page,rose,34,36,,,,,,one pixel is one stitch
+Knitted pictures,pattern page,stripy,34,36,,,,,,one pixel is one stitch
+Knitted pictures,pattern page,waffle,34,36,,,,,,one pixel is one stitch
+Knitted pictures,animal,bat,,,,,,,,"about 18 stitches wide, one pixel is one stitch"
+Knitted pictures,animal,bee,,,,,,,,"about 18 stitches wide, one pixel is one stitch"
+Knitted pictures,animal,boar,,,,,,,,"about 18 stitches wide, one pixel is one stitch"
+Knitted pictures,animal,chick,,,,,,,,"about 18 stitches wide, one pixel is one stitch"
+Knitted pictures,animal,eagle,,,,,,,,"about 18 stitches wide, one pixel is one stitch"
+Knitted pictures,animal,gull,,,,,,,,"about 18 stitches wide, one pixel is one stitch"
+Knitted pictures,animal,hound,,,,,,,,"about 18 stitches wide, one pixel is one stitch"
+Knitted pictures,animal,mole,,,,,,,,"about 18 stitches wide, one pixel is one stitch"
+Knitted pictures,animal,moth,,,,,,,,"about 18 stitches wide, one pixel is one stitch"
+Knitted pictures,animal,newt,,,,,,,,"about 18 stitches wide, one pixel is one stitch"
+Knitted pictures,animal,rooster,,,,,,,,"about 18 stitches wide, one pixel is one stitch"
+Knitted pictures,animal,seal,,,,,,,,"about 18 stitches wide, one pixel is one stitch"
+Knitted pictures,animal,sheep,,,,,,,,"about 18 stitches wide, one pixel is one stitch"
+Knitted pictures,animal,spook,,,,,,,,"about 18 stitches wide, one pixel is one stitch"
+Knitted pictures,animal,squirrel,,,,,,,,"about 18 stitches wide, one pixel is one stitch"
+Menus,icon,coffee,,,,,,,,SVG
+Menus,icon,book,,,,,,,,SVG
+Menus,icon,herring,,,,,,,,SVG
+Menus,icon,bucket,,,,,,,,SVG
+Menus,icon,barrel,,,,,,,,SVG
+Menus,icon,larder,,,,,,,,SVG
+Menus,icon,redHerring,,,,,,,,SVG
+Menus,icon,feather,,,,,,,,SVG
+Menus,icon,hall,,,,,,,,SVG
+Menus,icon,shop,,,,,,,,SVG
+Menus,icon,gift,,,,,,,,SVG
+Menus,icon,gear,,,,,,,,SVG
+Menus,icon,trophy,,,,,,,,SVG
+Menus,icon,pause,,,,,,,,SVG
+Menus,icon,play,,,,,,,,SVG
+Menus,icon,home,,,,,,,,SVG
+Menus,icon,close,,,,,,,,SVG
+Menus,icon,back,,,,,,,,SVG
+Menus,icon,check,,,,,,,,SVG
+Menus,icon,lock,,,,,,,,SVG
+Menus,icon,pot,,,,,,,,SVG
+Menus,icon,yarn,,,,,,,,SVG
+Menus,icon,moon,,,,,,,,SVG
+Menus,icon,map,,,,,,,,SVG
+Menus,icon,flag,,,,,,,,SVG
+Menus,icon,film,,,,,,,,SVG
+Menus,icon,dare,,,,,,,,SVG
+Menus,icon,star,,,,,,,,SVG
+Menus,icon,sock,,,,,,,,SVG
+Menus,icon,mitten,,,,,,,,SVG
+Menus,icon,scarf,,,,,,,,SVG
+Menus,icon,hat,,,,,,,,SVG
+Menus,icon,sweater,,,,,,,,SVG
+Menus,name,logo,,,,,,,,SVG; wait for the final name
+Menus,feast letters,R,,,,,,,,"SVG, a plain and a wound version of each"
+Menus,feast letters,O,,,,,,,,"SVG, a plain and a wound version of each"
+Menus,feast letters,W,,,,,,,,"SVG, a plain and a wound version of each"
+Menus,felt and stitches,felt texture,,,,,,,,
+Menus,felt and stitches,"border, 5 widths",,,,,,,,
+Menus,felt and stitches,knitted bar,,,,,,,,
+Menus,felt and stitches,zigzag hem,,,,,,,,
+Menus,felt and stitches,panel,,,,,,,,
+Menus,felt and stitches,button,,,,,,,,
+Menus,felt and stitches,round button,,,,,,,,
+Menus,felt and stitches,loading screen,,,,,,,,
+App icon and poster,app icon,light,1024,1024,1024,1024,,,,"final size, not times four"
+App icon and poster,app icon,dark,1024,1024,1024,1024,,,,"final size, not times four"
+App icon and poster,app icon,tinted,1024,1024,1024,1024,,,,"final size, not times four"
+App icon and poster,dare poster,background,1080,1920,1080,1920,,,,"final size, not times four"
