@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T09:32:20+00:00",
+ "generatedAt": "2027-01-02T13:23:30+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -387,17 +387,17 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2027-01-01T08:57:23Z",
+    "asOf": "2027-01-02T08:00:21Z",
     "onStore": true,
     "tracked": true,
     "keywords": 379,
     "searched": 217,
     "stores": 20,
-    "ranked": 25,
+    "ranked": 27,
     "top10": 1,
     "top3": 1,
-    "visibility": 12.91,
-    "change7": -11,
+    "visibility": 14.63,
+    "change7": 1,
     "change30": null,
     "best": [
      {
@@ -407,48 +407,48 @@
       "popularity": 27
      },
      {
-      "keyword": "verjaardagskalender",
-      "store": "nl",
-      "rank": 54,
-      "popularity": 34
-     },
-     {
       "keyword": "gaveliste",
       "store": "no",
-      "rank": 57,
+      "rank": 18,
       "popularity": 32
+     },
+     {
+      "keyword": "verjaardagskalender",
+      "store": "nl",
+      "rank": 55,
+      "popularity": 34
      }
     ],
     "up": [
      {
       "keyword": "gift list",
       "store": "ca",
-      "rank": 85,
+      "rank": 77,
       "was": 0,
       "popularity": 42
      },
      {
-      "keyword": "cadeau",
-      "store": "nl",
-      "rank": 70,
+      "keyword": "gift list",
+      "store": "au",
+      "rank": 100,
       "was": 0,
-      "popularity": 26
+      "popularity": 41
      }
     ],
     "down": [
      {
       "keyword": "gift list",
       "store": "gb",
-      "rank": 143,
+      "rank": 161,
       "was": 36,
       "popularity": 45
      },
      {
-      "keyword": "gaveliste",
-      "store": "no",
-      "rank": 57,
-      "was": 23,
-      "popularity": 32
+      "keyword": "기프트",
+      "store": "kr",
+      "rank": 155,
+      "was": 91,
+      "popularity": 37
      }
     ],
     "top10List": [
@@ -487,10 +487,10 @@
     "nextVersion": null,
     "appLanguages": 18,
     "next": {
-     "priority": 5,
-     "title": "Free 8 characters in Presang's Norwegian keywords",
-     "why": "presang is already in the title or subtitle, and search counts a word once.",
-     "store": null
+     "priority": 3,
+     "title": "Push “gaveliste” into the top 10 in Norway",
+     "why": "Presang is #18 for it (popularity 32), in the title. More ratings in that store is the next lever.",
+     "store": "no"
     }
    }
   },
@@ -909,17 +909,17 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2027-01-01T09:24:46Z",
+    "asOf": "2027-01-02T08:22:55Z",
     "onStore": true,
     "tracked": true,
     "keywords": 823,
     "searched": 344,
     "stores": 20,
-    "ranked": 72,
-    "top10": 2,
+    "ranked": 69,
+    "top10": 1,
     "top3": 0,
-    "visibility": 31.35,
-    "change7": 14,
+    "visibility": 29.5,
+    "change7": 7,
     "change30": null,
     "best": [
      {
@@ -931,30 +931,30 @@
      {
       "keyword": "utregning",
       "store": "no",
-      "rank": 10,
+      "rank": 11,
       "popularity": 29
      },
      {
-      "keyword": "prozentrechner",
-      "store": "de",
-      "rank": 18,
-      "popularity": 34
+      "keyword": "porcentagem",
+      "store": "br",
+      "rank": 16,
+      "popularity": 32
      }
     ],
     "up": [
      {
       "keyword": "utregning",
       "store": "no",
-      "rank": 10,
+      "rank": 11,
       "was": 0,
       "popularity": 29
      },
      {
-      "keyword": "汇率计算器",
-      "store": "cn",
-      "rank": 24,
+      "keyword": "wisselkoers",
+      "store": "nl",
+      "rank": 41,
       "was": 0,
-      "popularity": 26
+      "popularity": 33
      }
     ],
     "down": [
@@ -966,20 +966,20 @@
       "popularity": 66
      },
      {
-      "keyword": "calculadora porcentagem",
-      "store": "br",
-      "rank": 65,
-      "was": 21,
-      "popularity": 31
+      "keyword": "percentage calculator",
+      "store": "us",
+      "rank": 46,
+      "was": 19,
+      "popularity": 38
      }
     ],
     "top10List": [
-     "skatt @no",
-     "utregning @no"
+     "skatt @no"
     ],
     "top10Rare": [
      "alennus ja kate @fi",
      "calcolatrice percentuale @it",
+     "calcolo mancia @it",
      "dekningsbidrag @no",
      "dækningsbidrag @dk",
      "fortjeneste @no",
@@ -1004,18 +1004,15 @@
      "prosentkalkulator @no",
      "prosentvis @no",
      "prozent taschenrechner @de",
-     "prozente @de",
      "przecena @pl",
      "pålägg @se",
      "påslag @no",
      "rabat i marża @pl",
      "rabatt kalkulator @no",
      "rabatträknare @se",
-     "räkna procent @se",
      "verhouding @nl",
      "winstmarge @nl",
      "利润率 @cn",
-     "利益率の電卓 @jp",
      "小费与利润率 @cn",
      "掛け率 @jp"
     ],
@@ -1301,7 +1298,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2027-01-01T09:38:08Z",
+    "asOf": "2027-01-02T08:26:49Z",
     "onStore": true,
     "tracked": true,
     "keywords": 572,
@@ -1310,26 +1307,26 @@
     "ranked": 7,
     "top10": 0,
     "top3": 0,
-    "visibility": 1.86,
+    "visibility": 1.81,
     "change7": null,
     "change30": null,
     "best": [
      {
       "keyword": "selvhjelp",
       "store": "no",
-      "rank": 43,
+      "rank": 41,
       "popularity": 34
      },
      {
       "keyword": "estoico",
       "store": "es",
-      "rank": 39,
+      "rank": 45,
       "popularity": 23
      },
      {
       "keyword": "motywacja",
       "store": "pl",
-      "rank": 58,
+      "rank": 60,
       "popularity": 24
      }
     ],
@@ -1337,14 +1334,14 @@
      {
       "keyword": "selvhjelp",
       "store": "no",
-      "rank": 43,
+      "rank": 41,
       "was": 0,
       "popularity": 34
      },
      {
       "keyword": "estoico",
       "store": "es",
-      "rank": 39,
+      "rank": 45,
       "was": 0,
       "popularity": 23
      }
@@ -2529,7 +2526,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2027-01-01T09:36:28Z",
+    "asOf": "2027-01-02T08:25:04Z",
     "onStore": true,
     "tracked": true,
     "keywords": 745,
@@ -2538,14 +2535,14 @@
     "ranked": 4,
     "top10": 0,
     "top3": 0,
-    "visibility": 0.86,
+    "visibility": 0.75,
     "change7": null,
-    "change30": -47,
+    "change30": -54,
     "best": [
      {
       "keyword": "memory book",
       "store": "us",
-      "rank": 28,
+      "rank": 32,
       "popularity": 24
      }
     ],
@@ -2553,7 +2550,7 @@
      {
       "keyword": "memory book",
       "store": "us",
-      "rank": 28,
+      "rank": 32,
       "was": 0,
       "popularity": 24
      }
@@ -3370,7 +3367,7 @@
     "unconverted": []
    },
    "aso": {
-    "asOf": "2027-01-01T10:08:49Z",
+    "asOf": "2027-01-02T08:29:44Z",
     "onStore": true,
     "tracked": true,
     "keywords": 246,
@@ -3879,6 +3876,14 @@
     ],
     "open": [
      {
+      "number": 79,
+      "title": "Skoll the Wolf gets one warm thing at a time",
+      "draft": false,
+      "createdAt": "2027-01-02T13:22:37+00:00",
+      "branch": "feature/one-at-a-time",
+      "base": "main"
+     },
+     {
       "number": 78,
       "title": "The story has an end, and Skoll the Wolf may stay at home after it",
       "draft": false,
@@ -4082,7 +4087,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Review “The story has an end, and Skoll the Wolf may stay at home after it” in Woolfarer",
+     "title": "Go through the 2 open pull requests in Woolfarer",
      "why": "#78 has been open since 2027-01-02."
     }
    ],
