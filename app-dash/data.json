@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T23:55:25+00:00",
+ "generatedAt": "2027-01-02T00:17:19+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3864,7 +3864,16 @@
       "base": "claude/focused-shannon-5pcdve"
      }
     ],
-    "open": [],
+    "open": [
+     {
+      "number": 76,
+      "title": "Granny's hall: the feather you unlock fills its card",
+      "draft": false,
+      "createdAt": "2027-01-02T00:02:15+00:00",
+      "branch": "feature/feather-card",
+      "base": "main"
+     }
+    ],
     "local": {
      "branch": "main",
      "uncommitted": 0,
@@ -3877,7 +3886,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 1
+     "worktrees": 5
     }
    },
    "readiness": null,
@@ -4057,7 +4066,13 @@
      "detail": ""
     }
    ],
-   "recommendations": [],
+   "recommendations": [
+    {
+     "priority": 5,
+     "title": "Review “Granny's hall: the feather you unlock fills its card” in Woolfarer",
+     "why": "#76 has been open since 2027-01-02."
+    }
+   ],
    "numbers": null,
    "aso": null
   }
