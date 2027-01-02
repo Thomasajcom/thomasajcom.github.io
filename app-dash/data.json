@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T18:33:57+00:00",
+ "generatedAt": "2027-01-02T18:39:59+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3876,6 +3876,38 @@
     ],
     "open": [
      {
+      "number": 163,
+      "title": "Pausing while aiming keeps the Feast, and the first stroke after a pause counts",
+      "draft": false,
+      "createdAt": "2027-01-02T18:39:21+00:00",
+      "branch": "fix/pause-in-the-aim",
+      "base": "main"
+     },
+     {
+      "number": 162,
+      "title": "The crew page can no longer crash while it draws its portraits",
+      "draft": false,
+      "createdAt": "2027-01-02T18:39:19+00:00",
+      "branch": "fix/portraits-main-thread",
+      "base": "main"
+     },
+     {
+      "number": 161,
+      "title": "iCloud: herring is never counted twice when one device has a newer version",
+      "draft": false,
+      "createdAt": "2027-01-02T18:39:17+00:00",
+      "branch": "fix/shares-keep-unknown",
+      "base": "main"
+     },
+     {
+      "number": 160,
+      "title": "Settings: help, the privacy policy and the version number",
+      "draft": false,
+      "createdAt": "2027-01-02T18:39:15+00:00",
+      "branch": "fix/settings-help",
+      "base": "main"
+     },
+     {
       "number": 79,
       "title": "Skoll the Wolf gets one warm thing at a time",
       "draft": false,
@@ -4087,7 +4119,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Go through the 2 open pull requests in Woolfarer",
+     "title": "Go through the 6 open pull requests in Woolfarer",
      "why": "#78 has been open since 2027-01-02."
     }
    ],
