@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T18:39:59+00:00",
+ "generatedAt": "2027-01-02T18:56:00+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3876,6 +3876,14 @@
     ],
     "open": [
      {
+      "number": 164,
+      "title": "The last row: go out at night and fetch Skoll the Wolf home to the fire",
+      "draft": false,
+      "createdAt": "2027-01-02T18:50:48+00:00",
+      "branch": "feature/last-row",
+      "base": "main"
+     },
+     {
       "number": 163,
       "title": "Pausing while aiming keeps the Feast, and the first stroke after a pause counts",
       "draft": false,
@@ -3936,7 +3944,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 6
+     "worktrees": 5
     }
    },
    "readiness": null,
@@ -4119,7 +4127,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Go through the 6 open pull requests in Woolfarer",
+     "title": "Go through the 7 open pull requests in Woolfarer",
      "why": "#78 has been open since 2027-01-02."
     }
    ],
