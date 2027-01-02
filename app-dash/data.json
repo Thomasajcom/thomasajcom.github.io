@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T00:34:48+00:00",
+ "generatedAt": "2027-01-02T01:10:45+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -397,7 +397,7 @@
     "top10": 1,
     "top3": 1,
     "visibility": 12.91,
-    "change7": -7,
+    "change7": -11,
     "change30": null,
     "best": [
      {
@@ -424,14 +424,14 @@
       "keyword": "gift list",
       "store": "ca",
       "rank": 85,
-      "was": 208,
+      "was": 0,
       "popularity": 42
      },
      {
-      "keyword": "往来",
-      "store": "cn",
-      "rank": 95,
-      "was": 109,
+      "keyword": "cadeau",
+      "store": "nl",
+      "rank": 70,
+      "was": 0,
       "popularity": 26
      }
     ],
@@ -440,7 +440,7 @@
       "keyword": "gift list",
       "store": "gb",
       "rank": 143,
-      "was": 45,
+      "was": 36,
       "popularity": 45
      },
      {
@@ -919,7 +919,7 @@
     "top10": 2,
     "top3": 0,
     "visibility": 31.35,
-    "change7": 16,
+    "change7": 14,
     "change30": null,
     "best": [
      {
@@ -959,18 +959,18 @@
     ],
     "down": [
      {
-      "keyword": "percentage calculator",
-      "store": "us",
-      "rank": 35,
-      "was": 14,
-      "popularity": 38
+      "keyword": "kalkulator",
+      "store": "no",
+      "rank": 0,
+      "was": 41,
+      "popularity": 66
      },
      {
-      "keyword": "免税",
-      "store": "cn",
-      "rank": 108,
-      "was": 52,
-      "popularity": 51
+      "keyword": "calculadora porcentagem",
+      "store": "br",
+      "rank": 65,
+      "was": 21,
+      "popularity": 31
      }
     ],
     "top10List": [
@@ -2539,8 +2539,8 @@
     "top10": 0,
     "top3": 0,
     "visibility": 0.86,
-    "change7": -7,
-    "change30": null,
+    "change7": null,
+    "change30": -47,
     "best": [
      {
       "keyword": "memory book",
@@ -2549,16 +2549,16 @@
       "popularity": 24
      }
     ],
-    "up": [],
-    "down": [
+    "up": [
      {
       "keyword": "memory book",
       "store": "us",
       "rank": 28,
-      "was": 26,
+      "was": 0,
       "popularity": 24
      }
     ],
+    "down": [],
     "top10List": [],
     "top10Rare": [
      "eerste keer @nl",
