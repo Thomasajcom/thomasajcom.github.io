@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T00:17:19+00:00",
+ "generatedAt": "2027-01-02T00:34:48+00:00",
  "recommendations": [
   {
    "priority": 2,
@@ -3867,7 +3867,7 @@
     "open": [
      {
       "number": 76,
-      "title": "Granny's hall: the feather you unlock fills its card",
+      "title": "Feathers: a card that is filled, and money buys them wherever one is asked for",
       "draft": false,
       "createdAt": "2027-01-02T00:02:15+00:00",
       "branch": "feature/feather-card",
@@ -3886,7 +3886,7 @@
      "aheadOfBase": 0,
      "comparedTo": "main",
      "commits": [],
-     "worktrees": 5
+     "worktrees": 8
     }
    },
    "readiness": null,
@@ -4069,7 +4069,7 @@
    "recommendations": [
     {
      "priority": 5,
-     "title": "Review “Granny's hall: the feather you unlock fills its card” in Woolfarer",
+     "title": "Review “Feathers: a card that is filled, and money buys them wherever one is asked for” in Woolfarer",
      "why": "#76 has been open since 2027-01-02."
     }
    ],
